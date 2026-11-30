@@ -35,7 +35,7 @@ def test_forms(page, base):
     expect(page.locator('#enquiry-help')).to_contain_text('copied')
     assert 'Landlord refurbishment' in page.evaluate('navigator.clipboard.readText()')
     copied = page.evaluate('navigator.clipboard.readText()')
-    assert 'ed@bambuinteriors.co.uk' in copied and 'joe@bambuinteriors.co.uk' in copied
+    assert 'Email: qa@example.invalid' in copied and 'joe@bambuinteriors.co.uk' not in copied
     expect(page.locator('.bambu-enquiry-more')).to_have_count(1)
     assert not page.locator('.bambu-enquiry-more').evaluate('(el) => el.open')
     page.locator('.bambu-enquiry-more > summary').click()
