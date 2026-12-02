@@ -24,6 +24,16 @@
     root.classList.remove('brand-revealing','intro-running','intro-revealing');
     behind.forEach((el,i) => { el.inert = previous[i]; });
     reveal?.cancel();
+    if (document.hidden || !matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches) return;
+    const menu = document.querySelector('header .mobile-nav > summary');
+    if (!menu) return;
+    const cueKey = 'bambu-menu-intro-cue-seen';
+    try {
+      if (sessionStorage.getItem(cueKey)) return;
+      sessionStorage.setItem(cueKey, '1');
+    } catch (_) {}
+    root.classList.add('bambu-menu-intro-cue');
+    menu.addEventListener('animationend', () => root.classList.remove('bambu-menu-intro-cue'), { once:true });
   };
   const revealSite = () => {
     if (complete) return;

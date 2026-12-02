@@ -99,7 +99,7 @@
     if(!rail||rail.children.length<2)return;
     rail.classList.add('bambu-rhythm-rail');
     rail.setAttribute('role','region');
-    rail.setAttribute('aria-label',label+' — swipe or use arrows to browse');
+    rail.setAttribute('aria-label',label+' - swipe or use arrows to browse');
     rail.tabIndex=0;
     const controls=document.createElement('div');
     controls.className='bambu-rhythm-rail-controls';

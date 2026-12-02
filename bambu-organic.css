@@ -221,8 +221,10 @@ body footer.site-footer .bambu-footer-invite__cta:is(:hover,:focus-visible) > sp
    retaining the original two-column/one-column responsive layout. */
 body main#main.bambu-home .bambu-home-services .bambu-four-capabilities{
   gap:clamp(.65rem,1.25vw,1.1rem)!important;
+  border-top:0!important;
 }
 body main#main.bambu-home .bambu-home-services .bambu-four-capabilities > a:nth-child(n){
+  justify-content:flex-start!important;
   border:1px solid rgba(65,80,83,.2)!important;
   border-radius:3px var(--bambu-curve-large) 3px var(--bambu-curve-small)!important;
   background-color:#faf8f2!important;
@@ -230,6 +232,9 @@ body main#main.bambu-home .bambu-home-services .bambu-four-capabilities > a:nth-
   box-shadow:inset 0 2px 0 rgba(0,185,235,.24);
   overflow:hidden;
   transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease!important;
+}
+body main#main.bambu-home .bambu-home-services .bambu-four-capabilities > a > strong {
+  min-height:2.28em;
 }
 body main#main.bambu-home .bambu-home-services .bambu-four-capabilities > a:nth-child(even){
   border-radius:var(--bambu-curve-large) 3px var(--bambu-curve-small) 3px!important;
@@ -455,3 +460,5 @@ body footer.site-footer .bambu-visit-link:focus-visible{outline:2px solid #00b9e
 @media(prefers-reduced-motion:reduce){
   body footer.site-footer .bambu-visit-cue .bambu-visit-arrow{animation:none!important}
 }
+
+.bambu-floor-area { white-space:nowrap; }

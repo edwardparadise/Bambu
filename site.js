@@ -324,7 +324,8 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
   if (kicker) kicker.textContent = 'EXPLORE BAMBU';
   if (footer) footer.textContent = 'GOOD SPACES START WITH A CONVERSATION.';
 
-  menu.querySelectorAll('.mobile-expertise').forEach(group=>{
+  const sections = [...menu.querySelectorAll('.mobile-expertise')];
+  sections.forEach(group=>{
     const toggle=group.querySelector('summary');
     const glyph=toggle?.querySelector('span');
     const name=toggle?.textContent.trim().replace(/[+−]$/,'').trim()||'section';
@@ -333,21 +334,21 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
       toggle?.setAttribute('aria-expanded',String(group.open));
       toggle?.setAttribute('aria-label',(group.open?'Collapse ':'Expand ')+name);
     };
+    toggle.addEventListener('click', () => {
+      if (!group.open) sections.forEach(other => { if (other !== group) other.open = false; });
+    });
     group.addEventListener('toggle',sync);
     sync();
   });
 
-  // Immediate touch response; the existing aria-current marker persists on the destination page.
-  const choices = [...menu.querySelectorAll('nav > a, .mobile-expertise > summary, .mobile-expertise > div a')];
-  const clearPressed = () => choices.forEach(choice => choice.classList.remove('bambu-menu-pressed'));
-  choices.forEach(choice => {
-    choice.addEventListener('pointerdown', () => {
-      clearPressed();
-      choice.classList.add('bambu-menu-pressed');
-    });
-    choice.addEventListener('pointercancel', () => choice.classList.remove('bambu-menu-pressed'));
+  menu.addEventListener('toggle', () => {
+    if (menu.open) {
+      menu.querySelector('nav').scrollTop = 0;
+      document.documentElement.classList.remove('bambu-menu-intro-cue');
+    } else {
+      sections.forEach(section => { section.open = false; });
+    }
   });
-  menu.addEventListener('toggle', () => { if (!menu.open) clearPressed(); });
 })();
 
 // BAMBU analytics: explicit UK visitor consent before loading Google Analytics 4.

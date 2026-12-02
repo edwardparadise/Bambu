@@ -45,3 +45,10 @@
 - Ed approved publication. Source commit `268012d4cd8fea0c8c9c78cb229c3e855c1d1417` was advanced to `main` and released to the marketing Worker as deployment `c903c96d-6d82-4281-9d5f-5113d12f8e65`, version `af3c6d08-bf3c-4903-92e1-a8e5adb41c89`, at 100 percent.
 - Checked the previous live release against the repository, then byte-compared the new preview and both production hostnames for eight routes and assets, including Team, Our Story, the revised stylesheet, both images, the homepage, Journal and Contact. All checks matched.
 - Rollback: redeploy the previous Worker version `fd03710d-3aa6-4931-b56b-676273700ce1` at 100 percent and revert the redesign source commit.
+
+## 2 December 2026 · Mobile navigation and homepage typography review
+
+- Branch `codex/mobile-menu-home-polish` is based on production source `aff3fb4`. It makes mobile menu card spacing uniform, keeps one submenu open, clears closed-menu state and removes the persistent touch highlight. Current-page indicators and keyboard focus remain available.
+- A short rotation cues the phone menu after the homepage introduction, once per tab session. It respects reduced motion. The homepage now shows 30+ years with the original supporting line. The service cards start at the same height, place Workplace Design on two lines and omit the grid’s top rule.
+- Normalised long dashes in public page copy and the Journal source. The main 1,500-10,000 sq ft phrase stays together. Companies House confirms 14007611 is registered to BAMBU Interiors Limited, formerly The Paradise Projects Ltd.
+- Static site audit, Journal generation and JavaScript behavior checks passed. The interactive visual preview timed out, so the revised layouts are awaiting browser review. Microsoft’s directory query did not return the proposed hello mailbox. Keep existing enquiry routing until receipt at the shared inbox is confirmed.

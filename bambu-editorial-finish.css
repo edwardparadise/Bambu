@@ -62,8 +62,7 @@ body form.enquiry-form{
 html.bambu-navigation-ready body > header .desktop-nav .nav-group-toggle[aria-expanded=true],
 html.bambu-navigation-ready body > header .desktop-nav .nav-group-toggle.is-current,
 html.bambu-navigation-ready body > header .desktop-nav .nav-group-toggle:is(:hover,:focus-visible),
-html.bambu-navigation-ready body > header .desktop-nav a:is(:hover,:focus-visible),
-html.bambu-navigation-ready body > header .mobile-nav :is(summary,a):is(:hover,:focus-visible){
+html.bambu-navigation-ready body > header .desktop-nav a:is(:hover,:focus-visible){
   color:var(--bambu-blue)!important;
   -webkit-text-fill-color:currentColor!important;
 }
@@ -483,15 +482,6 @@ html.bambu-navigation-ready body > header .desktop-nav .bambu-nav-panel a:is(:ho
 }
 html.bambu-navigation-ready body > header .desktop-nav :is(.nav-group-toggle,.bambu-nav-cases,.nav-contact):is(:hover,:focus-visible,[aria-expanded=true],.is-current,[aria-current=page]) > span,
 html.bambu-navigation-ready body > header .desktop-nav .bambu-nav-panel a:is(:hover,:focus-visible,:active,[aria-current=page]) :is(strong,small,span){color:#fff!important}
-html.bambu-navigation-ready body > header .mobile-nav > nav > .mobile-expertise[open] > summary,
-html.bambu-navigation-ready body > header .mobile-nav > nav > .mobile-expertise > summary:is(:hover,:active,:focus-visible,.is-current),
-html.bambu-navigation-ready body > header .mobile-nav > nav > a:is(:hover,:active,:focus-visible,[aria-current=page]),
-html.bambu-navigation-ready body > header .mobile-nav > nav > .mobile-expertise > div a:is(:hover,:active,:focus-visible,[aria-current=page]){
- background:var(--bambu-sage)!important;color:#fff!important;-webkit-text-fill-color:currentColor!important;border-color:var(--bambu-sage)!important
-}
-html.bambu-navigation-ready body > header .mobile-nav > nav > .mobile-expertise[open] > summary > span,
-html.bambu-navigation-ready body > header .mobile-nav > nav > .mobile-expertise > summary:is(:hover,:active,:focus-visible,.is-current) > span,
-html.bambu-navigation-ready body > header .mobile-nav > nav > a:is(:hover,:active,:focus-visible,[aria-current=page]) > span{color:#fff!important}
 html.bambu-navigation-ready body > header :is(a,button,summary):focus-visible{outline:2px solid var(--bambu-sage)!important;outline-offset:3px!important;box-shadow:none!important}
 html body > header .mobile-nav > summary:is(:hover,:active),html body .page-position:is(:hover,:active){background-color:var(--bambu-sage)!important;border-color:var(--bambu-sage)!important}
 html body > header .mobile-nav > summary:is(:hover,:active) svg.bambu-utility-icon path,html body .page-position:is(:hover,:active) svg.bambu-utility-icon path{stroke:#fff!important}
@@ -537,37 +527,73 @@ html.bambu-navigation-ready body > header .desktop-nav .bambu-nav-panel a{border
 html.bambu-navigation-ready body > header .desktop-nav .bambu-nav-panel a:is(:hover,:focus-visible,:active,[aria-current=page]){
  background:var(--bambu-menu-accent)!important;border-color:var(--bambu-menu-accent)!important;color:#fff!important
 }
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise{
- border-radius:var(--bambu-menu-panel-shape)!important;border:0!important;margin:0 0 5px!important;overflow:visible!important
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:8px!important;
+}
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise {
+  flex:0 0 auto;
+  border:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  background:none!important;
 }
 html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > summary,
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a{
- box-sizing:border-box!important;border-radius:var(--bambu-menu-shape)!important;min-height:56px!important;padding:12px 15px!important;margin:0!important;width:100%!important;
- border:1px solid rgba(184,155,104,.30)!important;gap:10px!important;
- transition:background-color .18s ease,border-color .18s ease,color .18s ease
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a {
+  box-sizing:border-box!important;
+  flex:0 0 auto;
+  width:100%!important;
+  margin:0!important;
+  min-height:72px!important;
+  padding:12px 15px!important;
+  border:1px solid rgba(184,155,104,.30)!important;
+  border-radius:var(--bambu-menu-shape)!important;
+  gap:10px!important;
+  background:none!important;
+  color:#f2f0eb!important;
+  -webkit-text-fill-color:currentColor!important;
+  -webkit-tap-highlight-color:transparent;
 }
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise[open] > summary,
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > summary:is(:hover,:active,:focus-visible,.is-current),
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a:is(:hover,:active,:focus-visible,[aria-current=page]){
- background:var(--bambu-menu-accent)!important;border-color:var(--bambu-menu-accent)!important;color:#fff!important;-webkit-text-fill-color:currentColor!important
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise[open] > summary {
+  background:var(--bambu-menu-accent)!important;
+  border-color:var(--bambu-menu-accent)!important;
+  color:#fff!important;
 }
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div{
- border-radius:var(--bambu-menu-shape)!important;background:#262524!important;border:1px solid rgba(175,79,57,.42)!important;
- padding:6px 10px!important;margin:5px 0 2px!important;box-sizing:border-box!important;overflow:hidden!important
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div {
+  border-radius:var(--bambu-menu-shape)!important;
+  background:#262524!important;
+  border:1px solid rgba(175,79,57,.42)!important;
+  padding:6px 10px!important;
+  margin:5px 0 0!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
 }
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div a{
- border-radius:3px 15px 3px 9px!important;border:0!important;border-bottom:1px solid rgba(175,79,57,.25)!important;
- padding:9px 12px!important;min-height:44px!important;box-sizing:border-box!important
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div a {
+  border-radius:3px 15px 3px 9px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(175,79,57,.25)!important;
+  padding:9px 12px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+  color:#d2cdc4!important;
+  background:none!important;
+  -webkit-text-fill-color:currentColor!important;
+  -webkit-tap-highlight-color:transparent;
 }
 html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div a:last-child{border-bottom:0!important}
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div a:is(:hover,:active,:focus-visible,[aria-current=page]){
- background:#AF4F39!important;color:#fff!important;border-color:#AF4F39!important;-webkit-text-fill-color:currentColor!important
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > div a[aria-current=page] {
+  color:#fff!important;
+  text-decoration:underline!important;
+  text-decoration-color:var(--bambu-bronze,#B89B68)!important;
+  text-underline-offset:.22em;
 }
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a.bambu-mobile-contact{margin-top:7px!important;border-color:var(--bambu-menu-accent)!important}
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a.bambu-mobile-cases{margin-top:5px!important}
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise[open] > summary > span,
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > summary:is(:hover,:active,:focus-visible,.is-current) > span,
-html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a:is(:hover,:active,:focus-visible,[aria-current=page]) > span{color:#fff!important}
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a.bambu-mobile-contact,
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > a[aria-current],
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > summary.is-current {
+  border-color:var(--bambu-menu-accent)!important;
+}
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise[open] > summary > span{color:#fff!important}
 html.bambu-navigation-ready body > header :is(a,button,summary):focus-visible{outline:2px solid var(--bambu-menu-accent)!important;outline-offset:2px!important}
 html.bambu-navigation-ready body > header .mobile-nav .mobile-nav-footer{color:#B89B68!important}
 /* Menu utility appearance is defined in the final app-shaped control rules below. */
@@ -606,3 +632,16 @@ html body > header .masthead details.mobile-nav[open] > summary .menu-bars > spa
 html body > header .masthead details.mobile-nav > summary svg.bambu-utility-icon path{stroke:#B89B68!important}
 html body > header .masthead details.mobile-nav[open] > summary svg.bambu-utility-icon path{stroke:var(--bambu-terracotta,#AF4F39)!important}
 html body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
+
+/* A single, quiet prompt as the mobile homepage appears. Rotation leaves the tap area in place. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  html.bambu-menu-intro-cue body > header .mobile-nav:not([open]) > summary {
+    animation: bambu-menu-intro-nudge .68s ease-in-out .18s both;
+  }
+}
+
+@keyframes bambu-menu-intro-nudge {
+  0%, 100% { rotate: 0deg; }
+  32% { rotate: -7deg; }
+  66% { rotate: 6deg; }
+}
