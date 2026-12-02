@@ -34,3 +34,10 @@
 - Ed requested the Construction Management title case on Meet the Team. The one-line change is in source commit `4a4a941f016f0985a2dbfcc57a8da38d4d09a8f3`.
 - The static site audit passed. Compared 123 baseline HTML, CSS, JavaScript and XML files with the repository source. The new version matched the expected Team page and homepage in preview. The Team page, homepage, Journal index and Contact page matched their expected source on both live hostnames.
 - The live marketing Worker deployment is `e2d77823-0109-414e-8bfd-6c924264570f` with version `a04678b8-c5bd-4fab-8f33-e628471c429e` at 100%. To roll back, deploy prior version `818c8f4b-32c2-450f-98a5-4237dff90efb` at 100% and revert the source commit. Access and email settings were untouched.
+
+## 2 December 2026 · Team portrait and Story design review
+
+- Branch `codex/team-portrait-design` starts from `e4588931c6239a884e314cf40674f2f1f2a4e83b`. Scope is the Team opening and profile cards plus the Our Story partnership panel. The homepage and shared navigation are outside this change.
+- The Team opening uses the existing BAMBU workspace sketch, warm paper and terracotta. It overrides the shared phone-height minimum on Team only. Ed’s original square portrait is displayed square in an asymmetric frame. Founder descriptions are visible, and the other roles keep hover, tap and keyboard interaction. Portraits still to be supplied use BAMBU drawings.
+- The partnership panel uses a warm paper background and curves. Dark green stays as a Team role accent. The separate People & Delivery section on Our Story retains its existing dark teal.
+- Passed the static audit and diff check. Inspected desktop and 320 px and 390 px frame layouts in Chromium. Verified portrait loading, keyboard open and Escape close, and click open and close at phone width. The 390 px review showed the portrait starting 439 px from the top of the page. The design is prepared for private review before production approval.
