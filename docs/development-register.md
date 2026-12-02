@@ -52,3 +52,9 @@
 - A short rotation cues the phone menu after the homepage introduction, once per tab session. It respects reduced motion. The homepage now shows 30+ years with the original supporting line. The service cards start at the same height, place Workplace Design on two lines and omit the grid’s top rule.
 - Normalised long dashes in public page copy and the Journal source. The main 1,500-10,000 sq ft phrase stays together. Companies House confirms 14007611 is registered to BAMBU Interiors Limited, formerly The Paradise Projects Ltd.
 - Static site audit, Journal generation and JavaScript behavior checks passed. The interactive visual preview timed out, so the revised layouts are awaiting browser review. Microsoft’s directory query did not return the proposed hello mailbox. Keep existing enquiry routing until receipt at the shared inbox is confirmed.
+
+### 3 December 2026 · Production release
+
+- Ed approved publishing the menu, homepage and typography updates. Source commit `0e95bbedf118a3955074e6a58f33a8e089df9dd5` was published from `main`. Cloudflare deployment `2d272b10-7340-479a-9ebc-2586b3d7229d` serves Worker version `6bc4dec8-d727-4675-89f2-b3616dd61200` at 100 percent. Rollback target is prior version `d289597b-fea4-4e06-bd47-d09bae19bf51`.
+- Chromium checked menu hierarchy, uniform spacing, card alignment, responsive layout and the homepage cue at widths from 320 to 1440 px. Compared 48 candidate assets and 11 live routes and assets on each production hostname against source.
+- The proposed shared mailbox cutover remains in `codex/hello-enquiry-ready`, pending confirmation that the mailbox can receive mail. Current enquiry routing remains active.
