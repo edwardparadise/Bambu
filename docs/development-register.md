@@ -58,3 +58,10 @@
 - Ed approved publishing the menu, homepage and typography updates. Source commit `0e95bbedf118a3955074e6a58f33a8e089df9dd5` was published from `main`. Cloudflare deployment `2d272b10-7340-479a-9ebc-2586b3d7229d` serves Worker version `6bc4dec8-d727-4675-89f2-b3616dd61200` at 100 percent. Rollback target is prior version `d289597b-fea4-4e06-bd47-d09bae19bf51`.
 - Chromium checked menu hierarchy, uniform spacing, card alignment, responsive layout and the homepage cue at widths from 320 to 1440 px. Compared 48 candidate assets and 11 live routes and assets on each production hostname against source.
 - The proposed shared mailbox cutover remains in `codex/hello-enquiry-ready`, pending confirmation that the mailbox can receive mail. Current enquiry routing remains active.
+
+## 3 December 2026 · Our Story opening and graphite artwork
+
+- Ed approved publication of the Our Story revision. It promotes the existing “Built together. Big on what matters.” heading and fit-out paragraph. The studio and builder quote, 2017 partnership, company history, offices, principles and approach remain on the page.
+- One new illustrative meeting-room pencil sketch uses the same full-width background treatment as Services and How we work. The separate illustration panels proposed in the private draft were omitted. The production change is confined to the About page and its new artwork and styles.
+- Static audit and Journal generation passed. Chromium checked the opening, copy, artwork layering, links and width at 320, 390, 768, 1024 and 1440 px.
+- Publish through the existing Cloudflare build on GitHub `main`. The verified production baseline is source `93fa5a5124e9414ab32300d8e806caafe3534604`, deployment `8cf71d56-6959-4625-a16d-635d37647939`, Worker version `550a8f12-0a06-4fb5-94f9-274eb7e3c926`. To roll back, revert the release commit on `main` and confirm Cloudflare builds the revert. If immediate restoration is required, redeploy the previous Worker version at 100 percent while the revert builds.

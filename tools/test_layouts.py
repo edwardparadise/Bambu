@@ -80,9 +80,9 @@ def test_editorial_redesign(page, base):
     }""")
     assert not broken, f'Approach images cannot be decoded: {broken}'
     page.goto(base + 'about.html')
-    expect(page.locator('.bambu-company-hero h1')).to_have_text('BAMBU brings disciplines together.')
+    expect(page.locator('.bambu-about-opening h1')).to_have_text('Built together. Big on what matters.')
     expect(page.locator('.bambu-company-principles__grid article')).to_have_count(4)
-    expect(page.locator('.bambu-architectural-scene__frame')).to_have_count(3)
+    expect(page.locator('.bambu-about-opening .bambu-pencil-scene img')).to_have_count(1)
     expect(page.locator('.bambu-founder-letter, .bambu-havas-placeholder')).to_have_count(0)
     assert page.locator('.startup-manifesto').count() == 0
 
@@ -91,7 +91,7 @@ def test_editorial_redesign(page, base):
 def test_terracotta_visual_layers(page, base):
     """Sketch backgrounds are present; the homepage remains the approved benchmark."""
     page.goto(base + 'about.html')
-    expect(page.locator('.bambu-architectural-scene')).to_be_visible()
+    expect(page.locator('.bambu-about-opening .bambu-pencil-scene')).to_be_visible()
     expect(page.locator('.bambu-company-principles')).to_be_visible()
     page.goto(base + 'journal.html')
     assert page.locator('.journal-intro').evaluate(
@@ -140,11 +140,11 @@ def test_page_rhythm_and_original_studies(page, base):
     expect(page.locator('.operator-plan-download')).to_have_count(0)
 
     page.goto(base + 'about.html')
-    expect(page.locator('.bambu-architectural-scene__frame')).to_have_count(3)
+    expect(page.locator('.bambu-about-opening .bambu-pencil-scene img')).to_have_count(1)
     expect(page.locator('.bambu-founder-letter, .bambu-havas-placeholder')).to_have_count(0)
-    expect(page.locator('main .bambu-company-hero')).to_have_count(1)
-    expect(page.locator('.bambu-company-hero__line')).to_contain_text('The creative attention of a studio.')
-    expect(page.locator('.bambu-company-hero__line')).to_contain_text('The discipline of a builder.')
+    expect(page.locator('main .bambu-about-opening')).to_have_count(1)
+    expect(page.locator('#studio-builder-heading')).to_contain_text('The creative attention of a studio.')
+    expect(page.locator('#studio-builder-heading')).to_contain_text('The discipline of a builder.')
     expect(page.locator('.bambu-partnership')).to_contain_text('Working together since 2017.')
 
 
@@ -295,15 +295,16 @@ def test_real_project_story(page, base):
     expect(page.locator('header .desktop-nav > a[href="our-work.html"]')).to_have_count(0)
     expect(page.locator('header .mobile-nav > nav > a[href="our-work.html"]')).to_have_count(0)
     page.goto(base + 'about.html')
-    expect(page.locator('.bambu-company-hero h1')).to_have_text('BAMBU brings disciplines together.')
-    expect(page.locator('.bambu-company-hero__line')).to_contain_text('The creative attention of a studio.')
+    expect(page.locator('.bambu-about-opening h1')).to_have_text('Built together. Big on what matters.')
+    expect(page.locator('#studio-builder-heading')).to_contain_text('The creative attention of a studio.')
     expect(page.locator('.bambu-partnership')).to_contain_text('Working together since 2017.')
     expect(page.locator('.bambu-project-context')).to_have_count(0)
     expect(page.locator('.bambu-company-principles__grid article')).to_have_count(4)
     expect(page.locator('.bambu-company-principles .bambu-pager-controls')).to_have_count(1)
     assert page.evaluate("""() => {
        const studio=document.querySelector('.bambu-studio-builder');
-       return studio?.nextElementSibling?.classList.contains('bambu-company-principles');
+       return studio?.previousElementSibling?.id === 'our-story' &&
+              studio?.nextElementSibling?.id === 'our-delivery-team';
     }""")
     page.goto(base + 'our-work.html')
     expect(page).to_have_url(re.compile(r'about(?:\.html)?#studio-and-builder$'))
@@ -508,7 +509,7 @@ def test_occupier_tech_and_gutters(page, base):
 def test_restored_visual_language_and_footer_colours(page, base):
     """Check sketch transitions, typographic hierarchy and integrated page-specific endings."""
     artwork = {
-        'about.html': ('.bambu-architectural-scene__frame', 3),
+        'about.html': ('.bambu-about-opening .bambu-pencil-scene img', 1),
         'tenants.html': ('.r2-tenants .intro .expertise-scene.sketch-story img', 6),
         'landlords.html': ('.r2-landlords .expertise-scene.sketch-story img', 6),
         'operators.html': ('.operator-redesign .expertise-scene.sketch-story img', 6),
@@ -527,20 +528,15 @@ def test_restored_visual_language_and_footer_colours(page, base):
     expect(page.locator('[data-reveal]')).to_have_count(1)
     expect(page.locator('.reveal-viewport')).to_be_visible()
     page.goto(base + 'about.html')
-    hero=page.locator('.bambu-company-hero')
-    expect(hero.locator('h1 span')).to_contain_text('better places to work.')
-    expect(page.locator('.bambu-architectural-scene__frame').first).to_have_attribute('src','render.jpg')
-    assert page.locator('.bambu-architectural-scene__frame').first.evaluate(
-      "el => getComputedStyle(el).objectFit === 'cover'")
-    assert page.locator('.bambu-architectural-scene').evaluate(
-      "el => getComputedStyle(el,'::after').backgroundImage.includes('linear-gradient')")
-
-    scene=page.locator('.bambu-architectural-scene')
-    expect(scene).to_be_visible()
-    assert scene.evaluate("(el) => ['absolute','relative'].includes(getComputedStyle(el).position)")
-    if not page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"):
-        assert page.locator('.bambu-architectural-scene__frame').first.evaluate(
-            "(el) => getComputedStyle(el).animationName === 'bambu-architecture-frames'")
+    hero = page.locator('.bambu-about-opening')
+    expect(hero.locator('h1 span')).to_have_text('Big on what matters.')
+    expect(hero.locator('.bambu-pencil-scene img')).to_have_attribute('src', '/assets/studies/about/meeting-room-graphite.webp')
+    expect(hero.locator('figure')).to_have_count(0)
+    art = page.locator('.bambu-about-opening .bambu-pencil-scene img')
+    assert art.evaluate_all("""async images => {
+        await Promise.all(images.map(image => { image.loading = 'eager'; return image.decode(); }));
+        return images.every(image => image.naturalWidth > 0);
+    }""")
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
 
     themes = {

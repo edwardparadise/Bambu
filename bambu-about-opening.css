@@ -1,0 +1,90 @@
+/* Match the full-width pencil backgrounds used on Services and Approach. */
+body main#main.bambu-company-page > .bambu-about-opening {
+  min-height: 0 !important; /* The shared phone rule gives first sections a full viewport. */
+  padding-block: clamp(3.25rem, 8vw, 8rem);
+  color: #242627;
+  background: #f4f3ee;
+}
+
+body main#main .bambu-about-opening__copy {
+  max-width: min(56%, 48rem);
+}
+
+body main#main .bambu-about-opening__copy > .kicker {
+  margin: 0 0 1rem;
+  color: #963f2c;
+  font-size: .83rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+body main#main .bambu-about-opening h1 {
+  margin: 0 0 clamp(1.25rem, 2.2vw, 2rem);
+  color: #242627;
+  font-size: clamp(3.1rem, 5.8vw, 6.5rem);
+  font-weight: 620;
+  line-height: .99;
+  letter-spacing: -.068em;
+  text-wrap: balance;
+}
+
+.bambu-about-opening h1 span,
+#studio-and-builder h2 span {
+  display: block;
+}
+
+.bambu-about-opening h1 span {
+  color: #963f2c;
+}
+
+body main#main .bambu-about-opening__copy > p:not(.kicker) {
+  max-width: 47ch;
+  margin: 0;
+  color: #3d3833;
+  font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+  line-height: 1.6;
+}
+
+body main#main .bambu-about-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .65rem;
+  color: #282628;
+  font-weight: 560;
+  text-underline-offset: .26em;
+}
+
+body main#main .bambu-about-link:hover {
+  color: #963f2c;
+}
+
+body main#main #studio-and-builder h2 {
+  font-size: clamp(2.05rem, 3.7vw, 4.1rem);
+  text-wrap: wrap;
+}
+
+body main#main .bambu-about-company-note {
+  padding-top: .8rem;
+  border-top: 1px solid #cbb8a1;
+  color: #51483e;
+  font-size: .91rem;
+}
+
+@media (max-width: 750px) {
+  body main#main.bambu-company-page > .bambu-about-opening {
+    padding-top: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  body main#main .bambu-about-opening__copy {
+    max-width: 100%;
+  }
+
+  body main#main .bambu-about-opening h1 {
+    font-size: clamp(2.85rem, 11vw, 4.4rem);
+  }
+
+  html body > main#main > .bambu-about-opening > .bambu-pencil-scene > img {
+    object-position: 76% center !important;
+  }
+}
