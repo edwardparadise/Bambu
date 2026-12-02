@@ -1437,3 +1437,137 @@ body footer.site-footer .bambu-visit-link:focus-visible{outline:2px solid #00b9e
   text-transform: none;
   font-size: .9rem;
 }
+
+/* Compact footer. Keep both addresses readable in parallel on narrow screens. */
+html body footer.site-footer .bambu-footer-invite__inner {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: .4rem 1rem !important;
+  padding-block: .65rem .35rem !important;
+}
+
+html body footer.site-footer .bambu-footer-invite h2 {
+  margin: 0 !important;
+  max-width: none !important;
+  font-size: clamp(1.15rem, 2.1vw, 1.85rem) !important;
+  line-height: 1.14 !important;
+}
+
+html body footer.site-footer .bambu-footer-invite__kicker { display: none !important; }
+
+html body footer.site-footer .footer-top {
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, auto) !important;
+  align-items: center !important;
+  gap: .55rem 1.4rem !important;
+  padding-block: .3rem !important;
+}
+
+html body footer.site-footer .footer-brand {
+  display: grid !important;
+  grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr);
+  align-items: start !important;
+  gap: .1rem clamp(.7rem, 2.5vw, 2.5rem);
+}
+
+html body footer.site-footer .footer-brand img {
+  grid-column: 1;
+  width: min(100%, 9.5rem) !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+html body footer.site-footer .footer-brand p {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0 !important;
+  font-size: .77rem !important;
+}
+
+html body footer.site-footer .bambu-office-address {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: .45rem 1.1rem;
+  margin: 0;
+  font-size: .83rem;
+  line-height: 1.36;
+  overflow-wrap: break-word;
+}
+
+html body footer.site-footer .footer-bottom {
+  gap: .25rem .9rem !important;
+  padding-block: .2rem .35rem !important;
+}
+
+html body footer.site-footer .footer-bottom .bambu-company-registration {
+  margin-top: .12rem !important;
+}
+
+html body footer.site-footer .bambu-footer-arrow-slot,
+html body footer.site-footer .footer-bottom .page-position.is-in-footer {
+  width: 44px !important;
+  height: 44px !important;
+  flex-basis: 44px !important;
+}
+
+@media (max-width: 850px) {
+  html body footer.site-footer .footer-top {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  html body footer.site-footer .bambu-footer-curated {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center !important;
+    max-width: none;
+  }
+
+  html body footer.site-footer .bambu-footer-curated strong {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  html body footer.site-footer .footer-brand {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: center !important;
+    gap: .5rem .75rem;
+  }
+
+  html body footer.site-footer .footer-brand p {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  html body footer.site-footer .bambu-office-address {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    column-gap: .75rem;
+  }
+
+  html body footer.site-footer .bambu-footer-curated {
+    gap: .12rem .7rem !important;
+  }
+
+  html body footer.site-footer .bambu-footer-curated strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  html body footer.site-footer .bambu-footer-invite__cta {
+    font-size: .85rem !important;
+  }
+
+  html body footer.site-footer .footer-bottom {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+    align-items: center !important;
+  }
+
+  html body footer.site-footer .footer-bottom .bambu-cookie-settings {
+    margin-inline: 0 !important;
+  }
+}
