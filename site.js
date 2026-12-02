@@ -2,19 +2,6 @@
 
 // Responsive styles and sliders are linked in the HTML head to avoid late reflow.
 
-// One master wordmark everywhere: masthead, footer and supporting brand boards.
-document.querySelectorAll('header img.unified-wordmark').forEach(img=>{
-  img.src='assets/brand/bambu-a1-primary.svg?v=20261125rounded';
-  img.width=540; img.height=155;
-  img.alt='';
-});
-document.querySelectorAll('.site-footer .footer-brand img').forEach(img=>{
-  img.src='assets/brand/bambu-a1-primary.svg?v=20261125rounded';
-  img.width=540; img.height=155;
-  img.alt='BAMBU Interiors';
-});
-
-
 // BAMBU navigation v3: identical information architecture across every page.
 // Built before event handlers attach, so all groups work on touch and keyboard.
 (() => {
@@ -22,10 +9,10 @@ document.querySelectorAll('.site-footer .footer-brand img').forEach(img=>{
   const mobile=document.querySelector('header .mobile-nav > nav');
   if(!desktop || !mobile) return;
   const groups=[
-    {id:'clients',name:'Who we work with',intro:'A more considered response to every property and brief.',links:[
-      ['Occupiers','tenants','Workplaces built around people.','practice-scope.svg'],
-      ['Workspace Operators','operators','Flexible office spaces that work commercially.','operator-capacity.svg'],
-      ['Landlords & Agents','landlords','Refurbishment that supports the letting.','operator-landlord-meeting.svg']]},
+    {id:'about',name:'About us',intro:'The people and partnership behind BAMBU.',links:[
+      ['Our Story','about','The BAMBU brand and the experience behind it.'],
+      ['Meet the Team','team','The people behind the work.']]},
+    {id:'experience',name:'Our experience',href:'case-studies',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
     {id:'services',name:'Our services',intro:'Six connected capabilities, from first brief through to handover.',links:[
       ['Strategy & Design','workplace-design','Briefs, test fits and technical design.','practice-scope.svg'],
       ['Commercial Fit-Out','commercial-fit-out','New workplaces and upgrades to existing offices.','delivery-trades.svg'],
@@ -37,12 +24,18 @@ document.querySelectorAll('.site-footer .footer-brand img').forEach(img=>{
       ['Our Approach','approach','Five connected stages from brief to handover.','practice-coordinate.svg'],
       ['Materials & Specification','material-innovation','Character, performance and product evidence.','tech-environment.svg'],
       ['Delivery Network','delivery-network','The right specialist team for the project.','practice-specialists.svg']]},
-    {id:'about',name:'About us',intro:'The thinking, experience and people behind the work.',links:[
-      ['About the Studio','about','The people, thinking and experience behind BAMBU.','delivery-accountability.svg']]}
+    {id:'clients',name:'Who we work with',intro:'A more considered response to every property and brief.',links:[
+      ['Occupiers','tenants','Workplaces built around people.','practice-scope.svg'],
+      ['Workspace Operators','operators','Flexible office spaces that work commercially.','operator-capacity.svg'],
+      ['Landlords & Agents','landlords','Refurbishment that supports the letting.','operator-landlord-meeting.svg']]},
+    {id:'journal',name:'Journal',href:'/journal',desktopClass:'bambu-nav-cases bambu-nav-journal',mobileClass:'bambu-mobile-cases bambu-mobile-journal'},
+    {id:'contact',name:'Get in touch',href:'contact',desktopClass:'nav-contact',mobileClass:'bambu-mobile-contact'}
   ];
   // Editorial text navigation: no decorative image tiles or faux-thumbnail boxes.
   const link=(entry)=>'<a class="bambu-nav-link" href="'+entry[1]+'"><span class="bambu-nav-link__copy"><strong>'+entry[0]+'</strong><small>'+entry[2]+'</small></span><span class="bambu-nav-link__arrow" aria-hidden="true">↗</span></a>';
-  desktop.innerHTML=groups.map(group=>
+  const directLink = (item, className) =>
+    '<a class="'+className+'" href="'+item.href+'">'+item.name+' <span aria-hidden="true">↗</span></a>';
+  desktop.innerHTML=groups.map(group=>group.href ? directLink(group, group.desktopClass) :
     '<div class="nav-dropdown bambu-nav-group" data-nav-group="'+group.id+'">'+
     '<button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="bambu-menu-'+group.id+'">'+
     group.name+' <span aria-hidden="true">⌄</span></button>'+
@@ -50,21 +43,14 @@ document.querySelectorAll('.site-footer .footer-brand img').forEach(img=>{
     '<div class="bambu-nav-panel__intro"><p class="kicker">BAMBU / '+group.name+'</p><strong>'+group.intro+'</strong></div>'+
     '<div class="bambu-nav-panel__links">'+group.links.map(link).join('')+'</div>'+
     (group.id==='services'?'<a class="bambu-nav-view-all" href="services">Explore all capabilities <span aria-hidden="true">↗</span></a>':'')+
-    '</div></div>').join('')+
-
-    '<a class="bambu-nav-cases" href="case-studies">Our experience <span aria-hidden="true">↗</span></a>'+
-    '<a class="bambu-nav-cases bambu-nav-journal" href="/journal">Journal <span aria-hidden="true">↗</span></a>'+
-    '<a class="nav-contact" href="contact">Get in touch <span aria-hidden="true">↗</span></a>';
+    '</div></div>').join('');
   mobile.innerHTML='<span class="mobile-nav-kicker">BAMBU / EXPLORE</span>'+
-    groups.map((group,i)=>'<details class="mobile-expertise" data-nav-group="'+group.id+'">'+
+    groups.map(group=>group.href ? directLink(group, group.mobileClass) :
+    '<details class="mobile-expertise" data-nav-group="'+group.id+'">'+
     '<summary>'+group.name+' <span aria-hidden="true">+</span></summary><div>'+
     (group.id==='services'?'<a href="services">Explore all services</a>':'')+
     group.links.map(entry=>'<a href="'+entry[1]+'">'+entry[0]+'</a>').join('')+
     '</div></details>').join('')+
-
-    '<a class="bambu-mobile-cases" href="case-studies">Our experience <span aria-hidden="true">↗</span></a>'+
-    '<a class="bambu-mobile-cases bambu-mobile-journal" href="/journal">Journal <span aria-hidden="true">↗</span></a>'+
-    '<a class="bambu-mobile-contact" href="contact">Get in touch <span aria-hidden="true">↗</span></a>'+
     '<span class="mobile-nav-footer">GOOD SPACES START WITH A CONVERSATION.</span>';
 
   const dropdowns=[...desktop.querySelectorAll('.bambu-nav-group')];
@@ -158,7 +144,7 @@ if (mobileNav) {
   mobileNav.addEventListener('toggle', () => {
     syncMenuLabel();
     if (mobileNav.open && openedWithKeyboard) {
-      mobileNav.querySelector('nav a')?.focus({ preventScroll: true });
+      mobileNav.querySelector('nav :is(summary, a)')?.focus({ preventScroll: true });
     }
     openedWithKeyboard = false;
   });
@@ -256,13 +242,13 @@ if (enquiry) {
 // Keep the copyright year current without relying on a server.
 document.querySelectorAll('[data-year]').forEach(node => { node.textContent = String(new Date().getFullYear()); });
 
-// Legal trading disclosure: retain the registered name until the name change is effective.
+// Company registration details shown in the shared footer.
 document.querySelectorAll('.site-footer .footer-bottom').forEach(footer => {
   if (footer.querySelector('.bambu-company-registration')) return;
   const copyright = footer.querySelector('[data-year]')?.parentElement;
   const legal = document.createElement('small');
   legal.className = 'bambu-company-registration';
-  legal.textContent = 'BAMBU Interiors is a trading name of The Paradise Projects Ltd. Company no. 14007611.';
+  legal.textContent = 'BAMBU Interiors Limited. Company no. 14007611.';
   legal.style.cssText = 'display:block;margin-top:.4rem;font-size:.8rem;line-height:1.5;overflow-wrap:anywhere';
   if (copyright) copyright.append(legal); else footer.prepend(legal);
 });
@@ -280,7 +266,7 @@ const routeGroups={
   clients:['tenants','landlords','operators','flexible-workspace','office-relocation'],
   services:['services','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology','maintenance-aftercare'],
   approach:['approach','material-innovation','delivery-network','feasibility','licence-to-alter','project-budgeting','project-programme','space-brief','fit-out-guide'],
-  about:['about']
+  about:['about','team']
 };
 Object.entries(routeGroups).forEach(([group,pages])=>{
   if(!pages.includes(pageSlug))return;
@@ -472,7 +458,7 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
 
   const slug = (location.pathname.split('/').filter(Boolean).pop() || 'index').split('.html')[0];
   const onContact = slug === 'contact';
-  const variations = {"index":["slate","START HERE / BAMBU","Let's make something","worth building.","If you're weighing up a building, a move or a refurbishment, we'd be happy to talk it through.","Start a conversation"],"about":["terracotta","ABOUT BAMBU / WHAT'S NEXT","Small by design.","Ready for the next brief.","From a small refresh to a complete fit-out, tell us what your space could become.","Talk to BAMBU"],"our-work":["steel","EXPERIENCE / YOUR PROJECT","Experience behind the work.","Ambition for what's next.","Tell us about your space, your goals and what good delivery would mean for you.","Discuss your project"],"tenants":["teal","FOR OCCUPIERS / LET'S TALK","Keep business moving.","We'll coordinate the fit-out.","Let's visit your space and discuss refurbishment or relocation.","Plan a workplace visit"],"landlords":["bronze","FOR PROPERTY OWNERS / THE NEXT LETTING","Make the next letting","count.","Explore test fits, targeted Cat A works and considered refurbishment.","Discuss your building"],"operators":["steel","FOR OPERATORS / THE NEXT WORKSPACE","A viable operating model.","A credible delivery plan.","Capacity, character and practical delivery for your next flexible workspace.","Discuss a potential site"],"approach":["terracotta","FROM IDEA TO DELIVERY","A clearer route","from idea to delivery.","From early feasibility to delivery, let's connect the decisions.","Start a conversation"],"contact":["teal","BAMBU / START HERE","Good projects start","with a conversation.","Tell us about your building, scope or programme. A short discussion is enough.","Email BAMBU"],"commercial-fit-out":["terracotta","FIT-OUT / NEXT STEPS","From the first brief","to the final detail.","Discuss Cat A, Cat B, refurbishment or technically demanding interior works.","Discuss your fit-out"],"workplace-design":["teal","DESIGN / BRING THE BRIEF","A considered design.","A workplace that works.","Let's explore the people, floorplate and priorities behind your brief.","Discuss workplace design"],"construction-management":["steel","DELIVERY / ONE TEAM","Many moving parts.","One coordinated plan.","Discuss the site, scope and programme and how specialists can work together.","Discuss the build"],"furniture-ff-e":["sage","FURNITURE / FINISHING TOUCHES","Character in the details.","Confidence in delivery.","Explore furniture, finishes and lead times within the wider fit-out.","Discuss FF&E"],"av-technology":["steel","TECHNOLOGY / WORKING DAY","Technology that works.","From day one.","Bring AV, data and meeting-room requirements into the design conversation.","Discuss technology"],"maintenance-aftercare":["sage","AFTERCARE / LONG TERM","Built for today.","Supported for tomorrow.","Tell us about the ongoing care or changes your space needs.","Discuss aftercare"],"material-innovation":["bronze","MATERIALS / BETTER CHOICES","Thoughtful specification.","Built to last.","Explore appropriate materials and technical products for your project.","Discuss materials"],"delivery-network":["steel","DELIVERY NETWORK / NEXT STEPS","The right specialists.","Working as one team.","Discuss the expertise your building and programme need.","Start a conversation"],"feasibility":["bronze","FEASIBILITY / FIRST CONVERSATION","Before you commit,","explore what's possible.","A quick review of the building and brief can reveal better options.","Discuss feasibility"],"licence-to-alter":["terracotta","APPROVALS / START EARLY","Plan the approvals.","Protect the programme.","Talk through landlord requirements and technical submissions.","Discuss approvals"],"project-budgeting":["bronze","BUDGET / COMMERCIAL CLARITY","Better decisions","start with a clear budget.","Let's discuss scope and the assumptions that affect the costs.","Discuss your budget"],"journal":["terracotta","IDEAS / INTO PRACTICE","An idea worth exploring?","Let's bring it to life.","Share the brief, building or question you're working through.","Start a conversation"]};
+  const variations = {"index":["slate","START HERE / BAMBU","Let's make something","worth building.","If you're weighing up a building, a move or a refurbishment, we'd be happy to talk it through.","Start a conversation"],"about":["terracotta","ABOUT BAMBU / WHAT'S NEXT","Built together.","Big on what matters.","From a small refresh to a complete fit-out, tell us what your space could become.","Talk to BAMBU"],"our-work":["steel","EXPERIENCE / YOUR PROJECT","Experience behind the work.","Ambition for what's next.","Tell us about your space, your goals and what good delivery would mean for you.","Discuss your project"],"tenants":["teal","FOR OCCUPIERS / LET'S TALK","Keep business moving.","We'll coordinate the fit-out.","Let's visit your space and discuss refurbishment or relocation.","Plan a workplace visit"],"landlords":["bronze","FOR PROPERTY OWNERS / THE NEXT LETTING","Make the next letting","count.","Explore test fits, targeted Cat A works and considered refurbishment.","Discuss your building"],"operators":["steel","FOR OPERATORS / THE NEXT WORKSPACE","A viable operating model.","A credible delivery plan.","Capacity, character and practical delivery for your next flexible workspace.","Discuss a potential site"],"approach":["terracotta","FROM IDEA TO DELIVERY","A clearer route","from idea to delivery.","From early feasibility to delivery, let's connect the decisions.","Start a conversation"],"contact":["teal","BAMBU / START HERE","Good projects start","with a conversation.","Tell us about your building, scope or programme. A short discussion is enough.","Email BAMBU"],"commercial-fit-out":["terracotta","FIT-OUT / NEXT STEPS","From the first brief","to the final detail.","Discuss Cat A, Cat B, refurbishment or technically demanding interior works.","Discuss your fit-out"],"workplace-design":["teal","DESIGN / BRING THE BRIEF","A considered design.","A workplace that works.","Let's explore the people, floorplate and priorities behind your brief.","Discuss workplace design"],"construction-management":["steel","DELIVERY / ONE TEAM","Many moving parts.","One coordinated plan.","Discuss the site, scope and programme and how specialists can work together.","Discuss the build"],"furniture-ff-e":["sage","FURNITURE / FINISHING TOUCHES","Character in the details.","Confidence in delivery.","Explore furniture, finishes and lead times within the wider fit-out.","Discuss FF&E"],"av-technology":["steel","TECHNOLOGY / WORKING DAY","Technology that works.","From day one.","Bring AV, data and meeting-room requirements into the design conversation.","Discuss technology"],"maintenance-aftercare":["sage","AFTERCARE / LONG TERM","Built for today.","Supported for tomorrow.","Tell us about the ongoing care or changes your space needs.","Discuss aftercare"],"material-innovation":["bronze","MATERIALS / BETTER CHOICES","Thoughtful specification.","Built to last.","Explore appropriate materials and technical products for your project.","Discuss materials"],"delivery-network":["steel","DELIVERY NETWORK / NEXT STEPS","The right specialists.","Working as one team.","Discuss the expertise your building and programme need.","Start a conversation"],"feasibility":["bronze","FEASIBILITY / FIRST CONVERSATION","Before you commit,","explore what's possible.","A quick review of the building and brief can reveal better options.","Discuss feasibility"],"licence-to-alter":["terracotta","APPROVALS / START EARLY","Plan the approvals.","Protect the programme.","Talk through landlord requirements and technical submissions.","Discuss approvals"],"project-budgeting":["bronze","BUDGET / COMMERCIAL CLARITY","Better decisions","start with a clear budget.","Let's discuss scope and the assumptions that affect the costs.","Discuss your budget"],"journal":["terracotta","IDEAS / INTO PRACTICE","An idea worth exploring?","Let's bring it to life.","Share the brief, building or question you're working through.","Start a conversation"]};
   const closing = document.querySelector('main .relaunch-final, main .about-outro, main .exp-next, main .approach-outro, main .operator-last-word, main .about-end, main .end-cta');
   const page = variations[slug];
   footer.dataset.bambuTone = page?.[0] || 'slate';
@@ -537,7 +523,8 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
   // The invitation above is the main contact action, not another long menu.
   const pageLinks = {
     index: [['Our services','services'],['About us','about'],['Journal','/journal']],
-    about: [['How we work','approach'],['Who we work with','/#bambu-approach']],
+    about: [['Meet the Team','team'],['How we work','approach'],['Who we work with','/#bambu-approach']],
+    team: [['Our Story','about'],['Our experience','case-studies']],
     tenants: [['Workplace design','workplace-design'],['Feasibility','feasibility']],
     landlords: [['Building feasibility','feasibility'],['Licence to Alter','licence-to-alter']],
     operators: [['Commercial fit-out','commercial-fit-out'],['FF&E','furniture-ff-e']],
@@ -548,15 +535,6 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
   };
   const brandLine=footer.querySelector('.footer-brand p');
   if (brandLine) brandLine.textContent='Commercial interiors. London and across the UK.';
-  // The London correspondence address is separate from the statutory registered office.
-  const brand = footer.querySelector('.footer-brand');
-  if (brand && !brand.querySelector('.bambu-office-address')) {
-    const address = document.createElement('address');
-    address.className = 'bambu-office-address';
-    address.style.cssText = 'font-style:normal;font-size:.875rem;line-height:1.6;margin-top:.75rem';
-    address.textContent = 'London office: 811–813 Wandsworth Road, London SW8 3JH';
-    brand.append(address);
-  }
   const links = pageLinks[slug] || [['About us','about'],['How we work','approach']];
   const footerColumns = footer.querySelector('.footer-top');
   if (footerColumns) {
@@ -705,8 +683,28 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
  });
 })();
 
-// Keep the approved B icon consistent on every page, including cached HTML.
-document.querySelectorAll('link[rel~="icon"]').forEach(link=>{link.href="/assets/brand/bambu-b-blue.svg?v=20261125rounded";link.type="image/svg+xml";link.removeAttribute("sizes");});
+// Mouse hover previews a role. Activation pins it for touch and keyboard.
+document.querySelectorAll('.team-detail').forEach(detail => {
+  const summary = detail.querySelector('summary');
+  let pinned = false;
+  detail.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && matchMedia('(any-hover: hover)').matches) detail.open = true;
+  });
+  detail.addEventListener('pointerleave', () => {
+    if (!pinned) detail.open = false;
+  });
+  summary.addEventListener('click', event => {
+    event.preventDefault();
+    pinned = !pinned;
+    detail.open = pinned;
+  });
+  detail.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !detail.open) return;
+    pinned = false;
+    detail.open = false;
+    summary.focus();
+  });
+});
 
 // Keep personal addresses out of the rendered site; enquiries use the contact form.
 document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(/(?:ed|joe)@bambuinteriors\.co\.uk/i.test(a.getAttribute('href'))){a.href='/contact#project-enquiry';a.textContent='Start an enquiry';}});

@@ -1419,3 +1419,21 @@ body footer.site-footer .bambu-visit-link:focus-visible{outline:2px solid #00b9e
 @media(prefers-reduced-motion:reduce){
   body footer.site-footer .bambu-visit-cue .bambu-visit-arrow{animation:none!important}
 }
+
+.site-footer .bambu-office-address {
+  display: grid;
+  gap: .85rem;
+  margin: .85rem 0 0;
+  color: #eeeae2;
+  font-size: .875rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.site-footer .bambu-office-address strong {
+  display: block;
+  margin: 0 0 .1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: .9rem;
+}

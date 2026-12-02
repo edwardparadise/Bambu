@@ -1,0 +1,22 @@
+# BAMBU Interiors website development register
+
+## 2 December 2026 · Website navigation, story and team
+
+- Owner: BAMBU Work. Branch: `codex/story-team-navigation-review`. Base: `c47cac6bda97b26a31fe6a2d771a1f83dc8f0365`.
+- Scope: Marketing navigation, logo compatibility, Our Story, Meet the Team, launch Journal and London and Ashford locations. PR #24 handles enquiry routing and PR #25 handles repository continuity. The production Worker and repository main branch are outside this review.
+- Develop from the verified production source. The previous draft preview and sign-in gate were rolled back. Keep this new proposal private pending release approval.
+
+### Review checkpoint
+
+- About us now opens Our Story and Meet the Team. The requested menu order is shared by desktop and phone, with Journal in the singular and Home reachable through the wordmark. Every existing site file remains in the repository. The homepage hero, copy, illustration and animation code were preserved.
+- The header's former 86 rem width cap caused a large left inset at desktop widths from 1440 px. The masthead now follows the site gutter, with the approved vector wordmark declared in the markup. The browser tab icon has vector and 32 px PNG sources. The live SVG returned HTTP 200. The exact reason one Chrome browser displayed a different tab icon could not be reproduced.
+- Our Story and the launch article describe Ed and Nico joining forces, project cost clarity and the Marco Building delivery team. The team page includes Ed, Nico, Robert, Glen and Fiaz, with the furniture consultant and designer slots left unnamed until confirmed. Unconfirmed portraits and titles are left empty. The approved address context identifies Wandsworth Road for London and Unit 8 for the Ashford workshop.
+- Passed the Journal generator, static site audit and targeted browser review. Tested Chromium, Firefox and WebKit across 14 layout profiles from 360 to 1920 CSS pixels, including touch and keyboard paths. Separately exercised the Sketch, CAD and CGI controls in all three engines. The full legacy suite still blocks at its existing homepage intro-skip click. No physical-device cross-check was performed.
+- Production was verified on its original Cloudflare deployment before review. The branch is local and the source patch is private. No production deployment, site access settings or email settings changed. Release requires Ed’s approval.
+
+## 2 December 2026 · Approved production update
+
+- Ed authorised publication after revising Our Story, Team, Journal and the location presentation. The original About section layout, moving artwork, Four Principles and Approach link are retained. Contact page content and enquiry flow match the previous live layout. Both addresses appear in the shared footer.
+- Companies House confirms 28 March 2022 incorporation and the change from The Paradise Projects Ltd to BAMBU Interiors Limited on 26 November 2026. The website distinguishes the company incorporation from the brand launch in 2026. Team photos use sketches until headshots are supplied.
+- Production release target: the existing `bambu` marketing Worker. Preserve its existing route and access settings. Prior deployment `074072d5-8a75-470f-9e27-2053261c0928` uses version `829ad56a-1a0a-4adf-a321-614fc1adb69d` at 100%. To roll back, redeploy that exact version at 100% and verify both marketing domains.
+- Verification before release: Journal generator, static site audit and JavaScript parsing passed. Focused navigation, responsive masthead, Team hover/touch/keyboard, Contact and article checks passed across Chromium, WebKit and Firefox at 14 viewport profiles. The legacy suite has a recorded baseline failure on the original homepage intro skip interaction.

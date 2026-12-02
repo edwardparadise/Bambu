@@ -137,7 +137,7 @@ def main():
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     journal = (ROOT / "journal.html").read_text(encoding="utf-8")
     glossary = (ROOT / "project-glossary.html").read_text(encoding="utf-8")
-    if "Launched in 2026" not in about or "15+ YEARS" not in about:
+    if "launched as a new brand in 2026" not in about or "30+ YEARS" not in about:
         errors.append("About: brand launch and prior professional experience must both be explicit")
     if "Our clients / 001" in home or "Explore our clients" in home:
         errors.append("Homepage: audiences must not be presented as an existing BAMBU client list")
@@ -150,6 +150,9 @@ def main():
             errors.append(f"{draft}: unpublished Journal draft must remain noindex")
     for page_file in ROOT.glob("*.html"):
         raw = page_file.read_text(encoding="utf-8")
+        incorporation = "The company was incorporated in 2022 under its former name, The Paradise Projects Ltd."
+        if page_file.name == "about.html":
+            raw = raw.replace(incorporation, "", 1)
         if re.search(r"\b2022\b", raw):
             errors.append(f"{page_file.name}: do not present the legal company's 2022 history as BAMBU's brand launch")
         if 'bambu-editorial-overhaul.css?v=20261123d' in raw:

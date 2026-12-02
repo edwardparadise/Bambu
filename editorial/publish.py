@@ -1,4 +1,4 @@
-"""Generate the approved Journal layout, article pages, RSS and sitemap. Use --check for CI."""
+"""Generate the Journal index, standard articles, RSS and sitemap."""
 import argparse
 import json
 import re
@@ -9,116 +9,190 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+EDITORIAL = ROOT / 'editorial'
 BASE = 'https://bambuinteriors.co.uk/'
+CARD_MARKER = '<!-- journal-cards -->'
+MAIN_PATTERN = r'<main\b.*?</main>'
+CHANNEL_DESCRIPTION = ('Office fit-out, workplace design, commercial refurbishment '
+                       'and technical insights from BAMBU Interiors.')
 
 
 def public_url(route):
-    """Canonical public path; Cloudflare redirects .html to an extensionless URL."""
-    return BASE + ('' if route == 'index.html' else route.removesuffix('.html'))
+    return BASE + route.removesuffix('.html')
+
+
+def display_date(day):
+    return f'{day.day} {day:%B %Y}'
+
+
+def time_element(day):
+    return f'<time datetime="{day.isoformat()}">{display_date(day)}</time>'
+
+
+def card_id(post):
+    return 'journal-start' if post['slug'] == 'introducing-bambu' else post['slug']
+
+
+def article_page(template, main, post, route, day):
+    title, summary = post['title'], post['summary']
+    result = re.sub(MAIN_PATTERN, lambda _: main, template, count=1, flags=re.S)
+    result = re.sub(r'<title>.*?</title>',
+                    lambda _: f'<title>{escape(title)} | BAMBU Journal</title>', result, count=1)
+    result = re.sub(r'<meta name="description" content="[^"]*">',
+                    lambda _: f'<meta name="description" content="{escape(summary)}">', result)
+    result = re.sub(r'<link rel="canonical" href="[^"]*">',
+                    lambda _: f'<link rel="canonical" href="{public_url(route)}">', result)
+
+    fields = {'title': title, 'description': summary, 'type': 'article'}
+    if image := post.get('image'):
+        fields.update({'image': BASE + image['src'], 'image:alt': image['alt']})
+    for key, value in fields.items():
+        tag = f'<meta property="og:{key}" content="{escape(value)}">'
+        pattern = rf'<meta property="og:{key}" content="[^"]*">'
+        if re.search(pattern, result):
+            result = re.sub(pattern, lambda _: tag, result)
+        else:
+            result = result.replace('</head>', tag + '</head>', 1)
+
+    author = {'@type': 'Organization', 'name': 'BAMBU Interiors', 'url': BASE}
+    metadata = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        'headline': title,
+        'description': summary,
+        'datePublished': day.isoformat(),
+        'mainEntityOfPage': {'@type': 'WebPage', '@id': public_url(route)},
+        'author': author,
+        'publisher': author,
+    }
+    json_ld = json.dumps(metadata, ensure_ascii=False).replace('<', '\\u003c')
+    tags = (f'<meta property="article:published_time" content="{day.isoformat()}">'
+            f'<script type="application/ld+json">{json_ld}</script>')
+    return result.replace('</head>', tags + '</head>', 1)
+
+
+def picture(image, *, in_article):
+    css = ' class="journal-launch-visual"' if in_article else ''
+    loading = ' loading="lazy"' if in_article else ' fetchpriority="high"'
+    caption = f'<figcaption>{escape(image["caption"])}</figcaption>' if in_article else ''
+    return (f'<figure{css}><img src="{escape(image["src"])}" width="{image["width"]}" '
+            f'height="{image["height"]}" decoding="async"{loading} alt="{escape(image["alt"])}">'
+            f'{caption}</figure>')
+
+
+def render_article(post, day):
+    is_launch = post['slug'] == 'introducing-bambu'
+    category = escape(post.get('eyebrow', post['category']))
+    heading = escape(post['title'])
+    lead = escape(post.get('lead', post['summary']))
+    css = 'news-entry journal-launch-entry' if is_launch else 'news-entry'
+    anchor = f'/journal#{card_id(post)}'
+    sections = [f'<h2>{escape(h)}</h2><p>{escape(p)}</p>' for h, p in post['sections']]
+    if image := post.get('image'):
+        sections.insert(post.get('image_after', len(sections)), picture(image, in_article=True))
+    if closing := post.get('closing'):
+        sections.append(f'<p>{escape(closing)} <a href="/contact">Get in touch</a>.</p>')
+    if links := post.get('links'):
+        anchors = ''.join(f'<a href="{escape(href)}">{escape(label)} <span aria-hidden="true">↗</span></a>'
+                          for label, href in links)
+        sections.append(f'<nav class="journal-related" aria-label="More from BAMBU">{anchors}</nav>')
+    return (
+        f'<main id="main" class="wrap journal-article-page"><article class="{css}">\n'
+        f'<a class="journal-back" href="{anchor}">← Back to the Journal</a>\n'
+        f'<p class="kicker">Journal / {category} / {time_element(day)}</p>\n'
+        f'<h1>{heading}</h1>\n<p class="lead">{lead}</p>\n'
+        + '\n'.join(sections)
+        + '\n</article></main>'
+    )
+
+
+def render_card(post, route, day):
+    slug = post['slug']
+    if post.get('handcrafted'):
+        return (EDITORIAL / f'{slug}-card.html.template').read_text().strip()
+    heading_id = f'journal-post-{slug}'
+    title, summary = escape(post['title']), escape(post['summary'])
+    category = escape(post.get('eyebrow', post['category']))
+    label = 'Read the launch story' if slug == 'introducing-bambu' else 'Read the article'
+    image = picture(post['image'], in_article=False) if post.get('image') else ''
+    return (
+        f'<article id="{card_id(post)}" class="journal-feature" aria-labelledby="{heading_id}">'
+        f'<div class="journal-feature-copy"><p class="kicker">{category} / {time_element(day)}</p>'
+        f'<h2 id="{heading_id}">{title}</h2><p>{summary}</p>'
+        f'<a class="journal-read-link" href="/{route.removesuffix(".html")}">'
+        f'{label} <span aria-hidden="true">↗</span></a></div>{image}</article>'
+    )
 
 
 def generate():
-    posts = sorted((p for p in json.loads((ROOT / 'editorial/posts.json').read_text())
-                    if p.get('published', True)), key=lambda p: p['date'], reverse=True)
-    template = (ROOT / 'journal.html').read_text()
-    if len(re.findall(r'<footer\b', template)) != 1:
-        raise ValueError('The Journal template must contain exactly one footer before publishing.')
-    feed_tag = '<link rel="alternate" type="application/rss+xml" title="BAMBU Journal" href="journal.xml">'
-    if feed_tag not in template:
-        template = template.replace('</head>', feed_tag + '</head>')
+    posts = sorted((post for post in json.loads((EDITORIAL / 'posts.json').read_text())
+                    if post.get('published', True)), key=lambda post: post['date'], reverse=True)
+    template = (EDITORIAL / 'journal.html.template').read_text()
+    if template.count(CARD_MARKER) != 1 or len(re.findall(MAIN_PATTERN, template, re.S)) != 1:
+        raise ValueError('The Journal template needs one main element and one card marker.')
 
-    def page(main, title, description, url, image=None):
-        result = re.sub(r'<main\b.*?</main>', lambda _: main, template, flags=re.S)
-        result = re.sub(r'<title>.*?</title>', lambda _: '<title>' + escape(title) + '</title>', result)
-        result = re.sub(r'<meta name="description" content="[^"]*">',
-                        lambda _: '<meta name="description" content="' + escape(description) + '">', result)
-        for key, value in [('title', title), ('description', description),
-                           ('type', 'website' if url == 'journal.html' else 'article')]:
-            result = re.sub(f'<meta property="og:{key}" content="[^"]*">',
-                            lambda _, k=key, v=value: f'<meta property="og:{k}" content="{escape(v)}">', result)
-        if image:
-            for key, value in [('image', BASE + image['src']), ('image:alt', image['alt'])]:
-                tag = f'<meta property="og:{key}" content="{escape(value)}">'
-                pattern = f'<meta property="og:{key}" content="[^"]*">'
-                if re.search(pattern, result): result = re.sub(pattern, lambda _: tag, result)
-                else: result = result.replace('</head>', tag + '</head>')
-        result = re.sub(r'<link rel="canonical" href="[^"]*">',
-                        lambda _: '<link rel="canonical" href="' + public_url(url) + '">', result)
-        return result
-
-    def picture(image, css='journal-launch-visual', lazy=True):
-        loading = ' loading="lazy"' if lazy else ' fetchpriority="high"'
-        figure_class = f' class="{css}"' if css else ''
-        return (f'<figure{figure_class}><img src="{escape(image["src"])}" width="{image["width"]}" '
-                f'height="{image["height"]}" decoding="async"{loading} alt="{escape(image["alt"])}">'
-                + (f'<figcaption>{escape(image["caption"])}</figcaption>' if css == 'journal-launch-visual' else '')
-                + '</figure>')
-
-    outputs = {}
-    routes = []
-    cards = []
+    outputs, routes, cards = {}, {}, []
     rss = ET.Element('rss', version='2.0')
     channel = ET.SubElement(rss, 'channel')
-    for tag, value in [('title', 'BAMBU Journal'), ('link', public_url('journal.html')),
-                       ('description', 'News from BAMBU Interiors.')]: ET.SubElement(channel, tag).text = value
-    for i, post in enumerate(posts):
+    for tag, value in [('title', 'BAMBU Journal'), ('link', public_url('journal')),
+                       ('description', CHANNEL_DESCRIPTION)]:
+        ET.SubElement(channel, tag).text = value
+
+    for post in posts:
         slug = post['slug']
-        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug): raise ValueError('Invalid Journal slug')
-        url = 'journal-' + slug + '.html'
-        if url in routes: raise ValueError('Duplicate Journal slug')
-        routes.append(url)
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+            raise ValueError(f'Invalid Journal slug: {slug}')
+        route = f'journal-{slug}.html'
+        if route in routes:
+            raise ValueError(f'Duplicate Journal slug: {slug}')
         day = date.fromisoformat(post['date'])
-        title, summary = escape(post['title']), escape(post['summary'])
-        body = ''.join(f'<h2>{escape(h)}</h2><p>{escape(p)}</p>' for h, p in post['sections'])
-        image = post.get('image')
-        if image: body += picture(image)
-        if post.get('closing'): body += '<p>' + escape(post['closing']) + ' <a href="contact">Get in touch</a>.</p>'
-        main = ('<main id="main" class="wrap journal-article-page"><article class="news-entry journal-launch-entry">'
-                '<a class="journal-back" href="/journal#journal-start">← Back to the Journal</a><p class="kicker">Journal / ' + escape(post.get('eyebrow', post['category'])) + '</p><h1>' + title + '</h1><p class="lead">'
-                + escape(post.get('lead', post['summary'])) + '</p>' + body + '</article></main>')
-        outputs[url] = page(main, post['title'] + ' | BAMBU Journal', post['summary'], url, image)
-        cards.append(('<article id="journal-start" class="journal-feature"' if i == 0 else '<article class="journal-feature"') + ' aria-labelledby="journal-post-' + slug + '">'
-                     '<div class="journal-feature-copy"><p class="kicker">' + escape(post.get('eyebrow', post['category']))
-                     + '</p><h2 id="journal-post-' + slug + '">' + title + '</h2><p>' + summary
-                     + '</p><details class="journal-inline-story" id="story-' + slug + '"><summary>'
-                     + ('Read the launch story' if slug == 'introducing-bambu' else 'Read the story')
-                     + ' <span aria-hidden="true">+</span></summary><div class="journal-story-body"><p class="lead">'
-                     + escape(post.get('lead', post['summary'])) + '</p>'
-                     + ''.join(f'<h3>{escape(h)}</h3><p>{escape(p)}</p>' for h,p in post['sections'])
-                     + (('<p>' + escape(post['closing']) + ' <a href="contact">Get in touch</a>.</p>') if post.get('closing') else '')
-                     + '</div></details></div>' + (picture(image, '', False) if image else '') + '</article>')
+        routes[route] = day
+        if post.get('handcrafted'):
+            if not (ROOT / route).is_file():
+                raise ValueError(f'Handcrafted Journal article is missing: {route}')
+        else:
+            outputs[route] = article_page(template, render_article(post, day), post, route, day)
+        cards.append(render_card(post, route, day))
         item = ET.SubElement(channel, 'item')
-        for tag, value in [('title', post['title']), ('link', public_url(url)), ('guid', public_url(url)),
-                           ('description', post['summary']), ('pubDate', format_datetime(datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc), usegmt=True))]:
+        pub_date = format_datetime(datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc),
+                                   usegmt=True)
+        for tag, value in [('title', post['title']), ('link', public_url(route)),
+                           ('guid', public_url(route)), ('description', post['summary']),
+                           ('pubDate', pub_date)]:
             ET.SubElement(item, tag).text = value
-    main = ('<main id="main" class="wrap journal-redesign"><section class="journal-intro" aria-labelledby="journal-heading">'
-            '<div class="journal-opening-art" aria-hidden="true"><img src="assets/studies/expertise/journal.svg" width="1200" height="720" alt="" decoding="async"></div>'
-            '<p class="journal-label">Journal / Notes from the studio</p><h1 id="journal-heading">Notes<br><span>from the studio.</span></h1>'
-            '<p class="journal-promise">Design thinking, practical workplace guidance and material research.</p>\n'
-            '<div class="bambu-wayfinding" aria-label="Continue exploring BAMBU"><span class="bambu-wayfinding__label">NEXT / NOTES FROM THE STUDIO</span><a href="#journal-start" class="bambu-wayfinding__link">Read the latest journal post<span aria-hidden="true">↓</span></a></div>\n'
-            '</section>' + ''.join(cards) + '</main>')
-    outputs['journal.html'] = page(main, 'Journal | BAMBU Interiors',
-                                  'Business updates and practical workplace design notes from BAMBU Interiors.',
-                                  'journal.html', posts[0].get('image') if posts else None)
+
+    first_card = card_id(posts[0]) if posts else 'supplier-collaboration'
+    if not posts:
+        template = template.replace('Read the latest journal post', 'Collaborate with BAMBU')
+    outputs['journal.html'] = template.replace('{{latest_card}}', first_card).replace(CARD_MARKER, '\n'.join(cards))
     ET.indent(rss, space='  ')
     outputs['journal.xml'] = '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
-    sitemap = re.sub(r'\s*<url>\s*<loc>[^<]*/journal-[^<]*</loc>\s*</url>', '', (ROOT / 'sitemap.xml').read_text())
-    outputs['sitemap.xml'] = sitemap.replace('</urlset>', ''.join('  <url><loc>' + public_url(u) + '</loc></url>\n' for u in routes) + '</urlset>')
+
+    sitemap = (ROOT / 'sitemap.xml').read_text()
+    journal_entry = r'\s*<url>\s*<loc>' + re.escape(BASE) + r'journal-[^<]+</loc>(?:(?!</url>).)*</url>'
+    sitemap = re.sub(journal_entry, '', sitemap, flags=re.S)
+    entries = ''.join(f'  <url><loc>{public_url(route)}</loc><lastmod>{day}</lastmod></url>\n'
+                      for route, day in routes.items())
+    outputs['sitemap.xml'] = sitemap.replace('</urlset>', entries + '</urlset>', 1)
     return outputs
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--check', action='store_true', help='Verify generated files without writing changes.')
+    parser.add_argument('--check', action='store_true', help='Verify generated files without writing.')
     args = parser.parse_args()
     outputs = generate()
-    changed = [name for name, text in outputs.items() if not (ROOT / name).exists() or (ROOT / name).read_text() != text]
+    changed = [name for name, text in outputs.items()
+               if not (ROOT / name).exists() or (ROOT / name).read_text() != text]
     if args.check:
-        if changed: raise SystemExit('Journal generated files differ: ' + ', '.join(changed))
+        if changed:
+            raise SystemExit('Journal generated files differ: ' + ', '.join(changed))
         print('PASS: Journal source, pages, RSS and sitemap are consistent.')
     else:
-        for name, text in outputs.items(): (ROOT / name).write_text(text)
+        for name in changed:
+            (ROOT / name).write_text(outputs[name])
         print('Journal pages and discovery files updated.')
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    main()

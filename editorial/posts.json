@@ -3,29 +3,51 @@
     "slug": "introducing-bambu",
     "date": "2026-11-18",
     "category": "Business news",
-    "title": "Launching the new BAMBU Interiors brand",
-    "summary": "Our first journal post explains why BAMBU launched and how 15+ years of professional experience shape our approach.",
+    "title": "Introducing the new BAMBU Interiors",
+    "summary": "A new brand identity for a full commercial design and build offering, with in-house trades, joinery and furniture expertise.",
     "sections": [
       [
-        "A simple way to work",
-        "We start by walking the space with you. We agree what it needs to do, then test the layout with the budget, programme and building constraints in view. Once we have a direction, the same project lead stays involved through detailed design, construction and handover. You know who to call and where decisions stand."
+        "Design and construction in the same conversation",
+        "Our two founding directors bring four decades of combined experience across the disciplines of commercial design and build. Putting that experience alongside our in-house delivery teams lets us test ideas against real site conditions, programme and cost while there is still time to make changes. Clients can see what is included, what has been allowed for and where a choice will affect the budget or programme."
       ],
       [
-        "Design that makes an impression",
-        "Knowing how something will be built gives us room to be more ambitious. In this reception concept, a sculpted desk and suspended globe lighting give visitors something memorable from the moment they arrive. The design, joinery and lighting are considered together so the idea can carry through into the finished space."
+        "What our new set-up brings in-house",
+        "Our own delivery teams undertake painting and decorating, flooring, tiling and carpentry. We bring joinery and furniture into the same process. A furniture consultant and designer support projects with layouts, specifications and product choices, so furniture is coordinated with the build and ready when the space is handed over."
+      ],
+      [
+        "London and Ashford",
+        "Our London office is at 811–813 Wandsworth Road, London SW8 3JH. In Ashford, our office, joinery workshop and acoustic panel manufacturing facility are at Unit 8 Tavis House Business Centre. The Ashford team works through drawings, samples and manufacture so details can be checked before they reach site."
       ]
     ],
     "published": true,
     "eyebrow": "Brand launch",
-    "lead": "BAMBU launched in 2026 to bring over 15 years of commercial interiors experience to a more direct way of working. Design, cost and construction belong in the same conversation from day one.",
-    "closing": "If you’re planning a move or refurbishment, we’d be happy to walk the space with you.",
+    "lead": "We’re launching BAMBU Interiors with a new brand identity and a delivery model built around the way we work. Design, construction, joinery and furniture are brought together, giving clients one team to carry decisions from the first brief through to the finished workplace.",
+    "closing": "The new identity reflects how we want clients to experience the work: clear about cost, practical about delivery and considered in the details.",
     "image": {
       "src": "assets/r3/reception.webp",
       "width": 1500,
       "height": 844,
       "alt": "Illustrative BAMBU reception CGI showing a sculptural white desk and suspended globe lights",
       "caption": "BAMBU reception concept"
-    }
+    },
+    "links": [
+      [
+        "Read Our Story",
+        "/about"
+      ],
+      [
+        "Meet the Team",
+        "/team"
+      ],
+      [
+        "Get in touch",
+        "/contact"
+      ],
+      [
+        "Higher-risk buildings guide",
+        "/journal-higher-risk-buildings"
+      ]
+    ]
   },
   {
     "slug": "read-a-test-fit",
@@ -70,5 +92,13 @@
       ]
     ],
     "published": false
+  },
+  {
+    "slug": "higher-risk-buildings",
+    "date": "2026-11-25",
+    "category": "Technical insight",
+    "title": "Higher-risk buildings (HRBs): a guide to office fit-out approvals",
+    "summary": "Understand the Higher-Risk Building approval process, change control and programme implications for office fit-outs in England.",
+    "handcrafted": true
   }
 ]

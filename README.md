@@ -6,6 +6,8 @@ Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serve
 
 Add an entry to editorial/posts.json with a unique permanent slug, publication date (YYYY-MM-DD), category, title, summary and section pairs containing a heading and a paragraph. Set published to false for drafts; drafts remain out of the Journal index, RSS feed and sitemap. Optional lead, closing and image fields preserve the approved illustrated article layout. Use Business news for company announcements. Use the date on which the entry will be published.
 
+The Journal page template lives at `editorial/journal.html.template`. A post marked `handcrafted` keeps its standalone HTML and uses the matching `editorial/<slug>-card.html.template` on the Journal index. The higher-risk buildings guide uses this option.
+
 Run `python3 editorial/publish.py` from the repository. Open journal.html and follow the article link. Commit the editorial data, generated Journal index, article pages, journal.xml RSS feed and sitemap.xml together. For a withdrawal, remove the entry and its generated article file in the same commit. After deployment, check the index, article permalink and feed on the public URL.
 
 ## Quality gate before release
@@ -17,6 +19,8 @@ Review the site at **390px, 768px and 1440px** widths, including the expanded mo
 ## Editorial principles
 
 BAMBU is an independent London commercial interiors business. Maintain useful, specific guidance about feasibility, landlord approvals, design coordination, budgets, materials and delivery. Preserve the architectural visual language and deliberate whitespace, but do not remove substantive educational explanations just to shorten a page. Avoid invented client work, case studies, testimonials or claims of BAMBU-delivered projects from previous employment. Introduce the founder only in the homepage founder section. Use British English and accurate link labels.
+
+Run `python3 tools/test_navigation_review.py` for the responsive masthead, favicon, Team, locations and Journal checks across Chromium, Firefox and WebKit.
 
 The browser checks run on GitHub Actions at 390, 768 and 1440 pixels. They check for horizontal overflow, decode images, exercise navigation and the design viewer, and test form validation, clipboard output and checklist resets with sample data. On production pushes the workflow also compares the published files with GitHub, repeats the checks against the live site and saves full-page review images for seven days.
 

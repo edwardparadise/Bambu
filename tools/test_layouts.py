@@ -80,7 +80,7 @@ def test_editorial_redesign(page, base):
     }""")
     assert not broken, f'Approach images cannot be decoded: {broken}'
     page.goto(base + 'about.html')
-    expect(page.locator('.bambu-company-hero h1')).to_have_text('BAMBU is about better places to work.')
+    expect(page.locator('.bambu-company-hero h1')).to_have_text('BAMBU brings disciplines together.')
     expect(page.locator('.bambu-company-principles__grid article')).to_have_count(4)
     expect(page.locator('.bambu-architectural-scene__frame')).to_have_count(3)
     expect(page.locator('.bambu-founder-letter, .bambu-havas-placeholder')).to_have_count(0)
@@ -127,8 +127,8 @@ def test_page_rhythm_and_original_studies(page, base):
     expect(page.locator('.bambu-case-study')).to_have_count(0)
 
     page.goto(base + 'journal.html')
-    expect(page.locator('.journal-feature a')).to_have_attribute('href', 'journal-introducing-bambu')
-    expect(page.locator('main article')).to_have_count(1)
+    expect(page.locator('#journal-start .journal-read-link')).to_have_attribute('href', '/journal-introducing-bambu')
+    expect(page.locator('#higher-risk-buildings .journal-read-link')).to_have_attribute('href', '/journal-higher-risk-buildings')
     assert page.locator('.about-hero').count() == 0
 
     page.goto(base + 'operators.html')
@@ -143,9 +143,9 @@ def test_page_rhythm_and_original_studies(page, base):
     expect(page.locator('.bambu-architectural-scene__frame')).to_have_count(3)
     expect(page.locator('.bambu-founder-letter, .bambu-havas-placeholder')).to_have_count(0)
     expect(page.locator('main .bambu-company-hero')).to_have_count(1)
-    expect(page.locator('.bambu-studio-builder')).to_contain_text('The creative attention of a studio.')
-    expect(page.locator('.bambu-studio-builder')).to_contain_text('The discipline of a builder.')
-    expect(page.locator('.bambu-studio-builder__portrait img')).to_have_attribute('src', 'ed-paradise.webp')
+    expect(page.locator('.bambu-company-hero__line')).to_contain_text('The creative attention of a studio.')
+    expect(page.locator('.bambu-company-hero__line')).to_contain_text('The discipline of a builder.')
+    expect(page.locator('.bambu-partnership')).to_contain_text('Working together since 2017.')
 
 
 def test_operator_page_and_feasibility_end(page, base):
@@ -210,7 +210,7 @@ def test_design_review(page, base):
     # Owner-only preview must stay discoverable by URL, not search engines.
     page.goto(base + 'brand-review.html')
     expect(page.locator('meta[name=robots]')).to_have_attribute('content', 'noindex,nofollow')
-    expect(page.locator('#brand-options img').first).to_have_attribute('src', 'assets/brand/bambu-a1-primary.svg')
+    expect(page.locator('#brand-options img').first).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-a1-primary\.svg(?:\?|$)'))
     assert page.locator('.review-stages').first.locator('img').count() == 3
     expect(page.locator('img[src="tenant-pencil-cutaway.jpg"]')).to_be_visible()
 
@@ -295,9 +295,9 @@ def test_real_project_story(page, base):
     expect(page.locator('header .desktop-nav > a[href="our-work.html"]')).to_have_count(0)
     expect(page.locator('header .mobile-nav > nav > a[href="our-work.html"]')).to_have_count(0)
     page.goto(base + 'about.html')
-    expect(page.locator('.bambu-company-hero h1')).to_have_text('BAMBU is about better places to work.')
-    expect(page.locator('.bambu-studio-builder')).to_contain_text('The creative attention of a studio.')
-    expect(page.locator('.bambu-studio-builder__portrait img')).to_have_attribute('src','ed-paradise.webp')
+    expect(page.locator('.bambu-company-hero h1')).to_have_text('BAMBU brings disciplines together.')
+    expect(page.locator('.bambu-company-hero__line')).to_contain_text('The creative attention of a studio.')
+    expect(page.locator('.bambu-partnership')).to_contain_text('Working together since 2017.')
     expect(page.locator('.bambu-project-context')).to_have_count(0)
     expect(page.locator('.bambu-company-principles__grid article')).to_have_count(4)
     expect(page.locator('.bambu-company-principles .bambu-pager-controls')).to_have_count(1)
@@ -417,7 +417,7 @@ def test_persistent_menu_and_horizontal_process(page, base):
     expect(page.locator('header')).not_to_have_class(re.compile(r'bambu-floating-header'))
     assert page.locator('header .mobile-nav > nav').evaluate("el => getComputedStyle(el).position === 'fixed'")
     assert page.locator('header .mobile-nav > nav').evaluate("el => getComputedStyle(el, '::before').backgroundImage.includes('bambu-a1-primary.svg')")
-    expect(page.locator('header .unified-wordmark')).to_have_attribute('src', 'assets/brand/bambu-a1-primary.svg')
+    expect(page.locator('header .unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-a1-primary\.svg(?:\?|$)'))
     expect(page.locator('header .mobile-expertise > summary')).to_have_count(4)
     page.locator('header .mobile-expertise[data-nav-group="about"] > summary').click()
     expect(page.locator('header .mobile-nav > nav a[href="about"]')).to_be_visible()
@@ -762,7 +762,7 @@ def test_expertise_destinations(page, base):
     routes = [
         ('tenants','clients'),('landlords','clients'),('operators','clients'),
         ('approach','approach'),('delivery-network','approach'),('material-innovation','approach'),
-        ('about','about'),('journal','about')
+        ('about','about'),('team','about')
     ]
     services = ['workplace-design','commercial-fit-out','landlord-refurbishment',
                 'furniture-ff-e']
@@ -809,7 +809,7 @@ def test_expertise_destinations(page, base):
 
 def test_mobile_edition(page, base):
     page.goto(base + 'index.html')
-    expect(page.locator('.masthead img.unified-wordmark')).to_have_attribute('src', 'assets/brand/bambu-a1-primary.svg')
+    expect(page.locator('.masthead img.unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-a1-primary\.svg(?:\?|$)'))
     expect(page.locator('.bambu-connect-launch')).to_have_count(0)
     expect(page.locator('.hero-study-link, .home-scroll-cue')).to_have_count(0)
     assert page.locator('.home-scene .relaunch-actions .cta').evaluate("el => getComputedStyle(el).borderTopWidth") == '0px'
