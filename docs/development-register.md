@@ -28,3 +28,9 @@
 - Production before the change: Cloudflare deployment `7e6f5eee-6648-4f8c-9660-38b9538a7a2b`, version `4b94aa1c-4735-42fd-b1f2-eeefca2dfd90`. Main was `b205c7dd95fd416b4d731eaa6631746f8eca3fbe`. Compared 123 live HTML, CSS, JavaScript and XML files against that source before proceeding. Rollback is to redeploy that version at 100%.
 - Verified desktop and mobile in Chromium at 320, 390, 768, 1024, 1440 and 1920 px. About footer reduced from 629 to 253 px at 1440 px and from 632 to 345 px at 390 px. The addresses remain side by side at every tested width. Portrait, hover and tap, Experience wording and static audit checks passed.
 - Published source `9228dd2d8c55ea81048f64a24eaaff97e5a98be6` to production deployment `71d43a4a-6c21-4d9b-9635-f0a6452b54d2`, Worker version `925311ae-da37-4b6e-886a-be79575960b8`, at 100%. Verified 11 routes and assets on each of the root and www domains, including the shared CSS, portrait, Team, Experience and preserved Journal pages.
+
+## 2 December 2026 · Team heading capitalisation
+
+- Ed requested the Construction Management title case on Meet the Team. The one-line change is in source commit `4a4a941f016f0985a2dbfcc57a8da38d4d09a8f3`.
+- The static site audit passed. Compared 123 baseline HTML, CSS, JavaScript and XML files with the repository source. The new version matched the expected Team page and homepage in preview. The Team page, homepage, Journal index and Contact page matched their expected source on both live hostnames.
+- The live marketing Worker deployment is `e2d77823-0109-414e-8bfd-6c924264570f` with version `a04678b8-c5bd-4fab-8f33-e628471c429e` at 100%. To roll back, deploy prior version `818c8f4b-32c2-450f-98a5-4237dff90efb` at 100% and revert the source commit. Access and email settings were untouched.
