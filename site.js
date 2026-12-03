@@ -209,25 +209,40 @@ if (enquiry) {
     ].join('\n');
     return { subject, body };
   };
+  const recipient = document.querySelector('[data-direct-enquiry]').getAttribute('href');
+  const help = document.getElementById('enquiry-help');
+  const fallback = document.getElementById('enquiry-copy-fallback');
+  const copyText = document.getElementById('enquiry-copy-text');
+
   enquiry.addEventListener('submit', event => {
     event.preventDefault();
     if (!enquiry.reportValidity()) return;
     const { subject, body } = enquiryDetails();
-    window.location.href = 'mailto:ed@bambuinteriors.co.uk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const draft = document.createElement('a');
+    draft.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    help.textContent = 'If a draft does not open, choose Copy enquiry and paste it into webmail.';
+    enquiry.append(draft);
+    draft.click();
+    draft.remove();
   });
-  const copyButton = document.getElementById('copy-enquiry');
-  const help = document.getElementById('enquiry-help');
-  if (copyButton) copyButton.addEventListener('click', async () => {
+
+  document.getElementById('copy-enquiry').addEventListener('click', async () => {
     if (!enquiry.reportValidity()) return;
     const { subject, body } = enquiryDetails();
-    const message = 'Subject: ' + subject + '\n\n' + body;
+    const message = 'To: ' + recipient.slice('mailto:'.length) + '\nSubject: ' + subject + '\n\n' + body;
     try {
       await navigator.clipboard.writeText(message);
-      if (help) help.textContent = 'Enquiry summary copied.';
+      fallback.hidden = true;
+      help.textContent = 'Enquiry copied, including the recipient, subject and message.';
     } catch {
-      if (help) help.textContent = 'Copy was unavailable. Use Prepare your enquiry instead.';
+      copyText.value = message;
+      fallback.hidden = false;
+      help.textContent = 'Automatic copying is unavailable. Copy the selected enquiry text below.';
+      copyText.focus();
+      copyText.select();
     }
   });
+  enquiry.hidden = false;
 }
 
 // Retain useful legacy footer links without reintroducing a second Experience menu.
@@ -708,4 +723,4 @@ document.querySelectorAll('.team-detail').forEach(detail => {
 });
 
 // Keep personal addresses out of the rendered site; enquiries use the contact form.
-document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{if(/(?:ed|joe)@bambuinteriors\.co\.uk/i.test(a.getAttribute('href'))){a.href='/contact#project-enquiry';a.textContent='Start an enquiry';}});
+document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEach(a=>{if(/(?:ed|joe)@bambuinteriors\.co\.uk/i.test(a.getAttribute('href'))){a.href='/contact#project-enquiry';a.textContent='Start an enquiry';}});

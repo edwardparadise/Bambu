@@ -275,3 +275,7 @@ main.wrap:not(.bambu-home) .bambu-journey-steps p { max-width:43ch; }
   font-size: .875rem;
   margin-top: .55rem;
 }
+
+/* Keep the enquiry unavailable until its browser-only actions are ready. */
+.enquiry-form[hidden] { display: none !important; }
+.enquiry-form #enquiry-help:empty { display: none; }

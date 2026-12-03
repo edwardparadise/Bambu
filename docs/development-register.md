@@ -72,3 +72,9 @@
 - Draft branch `codex/about-single-opening` removes the second headline block. The original opening and its paragraph now lead directly into the 2017 partnership story, with the in-house capabilities and Team link incorporated there. Existing section anchors are preserved.
 - Static audit and Chromium layout checks passed at 320, 390, 768, 1024 and 1440 px. Ed approved publication of the follow-up through the existing Cloudflare build. The graphite release above is the rollback target.
 - The supplied reference screenshots guided a further draft refinement. About follows the Occupiers and Delivery Network opening rhythm with the shared bottom wayfinding, lighter headline typography and a full-height illustrated opening. The cue links to the partnership, which now contains the experience and team links. Chromium confirmed that the cue fits and scrolls to the partnership at the same five widths.
+
+## 3 December 2026 · Enquiry-only release
+
+- Ed approved the enquiry fix. The current site typography and existing Team and Experience pages remain in place. The contact form provides an email draft, a full copy option, selectable text on clipboard failure and a direct email route without JavaScript. The footer was checked byte-for-byte.
+- Desktop and iPhone-width Chromium checks passed using dummy details, including clipboard denial and unavailable mail app behaviour. No email was sent. Static site and Journal checks passed.
+- Rollback is a revert to the previous release, source `e45abd0d6bfb6e004a72c4d682884b0024e2c88a` and Cloudflare Worker version `2c935f76-662a-485d-b2fe-6c99962ec364`.
