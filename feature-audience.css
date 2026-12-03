@@ -1,0 +1,7 @@
+/* The first three native cards keep their original numbered colours and geometry. */
+body main#main.bambu-home #audience-bambu-rail>a:nth-child(4){--client-route:var(--bambu-route-design,#af4f39);border-top:3px solid var(--client-route)!important}
+body main#main.bambu-home #audience-bambu-rail>a:nth-child(4) .audience-icon{color:var(--client-route)}
+.audience-brief-action{display:flex;justify-content:flex-end;margin:0 0 .75rem}.audience-brief-action a,.audience-opening-brief a{min-height:44px;display:inline-flex;align-items:center}
+main.r2-audience-page .audience-opening-brief{margin:1rem 0 0}.private-agent-page .agent-viewing-notes,.private-agent-page .agent-source-links{padding-block:clamp(1.75rem,4vw,4rem);border-top:1px solid var(--bambu-route-rule,#d6cbbb)}
+.private-agent-page .intro p{max-width:57ch}.private-agent-page .agent-source-links a{display:inline-flex;min-height:44px;align-items:center;margin:.4rem 1rem .4rem 0}
+@media(max-width:750px){.audience-brief-action{justify-content:flex-start}}

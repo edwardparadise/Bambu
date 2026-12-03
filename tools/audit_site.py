@@ -137,7 +137,7 @@ def main():
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     journal = (ROOT / "journal.html").read_text(encoding="utf-8")
     glossary = (ROOT / "project-glossary.html").read_text(encoding="utf-8")
-    if "launched as a new brand in 2026" not in about or "30+ YEARS" not in about:
+    if "launched as a new brand in 2026" not in about or "first worked together in 2017" not in about:
         errors.append("About: brand launch and prior professional experience must both be explicit")
     if "Our clients / 001" in home or "Explore our clients" in home:
         errors.append("Homepage: audiences must not be presented as an existing BAMBU client list")
@@ -145,7 +145,9 @@ def main():
         errors.append("Journal: launch language is out of date")
     if "<h2>Cat A+</h2>" not in glossary:
         errors.append("Glossary: Cat A+ definition missing")
-    for draft in ("journal-read-a-test-fit.html", "journal-materials-in-use.html"):
+    if (ROOT / "journal-read-a-test-fit.html").exists():
+        errors.append("Retired test-fit draft is present")
+    for draft in ("journal-materials-in-use.html",):
         if 'name="robots" content="noindex,follow"' not in (ROOT / draft).read_text(encoding="utf-8"):
             errors.append(f"{draft}: unpublished Journal draft must remain noindex")
     for page_file in ROOT.glob("*.html"):

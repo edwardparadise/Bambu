@@ -1,0 +1,59 @@
+/* Local service-page enhancement. Matches the current website's stone, bronze and workstream colours. */
+html body main#main > .bambu-scope-feature {
+  --scope-ink:#242729; --scope-paper:#f4f3ee; --scope-bronze:#b89b68; --scope-rule:#c8beb0;
+  display:block; box-sizing:border-box; width:100%; min-width:0;
+  margin:0 auto; padding:clamp(2.3rem,5vw,4rem) clamp(1.2rem,5.5vw,6rem);
+  background:var(--scope-paper); color:var(--scope-ink); border-top:1px solid var(--scope-rule);
+  scroll-margin-top:6.5rem;
+}
+#main .bambu-scope-feature .scope-heading {max-width:54rem;margin:0 0 clamp(1.3rem,3vw,2.3rem)}
+#main .bambu-scope-feature .scope-heading .kicker {font:inherit;font-weight:650;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#785e37;margin:0 0 .7rem}
+#main .bambu-scope-feature h2 {font:inherit;font-size:clamp(1.9rem,4vw,3.65rem);line-height:1.03;font-weight:650;letter-spacing:-.045em;margin:0 0 .7rem;text-transform:none}
+#main .bambu-scope-feature .scope-heading>p:last-child {font:inherit;font-size:clamp(.98rem,1.4vw,1.16rem);line-height:1.45;max-width:60ch;margin:0}
+#main .bambu-scope-feature>a {display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;color:inherit;text-underline-offset:.21em}
+#main .bambu-scope-feature :is(button,summary,a):focus-visible {outline:3px solid #007c99;outline-offset:3px}
+#main .material-workbench {display:grid;grid-template-columns:minmax(12rem,.7fr) minmax(0,1.45fr);align-items:start;gap:clamp(1.2rem,4vw,3.5rem)}
+#main .material-sheet {margin:0;border-block:1px solid var(--scope-rule);padding:1rem 0 .85rem;}
+#main .material-stack {height:clamp(9.5rem,20vw,17rem);position:relative;isolation:isolate}
+#main .material-stack [data-swatch] {position:absolute;display:block;width:48%;height:61%;border-radius:2px 20px 2px 7px;box-shadow:3px 6px 8px #24272922;transition:transform .22s ease}
+#main .bambu-scope-feature [data-swatch="upholstery"] {background-color:#ae4d37;background-image:repeating-linear-gradient(13deg,transparent 0 2px,#fff2 2px 3px,transparent 3px 5px),repeating-linear-gradient(103deg,transparent 0 2px,#37241d40 2px 3px)}
+#main .bambu-scope-feature [data-swatch="timber"] {background-color:#b89b68;background-image:repeating-linear-gradient(86deg,transparent 0 5px,#785e374a 6px 7px,transparent 8px 14px)}
+#main .bambu-scope-feature [data-swatch="metal"] {background:#c8beb0 linear-gradient(128deg,#8e9189,#e8e7df 36%,#abb1aa 70%,#d5d3c8)}
+#main .material-stack [data-swatch="metal"] {left:39%;top:8%;transform:rotate(13deg)}
+#main .material-stack [data-swatch="timber"] {left:25%;top:18%;transform:rotate(-7deg)}
+#main .material-stack [data-swatch="upholstery"] {left:11%;top:29%;transform:rotate(-17deg)}
+#main [data-active-material="metal"] .material-stack [data-swatch="metal"] {transform:translateY(-6px) rotate(19deg)}
+#main [data-active-material="timber"] .material-stack [data-swatch="timber"] {transform:translateY(-6px) rotate(-11deg)}
+#main [data-active-material="upholstery"] .material-stack [data-swatch="upholstery"] {transform:translateY(-6px) rotate(-20deg)}
+#main .material-sheet figcaption {position:static;display:block;margin:.6rem 0 0;padding:0;background:transparent;color:#55564e;font-size:.82rem}
+#main .material-options details {border:0;border-top:1px solid var(--scope-rule);padding:0;margin:0;background:transparent}
+#main .material-options details:last-child {border-bottom:1px solid var(--scope-rule)}
+#main .material-options summary {min-height:52px;display:flex;align-items:center;gap:.75rem;list-style:none;cursor:pointer;font:inherit;font-size:clamp(1.08rem,1.6vw,1.4rem);font-weight:650;padding:.6rem .25rem;color:var(--scope-ink);background:transparent;}
+#main .material-options summary::-webkit-details-marker {display:none}
+#main .material-options summary i {display:inline-block;width:30px;height:24px;flex:none;border-radius:2px 7px 2px 4px}
+#main .material-options summary b {margin-left:auto;width:.62rem;height:.62rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#main .material-options details[open] summary b {transform:translateY(2px) rotate(225deg)}
+#main .material-options dl {margin:0;padding:.1rem .25rem 1.1rem;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.6rem .85rem}
+#main .bambu-scope-feature dt {font-weight:700}
+#main .material-options dt {white-space:nowrap;word-break:normal;overflow-wrap:normal}
+#main .bambu-scope-feature dd {margin:0;font:inherit;line-height:1.47}
+#main .scope-selector {display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.25rem}
+#main .scope-selector button {font:inherit;font-weight:670;letter-spacing:0;text-transform:none;min-width:6.4rem;min-height:46px;padding:.6rem 1rem;color:#242729;background:transparent;border:1px solid #8e9088;border-radius:3px 14px 3px 8px;cursor:pointer}
+#main .scope-selector button[aria-pressed="true"] {color:#fff;background:#4e7964;border-color:#4e7964}
+#main .bambu-scope-feature [data-scope-result] {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:clamp(1rem,4vw,3.6rem);border-top:1px solid var(--scope-rule);padding-top:1.3rem}
+#main .scope-result-heading h3 {font:inherit;font-weight:660;font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 .65rem}
+#main .scope-result-heading p {font:inherit;line-height:1.45;max-width:32ch;margin:0}
+#main .scope-layers {margin:0;display:grid;gap:.34rem}
+#main .scope-layers>div {margin:0;display:grid;grid-template-columns:5.3rem minmax(0,1fr);gap:.7rem;padding:.8rem .9rem;border-left:4px solid #b89b68;background:#ece7dc}
+#main .scope-layers>div:nth-child(2) {border-color:#ae4d37}
+#main .scope-layers>div:nth-child(3) {border-color:#4e7964}
+@media(max-width:690px) {
+  #main .material-workbench,#main .bambu-scope-feature [data-scope-result] {grid-template-columns:1fr}
+  #main .material-sheet {display:flex;align-items:center;gap:1rem;max-width:100%;padding:.5rem 0}
+  #main .material-stack {width:8rem;height:4.65rem;flex:none;}
+  #main .material-sheet figcaption {margin:0}
+  #main .scope-selector {gap:.35rem}
+  #main .scope-selector button {min-width:0;flex:1;padding:.55rem .4rem}
+  #main .scope-layers>div {grid-template-columns:1fr;gap:.2rem}
+}
+@media(prefers-reduced-motion:reduce){#main .material-stack [data-swatch]{transition:none}}

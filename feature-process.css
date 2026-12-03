@@ -1,0 +1,31 @@
+/* Local additions only. The current site's typography, phase buttons, map and sections remain in place. */
+html body main#main #home-process-entry{display:block;max-width:100%;margin:clamp(1.4rem,3vw,3rem) 0 0;padding:clamp(1.2rem,2.5vw,2.4rem) 0 0;border-top:1px solid var(--bambu-route-rule,#d6cbbb);touch-action:pan-y pinch-zoom}
+#home-process-entry .home-process-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem 2rem;flex-wrap:wrap}
+#home-process-heading{margin:0;font-family:inherit;font-size:clamp(1.45rem,2.7vw,2.7rem);line-height:1.13;letter-spacing:-.035em}
+#home-process-heading a{color:inherit;text-decoration:none}#home-process-heading a:hover{text-decoration:underline;text-underline-offset:.15em}
+#home-process-heading a>svg{display:inline-block;width:.64em;height:.64em;vertical-align:.04em}#home-process-entry .home-process-heading p{margin:0}
+html body main#main #home-process-entry .bambu-phase-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.2rem,.65vw,.6rem);margin:.9rem 0}
+html body main#main #home-process-entry .bambu-phase-tabs button{min-height:48px;display:flex;align-items:center;justify-content:flex-start;gap:.4rem;font:inherit;font-size:clamp(.77rem,1.4vw,1rem)}
+#home-process-entry .home-process-result{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem 2rem;min-height:3.6rem}
+#home-process-entry .home-process-result b{display:block;font-size:.78rem;line-height:1.4}#home-process-entry .home-process-result p{max-width:66ch;margin:.18rem 0 0;line-height:1.48}
+#home-process-entry a[data-home-process-link],#approach-process a[data-process-resource]{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:.2em;font-weight:600;line-height:1.35}
+#home-process-entry a[data-home-process-link]{flex:none}#approach-process a[data-process-resource]{font-size:.89rem}
+#home-process-entry :is(a,button):focus-visible,#approach-process [data-process-resource]:focus-visible{outline:3px solid var(--bambu-route-ink,#252725);outline-offset:3px}
+#approach-process{scroll-margin-top:5rem}
+@media(max-width:740px){#home-process-entry .home-process-heading{display:block}#home-process-entry .home-process-heading p{margin:.4rem 0 0}html body main#main #home-process-entry .bambu-phase-tabs{gap:3px}html body main#main #home-process-entry .bambu-phase-tabs button{flex-direction:column;justify-content:center;gap:.2rem;min-height:52px;padding:.32rem .05rem;font-size:clamp(.6rem,2.48vw,.82rem);word-break:normal;line-height:1.16}#home-process-entry .home-process-result{display:block}#home-process-entry .home-process-result p{max-width:54ch}}
+@media(prefers-reduced-motion:reduce){#home-process-entry .bambu-phase-tabs button,#approach-phases-rail{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* These are the four original Approach paths. Their colours come from the current
+   Connected Colour System; the blue path carries the selected-station marker. */
+#home-process-entry{color:var(--bambu-route-ink,#252725)}
+#home-process-entry [data-home-process-tracks]{display:block;width:100%;height:clamp(26px,3.5vw,46px);overflow:visible;margin:.45rem 0 -.22rem;pointer-events:none}
+#home-process-entry [data-home-process-tracks]>path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#home-process-entry .hp-line-people{stroke:var(--bambu-route-people,#00b9eb);stroke-width:3.5}
+#home-process-entry .hp-line-design{stroke:var(--bambu-route-design,#af4f39);stroke-width:1.55}
+#home-process-entry .hp-line-delivery{stroke:var(--bambu-route-commercial,#b89b68);stroke-width:1.6}
+#home-process-entry .hp-line-construction{stroke:var(--bambu-route-delivery,#527e68);stroke-width:1.8}
+#home-process-entry [data-home-process-dot] circle{fill:var(--bambu-route-people,#00b9eb);stroke:var(--bambu-route-ink,#252725);stroke-width:2;vector-effect:non-scaling-stroke}
+#home-process-entry .home-process-result{border-inline-start:3px solid var(--bambu-route-people,#00b9eb);padding-inline-start:.8rem}
+html body main#main #home-process-entry .bambu-phase-tabs button[aria-pressed=true]{background:var(--bambu-route-people,#00b9eb)!important;color:var(--bambu-route-ink,#252725)!important}
+@media(max-width:740px){#home-process-entry [data-home-process-tracks]{height:29px;margin-bottom:-.3rem}}
