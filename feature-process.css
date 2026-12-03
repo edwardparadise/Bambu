@@ -29,3 +29,4 @@ html body main#main #home-process-entry .bambu-phase-tabs button{min-height:48px
 #home-process-entry .home-process-result{border-inline-start:3px solid var(--bambu-route-people,#00b9eb);padding-inline-start:.8rem}
 html body main#main #home-process-entry .bambu-phase-tabs button[aria-pressed=true]{background:var(--bambu-route-people,#00b9eb)!important;color:var(--bambu-route-ink,#252725)!important}
 @media(max-width:740px){#home-process-entry [data-home-process-tracks]{height:29px;margin-bottom:-.3rem}}
+html body main#main.bambu-home > #home-process-entry{width:min(91%,76rem);margin:clamp(1.6rem,4vw,3rem) auto;padding:clamp(1rem,2vw,2rem) 0}

@@ -51,7 +51,7 @@
 <label>Enquiry text to copy <textarea id="enquiry-copy-text" rows="8" readonly></textarea></label>
 </div>
 </form></div></section><section class="enquiry-section" aria-label="Optional workplace brief"><div data-private-brief id="project-brief" tabindex="-1">
- <p class="private-brief-intro"><strong>Build your project brief</strong><br>Choose the decision you face, then edit and copy the draft. Nothing is sent.</p>
+ <p class="private-brief-intro"><strong>Build your project brief</strong><br>Tell us what you’re planning. We’ll help you put together a brief you can edit and share.</p>
  <noscript><p>Enable JavaScript to use the private brief builder.</p></noscript>
  <div data-brief-interface hidden>
   <section data-brief-step="role">
@@ -62,19 +62,19 @@
     <label><input type="radio" name="private-role" value="agent">Agent</label>
     <label><input type="radio" name="private-role" value="operator">Flexible workspace operator</label>
    </fieldset>
-   <button class="cta" type="button" data-brief-next>Continue</button>
+   <button class="cta" type="button" data-brief-next>Choose project priorities</button>
   </section>
   <section data-brief-step="decision" hidden>
    <p class="kicker" data-brief-role-label></p><h3 tabindex="-1" data-brief-question></h3>
    <fieldset class="private-brief-choices" data-brief-options><legend class="brief-visually-hidden">Choose a decision</legend></fieldset>
    <details class="bambu-optional-details private-brief-native"><summary>Add project details (optional)</summary>
-    <div class="private-brief-fields"><label>Location <input name="location"></label><label>Timing <input name="programme"></label><label>What should we take into account? <textarea name="brief" rows="3"></textarea></label></div></details><div class="private-brief-actions"><button class="cta" type="button" data-brief-review>Review my brief</button><button type="button" data-brief-roles>Change role</button></div>
+    <div class="private-brief-fields"><label>Location <input name="location"></label><label>Timing <input name="programme"></label><label>What should we take into account? <textarea name="brief" rows="3"></textarea></label></div></details><div class="private-brief-actions"><button class="cta" type="button" data-brief-review>Preview my brief</button><button type="button" data-brief-roles>Change role</button></div>
   </section>
   <section data-brief-step="review" hidden>
    <p class="kicker">Review and copy</p><h3 tabindex="-1">Your working brief</h3>
    <label class="private-brief-output">Edit the wording <textarea rows="9" data-brief-wording></textarea></label>
    <div data-brief-merge hidden><p>You changed the answers after editing this brief.</p><button type="button" data-brief-rebuild>Use updated answers</button></div>
-   <div class="private-brief-actions"><button class="cta" type="button" data-brief-copy>Copy brief</button><button type="button" data-brief-edit>Edit answers</button></div>
+   <p class="brief-sharing-note">Nothing is sent automatically. Share your draft when you’re ready.</p><div class="private-brief-actions"><button class="cta" type="button" data-brief-copy>Copy brief</button><button type="button" data-brief-edit>Edit answers</button></div>
   </section>
   <p class="private-brief-status" role="status" aria-live="polite" data-brief-status></p>
  </div>

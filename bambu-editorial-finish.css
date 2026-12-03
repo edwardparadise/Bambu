@@ -632,16 +632,10 @@ html body > header .masthead details.mobile-nav[open] > summary .menu-bars > spa
 html body > header .masthead details.mobile-nav > summary svg.bambu-utility-icon path{stroke:#B89B68!important}
 html body > header .masthead details.mobile-nav[open] > summary svg.bambu-utility-icon path{stroke:var(--bambu-terracotta,#AF4F39)!important}
 html body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
-
-/* A single, quiet prompt as the mobile homepage appears. Rotation leaves the tap area in place. */
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  html.bambu-menu-intro-cue body > header .mobile-nav:not([open]) > summary {
-    animation: bambu-menu-intro-nudge .68s ease-in-out .18s both;
-  }
-}
-
-@keyframes bambu-menu-intro-nudge {
-  0%, 100% { rotate: 0deg; }
-  32% { rotate: -7deg; }
-  66% { rotate: 6deg; }
-}
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-nav-kicker{margin-bottom:10px!important}
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > summary > span{display:inline-grid;place-items:center;flex:none;font-size:1.7rem!important;line-height:1;color:#b89b68!important;rotate:0deg}
+html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise[open] > summary > span{rotate:180deg}
+html body > header .masthead .mobile-nav > summary > svg.menu-light{position:absolute!important;display:block!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;overflow:visible!important;fill:none!important;z-index:4}
+.menu-light rect{fill:none;stroke:#00b9eb;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:16 84;stroke-dashoffset:0;opacity:0}
+html body > header .mobile-nav[open] > summary > .menu-light rect{opacity:.24}
+@media(prefers-reduced-motion:no-preference){html.bambu-navigation-ready body > header .mobile-nav[open] > nav > .mobile-expertise > summary > span{transition:rotate 160ms ease-out!important}}

@@ -77,7 +77,9 @@
       }
     });
     section.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();}},true);
-    services.append(section); select(0);
+    const hero=main.querySelector('[data-bambu-hero-interactive]');
+    if(hero) hero.after(section); else services.prepend(section);
+    select(0);
   }
   function mountApproach() {
     const section=document.querySelector('main.approach-redesign #approach-process');

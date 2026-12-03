@@ -41,7 +41,31 @@
   if (nativeMenu) {
     const summary=nativeMenu.querySelector('summary');
     if(summary){
-      const renderIcon=()=>{summary.innerHTML=nativeMenu.open?'<svg class="bambu-utility-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;width:26px;height:26px;flex:none;pointer-events:none;overflow:visible" fill="none" stroke="#B89B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l18 18M25 7L7 25"/></svg>':'<svg class="bambu-utility-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;width:26px;height:26px;flex:none;pointer-events:none;overflow:visible" fill="none" stroke="#B89B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8H27M5 16H27M5 24H27"/></svg>';summary.setAttribute('aria-label',nativeMenu.open?'Close menu':'Open menu');};
+      summary.innerHTML = '<svg class="bambu-utility-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;width:26px;height:26px;flex:none;pointer-events:none;overflow:visible" fill="none" stroke="#B89B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l18 18M25 7L7 25"/></svg>';
+      const icon = summary.querySelector('.bambu-utility-icon');
+      const path = icon.querySelector('path');
+      const renderIcon = () => {
+        path.setAttribute('d',nativeMenu.open?'M7 7l18 18M25 7L7 25':'M5 8H27M5 16H27M5 24H27');
+        summary.setAttribute('aria-label',nativeMenu.open?'Close menu':'Open menu');
+      };
+  summary.insertAdjacentHTML('beforeend','<svg class="menu-light" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1" y="1" width="98" height="98" rx="26" pathLength="100"/></svg>');
+  const light = summary.querySelector('.menu-light rect');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let sweep, wiggle;
+  function cue(tapped) {
+    if (motion.matches || !light.animate) return;
+    if (sweep?.playState !== 'running') {
+      sweep = light.animate([{strokeDashoffset:'100',opacity:0},{offset:.18,opacity:.95},{offset:.75,opacity:.9},{strokeDashoffset:'0',opacity:0}],{duration:440,easing:'ease-out'});
+    }
+
+    if (tapped && icon) {
+      wiggle?.cancel();
+      wiggle=icon.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'4deg'},{rotate:'0deg'}],{duration:240,easing:'ease-out'});
+    }
+  }
+  summary.addEventListener('click',()=>cue(true));
+  summary.addEventListener('focus',()=>{if(summary.matches(':focus-visible'))cue(false)});
+  motion.addEventListener('change',()=>{if(motion.matches){sweep?.cancel();wiggle?.cancel()}});
       renderIcon();nativeMenu.addEventListener('toggle',renderIcon);
     }
 
