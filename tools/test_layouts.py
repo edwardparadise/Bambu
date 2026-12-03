@@ -1012,7 +1012,7 @@ def main():
             expect(intro.locator('.skip')).to_be_focused()
             intro.goto(base + '?intro=1', wait_until='domcontentloaded')
             expect(opening).to_be_visible()
-            expect(opening).to_be_hidden(timeout=2000)
+            expect(opening).to_be_hidden(timeout=3500)
             expect(intro.locator('header .logo')).not_to_be_focused()
             assert not intro.locator('main').evaluate('el => el.inert')
             expect(intro.locator('[data-colour-toggle]')).to_have_count(0)

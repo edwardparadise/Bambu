@@ -139,11 +139,3 @@ body dialog.bambu-opening:not([hidden]){
     radial-gradient(ellipse at 52% 40%,rgb(145 127 180 / .055),transparent 60%),
     radial-gradient(ellipse at 94% 18%,rgb(184 155 104 / .09),transparent 57%)!important;
 }
-@media (prefers-reduced-motion:no-preference){
-  body dialog.bambu-opening.opening-active .opening-wordmark .opening-letter{
-    animation-duration:.32s!important;animation-delay:calc(var(--i) * 38ms)!important;
-  }
-  body dialog.bambu-opening.opening-active .opening-wordmark .opening-interiors-bronze{
-    animation-duration:.18s!important;animation-delay:.09s!important;
-  }
-}

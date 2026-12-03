@@ -26,7 +26,7 @@
   const animations = [];
   let travelTimer, finished = false;
   // Set the watchdog before making any part of the page inert.
-  const watchdog = setTimeout(finish,1450);
+  const watchdog = setTimeout(finish,3100);
   function finish() {
     if (finished) return;
     finished = true;
@@ -58,20 +58,20 @@
       if (box?.width && box.height && box.top >= 0 && start.width && logo.complete && logo.naturalWidth) {
         animate(drawing,[{transform:drawing.style.transform},
           {transform:'translate('+box.left+'px,'+box.top+'px) scale('+box.width/start.width+')'}],
-          {duration:300,easing:ease});
+          {duration:510,easing:ease});
         // The genuine A bar travels with the mark and settles into its final slot.
         animate(drawing.querySelector('.opening-a-dash'),[
           {transform:'translate(0)'},{transform:'translate(19px,-7px)',offset:.70},{transform:'translate(0)'}
-        ],{duration:325,easing:ease});
+        ],{duration:540,easing:ease});
         animate(drawing.querySelector('.opening-interiors-bronze path'),[
           {clipPath:'inset(0 0 0 0) fill-box'},
           {clipPath:'inset(0 100% 0 0) fill-box',offset:.40},
           {clipPath:'inset(0 100% 0 0) fill-box',offset:.70},
           {clipPath:'inset(0 0 0 0) fill-box'}
-        ],{duration:355,easing:'ease-in-out'});
-        animate(overlay,[{opacity:1},{opacity:0}],{delay:350,duration:100,easing:'ease-out'}).finished.then(finish,finish);
+        ],{duration:600,easing:'ease-in-out'});
+        animate(overlay,[{opacity:1},{opacity:0}],{delay:595,duration:180,easing:'ease-out'}).finished.then(finish,finish);
       } else {
-        animate(overlay,[{opacity:1},{opacity:0}],{duration:100}).finished.then(finish,finish);
+        animate(overlay,[{opacity:1},{opacity:0}],{duration:180}).finished.then(finish,finish);
       }
     } catch { finish(); }
   }
@@ -103,6 +103,6 @@
     overlay.showModal();
     background.forEach(el => { el.inert = true; });
     overlay.classList.add('opening-active');
-    travelTimer = setTimeout(land,495);
+    travelTimer = setTimeout(land,1650);
   } catch { finish(); }
 })();
