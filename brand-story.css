@@ -125,3 +125,10 @@ body .wrap.masthead { align-items: center; }
  .bambu-home .relaunch-belief { padding-top: 1rem; }
 }
 @media(prefers-reduced-motion:reduce) { .home-scroll-cue svg { animation: none; } }
+
+/* Fill the reserved desktop scrollbar gutter while the opening owns the viewport. */
+html.intro-running{scrollbar-gutter:auto}
+/* The restored full-screen opening uses the standing header's surface. */
+body dialog.bambu-opening::backdrop{background:transparent}
+body dialog.bambu-opening:not([hidden]){margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:var(--opening-surface,#202123)!important;pointer-events:auto;opacity:1}
+body .bambu-opening .opening-skip{opacity:1;pointer-events:auto;color:#f2f0eb;background:var(--opening-surface,#202123);border-color:#b89b68;border-radius:3px 16px 3px 8px;bottom:max(1.5rem,env(safe-area-inset-bottom))}
