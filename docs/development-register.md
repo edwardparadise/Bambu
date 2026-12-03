@@ -65,3 +65,10 @@
 - One new illustrative meeting-room pencil sketch uses the same full-width background treatment as Services and How we work. The separate illustration panels proposed in the private draft were omitted. The production change is confined to the About page and its new artwork and styles.
 - Static audit and Journal generation passed. Chromium checked the opening, copy, artwork layering, links and width at 320, 390, 768, 1024 and 1440 px.
 - Publish through the existing Cloudflare build on GitHub `main`. The verified production baseline is source `93fa5a5124e9414ab32300d8e806caafe3534604`, deployment `8cf71d56-6959-4625-a16d-635d37647939`, Worker version `550a8f12-0a06-4fb5-94f9-274eb7e3c926`. To roll back, revert the release commit on `main` and confirm Cloudflare builds the revert. If immediate restoration is required, redeploy the previous Worker version at 100 percent while the revert builds.
+
+### Single opening statement follow-up
+
+- The graphite release is live from source `4d84101490853f2c1b5a3e6110997a4fba0ef160`, Cloudflare deployment `c3839749-176a-4a76-bca6-03c69cab1ca6`, Worker version `030653bf-6813-4829-aaa6-29f0cba05a04`.
+- Draft branch `codex/about-single-opening` removes the second headline block. The original opening and its paragraph now lead directly into the 2017 partnership story, with the in-house capabilities and Team link incorporated there. Existing section anchors are preserved.
+- Static audit and Chromium layout checks passed at 320, 390, 768, 1024 and 1440 px. Ed approved publication of the follow-up through the existing Cloudflare build. The graphite release above is the rollback target.
+- The supplied reference screenshots guided a further draft refinement. About follows the Occupiers and Delivery Network opening rhythm with the shared bottom wayfinding, lighter headline typography and a full-height illustrated opening. The cue links to the partnership, which now contains the experience and team links. Chromium confirmed that the cue fits and scrolls to the partnership at the same five widths.

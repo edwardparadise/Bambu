@@ -143,9 +143,9 @@ def test_page_rhythm_and_original_studies(page, base):
     expect(page.locator('.bambu-about-opening .bambu-pencil-scene img')).to_have_count(1)
     expect(page.locator('.bambu-founder-letter, .bambu-havas-placeholder')).to_have_count(0)
     expect(page.locator('main .bambu-about-opening')).to_have_count(1)
-    expect(page.locator('#studio-builder-heading')).to_contain_text('The creative attention of a studio.')
-    expect(page.locator('#studio-builder-heading')).to_contain_text('The discipline of a builder.')
-    expect(page.locator('.bambu-partnership')).to_contain_text('Working together since 2017.')
+    expect(page.locator('.bambu-about-opening p:not(.kicker)')).to_have_count(1)
+    expect(page.locator('.bambu-about-opening .bambu-wayfinding__link')).to_have_attribute('href', '#studio-and-builder')
+    expect(page.get_by_role('heading', name='Working together since 2017.')).to_be_visible()
 
 
 def test_operator_page_and_feasibility_end(page, base):
@@ -296,13 +296,12 @@ def test_real_project_story(page, base):
     expect(page.locator('header .mobile-nav > nav > a[href="our-work.html"]')).to_have_count(0)
     page.goto(base + 'about.html')
     expect(page.locator('.bambu-about-opening h1')).to_have_text('Built together. Big on what matters.')
-    expect(page.locator('#studio-builder-heading')).to_contain_text('The creative attention of a studio.')
     expect(page.locator('.bambu-partnership')).to_contain_text('Working together since 2017.')
     expect(page.locator('.bambu-project-context')).to_have_count(0)
     expect(page.locator('.bambu-company-principles__grid article')).to_have_count(4)
     expect(page.locator('.bambu-company-principles .bambu-pager-controls')).to_have_count(1)
     assert page.evaluate("""() => {
-       const studio=document.querySelector('.bambu-studio-builder');
+       const studio=document.querySelector('#studio-and-builder');
        return studio?.previousElementSibling?.id === 'our-story' &&
               studio?.nextElementSibling?.id === 'our-delivery-team';
     }""")
