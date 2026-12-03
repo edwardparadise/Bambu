@@ -184,8 +184,22 @@
   transform: rotate(-7deg);
 }
 
-/* Use the furniture portrait proportions throughout Leadership. */
-.team-card--ed .team-card-media--portrait img { object-position: 50% 8%; }
+/* Show more of Ed's square original within the shared landscape portrait frame. */
+.team-card--ed .team-card-media--portrait::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background: url("/ed-paradise.webp") center top / 100% 126% no-repeat;
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+.team-card--ed .team-card-media--portrait img {
+  inset-inline: 8%;
+  width: 84%;
+  object-position: center top;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
 
 @media (min-width: 761px) {
   .team-section[aria-labelledby="team-leadership"] {
