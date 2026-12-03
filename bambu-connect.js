@@ -48,26 +48,61 @@
         path.setAttribute('d',nativeMenu.open?'M7 7l18 18M25 7L7 25':'M5 8H27M5 16H27M5 24H27');
         summary.setAttribute('aria-label',nativeMenu.open?'Close menu':'Open menu');
       };
-  summary.insertAdjacentHTML('beforeend','<svg class="menu-light" aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1" y="1" width="98" height="98" rx="26" pathLength="100"/></svg>');
-  const light = summary.querySelector('.menu-light rect');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let sweep, wiggle;
-  function cue(tapped) {
-    if (motion.matches || !light.animate) return;
-    if (sweep?.playState !== 'running') {
-      sweep = light.animate([{strokeDashoffset:'100',opacity:0},{offset:.18,opacity:.95},{offset:.75,opacity:.9},{strokeDashoffset:'0',opacity:0}],{duration:440,easing:'ease-out'});
-    }
-
-    if (tapped && icon) {
-      wiggle?.cancel();
-      wiggle=icon.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'4deg'},{rotate:'0deg'}],{duration:240,easing:'ease-out'});
-    }
-  }
-  summary.addEventListener('click',()=>cue(true));
-  summary.addEventListener('focus',()=>{if(summary.matches(':focus-visible'))cue(false)});
-  motion.addEventListener('change',()=>{if(motion.matches){sweep?.cancel();wiggle?.cancel()}});
+      let wiggle;
+      summary.addEventListener('click', () => {
+        if (reducedMotion.matches || !icon.animate) return;
+        wiggle?.cancel();
+        wiggle = icon.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'4deg'},{rotate:'0deg'}],
+          {duration:240,easing:'ease-out'});
+      });
+      reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) wiggle?.cancel(); });
       renderIcon();nativeMenu.addEventListener('toggle',renderIcon);
     }
+
+    // Trace the four actual corner radii of a top-level menu tile.
+    const panel = nativeMenu.querySelector('nav');
+    const ns = 'http://www.w3.org/2000/svg';
+    const light = document.createElementNS(ns,'svg');
+    const line = document.createElementNS(ns,'path');
+    light.setAttribute('class','menu-tile-light');
+    light.setAttribute('aria-hidden','true');
+    light.setAttribute('focusable','false');
+    line.setAttribute('pathLength','100');
+    light.append(line);
+    let sweep;
+    function clearSweep() {
+      sweep?.cancel();
+      sweep = null;
+      light.remove();
+    }
+    function traceTile(event) {
+      const tile = event.target.closest('.mobile-expertise > summary, .mobile-nav > nav > a');
+      if (!tile || !nativeMenu.open || reducedMotion.matches || !line.animate) return;
+      if (event.type === 'focusin' && !tile.matches(':focus-visible')) return;
+      if (light.parentNode === tile && sweep?.playState === 'running') return;
+      clearSweep();
+      const style = getComputedStyle(tile);
+      const {width,height} = tile.getBoundingClientRect();
+      const edge = parseFloat(style.borderTopWidth) / 2;
+      const [tl,tr,br,bl] = ['TopLeft','TopRight','BottomRight','BottomLeft'].map(corner =>
+        Math.max(0,parseFloat(style['border' + corner + 'Radius']) - edge));
+      const right = width - edge, bottom = height - edge;
+      const arc = r => 'a' + r + ' ' + r + ' 0 0 1 ';
+      line.setAttribute('d', [
+        'M', edge+tl, edge, 'H', right-tr, arc(tr), tr, tr,
+        'V', bottom-br, arc(br), -br, br, 'H', edge+bl, arc(bl), -bl, -bl,
+        'V', edge+tl, arc(tl), tl, -tl, 'Z'
+      ].join(' '));
+      light.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+      tile.append(light);
+      sweep = line.animate([{strokeDashoffset:'0',opacity:0},{offset:.12,opacity:1},
+        {offset:.86,opacity:1},{strokeDashoffset:'-100',opacity:0}],{duration:420,easing:'linear'});
+      sweep.onfinish = clearSweep;
+    }
+    panel?.addEventListener('focusin',traceTile);
+    panel?.addEventListener('click',traceTile);
+    nativeMenu.addEventListener('toggle', () => { if (!nativeMenu.open) clearSweep(); });
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) clearSweep(); });
 
     let queued = false;
     let routeVisible = false;
