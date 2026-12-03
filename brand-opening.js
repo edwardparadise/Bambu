@@ -1,57 +1,70 @@
 'use strict';
 (() => {
-  const overlay = document.querySelector('.bambu-opening');
-  const drawing = overlay?.querySelector('.opening-flight');
+  const lockup = document.querySelector('header .header-lockup');
+  const image = lockup?.querySelector('img.unified-wordmark');
+  const template = document.querySelector('#opening-lockup');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!overlay || !drawing || document.hidden || reduced.matches || location.hash) return;
-  // Replay the brand introduction on every homepage load, regardless of previous visits.
-  const root = document.documentElement;
-  const listeners = new AbortController(), timers = [];
-  const behind = [...document.body.children].filter(el => el !== overlay && !['SCRIPT','STYLE'].includes(el.tagName));
-  const previous = behind.map(el => el.inert);
-  let complete = false, reveal;
-  const center = () => {
-    const width = innerWidth * .84, height = width * 155 / 540;
-    drawing.style.width = width + 'px';
-    drawing.style.transform = `translate(${(innerWidth-width)/2}px,${(innerHeight-height)/2}px)`;
-  };
-  const finish = () => {
-    if (complete) return;
-    complete = true;
-    timers.forEach(clearTimeout);
-    listeners.abort();
-    overlay.hidden = true;
-    root.classList.remove('brand-revealing','intro-running','intro-revealing');
-    behind.forEach((el,i) => { el.inert = previous[i]; });
-    reveal?.cancel();
-    if (document.hidden || !matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches) return;
-    const menu = document.querySelector('header .mobile-nav > summary');
-    if (!menu) return;
-    const cueKey = 'bambu-menu-intro-cue-seen';
+  if (!image || !template || !Element.prototype.animate || location.hash) return;
+
+  async function introduce() {
+    const key = 'bambu-dash-handoff-seen';
     try {
-      if (sessionStorage.getItem(cueKey)) return;
-      sessionStorage.setItem(cueKey, '1');
-    } catch (_) {}
-    root.classList.add('bambu-menu-intro-cue');
-    menu.addEventListener('animationend', () => root.classList.remove('bambu-menu-intro-cue'), { once:true });
-  };
-  const revealSite = () => {
-    if (complete) return;
-    root.classList.add('intro-revealing');
-    reveal = overlay.animate([{opacity:1},{opacity:0}], {
-      duration: 260, easing: 'cubic-bezier(.33,0,.67,1)', fill: 'forwards'
-    });
-    reveal.finished.then(finish).catch(() => {});
-  };
-  behind.forEach(el => { el.inert = true; });
-  root.classList.add('brand-revealing','intro-running');
-  overlay.hidden = false;
-  center();
-  requestAnimationFrame(() => overlay.classList.add('opening-active'));
-  timers.push(setTimeout(revealSite, 2360), setTimeout(finish, 3450));
-  overlay.querySelector('.opening-skip').addEventListener('click', finish, {signal:listeners.signal});
-  addEventListener('keydown', e => { if (e.key === 'Escape') finish(); }, {signal:listeners.signal});
-  addEventListener('resize', center, {signal:listeners.signal});
-  addEventListener('pagehide', finish, {once:true,signal:listeners.signal});
-  reduced.addEventListener('change', e => { if (e.matches) finish(); }, {signal:listeners.signal});
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      if (reduced.matches || document.hidden) return;
+      await image.decode();
+    } catch { return; }
+    if (reduced.matches || document.hidden || !image.currentSrc.includes('/bambu-a1-primary.svg')) return;
+    const box = image.getBoundingClientRect();
+    if (box.width < 90 || !box.height || Math.abs(box.width / box.height - 540/155) > .05) return;
+    const mark = template.content.firstElementChild.cloneNode(true);
+    const [letters, dash, subline] = mark.children;
+    lockup.style.position = 'relative';
+    const slot = lockup.getBoundingClientRect();
+    Object.assign(mark.style, {left:(box.left-slot.left)+'px',top:(box.top-slot.top)+'px',
+      width:box.width+'px',height:box.height+'px',visibility:'hidden'});
+    mark.style.setProperty('max-width','none','important');
+    mark.style.setProperty('width',box.width+'px','important');
+    lockup.append(mark);
+    // The live lockup can include a positioned border. Align the painted boxes, not its padding edge.
+    const painted = mark.getBoundingClientRect();
+    mark.style.left = (parseFloat(mark.style.left) + box.left - painted.left) + 'px';
+    mark.style.top = (parseFloat(mark.style.top) + box.top - painted.top) + 'px';
+    // Measure the A bar in the opening pose and at rest, in the standing mark's own coordinate system.
+    const destination = dash.getBoundingClientRect();
+    const scale = mark.getScreenCTM()?.a;
+    if (!scale || !destination.width) { mark.remove(); return; }
+    mark.style.transform = 'translateX('+Math.min(14,box.width*.065)+'px)';
+    const origin = dash.getBoundingClientRect();
+    mark.style.transform = '';
+    const dx = (origin.left-destination.left)/scale;
+    const start = 'translateX('+dx+'px)';
+    const still = 'translateX(0)';
+    const ease = 'cubic-bezier(.22,.68,.26,1)';
+    const animations = [];
+    const originalOpacity = image.style.opacity;
+    const cleanup = () => {
+      image.style.opacity = originalOpacity;
+      mark.remove();
+      for (const animation of animations) animation.cancel();
+      reduced.removeEventListener('change',cleanup);
+      window.removeEventListener('resize',cleanup);
+      window.removeEventListener('pagehide',cleanup);
+    };
+    try {
+      animations.push(letters.animate([{transform:start},{transform:still}], {duration:170,easing:ease,fill:'both'}));
+      animations.push(dash.animate([{transform:start},{transform:'translate('+dx*.7+'px,-8px)',offset:.42},{transform:still}],
+        {duration:310,easing:ease,fill:'both'}));
+      animations.push(subline.animate([{clipPath:'inset(0 100% 0 0) fill-box'},{clipPath:'inset(0 0% 0 0) fill-box'}],
+        {delay:245,duration:145,easing:'ease-out',fill:'both'}));
+      // Both representations contain the identical artwork. The real image continues to size the header.
+      mark.style.visibility = 'visible';
+      image.style.opacity = '0';
+      reduced.addEventListener('change',cleanup,{once:true});
+      window.addEventListener('resize',cleanup,{once:true});
+      window.addEventListener('pagehide',cleanup,{once:true});
+      Promise.all(animations.map(a=>a.finished)).then(cleanup,cleanup);
+    } catch { cleanup(); }
+  }
+  introduce();
 })();

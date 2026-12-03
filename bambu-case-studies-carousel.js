@@ -23,10 +23,25 @@
   let index=0;
   function show(i){index=i;counter.textContent=(i+1)+' / '+photos.length;thumbs.forEach((b,n)=>b.setAttribute('aria-current',String(i===n)));}
   function go(i){i=(i+photos.length)%photos.length;track.scrollTo({left:i*track.clientWidth,behavior:behavior()});show(i);}
-  back.addEventListener('click',()=>go(index-1));forward.addEventListener('click',()=>go(index+1));
+  function stepPhoto(direction) {
+    const glyph = (direction > 0 ? forward : back).firstElementChild;
+    if (!reduced.matches && glyph.animate) {
+      glyph.getAnimations().forEach(animation => animation.cancel());
+      glyph.animate([{translate:'0'}, {translate:(direction * 5) + 'px'}, {translate:'0'}],
+        {duration:190, easing:'ease-out'});
+    }
+    go(index + direction);
+  }
+  for (const [button, direction] of [[back,-1],[forward,1]]) {
+    const glyph = document.createElement('span');
+    glyph.textContent = button.textContent;
+    glyph.setAttribute('aria-hidden','true');
+    button.replaceChildren(glyph);
+    button.addEventListener('click',()=>stepPhoto(direction));
+  }
   thumbs.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
   track.addEventListener('scroll',()=>show(Math.max(0,Math.min(photos.length-1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))))),{passive:true});
-  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepPhoto(e.key==='ArrowRight'?1:-1);}});
   window.addEventListener('resize',()=>track.scrollTo({left:index*track.clientWidth,behavior:'instant'}),{passive:true});
   show(0);
  });

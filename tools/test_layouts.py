@@ -1004,9 +1004,9 @@ def main():
             first_visit = browser.new_context(viewport={'width':402,'height':760})
             intro = first_visit.new_page()
             intro.goto(base, wait_until='domcontentloaded')
-            expect(intro.locator('.bambu-opening')).to_be_visible(timeout=2000)
-            intro.keyboard.press('Escape')
-            expect(intro.locator('.bambu-opening')).to_be_hidden(timeout=1500)
+            expect(intro.locator('header .unified-wordmark')).to_be_visible()
+            assert not intro.locator('main').evaluate('el => el.inert')
+            intro.wait_for_function("sessionStorage.getItem('bambu-dash-handoff-seen') === '1'")
             expect(intro.locator('[data-colour-toggle]')).to_have_count(0)
             word = intro.locator('[data-home-character]')
             expect(word).to_have_text('character')
@@ -1016,48 +1016,10 @@ def main():
             intro.goto(base + 'about.html')
             expect(intro.locator('[data-process-reel]')).to_have_count(0)
             expect(intro.locator('.bambu-company-principles__grid article')).to_have_count(4)
-            returning = browser.new_context(storage_state=first_visit.storage_state())
-            repeat = returning.new_page()
-            repeat.goto(base)
-            expect(repeat.locator('.bambu-opening')).to_be_visible()
-            repeat.locator('.opening-skip').click()
-            expect(repeat.locator('.bambu-opening')).to_be_hidden()
-            repeat.goto(base + 'about.html')
-            repeat.goto(base)
-            expect(repeat.locator('.bambu-opening')).to_be_visible()
-            repeat.locator('.opening-skip').click()
-            repeat.evaluate("""() => {
-                localStorage.setItem('bambu-intro-seen-once-v2', '1');
-                localStorage.setItem('bambu-intro-last-shown-at', String(Date.now()));
-                sessionStorage.setItem('bambu-intro-seen-once-v2', '1');
-            }""")
-            repeat.reload()
-            expect(repeat.locator('.bambu-opening')).to_be_visible()
-            expect(repeat.locator('.opening-wordmark .opening-letter')).to_have_count(5)
-            expect(repeat.locator('.opening-wordmark .opening-interiors-bronze')).to_have_count(1)
-            assert repeat.locator('.opening-flight').bounding_box()['width'] > repeat.viewport_size['width'] * .7
-            expect(repeat.locator('.opening-wordmark filter, .opening-wordmark pattern')).to_have_count(0)
-            before_reveal = repeat.locator('.opening-flight').bounding_box()
-            repeat.wait_for_function("document.documentElement.classList.contains('intro-revealing')", timeout=4500)
-            fading = repeat.evaluate('''async () => {
-                const overlay = document.querySelector('.bambu-opening');
-                const animation = overlay.getAnimations()[0];
-                await animation.ready;
-                animation.pause();
-                animation.currentTime = animation.effect.getTiming().duration / 2;
-                await new Promise(requestAnimationFrame);
-                const rect = document.querySelector('.opening-flight').getBoundingClientRect();
-                return {opacity:Number(getComputedStyle(overlay).opacity),x:rect.x,y:rect.y,width:rect.width};
-            }''')
-            assert 0 < fading['opacity'] < 1, fading
-            for value in ['x','y','width']:
-                assert abs(fading[value] - before_reveal[value]) < 1, (fading,before_reveal)
-            expect(repeat.locator('.intro-descriptor')).to_have_count(0)
-            repeat.evaluate("document.querySelector('.bambu-opening').getAnimations()[0].play()")
-            expect(repeat.locator('.bambu-opening')).to_be_hidden(timeout=3000)
-            assert not repeat.locator('main').evaluate('el => el.inert')
-            assert repeat.locator('.masthead .unified-wordmark').evaluate('el => getComputedStyle(el).opacity') == '1'
-            returning.close()
+            intro.goto(base)
+            expect(intro.locator('header .header-lockup svg')).to_have_count(0)
+            expect(intro.locator('header .unified-wordmark')).to_be_visible()
+            assert not intro.locator('main').evaluate('el => el.inert')
             first_visit.close()
             for w,h in [(360,740),(375,667),(390,844),(402,760),(430,932),(440,956),(768,1024),(1024,768),(1366,768),(1440,900),(1920,1080),(2560,1440)]:
                 ctx = browser.new_context(viewport={'width':w,'height':h}, reduced_motion='reduce',

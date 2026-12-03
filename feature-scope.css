@@ -57,3 +57,13 @@ html body main#main > .bambu-scope-feature {
   #main .scope-layers>div {grid-template-columns:1fr;gap:.2rem}
 }
 @media(prefers-reduced-motion:reduce){#main .material-stack [data-swatch]{transition:none}}
+
+#material-decision-stack:has(details[data-material="upholstery"][open]) .material-stack [data-swatch="upholstery"],
+#material-decision-stack:has(details[data-material="timber"][open]) .material-stack [data-swatch="timber"],
+#material-decision-stack:has(details[data-material="metal"][open]) .material-stack [data-swatch="metal"]{
+  z-index:1;translate:8% -3%;box-shadow:3px 7px 10px #24272933
+}
+#main .material-options details[open] summary i{outline:2px solid var(--scope-ink);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  #main .material-stack [data-swatch]{transition:transform .19s ease,translate .19s ease}
+}

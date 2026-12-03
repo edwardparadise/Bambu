@@ -23,3 +23,9 @@
 #project-brief button.cta:focus-visible{outline:3px solid #007fa3;outline-offset:3px}
 #project-brief .brief-sharing-note{margin:.75rem 0;font-size:.95rem}
 @media(max-width:600px){#project-brief button.cta{width:100%}#project-brief .private-brief-actions{display:grid}}
+
+.brief-copy-tick{display:inline-block;width:.48em;height:.85em;margin:0 .7em 0 .18em;border:solid currentColor;border-width:0 .15em .15em 0;transform:rotate(42deg);color:var(--bambu-route-ink,#252725)}
+@media(prefers-reduced-motion:no-preference){
+  .brief-copy-tick{animation:bambu-copy-stroke .21s ease-out}
+  @keyframes bambu-copy-stroke{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+}

@@ -44,8 +44,13 @@
       button.innerHTML='<span aria-hidden="true">0'+(i+1)+'</span>'+stage.name;
       group.append(button); return button;
     });
+    const thread = section.querySelector('.hp-line-people');
+    const travelled = thread.cloneNode(false);
+    travelled.classList.add('hp-travelled');
+    thread.after(travelled);
     let selected=0;
     function select(index,focus=false) {
+      travelled.style.clipPath = 'inset(-50% ' + (90 - 20 * index) + '% -50% -1%)';
       selected=index;
       const stage=stages[index];
       section.dataset.activeStage=stage.name.toLowerCase();

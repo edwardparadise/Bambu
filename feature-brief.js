@@ -73,22 +73,30 @@
     if (el.name==='type') syncType();
   });
   wording.addEventListener('input',()=>{
+    ++copyRequest;
     const draft=currentDraft();
     if (draft.edited===null) draft.basis=summary();
     draft.edited=wording.value; status.textContent='';
   });
+  function confirmCopy(){
+    const tick = document.createElement('span');
+    tick.className = 'brief-copy-tick';
+    tick.setAttribute('aria-hidden','true');
+    status.replaceChildren(tick, document.createTextNode('Brief copied.'));
+  }
   async function copy(){
     if (!wording.value.trim()) {status.textContent='Add some wording to copy.';wording.focus();return;}
     const request = ++copyRequest;
     try {
       await navigator.clipboard.writeText(wording.value);
-      if (request===copyRequest) status.textContent='Brief copied.';
+      if (request===copyRequest) confirmCopy();
     } catch {
       if (request!==copyRequest) return;
       wording.focus(); wording.select(); wording.setSelectionRange(0,wording.value.length);
       let copied=false;
       try {copied=document.execCommand('copy');} catch {}
-      status.textContent=copied?'Brief copied.':'Your brief is selected. Use Copy in the selection menu, or press Ctrl+C or Command+C.';
+      if (copied) confirmCopy();
+      else status.textContent='Your brief is selected. Use Copy in the selection menu, or press Ctrl+C or Command+C.';
     }
   }
   root.addEventListener('click',event=>{
