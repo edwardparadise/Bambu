@@ -184,7 +184,20 @@
   transform: rotate(-7deg);
 }
 
-.team-profile .team-card-media { aspect-ratio: 1; }
+/* Use the furniture portrait proportions throughout Leadership. */
+.team-card--ed .team-card-media--portrait img { object-position: 50% 8%; }
+
+@media (min-width: 761px) {
+  .team-section[aria-labelledby="team-leadership"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.6rem, 4vw, 4.5rem);
+    align-items: start;
+  }
+  .team-section[aria-labelledby="team-leadership"] .team-grid {
+    grid-column: span 2;
+  }
+}
 
 .team-card-media img {
   display: block;

@@ -27,7 +27,8 @@
     {id:'clients',name:'Who we work with',intro:'A more considered response to every property and brief.',links:[
       ['Occupiers','tenants','Workplaces built around people.','practice-scope.svg'],
       ['Workspace Operators','operators','Flexible office spaces that work commercially.','operator-capacity.svg'],
-      ['Landlords & Agents','landlords','Refurbishment that supports the letting.','operator-landlord-meeting.svg']]},
+      ['Landlords','landlords','Refurbish and reposition space for its next occupier.','operator-landlord-meeting.svg'],
+      ['Agents','agents','Test fits, scope and viewing support for prospects.','practice-scope.svg']]},
     {id:'journal',name:'Journal',href:'/journal',desktopClass:'bambu-nav-cases bambu-nav-journal',mobileClass:'bambu-mobile-cases bambu-mobile-journal'},
     {id:'contact',name:'Get in touch',href:'contact',desktopClass:'nav-contact',mobileClass:'bambu-mobile-contact'}
   ];
@@ -278,7 +279,7 @@ document.querySelectorAll('header nav a[href]').forEach(link => {
 
 // Highlight the relevant navigation family, without making the parent a false link.
 const routeGroups={
-  clients:['tenants','landlords','operators','flexible-workspace','office-relocation'],
+  clients:['tenants','landlords','agents','operators','flexible-workspace','office-relocation'],
   services:['services','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology','maintenance-aftercare'],
   approach:['approach','material-innovation','delivery-network','feasibility','licence-to-alter','project-budgeting','project-programme','space-brief','fit-out-guide'],
   about:['about','team']
