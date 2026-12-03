@@ -184,23 +184,16 @@
   transform: rotate(-7deg);
 }
 
-/* Fit Ed's entire square original within the shared landscape portrait frame. */
-.team-card--ed .team-card-media--portrait::before {
-  content: "";
-  position: absolute;
-  inset: -3%;
-  background: url("/ed-paradise.webp") center / 100% 100% no-repeat;
-  filter: blur(10px);
-  pointer-events: none;
-}
+/* Match Glen's outer silhouette while keeping the portrait free of illustration lines. */
+.team-card--ed { --card-radius: 25% 15% 12% 22% / 35% 19% 22% 24%; }
 
+/* Keep the center proportional and use the original photo's outer 192px on
+   each side. The widths align the three portions continuously at this height. */
 .team-card--ed .team-card-media--portrait img {
-  inset: 0;
-  margin-inline: auto;
-  width: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  mask-image: linear-gradient(to right, transparent, black 11%, black 89%, transparent);
+  box-sizing: border-box;
+  height: 110%;
+  padding-inline: 28.9778%;
+  border-image: url("/ed-paradise.webp") 0 192 fill / 0 28.9778% stretch;
 }
 
 @media (min-width: 761px) {
@@ -293,9 +286,6 @@
   .team-card-media img { transition: transform .34s cubic-bezier(.2,.7,.2,1); }
   .team-card:hover .team-card-media img,
   .team-detail > summary:focus-visible .team-card-media img { transform: scale(1.045); }
-  /* Retain the full portrait framing even while the card responds. */
-  .team-card--ed:hover .team-card-media--portrait img,
-  .team-card--ed .team-detail > summary:focus-visible .team-card-media--portrait img { transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
