@@ -184,21 +184,23 @@
   transform: rotate(-7deg);
 }
 
-/* Show more of Ed's square original within the shared landscape portrait frame. */
+/* Fit Ed's entire square original within the shared landscape portrait frame. */
 .team-card--ed .team-card-media--portrait::before {
   content: "";
   position: absolute;
-  inset: -2%;
-  background: url("/ed-paradise.webp") center top / 100% 126% no-repeat;
-  filter: blur(5px);
+  inset: -3%;
+  background: url("/ed-paradise.webp") center / 100% 100% no-repeat;
+  filter: blur(10px);
   pointer-events: none;
 }
 
 .team-card--ed .team-card-media--portrait img {
-  inset-inline: 8%;
-  width: 84%;
-  object-position: center top;
-  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  inset: 0;
+  margin-inline: auto;
+  width: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  mask-image: linear-gradient(to right, transparent, black 11%, black 89%, transparent);
 }
 
 @media (min-width: 761px) {
@@ -292,7 +294,8 @@
   .team-card:hover .team-card-media img,
   .team-detail > summary:focus-visible .team-card-media img { transform: scale(1.045); }
   /* Retain the full portrait framing even while the card responds. */
-  .team-card--ed:hover img { transform: scale(1.015); }
+  .team-card--ed:hover .team-card-media--portrait img,
+  .team-card--ed .team-detail > summary:focus-visible .team-card-media--portrait img { transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
