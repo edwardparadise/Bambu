@@ -132,3 +132,18 @@ html.intro-running{scrollbar-gutter:auto}
 body dialog.bambu-opening::backdrop{background:transparent}
 body dialog.bambu-opening:not([hidden]){margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:var(--opening-surface,#202123)!important;pointer-events:auto;opacity:1}
 body .bambu-opening .opening-skip{opacity:1;pointer-events:auto;color:#f2f0eb;background:var(--opening-surface,#202123);border-color:#b89b68;border-radius:3px 16px 3px 8px;bottom:max(1.5rem,env(safe-area-inset-bottom))}
+
+/* A still iridescent wash over the opening's charcoal surface. */
+body dialog.bambu-opening:not([hidden]){
+  background-image:radial-gradient(ellipse at 12% 76%,rgb(0 185 235 / .085),transparent 58%),
+    radial-gradient(ellipse at 52% 40%,rgb(145 127 180 / .055),transparent 60%),
+    radial-gradient(ellipse at 94% 18%,rgb(184 155 104 / .09),transparent 57%)!important;
+}
+@media (prefers-reduced-motion:no-preference){
+  body dialog.bambu-opening.opening-active .opening-wordmark .opening-letter{
+    animation-duration:.32s!important;animation-delay:calc(var(--i) * 38ms)!important;
+  }
+  body dialog.bambu-opening.opening-active .opening-wordmark .opening-interiors-bronze{
+    animation-duration:.18s!important;animation-delay:.09s!important;
+  }
+}

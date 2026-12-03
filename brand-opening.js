@@ -20,12 +20,13 @@
   const listeners = new AbortController();
   const options = {signal:listeners.signal};
   const previousFocus = document.activeElement;
+  let keyboardExit = previousFocus !== document.body && previousFocus?.matches(':focus-visible');
   const background = [...document.body.children].filter(el =>
     el !== overlay && !el.inert && !['SCRIPT','STYLE','LINK','TEMPLATE'].includes(el.tagName));
   const animations = [];
   let travelTimer, finished = false;
   // Set the watchdog before making any part of the page inert.
-  const watchdog = setTimeout(finish,3100);
+  const watchdog = setTimeout(finish,1450);
   function finish() {
     if (finished) return;
     finished = true;
@@ -38,8 +39,9 @@
     root.classList.remove('brand-revealing','intro-running');
     background.forEach(el => { el.inert = false; });
     animations.forEach(animation => animation.cancel());
-    if (restoreFocus && !document.hidden && !location.hash) {
-      const destination = previousFocus === document.body ? header.querySelector('a[href]') : previousFocus;
+    if (restoreFocus && keyboardExit && !document.hidden && !location.hash) {
+      const destination = previousFocus && previousFocus !== document.body && previousFocus.isConnected
+        ? previousFocus : document.querySelector('a.skip[href="#main"]');
       destination?.focus({preventScroll:true});
     }
   }
@@ -56,20 +58,20 @@
       if (box?.width && box.height && box.top >= 0 && start.width && logo.complete && logo.naturalWidth) {
         animate(drawing,[{transform:drawing.style.transform},
           {transform:'translate('+box.left+'px,'+box.top+'px) scale('+box.width/start.width+')'}],
-          {duration:510,easing:ease});
+          {duration:300,easing:ease});
         // The genuine A bar travels with the mark and settles into its final slot.
         animate(drawing.querySelector('.opening-a-dash'),[
           {transform:'translate(0)'},{transform:'translate(19px,-7px)',offset:.70},{transform:'translate(0)'}
-        ],{duration:540,easing:ease});
+        ],{duration:325,easing:ease});
         animate(drawing.querySelector('.opening-interiors-bronze path'),[
           {clipPath:'inset(0 0 0 0) fill-box'},
           {clipPath:'inset(0 100% 0 0) fill-box',offset:.40},
           {clipPath:'inset(0 100% 0 0) fill-box',offset:.70},
           {clipPath:'inset(0 0 0 0) fill-box'}
-        ],{duration:600,easing:'ease-in-out'});
-        animate(overlay,[{opacity:1},{opacity:0}],{delay:595,duration:180,easing:'ease-out'}).finished.then(finish,finish);
+        ],{duration:355,easing:'ease-in-out'});
+        animate(overlay,[{opacity:1},{opacity:0}],{delay:350,duration:100,easing:'ease-out'}).finished.then(finish,finish);
       } else {
-        animate(overlay,[{opacity:1},{opacity:0}],{duration:180}).finished.then(finish,finish);
+        animate(overlay,[{opacity:1},{opacity:0}],{duration:100}).finished.then(finish,finish);
       }
     } catch { finish(); }
   }
@@ -79,8 +81,16 @@
     const width = innerWidth*.84;
     drawing.style.width = width+'px';
     drawing.style.transform = 'translate('+((innerWidth-width)/2)+'px,'+((innerHeight-width*155/540)/2)+'px)';
+    function dismissOnInput() {
+      keyboardExit = false;
+      finish();
+    }
+    overlay.addEventListener('pointerdown',dismissOnInput,{...options,passive:true});
+    overlay.addEventListener('wheel',dismissOnInput,{...options,passive:true});
+    overlay.addEventListener('touchmove',dismissOnInput,{...options,passive:true});
     skip.addEventListener('click',finish,options);
     window.addEventListener('keydown',e=>{
+      if (['Tab','Escape','Enter',' '].includes(e.key)) keyboardExit = true;
       if (e.key==='Escape') { e.preventDefault(); finish(); }
       if (e.key==='Tab') { e.preventDefault(); skip.focus({preventScroll:true}); }
     },options);
@@ -93,7 +103,6 @@
     overlay.showModal();
     background.forEach(el => { el.inert = true; });
     overlay.classList.add('opening-active');
-    skip.focus({preventScroll:true});
-    travelTimer = setTimeout(land,1650);
+    travelTimer = setTimeout(land,495);
   } catch { finish(); }
 })();
