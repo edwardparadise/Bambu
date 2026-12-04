@@ -8,7 +8,6 @@
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  cue.addEventListener('click',event=>{
    event.preventDefault();
-   history.pushState(null,'',cue.getAttribute('href'));
    target.setAttribute('tabindex','-1');
    target.scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'});
    target.focus({preventScroll:true});
