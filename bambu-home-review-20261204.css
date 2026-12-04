@@ -226,3 +226,8 @@ html body main#main.bambu-home #audience-bambu-rail .audience-vignette{display:b
  #audience-bambu-rail>a:is(:hover,:focus-visible) .link-arrow{transform:translate(2px,-2px);}
  @keyframes audience-signal{0%{stroke-dashoffset:1;opacity:0}22%,70%{opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
 }
+
+/* Give the shorter opening headline room to breathe on desktop and phone. */
+html body main#main.bambu-home > section.bambu-immersive > .relaunch-hero-copy > p.home-scene-intro {
+ margin-top:clamp(1.15rem,3.2svh,2.15rem)!important;
+}
