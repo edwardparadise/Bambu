@@ -1,0 +1,18 @@
+/* Keep the intro, title and caption on the same measure. No font changes. */
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive > .relaunch-hero-copy > .relaunch-overline{
+  margin:0 0 clamp(.7rem,2.3svh,1.5rem)!important;
+}
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive > .relaunch-hero-copy > #home-title{
+  margin:0!important;
+}
+#home-title .bambu-cover-line,#home-title .bambu-cover-word-row{display:block;white-space:nowrap}
+#home-title .bambu-cover-word-row{min-height:1.12em;padding-bottom:.08em}
+#home-title .bambu-cover-word-row > .home-character{display:inline;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive > .relaunch-hero-copy > .home-scene-intro{
+  max-width:36ch!important;margin:clamp(1rem,3svh,2rem) 0 0!important;
+}
+@media(max-width:950px){
+  html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive > .relaunch-hero-copy > #home-title{
+    font-size:clamp(2rem,9.6vw,4.4rem)!important;
+  }
+}
