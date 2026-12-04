@@ -7,7 +7,7 @@
   --bronze: #B89B68;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--limestone); color: var(--charcoal); font: 1rem/1.6 system-ui, sans-serif; }
+body { margin: 0; background: var(--limestone); color: var(--charcoal); font: 1rem/1.6 "BAMBU Manrope", system-ui, sans-serif; }
 [hidden] { display: none !important; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .24em; }
@@ -1571,3 +1571,9 @@ html body footer.site-footer .footer-bottom .page-position.is-in-footer {
     margin-inline: 0 !important;
   }
 }
+
+/* BAMBU option 02: preserve the wordmark and page layout. */
+@font-face{font-family:"BAMBU Manrope";src:url("/assets/brand/manrope-bambu.woff") format("woff");font-weight:200 800;font-display:swap}
+html body :is(button,input,select,textarea){font-family:inherit}
+html body main#main.bambu-home > section.bambu-immersive #home-title{font-family:"BAMBU Manrope",system-ui,sans-serif!important;font-weight:660!important;letter-spacing:-.044em!important}
+html body main#main.bambu-home > section.bambu-immersive .relaunch-overline{font-family:"BAMBU Manrope",system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.12em!important;font-weight:720!important}

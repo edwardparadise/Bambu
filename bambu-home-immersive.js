@@ -12,7 +12,7 @@
  function measureIcon(){const w=logo?.getBoundingClientRect().width;iconSize=w>0?w*86/540:32;wrap.style.setProperty('--bambu-b-size',iconSize.toFixed(3)+'px');}
  let revealSettled=false;
  function settleReveal(){if(revealSettled)return;revealSettled=true;root.dataset.revealSettled='true';root.dispatchEvent(new Event('bambu:reveal-settled'));}
- let value=100, demoFrame=0, demoTimer=0, interrupted=false, touchId=null, pointerId=null, lastStage=-1;
+ let value=100, demoFrame=0, demoTimer=0, interrupted=false, touch=null, pointerId=null, lastStage=-1;
  function draw(next=value){
   value=Math.min(100,Math.max(0,Number(next)||0));
   root.style.setProperty('--hero-sketch',Math.max(0,1-value/50).toFixed(4));
@@ -47,19 +47,34 @@
  }
  function select(x){stop();draw(x);}
  function fromX(x){const box=hit.getBoundingClientRect();if(box.width>iconSize)draw((x-box.left-iconSize/2)*100/(box.width-iconSize));}
- function release(){touchId=null;pointerId=null;wrap.classList.remove('is-dragging');}
- // A dedicated HTML surface (not a native range thumb) receives the first touch.
+ function release(){touch=null;pointerId=null;wrap.classList.remove('is-dragging');}
+ // Let a phone scroll vertically over the track. Only a horizontal
+ // gesture (or a deliberate tap) changes the comparison.
  hit.addEventListener('touchstart',e=>{
-  if(touchId!==null||!e.changedTouches.length)return;
-  e.preventDefault();stop();const t=e.changedTouches[0];touchId=t.identifier;wrap.classList.add('is-dragging');fromX(t.clientX);
- },{passive:false});
+  if(touch||e.touches.length!==1||!e.changedTouches.length){release();return;}
+  const t=e.changedTouches[0];touch={id:t.identifier,x:t.clientX,y:t.clientY,axis:null};
+ },{passive:true});
  hit.addEventListener('touchmove',e=>{
-  const t=[...e.changedTouches].find(t=>t.identifier===touchId);if(!t)return;
-  e.preventDefault();fromX(t.clientX);
+  if(!touch)return;
+  const t=[...e.changedTouches].find(t=>t.identifier===touch.id);if(!t)return;
+  if(!touch.axis){
+   const dx=Math.abs(t.clientX-touch.x),dy=Math.abs(t.clientY-touch.y);
+   if(Math.max(dx,dy)<7)return;
+   if(dx<=dy*1.25){touch.axis='vertical';return;}
+   // Safari can have already handed a diagonal gesture to page scroll.
+   if(!e.cancelable){touch.axis='vertical';return;}
+   touch.axis='horizontal';stop();wrap.classList.add('is-dragging');
+  }
+  if(touch.axis!=='horizontal')return;
+  if(e.cancelable)e.preventDefault();fromX(t.clientX);
  },{passive:false});
  for(const kind of ['touchend','touchcancel'])hit.addEventListener(kind,e=>{
-  const t=[...e.changedTouches].find(t=>t.identifier===touchId);if(!t)return;
-  if(e.cancelable)e.preventDefault();if(kind==='touchend')fromX(t.clientX);release();
+  if(!touch)return;
+  const t=[...e.changedTouches].find(t=>t.identifier===touch.id);if(!t)return;
+  if(kind==='touchend'&&(touch.axis==='horizontal'||(!touch.axis&&Math.hypot(t.clientX-touch.x,t.clientY-touch.y)<7))){
+   if(e.cancelable)e.preventDefault();stop();fromX(t.clientX);
+  }
+  release();
  },{passive:false});
  hit.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;
@@ -84,7 +99,7 @@
   try{sessionStorage.setItem('bambu-slider-demo-v3','1');}catch{}
   const begin=performance.now(), ease=t=>t*t*(3-2*t);
   function frame(now){
-   if(interrupted||document.hidden||reduced.matches){stop();return;}
+   if(interrupted||document.hidden||reduced.matches){pauseIntro();return;}
    const elapsed=now-begin;
    if(elapsed<1100)draw(100*(1-ease(elapsed/1100)));
    else if(elapsed<1550)draw(0);
@@ -96,8 +111,20 @@
  }
  function schedule(){demoTimer=setTimeout(startDemo,400);}
  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
- window.addEventListener('pagehide',stop,{once:true});
+ function pauseIntro(){
+  const autoRunning=demoFrame!==0&&!interrupted;
+  stop();release();
+  if(autoRunning)draw(100);
+ }
+ // Scrolling away or switching apps must never leave a half-played demo.
+ if(typeof IntersectionObserver==='function'){
+  const observer=new IntersectionObserver(entries=>{
+   if(demoFrame&&!interrupted&&entries.some(e=>!e.isIntersecting))pauseIntro();
+  });
+  observer.observe(root);
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseIntro();});
+ window.addEventListener('pagehide',pauseIntro,{once:true});
 })();
 
 (() => {
