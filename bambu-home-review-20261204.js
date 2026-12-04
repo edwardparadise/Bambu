@@ -103,10 +103,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!section)return;
  const rail=section.querySelector('.help-viewport'), hint=section.querySelector('.help-scroll-hint');
  const cards=[...section.querySelectorAll('.help-scene')], motion=matchMedia('(prefers-reduced-motion: reduce)');
- let frame=0, drag=null;
+ const tabRail=section.querySelector('.help-stage-tabs'), tabs=[...tabRail.querySelectorAll('button')];
+ let frame=0, drag=null, active=-1;
+ tabRail.hidden=false;
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>go(i*rail.clientWidth)));
  const pos=()=>rail.scrollLeft, max=()=>Math.max(1,rail.scrollWidth-rail.clientWidth);
  const stops=()=>[...new Set([0,...cards.map(c=>Math.min(max(),c.offsetLeft-cards[0].offsetLeft)),max()])].sort((a,b)=>a-b);
- function sync(){frame=0;rail.style.setProperty('--help-value',pos()/max());section.style.setProperty('--help-shift',Math.min(1,Math.max(0,pos()/max()))*316.667+'%');}
+ function sync(){frame=0;
+  const index=Math.max(0,Math.min(tabs.length-1,Math.round(pos()/Math.max(1,rail.clientWidth))));
+  section.style.setProperty('--help-shift',Math.min(1,Math.max(0,pos()/max()))*400+'%');
+  if(active===index)return;active=index;
+  tabs.forEach((t,i)=>{if(i===index)t.setAttribute('aria-current','step');else t.removeAttribute('aria-current');});
+  const t=tabs[index], desired=t.offsetLeft+t.offsetWidth/2-tabRail.clientWidth/2;
+  if(tabRail.scrollWidth>tabRail.clientWidth)tabRail.scrollTo({left:Math.max(0,desired),behavior:motion.matches?'instant':'smooth'});
+ }
  function go(left){rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});}
  rail.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(sync);},{passive:true});
  rail.addEventListener('keydown',e=>{

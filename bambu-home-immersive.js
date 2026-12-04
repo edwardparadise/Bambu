@@ -94,7 +94,12 @@
   }
   demoFrame=requestAnimationFrame(frame);
  }
- function schedule(){demoTimer=setTimeout(startDemo,400);}
+ function schedule(){
+  if(root.classList.contains('bambu-late-study')&&'IntersectionObserver'in window){
+   const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();demoTimer=setTimeout(startDemo,400);}},{threshold:.55});
+   observer.observe(root);
+  }else demoTimer=setTimeout(startDemo,400);
+ }
  if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
  window.addEventListener('pagehide',stop,{once:true});
