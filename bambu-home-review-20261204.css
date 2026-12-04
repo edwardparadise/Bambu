@@ -307,3 +307,26 @@ html.bambu-navigation-ready body > header .masthead nav.desktop-nav > a:any-link
 html.bambu-navigation-ready body > header .masthead nav.desktop-nav .nav-group-toggle:is(:hover,:focus-visible,:active,[aria-expanded=true],.is-current) {
   background-size:calc(100% - 1.2rem) 2px!important;
 }
+
+/* Use the same soft, asymmetric action wherever a project brief can be started. */
+html body main#main a.cta[href$="#project-brief"]:any-link,
+html body main#main a.cta[href$="#project-brief"]:any-link:is(:hover,:active,:focus-visible) {
+ display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+ box-sizing:border-box;max-width:100%;min-height:44px;
+ padding:.58rem 1rem!important;border:1px solid #b89b68!important;
+ border-radius:5px 24px 5px 15px!important;
+ background:#f4f0e7!important;color:#242629!important;
+ -webkit-text-fill-color:currentColor!important;text-decoration:none!important;
+ box-shadow:none!important;transform:none!important;
+ transition:background-color .18s ease-out,border-color .18s ease-out;
+}
+html body main#main a.cta[href$="#project-brief"]:any-link:is(:hover,:active,:focus-visible){
+ background:#f1eadc!important;border-color:#88693d!important;
+}
+html body main#main a.cta[href$="#project-brief"]:any-link::after{content:none!important}
+html body main#main a.cta[href$="#project-brief"]:any-link:focus-visible{
+ outline:2px solid #006781!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body main#main a.cta[href$="#project-brief"]:any-link{transition:none!important}
+}
