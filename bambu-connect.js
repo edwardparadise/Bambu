@@ -48,7 +48,8 @@
   // neither the masthead nor the visitor's scroll position is ever moved.
   const nativeMenu = header.querySelector('.mobile-nav');
   if (nativeMenu) {
-    nativeMenu.querySelectorAll('.mobile-nav-kicker').forEach(kicker => kicker.remove());
+    nativeMenu.classList.add('bambu-cross-current');
+    nativeMenu.querySelectorAll('.mobile-nav-kicker,.mobile-nav-footer').forEach(label => label.remove());
     const summary=nativeMenu.querySelector('summary');
     if(summary){
       summary.innerHTML = '<svg class="bambu-utility-icon bambu-menu-glyph" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="#00B9EB" stroke-width="2" stroke-linecap="round"><path d="M6 9H26"/><path d="M6 16H26"/><path d="M6 23H26"/></svg>';
@@ -60,6 +61,18 @@
 
     // Trace the four actual corner radii of a top-level menu tile.
     const panel = nativeMenu.querySelector('nav');
+    panel?.querySelectorAll(':scope > a, :scope > .mobile-expertise').forEach((entry,i) => {
+      const row = entry.matches('a') ? entry : entry.querySelector(':scope > summary');
+      if (!row) return;
+      row.setAttribute('data-cross-row','');
+      row.style.setProperty('min-height','51px','important');
+      row.style.setProperty('font-size','clamp(1rem,4.15vw,1.125rem)','important');
+      row.style.setProperty('font-weight','640','important');
+      row.style.setProperty('letter-spacing','-.01em','important');
+      entry.setAttribute('data-cross-enter','');
+      entry.style.setProperty('--cross-delay', (185 + i * 24) + 'ms');
+      entry.style.setProperty('--cross-side', i % 2 ? '25px' : '-25px');
+    });
     const ns = 'http://www.w3.org/2000/svg';
     const light = document.createElementNS(ns,'svg');
     const line = document.createElementNS(ns,'path');
@@ -78,6 +91,7 @@
       const tile = event.target.closest('.mobile-expertise > summary, .mobile-nav > nav > a');
       if (!tile || !nativeMenu.open || reducedMotion.matches || !line.animate) return;
       if (event.type === 'focusin' && !tile.matches(':focus-visible')) return;
+      if (event.type === 'pointerover' && (event.pointerType !== 'mouse' || tile.contains(event.relatedTarget))) return;
       if (light.parentNode === tile && sweep?.playState === 'running') return;
       clearSweep();
       const style = getComputedStyle(tile);
@@ -95,11 +109,13 @@
       light.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
       tile.append(light);
       sweep = line.animate([{strokeDashoffset:'0',opacity:0},{offset:.12,opacity:1},
-        {offset:.86,opacity:1},{strokeDashoffset:'-100',opacity:0}],{duration:420,easing:'linear'});
+        {offset:.86,opacity:1},{strokeDashoffset:'-100',opacity:0}],{duration:340,easing:'linear'});
       sweep.onfinish = clearSweep;
     }
     panel?.addEventListener('focusin',traceTile);
+    panel?.addEventListener('pointerdown',traceTile,{passive:true});
     panel?.addEventListener('click',traceTile);
+    panel?.addEventListener('pointerover',traceTile,{passive:true});
     nativeMenu.addEventListener('toggle', () => { if (!nativeMenu.open) clearSweep(); });
     reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) clearSweep(); });
 
@@ -203,4 +219,65 @@ html body > header .masthead details.mobile-nav[open] > summary svg.bambu-menu-g
   html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph path{transition:none}
 }
 html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:1px!important}
+@media(max-width:950px){
+  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav{
+    background:#222729!important;gap:8px!important;justify-content:flex-start!important;
+    padding-inline:clamp(14px,4.62vw,34px)!important;overflow-x:hidden!important;
+    padding-bottom:max(20px,env(safe-area-inset-bottom))!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav > :is(.mobile-expertise,a){
+    flex:0 0 auto!important;box-sizing:border-box!important;margin:0!important;min-height:0!important;
+    border:0!important;border-radius:11px!important;padding:0!important;box-shadow:none!important;
+    background:transparent!important;transform:none;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav :is(a[data-cross-row],.mobile-expertise > summary[data-cross-row]){
+    display:flex!important;position:relative!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+    width:100%!important;box-sizing:border-box!important;padding:10px 14px!important;
+    border:1px solid #455a60!important;border-radius:11px!important;min-height:51px!important;height:auto!important;
+    background:#273236!important;background-image:none!important;color:#f7f4ed!important;
+    text-decoration:none!important;text-transform:none!important;text-shadow:none!important;box-shadow:none!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav :is(a[data-cross-row],.mobile-expertise > summary[data-cross-row])::before,
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav :is(a[data-cross-row],.mobile-expertise > summary[data-cross-row])::after{
+    content:none!important;display:none!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav a.bambu-mobile-contact[data-cross-row]{
+    background:#24373c!important;border-color:#497684!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav :is(a[data-cross-row],summary[data-cross-row]) > span{
+    display:inline-grid!important;place-items:center!important;color:#00b9eb!important;
+    width:18px!important;min-width:18px!important;margin:0 0 0 auto!important;font-size:19px!important;
+    font-weight:580!important;line-height:1!important;transform:none!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav .mobile-expertise > div{
+    margin:5px 0 2px!important;padding:4px 12px!important;border:1px solid #455a60!important;border-radius:10px!important;background:#242e31!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav .mobile-expertise > div a{
+    min-height:44px!important;padding:10px 4px!important;color:#f7f4ed!important;border-bottom:1px solid #455a60!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav .mobile-expertise > div a:last-child{border-bottom:none!important}
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav .preview-nav-outline{display:none!important}
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav .menu-tile-light{
+    display:block!important;position:absolute!important;pointer-events:none!important;z-index:3;
+    inset:-1px!important;width:calc(100% + 2px)!important;height:calc(100% + 2px)!important;max-width:none!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav .menu-tile-light path{
+    fill:none;stroke:#00b9eb;stroke-width:1.65;stroke-linecap:round;stroke-dasharray:18 82;opacity:0;vector-effect:non-scaling-stroke;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav [data-cross-row]:focus-visible{
+    outline:2px solid #00b9eb!important;outline-offset:2px!important;
+  }
+  html.bambu-navigation-ready body > header .masthead .bambu-cross-current > summary .bambu-menu-glyph path{stroke-linecap:round!important}
+  @media(prefers-reduced-motion:no-preference){
+    html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > summary .bambu-menu-glyph{
+      animation:bambu-cross-close .20s cubic-bezier(.2,.72,.28,1) both;
+    }
+    html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav > [data-cross-enter]{
+      animation:bambu-cross-row .24s cubic-bezier(.18,.75,.25,1) both;animation-delay:var(--cross-delay,185ms);
+    }
+    html.bambu-navigation-ready body > header .masthead .bambu-cross-current[open] > nav > [data-cross-enter]:focus-within{animation:none}
+    @keyframes bambu-cross-close{from{translate:8px 0}to{translate:-4px 0}}
+    @keyframes bambu-cross-row{from{translate:var(--cross-side,-25px) 0;opacity:.2}to{translate:0 0;opacity:1}}
+  }
+}
 `;document.head.append(style)})();
