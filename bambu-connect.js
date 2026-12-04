@@ -3,9 +3,18 @@
   const header = document.querySelector('body > header');
   if (!header) return;
   const root = document.documentElement;
-  const measureHeader = () => root.style.setProperty('--bambu-header-height', header.offsetHeight + 'px');
+  const menuWordmark = header.querySelector('img.unified-wordmark');
+  const measureHeader = () => {
+    root.style.setProperty('--bambu-header-height', header.offsetHeight + 'px');
+    const width = menuWordmark?.getBoundingClientRect().width;
+    if (width) root.style.setProperty('--bambu-menu-stroke', (width * 11 / 540).toFixed(2) + 'px');
+  };
   measureHeader();
-  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measureHeader);
+    observer.observe(header);
+    if (menuWordmark) observer.observe(menuWordmark);
+  }
 
   // One quiet square and circular construction line behind the wordmark.
   if (!header.querySelector('.bambu-header-geometry')) {
@@ -42,24 +51,10 @@
     nativeMenu.querySelectorAll('.mobile-nav-kicker').forEach(kicker => kicker.remove());
     const summary=nativeMenu.querySelector('summary');
     if(summary){
-      summary.innerHTML = '<svg class="bambu-utility-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;width:26px;height:26px;flex:none;pointer-events:none;overflow:visible" fill="none" stroke="#B89B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l18 18M25 7L7 25"/></svg>';
-      const icon = summary.querySelector('.bambu-utility-icon');
-      const label=document.createElement('span');
-      label.className='bambu-menu-label';label.textContent='Menu';label.setAttribute('aria-hidden','true');
-      summary.append(label);
-      const path = icon.querySelector('path');
+      summary.innerHTML = '<svg class="bambu-utility-icon bambu-menu-glyph" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="#00B9EB" stroke-width="2" stroke-linecap="round"><path d="M6 9H26"/><path d="M6 16H26"/><path d="M6 23H26"/></svg>';
       const renderIcon = () => {
-        path.setAttribute('d',nativeMenu.open?'M7 7l18 18M25 7L7 25':'M5 8H27M5 16H27M5 24H27');
         summary.setAttribute('aria-label',nativeMenu.open?'Close menu':'Open menu');
       };
-      let wiggle;
-      summary.addEventListener('click', () => {
-        if (reducedMotion.matches || !icon.animate) return;
-        wiggle?.cancel();
-        wiggle = icon.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'4deg'},{rotate:'0deg'}],
-          {duration:240,easing:'ease-out'});
-      });
-      reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) wiggle?.cancel(); });
       renderIcon();nativeMenu.addEventListener('toggle',renderIcon);
     }
 
@@ -175,11 +170,6 @@ html.bambu-menu-docked body > header .mobile-nav > summary,html body a.page-posi
 html body a.page-position::before,html body a.page-position::after,html body > header .mobile-nav > summary::before,html body > header .mobile-nav > summary::after{content:none!important;display:none!important}
 html body a.page-position:focus-visible,html body > header .mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
 
-html body > header .masthead details.mobile-nav > summary .bambu-menu-label{display:inline-flex!important;align-items:center;gap:7px;font-family:"BAMBU Manrope",system-ui,sans-serif!important;font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#f7f5ef}
-html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label::before{content:"";width:14px;height:2px;background:#B89B68;border-radius:2px}
-html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary{min-height:44px!important;min-width:44px!important;width:auto!important;padding-inline:8px!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
-html body > header .masthead details.mobile-nav:not([open]) > summary > svg.bambu-utility-icon,html body > header .masthead details.mobile-nav[open] > summary > .bambu-menu-label{display:none!important}
-html body > header .masthead details.mobile-nav[open] > summary > svg.bambu-utility-icon path{stroke:#00B9EB!important}
 html body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
 html body > header .masthead .mobile-nav-kicker{display:none!important}
 
@@ -199,9 +189,18 @@ html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead deta
   max-width:48px!important;max-height:48px!important;padding:0!important;
   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
-html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label{
-  flex-direction:column;gap:3px;line-height:1;letter-spacing:.05em;font-size:14px;
+/* Same charcoal base as the footer, without the warmer header gradient. */
+html body > header,html body > header::before{background-color:#242223!important;background-image:none!important}
+html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph{width:30px!important;height:30px!important;overflow:visible!important;pointer-events:none!important}
+html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph path{
+  stroke:#00B9EB!important;stroke-width:var(--bambu-menu-stroke,4px)!important;vector-effect:non-scaling-stroke;transform-origin:16px 16px;
+  transition:transform .23s cubic-bezier(.2,.7,.25,1),opacity .15s ease;
 }
-html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label::before{width:14px;height:1px;background:#00B9EB}
+html body > header .masthead details.mobile-nav[open] > summary svg.bambu-menu-glyph path:nth-child(1){transform:rotate(45deg) translateY(7px)}
+html body > header .masthead details.mobile-nav[open] > summary svg.bambu-menu-glyph path:nth-child(2){opacity:0!important;transform:scaleX(.3)}
+html body > header .masthead details.mobile-nav[open] > summary svg.bambu-menu-glyph path:nth-child(3){transform:rotate(-45deg) translateY(-7px)}
+@media(prefers-reduced-motion:reduce){
+  html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph path{transition:none}
+}
 html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:1px!important}
 `;document.head.append(style)})();
