@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(() => {
+  // Refresh the homepage at the top, without overriding section links or Back.
+  if (location.hash || performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const reset = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  reset();
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted && !location.hash) reset();
+  }, { once: true });
+})();
+</script>
 <link rel="preload" as="image" imagesrcset="assets/visuals/bambu-hero-960.webp 960w, assets/visuals/bambu-hero-1536.webp 1536w" imagesizes="100vw" fetchpriority="high">
 <title>BAMBU Interiors | London office fit-out &amp; design and build</title>
 <meta name="description" content="BAMBU Interiors delivers director-led office fit-outs, refurbishments, Cat A+ landlord works and workplace design across London and the UK.">
