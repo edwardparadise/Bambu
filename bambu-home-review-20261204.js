@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   gradient.id='bambu-menu-trace-'+(++paletteTraceId);
   gradient.setAttribute('x1','0%');gradient.setAttribute('y1','15%');
   gradient.setAttribute('x2','100%');gradient.setAttribute('y2','85%');
-  for(const [offset,tone] of [['0%','blue'],['33%','red'],['67%','bronze'],['100%','green']]){
+  for(const [offset,tone] of [['0%','blue'],['64%','blue'],['100%','blue']]){
    const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);
    stop.style.stopColor='var(--bambu-trace-'+tone+')';gradient.append(stop);
   }

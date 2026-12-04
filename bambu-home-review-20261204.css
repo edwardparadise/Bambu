@@ -15,7 +15,7 @@ html body main#main.bambu-home > section.bambu-immersive .bambu-hero-destination
 html.bambu-navigation-ready body > header .desktop-nav > a,
 html.bambu-navigation-ready body > header .desktop-nav .nav-group-toggle {
  --nav-rule:#00b9eb!important;
- background-image:linear-gradient(90deg,var(--bambu-trace-blue),var(--bambu-trace-red) 33%,var(--bambu-trace-bronze) 67%,var(--bambu-trace-green))!important;
+ background-image:linear-gradient(90deg,var(--bambu-trace-blue) 64%,var(--bambu-trace-blue) 100%)!important;
  background-position:left .6rem bottom 4px!important;
  background-repeat:no-repeat!important;
  background-size:0 2px!important;
@@ -262,7 +262,7 @@ html.bambu-navigation-ready body > header .desktop-nav > a:is(.bambu-nav-cases,.
 html.bambu-navigation-ready body > header .masthead nav.desktop-nav > a:any-link,
 html.bambu-navigation-ready body > header .masthead nav.desktop-nav .nav-group-toggle {
   background-color:transparent!important;
-  background-image:linear-gradient(90deg,var(--bambu-trace-blue),var(--bambu-trace-red) 33%,var(--bambu-trace-bronze) 67%,var(--bambu-trace-green))!important;
+  background-image:linear-gradient(90deg,var(--bambu-trace-blue) 64%,var(--bambu-trace-blue) 100%)!important;
   background-position:left .6rem bottom 4px!important;
   background-repeat:no-repeat!important;
   background-size:0 2px!important;
