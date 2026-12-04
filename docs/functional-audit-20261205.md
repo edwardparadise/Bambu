@@ -14,3 +14,6 @@ Founder reiterated priority: release verified repairs first; private whole-site 
 
 ## Reconfirmed release approval
 Run 47426189375: static and cross-engine responsive pass; targeted WebKit 320px passes the four representative routes (homepage/About/Services/Contact), then 390px homepage fails waiting for docked state. Full browser suite fails on missing first-section wayfinding element but previous test output does not name the route. Improve diagnostic evidence, wait for homepage reveal/fonts and use instant scroll explicitly; retain original docking, geometry, hit-testing and navigation assertions. Add route diagnostics to full suite. No further approval required for verified urgent release, but no bypass or redesign publication authorised.
+
+## Targeted release verification
+Run 47427748454 at 8b50e33: static, cross-engine responsive, and independent targeted docked-navigation regression all passed. Full legacy suite fails at AV technology because the service visual hero uses `.bambu-visual-next` rather than `.bambu-wayfinding`; reconcile selectors with the present template, preserve hash-target and geometry checks, and correct the AV image to the actual WebP dimensions (1500×844). Full functional release gate remains outstanding. No public release of unverified changes.

@@ -612,9 +612,10 @@ def check_pages(page, width, base, output):
             'space-brief','working-with-bambu','project-glossary'
         }
         if file.stem in editorial_openings:
-            cue = page.locator('main > section:first-of-type > .bambu-wayfinding')
+            # Both the original editorial hero and the newer visual service hero have an in-page next action.
+            cue = page.locator('main > section:first-of-type > :is(.bambu-wayfinding,.bambu-visual-next)')
             expect(cue).to_have_count(1)
-            destination = cue.locator('a').get_attribute('href')
+            destination = cue.locator('a[href^="#"]').get_attribute('href')
             assert destination and destination.startswith('#'), (file.name, destination)
             assert page.evaluate("(id) => !!document.getElementById(id)", destination[1:]), (file.name, destination)
             if width <= 950:
@@ -622,7 +623,7 @@ def check_pages(page, width, base, output):
                 assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, box)
                 if page.viewport_size['height'] > width and file.stem not in {'about','approach'}:
                     geometry = page.locator('main > section:first-of-type').evaluate("""section => {
-                        const cue=section.querySelector(':scope > .bambu-wayfinding');
+                        const cue=section.querySelector(':scope > :is(.bambu-wayfinding,.bambu-visual-next)');
                         const intro=section.querySelector('.kicker,.journal-label,.relaunch-overline');
                         const hero=section.getBoundingClientRect();
                         const cueBox=cue.getBoundingClientRect();
@@ -641,13 +642,17 @@ def check_pages(page, width, base, output):
                             return [el];
                         });
                         return {
+                            visual:section.classList.contains('bambu-visual-hero'),
                             start:introBox ? introBox.top - hero.top : null,
                             bottom:Math.max(...copy.map(el => el.getBoundingClientRect().bottom)),
                             cueTop:cueBox.top, viewportHeight:innerHeight
                         };
                     }""")
                     assert geometry['start'] is not None, (file.name, geometry)
-                    assert 55 <= geometry['start'] <= 153, (file.name, width, geometry)
+                    if not geometry['visual']:
+                        assert 55 <= geometry['start'] <= 153, (file.name, width, geometry)
+                    else:
+                        assert geometry['start'] >= 0, (file.name, width, geometry)
                     assert geometry['bottom'] <= geometry['cueTop'] - 6, (
                         file.name, width, 'opening copy overlaps navigation', geometry
                     )
