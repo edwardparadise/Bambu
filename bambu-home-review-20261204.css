@@ -367,3 +367,12 @@ html body footer.site-footer a.bambu-footer-invite__cta.bambu-visit-link:is(:hov
   animation:none!important; transform:translate(2px,-2px)!important;
  }
 }
+
+/* Brand bronze on the homepage statement band only. */
+html body main#main.bambu-home > section.bambu-proof-strip {
+  background: #B89B68 !important;
+  color: #222729 !important;
+  border-color: #22272945 !important;
+}
+html body main#main.bambu-home > section.bambu-proof-strip :is(strong,p,a) { color: inherit !important; }
+html body main#main.bambu-home > section.bambu-proof-strip > div + div { border-color: #22272955 !important; }
