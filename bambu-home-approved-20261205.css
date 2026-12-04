@@ -39,3 +39,8 @@ html body main#main.bambu-home > section.relaunch-utility h2{font-size:clamp(1.6
 html body main#main.bambu-home > section.relaunch-utility .kicker{color:#6d5737!important}
 html body main#main.bambu-home > section.relaunch-utility{border-radius:4px!important}
 html body:has(>main.bambu-home)>footer.site-footer::before{background:#B89B68!important;background-image:none!important}
+
+/* The actual closing invitation is consolidated into the footer by site.js. */
+html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite{background:#D5C7B2!important;color:#222729!important;background-image:none!important}
+html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite :is(h2,p,.bambu-footer-invite__first,.bambu-footer-invite__accent,.bambu-footer-invite__cta){color:#222729!important}
+html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite .bambu-visit-arrow{animation:none!important}
