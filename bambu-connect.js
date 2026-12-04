@@ -39,6 +39,7 @@
   // neither the masthead nor the visitor's scroll position is ever moved.
   const nativeMenu = header.querySelector('.mobile-nav');
   if (nativeMenu) {
+    nativeMenu.querySelectorAll('.mobile-nav-kicker').forEach(kicker => kicker.remove());
     const summary=nativeMenu.querySelector('summary');
     if(summary){
       summary.innerHTML = '<svg class="bambu-utility-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" style="display:block;width:26px;height:26px;flex:none;pointer-events:none;overflow:visible" fill="none" stroke="#B89B68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l18 18M25 7L7 25"/></svg>';
@@ -174,13 +175,21 @@ html.bambu-menu-docked body > header .mobile-nav > summary,html body a.page-posi
 html body a.page-position::before,html body a.page-position::after,html body > header .mobile-nav > summary::before,html body > header .mobile-nav > summary::after{content:none!important;display:none!important}
 html body a.page-position:focus-visible,html body > header .mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
 
-html body > header .masthead details.mobile-nav > summary .bambu-menu-label{display:inline-flex!important;align-items:center;gap:7px;font-family:"BAMBU Manrope",system-ui,sans-serif!important;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#f7f5ef}
+html body > header .masthead details.mobile-nav > summary .bambu-menu-label{display:inline-flex!important;align-items:center;gap:7px;font-family:"BAMBU Manrope",system-ui,sans-serif!important;font-weight:800;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:#f7f5ef}
 html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label::before{content:"";width:14px;height:2px;background:#B89B68;border-radius:2px}
 html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary{min-height:44px!important;min-width:44px!important;width:auto!important;padding-inline:8px!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
 html body > header .masthead details.mobile-nav:not([open]) > summary > svg.bambu-utility-icon,html body > header .masthead details.mobile-nav[open] > summary > .bambu-menu-label{display:none!important}
 html body > header .masthead details.mobile-nav[open] > summary > svg.bambu-utility-icon path{stroke:#00B9EB!important}
 html body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
 html body > header .masthead .mobile-nav-kicker{display:none!important}
+
+/* Put the first link directly below the header; leave room for the floating X. */
+html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav[open] > nav{
+  padding-top:6px!important;
+}
+html.bambu-navigation-ready.bambu-menu-docked body > header .masthead details.mobile-nav[open] > nav{
+  padding-top:calc(66px + env(safe-area-inset-top,0px))!important;
+}
 
 /* Square hit area while letting the existing header graphic show through. */
 html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav:is([open],:not([open])) > summary,
@@ -191,7 +200,7 @@ html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead deta
   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
 html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label{
-  flex-direction:column;gap:3px;line-height:1;letter-spacing:.08em;font-size:9px;
+  flex-direction:column;gap:3px;line-height:1;letter-spacing:.05em;font-size:14px;
 }
 html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label::before{width:14px;height:1px;background:#00B9EB}
 html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:1px!important}
