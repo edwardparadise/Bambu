@@ -35,12 +35,12 @@ def test_forms(page, base):
     expect(page.locator('#enquiry-help')).to_contain_text('copied')
     assert 'Landlord refurbishment' in page.evaluate('navigator.clipboard.readText()')
     copied = page.evaluate('navigator.clipboard.readText()')
-    assert copied.startswith('To: ed@bambuinteriors.co.uk\nSubject: BAMBU project enquiry\n\n')
+    assert copied.startswith('Subject: BAMBU project enquiry\n\n')
     expect(page.locator('.bambu-enquiry-more')).to_have_count(1)
     assert not page.locator('.bambu-enquiry-more').evaluate('(el) => el.open')
     page.locator('.bambu-enquiry-more > summary').click()
     expect(page.locator('.bambu-enquiry-more input[name=area]')).to_be_visible()
-    expect(page.locator('#project-enquiry .enquiry-submit')).to_contain_text('Open email draft')
+    expect(page.locator('#project-enquiry .enquiry-submit')).to_have_count(0)
     page.goto(base + 'space-brief.html')
     page.locator('[name=area]').fill('-1')
     page.locator('[data-copy]').click()
@@ -386,9 +386,9 @@ def test_compact_unified_footer(page, base):
         assert footer.locator('.footer-top a[href="our-work.html"]').count() == 0, route
         if route == 'contact.html':
             expect(footer.locator('.bambu-footer-invite__email')).to_have_count(0)
-            expect(footer.locator('.bambu-footer-invite__cta')).to_have_attribute('href','mailto:ed@bambuinteriors.co.uk?subject=BAMBU%20project%20discussion')
+            expect(footer.locator('.bambu-footer-invite__cta')).to_have_attribute('href','#project-enquiry')
         else:
-            expect(footer.locator('.bambu-footer-invite__email')).to_have_count(1)
+            expect(footer.locator('.bambu-footer-invite__email')).to_have_count(0)
         assert page.locator('main .relaunch-final, main .about-outro, main .exp-next, main .approach-outro, main .operator-last-word, main .end-cta').count() == 0, route
     page.goto(base + 'landlords.html')
     expect(page.locator('footer.site-footer')).to_have_attribute('data-bambu-tone','bronze')

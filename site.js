@@ -216,7 +216,7 @@ if (enquiry) {
     ].join('\n');
     return { subject, body };
   };
-  const recipient = document.querySelector('[data-direct-enquiry]').getAttribute('href');
+  const recipient = document.querySelector('[data-direct-enquiry]')?.getAttribute('href');
   const help = document.getElementById('enquiry-help');
   const fallback = document.getElementById('enquiry-copy-fallback');
   const copyText = document.getElementById('enquiry-copy-text');
@@ -225,6 +225,7 @@ if (enquiry) {
     event.preventDefault();
     if (!enquiry.reportValidity()) return;
     const { subject, body } = enquiryDetails();
+    if (!recipient) { help.textContent = 'Online enquiries are temporarily paused. You can copy the details below.'; return; }
     const draft = document.createElement('a');
     draft.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     help.textContent = 'If a draft does not open, choose Copy enquiry and paste it into webmail.';
@@ -236,11 +237,11 @@ if (enquiry) {
   document.getElementById('copy-enquiry').addEventListener('click', async () => {
     if (!enquiry.reportValidity()) return;
     const { subject, body } = enquiryDetails();
-    const message = 'To: ' + recipient.slice('mailto:'.length) + '\nSubject: ' + subject + '\n\n' + body;
+    const message = (recipient ? 'To: ' + recipient.slice('mailto:'.length) + '\n' : '') + 'Subject: ' + subject + '\n\n' + body;
     try {
       await navigator.clipboard.writeText(message);
       fallback.hidden = true;
-      help.textContent = 'Enquiry copied, including the recipient, subject and message.';
+      help.textContent = recipient ? 'Enquiry copied, including the recipient, subject and message.' : 'Enquiry details copied. Nothing has been sent.';
     } catch {
       copyText.value = message;
       fallback.hidden = false;

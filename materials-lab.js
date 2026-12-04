@@ -7,7 +7,7 @@
   if (!form) return;
   const status = document.getElementById('ml-submission-status');
   const copy = document.getElementById('ml-copy');
-  const address = 'ed@bambuinteriors.co.uk';
+  const address = null;
   const details = () => {
     const values = new FormData(form);
     const get = k => String(values.get(k) || '').trim();
@@ -32,18 +32,19 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
     const {subject,body}=details();
+    if(!address){if(status)status.textContent='Suggestions cannot be sent from this page at the moment. You can still copy your notes.';return;}
     if(status) status.textContent = 'Your email app should open with the information prepared. Please review and send the email; the website has not submitted it.';
     window.location.href = 'mailto:' + address + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
   copy?.addEventListener('click', async () => {
     if (!form.reportValidity()) return;
     const {subject,body}=details();
-    const message = 'To: ' + address + '\nSubject: ' + subject + '\n\n' + body;
+    const message = (address ? 'To: ' + address + '\n' : '') + 'Subject: ' + subject + '\n\n' + body;
     try {
       await navigator.clipboard.writeText(message);
-      if(status) status.textContent = 'Copied. Paste this into an email to ' + address + ' and send it to BAMBU.';
+      if(status) status.textContent = address ? 'Copied. You can paste your suggestion into an email.' : 'Copied. Nothing has been sent.';
     } catch {
-      if(status) status.textContent = 'Your browser could not copy the text. Please email ' + address + ' directly.';
+      if(status) status.textContent = 'Your browser could not copy the text automatically.';
     }
   });
 })();
