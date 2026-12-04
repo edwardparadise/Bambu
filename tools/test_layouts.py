@@ -4,6 +4,7 @@ import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlparse
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
@@ -599,6 +600,7 @@ def check_pages(page, width, base, output):
     for file in sorted(ROOT.glob('*.html')):
         if file.stem == 'our-work':
             continue  # Immediate legacy redirect tested separately below.
+        print(f'Checking page {file.name} at {width}px',flush=True)
         page.goto(base + file.name, wait_until='load')
         editorial_openings = {
             'index','about','approach','tenants','landlords','operators','contact',
@@ -610,24 +612,34 @@ def check_pages(page, width, base, output):
             'space-brief','working-with-bambu','project-glossary'
         }
         if file.stem in editorial_openings:
-            cue = page.locator('main > section:first-of-type > .bambu-wayfinding')
+            # Both the original editorial hero and the newer visual service hero have an in-page next action.
+            cue = page.locator('main > section:first-of-type > :is(.bambu-wayfinding,.bambu-visual-next)')
             expect(cue).to_have_count(1)
-            destination = cue.locator('a').get_attribute('href')
+            destination = cue.locator('a[href^="#"]').get_attribute('href')
             assert destination and destination.startswith('#'), (file.name, destination)
             assert page.evaluate("(id) => !!document.getElementById(id)", destination[1:]), (file.name, destination)
             if width <= 950:
                 box = cue.bounding_box()
-                assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, box)
+                # The visual service hero intentionally has a full-bleed background.
+                # Check containment of the strip itself and the actual label/link gutters.
+                if cue.evaluate("el => el.classList.contains('bambu-visual-next')"):
+                    assert box and box['x'] >= -1 and box['x'] + box['width'] <= width + 1, (file.name, box)
+                    for child in cue.locator(':scope > span, :scope > a').all():
+                        bounds = child.bounding_box()
+                        assert bounds and bounds['x'] >= 12 and bounds['x'] + bounds['width'] <= width - 12, (file.name,'visual navigation content gutter',bounds)
+                        assert bounds['y'] >= box['y'] - 1 and bounds['y'] + bounds['height'] <= box['y'] + box['height'] + 1, (file.name,'visual navigation vertical containment',bounds)
+                else:
+                    assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, box)
                 if page.viewport_size['height'] > width and file.stem not in {'about','approach'}:
                     geometry = page.locator('main > section:first-of-type').evaluate("""section => {
-                        const cue=section.querySelector(':scope > .bambu-wayfinding');
+                        const cue=section.querySelector(':scope > :is(.bambu-wayfinding,.bambu-visual-next)');
                         const intro=section.querySelector('.kicker,.journal-label,.relaunch-overline');
                         const hero=section.getBoundingClientRect();
                         const cueBox=cue.getBoundingClientRect();
                         const introBox=intro?.getBoundingClientRect();
                         const foreground=[...section.children].filter(el =>
                             el !== cue && !el.matches(
-                                '.expertise-scene,.journal-opening-art,.home-scene-visual,.bambu-contact-drawing'
+                                '.expertise-scene,.journal-opening-art,.home-scene-visual,.bambu-contact-drawing,.bambu-visual-media'
                             ) && getComputedStyle(el).position !== 'absolute'
                         );
                         const copy=foreground.flatMap(el => {
@@ -639,13 +651,17 @@ def check_pages(page, width, base, output):
                             return [el];
                         });
                         return {
+                            visual:section.classList.contains('bambu-visual-hero'),
                             start:introBox ? introBox.top - hero.top : null,
                             bottom:Math.max(...copy.map(el => el.getBoundingClientRect().bottom)),
                             cueTop:cueBox.top, viewportHeight:innerHeight
                         };
                     }""")
                     assert geometry['start'] is not None, (file.name, geometry)
-                    assert 55 <= geometry['start'] <= 153, (file.name, width, geometry)
+                    if not geometry['visual']:
+                        assert 55 <= geometry['start'] <= 153, (file.name, width, geometry)
+                    else:
+                        assert geometry['start'] >= 0, (file.name, width, geometry)
                     assert geometry['bottom'] <= geometry['cueTop'] - 6, (
                         file.name, width, 'opening copy overlaps navigation', geometry
                     )
@@ -713,14 +729,21 @@ def check_pages(page, width, base, output):
                     headerSrc:head.getAttribute('src'), footerSrc:foot.getAttribute('src'),
                     headOffset:h.left+h.width*(18/540)-m.left-parseFloat(getComputedStyle(masthead).paddingLeft||0),
                     footOffset:f.left+f.width*(18/540)-p.left,
+                    footGutter:f.left+f.width*(18/540)-foot.closest('.footer-brand').getBoundingClientRect().left,
+                    sideBySide:p.left>=f.right-2 && Math.abs(p.top-f.top)<Math.max(f.height,p.height),
+                    footerTextRight:p.right,footerRight:foot.closest('.footer-brand').getBoundingClientRect().right,
                     headerWidth:m.width
                 };
             }""")
             if brand:
-                assert brand['headerSrc'] == 'assets/brand/bambu-a1-primary.svg', (file.name,brand)
-                assert brand['footerSrc'] == brand['headerSrc'], (file.name,brand)
+                assert urlparse(brand['headerSrc']).path.lstrip('/') == 'assets/brand/bambu-a1-primary.svg', (file.name,brand)
+                assert urlparse(brand['footerSrc']).path.lstrip('/') == urlparse(brand['headerSrc']).path.lstrip('/'), (file.name,brand)
                 assert abs(brand['headOffset']) <= 14, (file.name,width,'header brand gutter',brand)
-                assert abs(brand['footOffset']) <= 14, (file.name,width,'footer brand gutter',brand)
+                # The compact footer may place the strapline alongside the wordmark.
+                if brand['sideBySide']:
+                    assert abs(brand['footGutter']) <= 14 and brand['footerTextRight'] <= brand['footerRight'] + 2, (file.name,width,'footer brand/strapline columns',brand)
+                else:
+                    assert abs(brand['footOffset']) <= 14, (file.name,width,'footer brand gutter',brand)
                 if width >= 1440:
                     assert brand['headerWidth'] >= 1280, (
                         file.name,width,'desktop canvas is needlessly narrow',brand)

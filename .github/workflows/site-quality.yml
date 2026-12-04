@@ -29,6 +29,9 @@ jobs:
           node --check brand-opening.js
           node --check strategy-design.js
           node --check bambu-editorial-interactions.js
+          node --check bambu-connect.js
+          node --check bambu-home-review-20261204.js
+          node --check bambu-home-approved-20261205.js
 
   browser-checks:
     needs: static-site-audit
@@ -76,3 +79,24 @@ jobs:
       - run: pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium webkit firefox
       - run: python tools/test_cross_engine.py
+
+  targeted-navigation:
+    needs: static-site-audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tools/test_docked_menu.py
+      - name: Keep menu review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docked-menu-review
+          path: /tmp/bambu-docked-menu
+          if-no-files-found: ignore
+          retention-days: 7

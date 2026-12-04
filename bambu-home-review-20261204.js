@@ -60,6 +60,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  requestAnimationFrame(matchFooterType);
  addEventListener('resize',matchFooterType,{passive:true});
  const mount=()=>{
+  if(document.querySelector("main.bambu-home"))return;
   const arrow=document.querySelector('.page-position');
   if(!arrow||document.querySelector('.bambu-review-sticky-contact'))return;
   const btn=document.createElement('a');
