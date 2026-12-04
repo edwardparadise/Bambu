@@ -13,8 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
    let expire;
    el.addEventListener('pointerdown',e=>{
      if(e.pointerType==='mouse'&&e.button!==0)return;
-     clearTimeout(expire);el.removeAttribute('data-blue-trace');
-     requestAnimationFrame(()=>{el.setAttribute('data-blue-trace','');expire=setTimeout(()=>el.removeAttribute('data-blue-trace'),650);});
+     clearTimeout(expire);
+     if(!path.hasAttribute('d'))redraw(el);
+     el.setAttribute('data-blue-trace','');
+     expire=setTimeout(()=>el.removeAttribute('data-blue-trace'),280);
    },{passive:true});
    el.addEventListener('pointercancel',()=>{clearTimeout(expire);el.removeAttribute('data-blue-trace');});
  }
