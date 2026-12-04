@@ -1,8 +1,7 @@
 
 html body main#main.bambu-home > section.bambu-immersive > .relaunch-hero-copy {padding-block:clamp(.7rem,2svh,1.6rem)!important;}
 html body main#main.bambu-home > section.bambu-immersive #home-title{color:#f7f5ef!important;line-height:1.04!important;max-width:100%!important;}
-html body main#main.bambu-home > section.bambu-immersive #home-title .hero-preview-service{display:block;color:inherit!important;font:inherit;letter-spacing:inherit;margin-top:.13em;text-wrap:balance;}
-html body main#main.bambu-home > section.bambu-immersive #home-title .home-character{color:var(--preview-word-tone,var(--bambu-blue,#00B9EB))!important;}
+html body main#main.bambu-home > section.bambu-immersive #home-title .home-character{color:var(--preview-word-tone,#C37D6C)!important;font-size:1.08em!important;}
 html body main#main.bambu-home > section.bambu-immersive .home-scene-intro,
 html body main#main.bambu-home > section.bambu-immersive .bambu-floor-area{color:#f1eeea!important;}
 html body main#main.bambu-home > section.bambu-immersive .bambu-hero-destination:is(:hover,:focus-visible){background:#293438!important;color:#fff!important;}
