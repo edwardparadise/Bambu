@@ -231,3 +231,9 @@ html body main#main.bambu-home #audience-bambu-rail .audience-vignette{display:b
 html body main#main.bambu-home > section.bambu-immersive > .relaunch-hero-copy > p.home-scene-intro {
  margin-top:clamp(1.15rem,3.2svh,2.15rem)!important;
 }
+
+/* The design image is for viewing; only the track and handle scrub the reveal. */
+html body main#main.bambu-home > section.bambu-immersive [data-bambu-hero-scrub] {
+ cursor:auto!important;
+ pointer-events:none!important;
+}

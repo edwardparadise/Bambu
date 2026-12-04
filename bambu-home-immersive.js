@@ -2,8 +2,8 @@
 (() => {
  const root=document.querySelector('[data-bambu-hero-interactive]');
  if(!root)return;
- const range=root.querySelector('[data-bambu-hero-range]'), thumb=root.querySelector('[data-bambu-hero-thumb]'), stageLabel=root.querySelector('[data-hero-stage-label]'), world=root.querySelector('[data-bambu-hero-scrub]'), buttons=[...root.querySelectorAll('[data-bambu-hero-stage]')], wrap=range?.closest('.bambu-hero-range-wrap'), hit=wrap?.querySelector('[data-bambu-hero-hit]');
- if(!range||!thumb||!stageLabel||!world||!hit||buttons.length!==3)return;
+ const range=root.querySelector('[data-bambu-hero-range]'), thumb=root.querySelector('[data-bambu-hero-thumb]'), stageLabel=root.querySelector('[data-hero-stage-label]'), buttons=[...root.querySelectorAll('[data-bambu-hero-stage]')], wrap=range?.closest('.bambu-hero-range-wrap'), hit=wrap?.querySelector('[data-bambu-hero-hit]');
+ if(!range||!thumb||!stageLabel||!hit||buttons.length!==3)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const labels=['Sketch','CAD study','CGI'];
  const logo=document.querySelector('header img.unified-wordmark');
@@ -71,10 +71,6 @@
  hit.addEventListener('lostpointercapture',e=>{if(pointerId===e.pointerId)release();});
  range.addEventListener('focus',stop);range.addEventListener('input',()=>select(range.value));
  buttons.forEach(b=>b.addEventListener('click',()=>select(Number(b.dataset.bambuHeroStage))));
- let worldPointer=null;
- world.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!e.isPrimary||e.button!==0)return;stop();worldPointer=e.pointerId;try{world.setPointerCapture(e.pointerId);}catch{}const b=world.getBoundingClientRect();if(b.width)draw((e.clientX-b.left)*100/b.width);});
- world.addEventListener('pointermove',e=>{if(worldPointer!==e.pointerId)return;const b=world.getBoundingClientRect();if(b.width)draw((e.clientX-b.left)*100/b.width);});
- for(const kind of ['pointerup','pointercancel','lostpointercapture'])world.addEventListener(kind,()=>{worldPointer=null;});
  measureIcon();draw(100);
  const resize=()=>{measureIcon();draw(value);};
  if(logo&&typeof ResizeObserver==='function'){const ro=new ResizeObserver(resize);ro.observe(logo);}
