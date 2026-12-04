@@ -35,7 +35,7 @@
     section.setAttribute('aria-labelledby','home-process-heading');
     const approach=pathTo('approach');
     section.innerHTML='<div class="home-process-heading"><h3 id="home-process-heading"><a data-home-process-start>From first brief to aftercare <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></h3><p>The five stages of a workplace fit-out.</p></div><svg data-home-process-tracks aria-hidden="true" viewBox="0 0 1500 230" preserveAspectRatio="none"><path class="hp-line-people" d="M0 106 H150 C230 106 290 93 375 93 H450 C560 93 620 118 750 116 C860 116 935 76 1050 75 C1150 75 1230 66 1350 70 H1500"/><path class="hp-line-design" d="M0 43 H150 C280 43 332 102 450 102 C565 102 635 101 750 101 C880 101 940 135 1050 138 C1190 138 1230 164 1350 164 H1500"/><path class="hp-line-delivery" d="M0 184 H150 C275 184 340 115 450 114 C580 114 635 113 750 114 C870 114 950 151 1050 150 C1170 150 1240 146 1350 145 H1500"/><path class="hp-line-construction" d="M600 194 H675 C735 194 790 165 850 165 H990 C1018 165 1025 162 1050 162 C1165 162 1250 78 1350 78 H1500"/><svg data-home-process-dot x="150" y="106" width="18" height="18" overflow="visible" viewBox="-9 -9 18 18"><circle cx="0" cy="0" r="5"/></svg></svg><div class="bambu-phase-tabs" role="group" aria-label="Choose a project phase"></div><div class="home-process-result"><div aria-live="polite" aria-atomic="true"><b>What you get</b><p data-home-process-output></p></div><a data-home-process-link></a></div>';
-    section.querySelector('[data-home-process-start]').href=approach+'#approach-process';
+
     const group=section.querySelector('[role=group]');
     const buttons=stages.map((stage,i)=>{
       const button=document.createElement('button'); button.type='button';
@@ -59,29 +59,14 @@
       buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)));
       section.querySelector('[data-home-process-output]').textContent=stage.output;
       const link=section.querySelector('[data-home-process-link]');
-      link.href=approach+'#'+stage.id;
-      link.textContent='Explore '+stage.name+' →';
+
+      link.textContent='';
       if(focus)buttons[index].focus();
     }
     buttons.forEach((b,i)=>{
       b.addEventListener('click',()=>select(i));
       b.addEventListener('keydown',e=>{const n=keyStage(e,i);if(n!==null){e.preventDefault();select(n,true);}});
     });
-    let start,swiped=false;
-    section.addEventListener('pointerdown',e=>{
-      start=e.isPrimary&&e.pointerType==='touch'?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
-      swiped=false;
-    });
-    section.addEventListener('pointercancel',()=>{start=null;});
-    section.addEventListener('pointerup',e=>{
-      if(!start||start.id!==e.pointerId)return;
-      const dx=e.clientX-start.x,dy=e.clientY-start.y; start=null;
-      if(Math.abs(dx)>48 && Math.abs(dx)>1.6*Math.abs(dy)) {
-        swiped=true; select(Math.max(0,Math.min(4,selected+(dx<0?1:-1))));
-        setTimeout(()=>{swiped=false;},0);
-      }
-    });
-    section.addEventListener('click',e=>{if(swiped){e.preventDefault();e.stopPropagation();}},true);
     const hero=main.querySelector('[data-bambu-hero-interactive]');
     if(hero) hero.after(section); else services.prepend(section);
     select(0);
@@ -99,10 +84,7 @@
       const stage=stages[index];
       const box=station.querySelector('.bambu-route-output');
       if(!box)return;
-      const a=document.createElement('a');
-      a.href=pathTo(stage.resource);a.textContent=stage.action+' →';
-      a.dataset.processResource=stage.resource;
-      box.append(a);
+
       tabs[index].setAttribute('aria-controls',station.id);
     });
     // Delegate selection to process-horizontal.js, the controller for native scroll, touring,

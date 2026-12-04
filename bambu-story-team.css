@@ -187,13 +187,17 @@
 /* Match Glen's outer silhouette while keeping the portrait free of illustration lines. */
 .team-card--ed { --card-radius: 25% 15% 12% 22% / 35% 19% 22% 24%; }
 
-/* Keep the center proportional and use the original photo's outer 192px on
-   each side. The widths align the three portions continuously at this height. */
+/* Use a single original portrait at its natural proportions; no stretched sides. */
+.team-card--ed .team-card-media--portrait {
+  background: #292a28;
+}
 .team-card--ed .team-card-media--portrait img {
   box-sizing: border-box;
-  height: 110%;
-  padding-inline: 28.9778%;
-  border-image: url("/ed-paradise.webp") 0 192 fill / 0 28.9778% stretch;
+  height: 100%;
+  padding: 0;
+  border-image: none;
+  object-fit: contain;
+  object-position: center center;
 }
 
 @media (min-width: 761px) {
