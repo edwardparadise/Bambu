@@ -2,11 +2,10 @@
 (() => {
   const overlay = document.querySelector('.bambu-opening');
   const drawing = overlay?.querySelector('.opening-flight');
-  const skip = overlay?.querySelector('.opening-skip');
   const header = document.querySelector('body > header');
   const logo = header?.querySelector('img.unified-wordmark');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!drawing || !skip || !header || !overlay.showModal || reduced.matches || document.hidden || location.hash) return;
+  if (!drawing || !header || !overlay.showModal || reduced.matches || document.hidden || location.hash) return;
 
   const replay = new URLSearchParams(location.search).get('intro') === '1';
   if (!replay && document.referrer && new URL(document.referrer).origin === location.origin) return;
@@ -81,18 +80,10 @@
     const width = innerWidth*.84;
     drawing.style.width = width+'px';
     drawing.style.transform = 'translate('+((innerWidth-width)/2)+'px,'+((innerHeight-width*155/540)/2)+'px)';
-    function dismissOnInput() {
-      keyboardExit = false;
-      finish();
-    }
-    overlay.addEventListener('pointerdown',dismissOnInput,{...options,passive:true});
-    overlay.addEventListener('wheel',dismissOnInput,{...options,passive:true});
-    overlay.addEventListener('touchmove',dismissOnInput,{...options,passive:true});
-    skip.addEventListener('click',finish,options);
     window.addEventListener('keydown',e=>{
       if (['Tab','Escape','Enter',' '].includes(e.key)) keyboardExit = true;
       if (e.key==='Escape') { e.preventDefault(); finish(); }
-      if (e.key==='Tab') { e.preventDefault(); skip.focus({preventScroll:true}); }
+      if (e.key==='Tab') e.preventDefault();
     },options);
     for (const name of ['pagehide','hashchange','orientationchange']) window.addEventListener(name,finish,options);
     window.addEventListener('resize',()=>{ if (Math.abs(innerWidth*.84-width)>1) finish(); },options);
