@@ -441,7 +441,9 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
       event.preventDefault();
       showChoices();
     });
-    foot.appendChild(link);
+    const legal = foot.querySelector('.bambu-company-registration');
+    if (legal) legal.appendChild(link);
+    else foot.appendChild(link);
   }
   function addStyle() {
     if (document.getElementById('bambu-consent-style')) return;
@@ -565,9 +567,7 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
     footerColumns.querySelectorAll(':scope > div:not(.footer-brand)').forEach(column => column.remove());
     const curated = document.createElement('div');
     curated.className = 'bambu-footer-curated';
-    const heading = document.createElement('strong');
-    heading.textContent = 'Explore next';
-    curated.append(heading);
+    curated.setAttribute('aria-label','More from BAMBU');
     links.forEach(([label, href]) => {
       const link = document.createElement('a');
       link.href = href;

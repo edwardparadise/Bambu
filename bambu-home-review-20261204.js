@@ -99,16 +99,35 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 document.addEventListener('DOMContentLoaded',()=>{
- const module=document.querySelector('.bambu-process-story');
- if(!module)return;
- const rail=module.querySelector('.storyboard-rail'), controls=module.querySelector('.sb-controls');
- const cards=[...rail.children], [prev,next]=controls.querySelectorAll('button'), out=controls.querySelector('output');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const nearest=()=>rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-3&&rail.scrollLeft>0?cards.length-1:cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-cards[0].offsetLeft-rail.scrollLeft)<Math.abs(cards[best].offsetLeft-cards[0].offsetLeft-rail.scrollLeft)?i:best,0);
- let scheduled=0;
- function update(){scheduled=0;const i=nearest(), t=(i+1)+' / '+cards.length;prev.disabled=i===0;next.disabled=i===cards.length-1;if(out.textContent!==t)out.textContent=t;}
- function go(delta){const i=Math.max(0,Math.min(cards.length-1,nearest()+delta));rail.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:reduce.matches?'instant':'smooth'});}
- prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
- rail.addEventListener('scroll',()=>{if(!scheduled)scheduled=requestAnimationFrame(update);},{passive:true});
- controls.hidden=false;update();
+ const section=document.querySelector('.bambu-client-help');
+ if(!section)return;
+ const rail=section.querySelector('.help-viewport'), hint=section.querySelector('.help-scroll-hint');
+ const cards=[...section.querySelectorAll('.help-scene')], motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0, drag=null;
+ const pos=()=>rail.scrollLeft, max=()=>Math.max(1,rail.scrollWidth-rail.clientWidth);
+ const stops=()=>[...new Set([0,...cards.map(c=>Math.min(max(),c.offsetLeft-cards[0].offsetLeft)),max()])].sort((a,b)=>a-b);
+ function sync(){frame=0;rail.style.setProperty('--help-value',pos()/max());section.style.setProperty('--help-shift',Math.min(1,Math.max(0,pos()/max()))*316.667+'%');}
+ function go(left){rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});}
+ rail.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(sync);},{passive:true});
+ rail.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  const s=stops();let to=0;
+  if(e.key==='End')to=max();
+  if(e.key==='ArrowRight')to=s.find(x=>x>pos()+4)??max();
+  if(e.key==='ArrowLeft')to=[...s].reverse().find(x=>x<pos()-4)??0;
+  e.preventDefault();go(to);
+ });
+ rail.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)drag={id:e.pointerId,x:e.clientX,left:pos(),moved:false};});
+ rail.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved&&Math.abs(e.clientX-drag.x)>6){drag.moved=true;rail.setPointerCapture(e.pointerId);rail.classList.add('help-dragging');}
+  if(drag.moved)rail.scrollLeft=drag.left+drag.x-e.clientX;
+ });
+ function finish(){if(!drag)return;const moved=drag.moved;drag=null;if(moved){
+  const p=pos(),dest=stops().reduce((a,b)=>Math.abs(a-p)<Math.abs(b-p)?a:b);
+  rail.classList.remove('help-dragging');go(dest);
+ }}
+ rail.addEventListener('pointerup',finish);rail.addEventListener('pointercancel',finish);rail.addEventListener('lostpointercapture',finish);
+ rail.addEventListener('pointerleave',()=>{if(drag&&!drag.moved)drag=null;});
+ const observe=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){hint.classList.add('help-cue');observe.disconnect();}},{threshold:0.35});
+ observe.observe(section);sync();
 });
