@@ -189,8 +189,8 @@ html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead deta
   max-width:48px!important;max-height:48px!important;padding:0!important;
   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
-/* Same charcoal base as the footer, without the warmer header gradient. */
-html body > header,html body > header::before{background-color:#242223!important;background-image:none!important}
+/* Match the cool charcoal of the How can we help you panel. */
+html body > header,html body > header::before{background-color:#222729!important;background-image:none!important}
 html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph{width:30px!important;height:30px!important;overflow:visible!important;pointer-events:none!important}
 html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph path{
   stroke:#00B9EB!important;stroke-width:var(--bambu-menu-stroke,4px)!important;vector-effect:non-scaling-stroke;transform-origin:16px 16px;
