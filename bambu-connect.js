@@ -181,4 +181,18 @@ html body > header .masthead details.mobile-nav:not([open]) > summary > svg.bamb
 html body > header .masthead details.mobile-nav[open] > summary > svg.bambu-utility-icon path{stroke:#00B9EB!important}
 html body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:3px!important}
 html body > header .masthead .mobile-nav-kicker{display:none!important}
+
+/* Square hit area while letting the existing header graphic show through. */
+html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav:is([open],:not([open])) > summary,
+html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav:is([open],:not([open])) > summary:is(:hover,:active,:focus-visible){
+  display:grid!important;place-items:center!important;box-sizing:border-box!important;
+  flex:0 0 48px!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  max-width:48px!important;max-height:48px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label{
+  flex-direction:column;gap:3px;line-height:1;letter-spacing:.08em;font-size:9px;
+}
+html:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary .bambu-menu-label::before{width:14px;height:1px;background:#00B9EB}
+html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.mobile-nav > summary:focus-visible{outline:2px solid #00B9EB!important;outline-offset:1px!important}
 `;document.head.append(style)})();
