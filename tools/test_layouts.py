@@ -620,7 +620,16 @@ def check_pages(page, width, base, output):
             assert page.evaluate("(id) => !!document.getElementById(id)", destination[1:]), (file.name, destination)
             if width <= 950:
                 box = cue.bounding_box()
-                assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, box)
+                # The visual service hero intentionally has a full-bleed background.
+                # Check containment of the strip itself and the actual label/link gutters.
+                if cue.evaluate("el => el.classList.contains('bambu-visual-next')"):
+                    assert box and box['x'] >= -1 and box['x'] + box['width'] <= width + 1, (file.name, box)
+                    for child in cue.locator(':scope > span, :scope > a').all():
+                        bounds = child.bounding_box()
+                        assert bounds and bounds['x'] >= 12 and bounds['x'] + bounds['width'] <= width - 12, (file.name,'visual navigation content gutter',bounds)
+                        assert bounds['y'] >= box['y'] - 1 and bounds['y'] + bounds['height'] <= box['y'] + box['height'] + 1, (file.name,'visual navigation vertical containment',bounds)
+                else:
+                    assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, box)
                 if page.viewport_size['height'] > width and file.stem not in {'about','approach'}:
                     geometry = page.locator('main > section:first-of-type').evaluate("""section => {
                         const cue=section.querySelector(':scope > :is(.bambu-wayfinding,.bambu-visual-next)');
@@ -630,7 +639,7 @@ def check_pages(page, width, base, output):
                         const introBox=intro?.getBoundingClientRect();
                         const foreground=[...section.children].filter(el =>
                             el !== cue && !el.matches(
-                                '.expertise-scene,.journal-opening-art,.home-scene-visual,.bambu-contact-drawing'
+                                '.expertise-scene,.journal-opening-art,.home-scene-visual,.bambu-contact-drawing,.bambu-visual-media'
                             ) && getComputedStyle(el).position !== 'absolute'
                         );
                         const copy=foreground.flatMap(el => {
