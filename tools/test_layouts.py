@@ -246,19 +246,28 @@ def test_mobile_menu_spacing_and_audience_carousel(page, base):
     """Prevent the 44px nested-summary regression and verify native sideways navigation."""
     page.goto(base + 'index.html')
     rail = page.locator('#audience-bambu-rail')
-    expect(rail.locator('[data-bambu-slide]')).to_have_count(3)
-    assert rail.evaluate("""el =>
-        getComputedStyle(el).display === 'flex' &&
-        getComputedStyle(el).overflowX === 'auto' &&
-        el.scrollWidth > el.clientWidth + 30"""), "Audience cards must be horizontally scrollable"
+    expect(rail.locator('[data-bambu-slide]')).to_have_count(4)
     controls = page.locator('[data-bambu-controls="audience-bambu-rail"]')
-    previous = controls.locator('[data-bambu-prev]')
-    following = controls.locator('[data-bambu-next]')
-    expect(previous).to_be_disabled()
-    expect(following).to_be_enabled()
-    following.click()
-    page.wait_for_function("document.querySelector('#audience-bambu-rail').scrollLeft > 10")
-    expect(previous).to_be_enabled()
+    width = page.viewport_size['width']
+    if width < 700:
+        assert rail.evaluate("""el =>
+            getComputedStyle(el).display === 'flex' &&
+            getComputedStyle(el).overflowX === 'auto' &&
+            el.scrollWidth > el.clientWidth + 30"""), "Phone audience cards must be swipeable"
+        previous = controls.locator('[data-bambu-prev]')
+        following = controls.locator('[data-bambu-next]')
+        expect(previous).to_be_disabled()
+        expect(following).to_be_enabled()
+        following.click()
+        page.wait_for_function("document.querySelector('#audience-bambu-rail').scrollLeft > 10")
+        expect(previous).to_be_enabled()
+    else:
+        expect(controls).to_be_hidden()
+        expected_columns = 4 if width >= 1150 else 2
+        assert rail.evaluate("""(el, columns) =>
+            getComputedStyle(el).display === 'grid' &&
+            getComputedStyle(el).gridTemplateColumns.split(' ').length === columns &&
+            el.scrollWidth <= el.clientWidth + 2""", expected_columns), "Audience cards must fit on wider screens"
     if page.viewport_size['width'] <= 950:
         page.locator('.mobile-nav > summary').click()
         menu = page.locator('.mobile-nav > nav')
