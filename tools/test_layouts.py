@@ -600,6 +600,7 @@ def check_pages(page, width, base, output):
     for file in sorted(ROOT.glob('*.html')):
         if file.stem == 'our-work':
             continue  # Immediate legacy redirect tested separately below.
+        print(f'Checking page {file.name} at {width}px',flush=True)
         page.goto(base + file.name, wait_until='load')
         editorial_openings = {
             'index','about','approach','tenants','landlords','operators','contact',

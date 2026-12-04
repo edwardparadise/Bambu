@@ -22,8 +22,18 @@ def main():
                         print(f'Checking {engine.name} {width}x{height}: {route}',flush=True)
                         page.goto(base+route,wait_until='load')
                         page.wait_for_function("document.documentElement.classList.contains('bambu-navigation-ready')")
-                        page.evaluate("scrollTo(0,Math.max(300,(document.documentElement.scrollHeight-innerHeight)/2))")
-                        page.wait_for_function("document.documentElement.classList.contains('bambu-menu-docked')")
+                        # Wait for the actual homepage reveal and fonts before taking a scroll sample.
+                        if route=='index.html':
+                            expect(page.locator('.bambu-opening')).to_be_hidden()
+                            page.wait_for_function("document.querySelector('[data-bambu-hero-interactive]').dataset.revealSettled === 'true'",timeout=15000)
+                        page.evaluate("document.fonts.ready")
+                        page.evaluate("scrollTo({top:Math.max(300,(document.documentElement.scrollHeight-innerHeight)/2),behavior:'instant'})")
+                        try:
+                            page.wait_for_function("document.documentElement.classList.contains('bambu-menu-docked')",timeout=8000)
+                        except Exception:
+                            print(page.evaluate("""() => ({y:scrollY, height:innerHeight, scrollHeight:document.documentElement.scrollHeight, headerBottom:document.querySelector('body>header').getBoundingClientRect().bottom, rootClass:document.documentElement.className})"""),flush=True)
+                            page.screenshot(path=output/f'{engine.name}-{width}-{route}-not-docked.png')
+                            raise
                         saved=page.evaluate("scrollY")
                         button=page.locator('header .mobile-nav > summary')
                         try:
