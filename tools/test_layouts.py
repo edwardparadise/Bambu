@@ -4,6 +4,7 @@ import re
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlparse
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
@@ -713,14 +714,21 @@ def check_pages(page, width, base, output):
                     headerSrc:head.getAttribute('src'), footerSrc:foot.getAttribute('src'),
                     headOffset:h.left+h.width*(18/540)-m.left-parseFloat(getComputedStyle(masthead).paddingLeft||0),
                     footOffset:f.left+f.width*(18/540)-p.left,
+                    footGutter:f.left+f.width*(18/540)-foot.closest('.footer-brand').getBoundingClientRect().left,
+                    sideBySide:p.left>=f.right-2 && Math.abs(p.top-f.top)<Math.max(f.height,p.height),
+                    footerTextRight:p.right,footerRight:foot.closest('.footer-brand').getBoundingClientRect().right,
                     headerWidth:m.width
                 };
             }""")
             if brand:
-                assert brand['headerSrc'] == 'assets/brand/bambu-a1-primary.svg', (file.name,brand)
-                assert brand['footerSrc'] == brand['headerSrc'], (file.name,brand)
+                assert urlparse(brand['headerSrc']).path.lstrip('/') == 'assets/brand/bambu-a1-primary.svg', (file.name,brand)
+                assert urlparse(brand['footerSrc']).path.lstrip('/') == urlparse(brand['headerSrc']).path.lstrip('/'), (file.name,brand)
                 assert abs(brand['headOffset']) <= 14, (file.name,width,'header brand gutter',brand)
-                assert abs(brand['footOffset']) <= 14, (file.name,width,'footer brand gutter',brand)
+                # The compact footer may place the strapline alongside the wordmark.
+                if brand['sideBySide']:
+                    assert abs(brand['footGutter']) <= 14 and brand['footerTextRight'] <= brand['footerRight'] + 2, (file.name,width,'footer brand/strapline columns',brand)
+                else:
+                    assert abs(brand['footOffset']) <= 14, (file.name,width,'footer brand gutter',brand)
                 if width >= 1440:
                     assert brand['headerWidth'] >= 1280, (
                         file.name,width,'desktop canvas is needlessly narrow',brand)

@@ -19,13 +19,18 @@ def main():
                     ctx=browser.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,reduced_motion='reduce')
                     page=ctx.new_page()
                     for route in ('index.html','about.html','services.html','contact.html'):
+                        print(f'Checking {engine.name} {width}x{height}: {route}',flush=True)
                         page.goto(base+route,wait_until='load')
                         page.wait_for_function("document.documentElement.classList.contains('bambu-navigation-ready')")
                         page.evaluate("scrollTo(0,Math.max(300,(document.documentElement.scrollHeight-innerHeight)/2))")
                         page.wait_for_function("document.documentElement.classList.contains('bambu-menu-docked')")
                         saved=page.evaluate("scrollY")
                         button=page.locator('header .mobile-nav > summary')
-                        button.click()
+                        try:
+                            button.click(timeout=8000)
+                        except Exception:
+                            page.screenshot(path=output/f'{engine.name}-{width}-{route}-blocked.png')
+                            raise
                         menu=page.locator('header .mobile-nav > nav')
                         expect(menu).to_be_visible()
                         metrics=menu.evaluate("""el => {

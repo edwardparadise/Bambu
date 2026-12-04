@@ -313,4 +313,11 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary,
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary:is(:hover,:active,:focus-visible){border:0!important;box-shadow:none!important;background:transparent!important;}
 }
+
+/* Keep the docked native menu above page-specific stacking contexts. */
+html.bambu-menu-docked.bambu-navigation-ready body > header{position:relative!important;z-index:1300!important;isolation:isolate}
+html.bambu-menu-docked.bambu-navigation-ready body > header > .masthead{z-index:1301!important}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current{z-index:1302!important}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav{z-index:1303!important}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary{z-index:1304!important}
 `;document.head.append(style)})();
