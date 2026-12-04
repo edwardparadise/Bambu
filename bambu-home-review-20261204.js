@@ -15,8 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
  const zone=document.getElementById('home-process-entry');
  if(zone){
- const heading=zone.querySelector('#home-process-heading'), headingLink=heading.querySelector('a');
- heading.textContent='From first brief to aftercare';
  const deck=document.createElement('div');deck.className='review-process';
  const stages=[
  ['Understand','Agree the workplace brief, priorities and building constraints.'],
@@ -25,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
  ['Deliver','Track site progress, costs and inspections through to handover.'],
  ['Support','Hand over the project records and agree who to contact for aftercare.']
  ];
- deck.innerHTML='<p class="review-process-instruction">Swipe or drag to move through the five stages. You can also use the arrows.</p><div class="review-process-rail" tabindex="0" role="region" aria-label="Five project stages">'+stages.map(([a,b],i)=>'<article class="review-process-card" aria-label="Stage '+(i+1)+' of five"><h4>'+a+'</h4><p>'+b+'</p></article>').join('')+'</div><div class="review-process-controls"><button type="button" aria-label="Previous stage">←</button><output aria-live="polite">1 / 5</output><button type="button" aria-label="Next stage">→</button><a href="/approach#approach-process">See how we work ↗</a></div>';
+ deck.innerHTML='<p class="review-process-instruction">Swipe or drag to move through the five stages. You can also use the arrows.</p><div class="review-process-rail" tabindex="0" role="region" aria-label="Five project stages">'+stages.map(([a,b],i)=>'<article class="review-process-card" aria-label="Stage '+(i+1)+' of five"><h4>'+a+'</h4><p>'+b+'</p></article>').join('')+'</div><div class="review-process-controls"><button type="button" aria-label="Previous stage">←</button><output aria-live="polite">1 / 5</output><button type="button" aria-label="Next stage">→</button></div>';
  zone.querySelector('.home-process-result').before(deck);
  const rail=deck.querySelector('.review-process-rail'), cards=[...rail.children];
  const tabs=[...zone.querySelectorAll('.bambu-phase-tabs button')];

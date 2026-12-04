@@ -165,8 +165,10 @@ def main():
     services = (ROOT / "services.html").read_text(encoding="utf-8")
     contact = (ROOT / "contact.html").read_text(encoding="utf-8")
     nav = (ROOT / "site.js").read_text(encoding="utf-8")
-    if 'class="bambu-home-services__links bambu-four-capabilities"' not in home:
-        errors.append("Homepage must expose four buyer-led capabilities")
+    if 'class="bambu-home-services__links bambu-four-capabilities"' in home:
+        errors.append("Homepage should not duplicate the Services capability cards")
+    if home.count('class="audience-vignette"') != 4:
+        errors.append("Homepage: expected one original sketch for each audience")
     if len(re.findall(r'class="service-tile"', services)) != 4:
         errors.append("Services: expected four primary capability cards")
     if 'class="bambu-specialist-support"' not in services:

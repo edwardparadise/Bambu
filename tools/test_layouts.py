@@ -798,7 +798,10 @@ def test_expertise_destinations(page, base):
     for route in ['construction-management','office-refurbishment','av-technology','maintenance-aftercare']:
         expect(page.locator('.bambu-specialist-support a[href="' + route + '"]')).to_have_count(1)
     page.goto(base + 'index.html')
-    expect(page.locator('.bambu-four-capabilities > a')).to_have_count(4)
+    expect(page.locator('.bambu-four-capabilities > a')).to_have_count(0)
+    expect(page.locator('#audience-bambu-rail .audience-vignette')).to_have_count(4)
+    expect(page.locator('#home-process-heading')).to_have_text('The five stages of a workplace fit-out')
+    expect(page.locator('#home-process-entry + .relaunch-utility')).to_have_count(1)
 
     if page.viewport_size['width'] > 950:
         page.goto(base + 'journal.html')

@@ -195,3 +195,35 @@ html body footer.site-footer .footer-bottom > a.bambu-cookie-settings:is(:hover,
 html body footer.site-footer .footer-bottom > a.bambu-cookie-settings:focus-visible{
  outline:2px solid #00b9eb!important;outline-offset:3px!important;
 }
+
+/* Read the five stages at a glance, then swipe through the detail. */
+#home-process-entry .home-process-heading{display:block;}
+#home-process-entry .home-process-heading #home-process-heading{font-size:clamp(1.7rem,3.55vw,3.5rem);max-width:28ch;}
+#home-process-entry .home-process-heading p{font-size:clamp(1.05rem,1.8vw,1.42rem);margin:.42rem 0 .65rem;font-weight:660;color:#40504a;}
+
+/* Distinct sketches and accents, with every proposition readable before interaction. */
+html body main#main.bambu-home #audience-bambu-rail>a[data-bambu-slide]{
+ position:relative;isolation:isolate;
+ background:var(--review-audience-ground,#e8eef0)!important;
+ border-color:var(--review-audience-accent,#006f8d)!important;
+}
+html body main#main.bambu-home #audience-bambu-rail>a:nth-child(1){--review-audience-ground:#e3eff2;--review-audience-accent:#006985;}
+html body main#main.bambu-home #audience-bambu-rail>a:nth-child(2){--review-audience-ground:#e6ede3;--review-audience-accent:#426751;}
+html body main#main.bambu-home #audience-bambu-rail>a:nth-child(3){--review-audience-ground:#f1e9d9;--review-audience-accent:#77572a;}
+html body main#main.bambu-home #audience-bambu-rail>a:nth-child(4){--review-audience-ground:#f3e6df;--review-audience-accent:#963f2f;}
+html body main#main.bambu-home #audience-bambu-rail>a[data-bambu-slide]:is(:hover,:focus-visible){
+ background:color-mix(in srgb,var(--review-audience-ground) 90%,var(--review-audience-accent))!important;
+ box-shadow:inset 0 0 0 1px var(--review-audience-accent)!important;
+}
+html body main#main.bambu-home #audience-bambu-rail .audience-vignette{display:block;width:min(100%,154px);height:clamp(53px,7.15vw,78px);margin:0 auto 0 0;overflow:visible;color:var(--review-audience-accent);}
+#audience-bambu-rail .audience-vignette-wash{fill:currentColor;opacity:.10;}
+#audience-bambu-rail :is(.audience-vignette-line,.audience-vignette-signal){fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+#audience-bambu-rail .audience-vignette-line{opacity:.72;}
+#audience-bambu-rail .audience-vignette-signal{opacity:0;stroke-dasharray:.10 .90;}
+#audience-bambu-rail .audience-decision{color:var(--review-audience-accent);font-size:.82rem;font-weight:740;line-height:1.3;}
+@media(prefers-reduced-motion:no-preference){
+ #audience-bambu-rail>a:is(:hover,:focus-visible) .audience-vignette-signal{animation:audience-signal .72s ease-out both;}
+ #audience-bambu-rail .link-arrow{transition:transform .25s ease;}
+ #audience-bambu-rail>a:is(:hover,:focus-visible) .link-arrow{transform:translate(2px,-2px);}
+ @keyframes audience-signal{0%{stroke-dashoffset:1;opacity:0}22%,70%{opacity:.95}100%{stroke-dashoffset:0;opacity:0}}
+}
