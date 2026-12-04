@@ -280,4 +280,37 @@ html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead deta
     @keyframes bambu-cross-row{from{translate:var(--cross-side,-25px) 0;opacity:.2}to{translate:0 0;opacity:1}}
   }
 }
+
+/* Restore a fixed branded masthead inside the docked overlay. The native
+   details/summary remains the single menu control; no cloned interactive links.
+   A dedicated top band reserves space and stays visible while the menu scrolls. */
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav{
+  --bambu-open-band:calc(76px + env(safe-area-inset-top,0px));
+  background:#191D1F!important;
+  padding-top:calc(var(--bambu-open-band) + 12px)!important;
+  scroll-padding-top:calc(var(--bambu-open-band) + 12px)!important;
+  isolation:isolate;
+}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav::before{
+  content:""!important;display:block!important;visibility:visible!important;opacity:1!important;
+  position:fixed!important;inset:0 0 auto 0!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;height:var(--bambu-open-band)!important;
+  min-height:var(--bambu-open-band)!important;margin:0!important;padding:0!important;
+  background:#191D1F url("/assets/brand/bambu-a1-primary.svg") no-repeat!important;
+  background-size:clamp(135px,39vw,180px) auto!important;
+  background-position:left max(16px,env(safe-area-inset-left,0px)) bottom 14px!important;
+  border-bottom:1px solid #ffffff24!important;pointer-events:none!important;z-index:15!important;
+}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary,
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary:is(:hover,:active,:focus-visible){
+  background:transparent!important;border:0!important;border-radius:4px!important;
+  width:52px!important;height:52px!important;min-height:52px!important;max-height:52px!important;
+  box-shadow:none!important;z-index:120!important;
+}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary svg.bambu-menu-glyph{animation:none!important;translate:none!important;width:27px!important;height:27px!important}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]{animation:none!important;translate:none!important}
+@media(max-width:950px){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary,
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary:is(:hover,:active,:focus-visible){border:0!important;box-shadow:none!important;background:transparent!important;}
+}
 `;document.head.append(style)})();
