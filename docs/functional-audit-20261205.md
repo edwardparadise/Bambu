@@ -17,3 +17,6 @@ Run 47426189375: static and cross-engine responsive pass; targeted WebKit 320px 
 
 ## Targeted release verification
 Run 47427748454 at 8b50e33: static, cross-engine responsive, and independent targeted docked-navigation regression all passed. Full legacy suite fails at AV technology because the service visual hero uses `.bambu-visual-next` rather than `.bambu-wayfinding`; reconcile selectors with the present template, preserve hash-target and geometry checks, and correct the AV image to the actual WebP dimensions (1500×844). Full functional release gate remains outstanding. No public release of unverified changes.
+
+## Homepage reload acceptance
+Existing main commit e7e6137 attempted to reset homepage scroll to the hero on reload and avoid adding the audience anchor on the scroll cue; this code is retained in PR #29. Founder specifically requested verification. Add explicit mid-page refresh, cue/refresh, incoming deep-link and anchored-refresh tests at all five targeted viewport sizes in WebKit and Chromium. No change to runtime behaviour in this test-only commit. Browser Back history restoration and physical iPhone checks still require verification. Do not mark reload repaired until results are observed.

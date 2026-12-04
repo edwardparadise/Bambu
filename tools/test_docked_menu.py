@@ -61,6 +61,33 @@ def main():
                         page.wait_for_function('(y)=>Math.abs(scrollY-y)<=3',arg=saved)
                         if route=='index.html':
                             expect(page.locator('.bambu-review-sticky-contact')).to_have_count(0)
+                            # A refresh from mid-page must reopen the hero, not the audience rail.
+                            page.reload(wait_until='load')
+                            page.wait_for_function("document.querySelector('[data-bambu-hero-interactive]').dataset.revealSettled === 'true'",timeout=15000)
+                            page.wait_for_timeout(500)  # beyond the reset script's 360ms settling window
+                            assert page.evaluate('scrollY') <= 3, (engine.name,width,'mid-page refresh',page.evaluate('scrollY'))
+                            assert not page.evaluate('location.hash'), (engine.name,width,'unexpected hash after refresh')
+                            expect(page.locator('header .mobile-nav > nav')).to_be_hidden()
+                            # Following the home scroll cue must not create a persistent anchor.
+                            cue=page.locator('.bambu-home .bambu-wayfinding__link')
+                            cue.click()
+                            page.wait_for_function('scrollY > 100')
+                            assert not page.evaluate('location.hash'), (engine.name,width,'scroll cue set a persistent hash')
+                            page.reload(wait_until='load')
+                            page.wait_for_function("document.querySelector('[data-bambu-hero-interactive]').dataset.revealSettled === 'true'",timeout=15000)
+                            page.wait_for_timeout(500)
+                            assert page.evaluate('scrollY') <= 3, (engine.name,width,'audience refresh',page.evaluate('scrollY'))
+                            # Incoming section links should still work; only a subsequent reload clears them.
+                            target=cue.get_attribute('href')
+                            assert target and target.startswith('#'), target
+                            page.goto(base+'index.html'+target,wait_until='load')
+                            page.wait_for_function('scrollY > 100')
+                            assert page.evaluate('location.hash')==target
+                            page.reload(wait_until='load')
+                            page.wait_for_function("document.querySelector('[data-bambu-hero-interactive]').dataset.revealSettled === 'true'",timeout=15000)
+                            page.wait_for_timeout(500)
+                            assert page.evaluate('scrollY') <= 3 and not page.evaluate('location.hash'), (engine.name,width,'anchored refresh',page.url,page.evaluate('scrollY'))
+                            print(f'PASS: homepage reload {engine.name} {width}x{height}',flush=True)
                     ctx.close()
                 browser.close()
     print('PASS: docked menu regression checks')
