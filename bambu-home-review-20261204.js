@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
  const word=document.querySelector('[data-home-character]');
- if(word){const tones=['color-mix(in srgb,var(--bambu-terracotta,#AF4F39) 72%,#f7f5ef)','var(--bambu-blue,#00B9EB)','color-mix(in srgb,var(--bambu-sage,#527E68) 57%,#f7f5ef)','color-mix(in srgb,var(--bambu-steel,#4A6E87) 50%,#f7f5ef)','var(--bambu-bronze,#B89B68)','var(--bambu-sand,#D6CBBB)'];const words=['character','life','warmth','purpose','light','clarity','texture','energy','balance','flexibility'];const colour=()=>word.style.setProperty('--preview-word-tone',tones[Math.max(0,words.indexOf(word.textContent.trim()))%tones.length]);new MutationObserver(colour).observe(word,{characterData:true,childList:true,subtree:true});colour();}
+ if(word){const tones=['var(--bambu-bronze,#B89B68)','color-mix(in srgb,var(--bambu-terracotta,#AF4F39) 72%,#f7f5ef)','color-mix(in srgb,var(--bambu-sage,#527E68) 57%,#f7f5ef)','color-mix(in srgb,var(--bambu-steel,#4A6E87) 50%,#f7f5ef)','var(--bambu-sand,#D6CBBB)'];const words=['character','life','warmth','purpose','light','clarity','texture','energy','balance','flexibility'];const colour=()=>word.style.setProperty('--preview-word-tone',tones[Math.max(0,words.indexOf(word.textContent.trim()))%tones.length]);new MutationObserver(colour).observe(word,{characterData:true,childList:true,subtree:true});colour();}
  const ns='http://www.w3.org/2000/svg';
  function redraw(el){const svg=el.querySelector(':scope > .preview-nav-outline');const w=el.clientWidth,h=el.clientHeight;if(!svg||w<4||h<4)return;svg.setAttribute('viewBox','0 0 '+w+' '+h);const st=getComputedStyle(el), radius=(p)=>Math.min(Math.max(1,parseFloat(st[p])||1),w/2-1,h/2-1);const [tl,tr,br,bl]=['borderTopLeftRadius','borderTopRightRadius','borderBottomRightRadius','borderBottomLeftRadius'].map(radius);const r=w-1,b=h-1;
  svg.firstElementChild.setAttribute('d',`M 1 ${b-bl} V ${1+tl} Q 1 1 ${1+tl} 1 H ${r-tr} Q ${r} 1 ${r} ${1+tr} V ${b-br} Q ${r} ${b} ${r-br} ${b} H ${1+bl} Q 1 ${b} 1 ${b-bl} Z`);
@@ -18,42 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
    },{passive:true});
    el.addEventListener('pointercancel',()=>{clearTimeout(expire);el.removeAttribute('data-blue-trace');});
  }
- }
-});
-
-
-document.addEventListener('DOMContentLoaded', () => {
- const zone=document.getElementById('home-process-entry');
- if(zone){
- const deck=document.createElement('div');deck.className='review-process';
- const stages=[
- ['Understand','Agree the workplace brief, priorities and building constraints.'],
- ['Plan','Compare layouts, outline costs, timing and risks before committing.'],
- ['Design','Agree the design and specification, and identify the items that need ordering early.'],
- ['Deliver','Track site progress, costs and inspections through to handover.'],
- ['Support','Hand over the project records and agree who to contact for aftercare.']
- ];
- deck.innerHTML='<p class="review-process-instruction">Swipe or drag to move through the five stages. You can also use the arrows.</p><div class="review-process-rail" tabindex="0" role="region" aria-label="Five project stages">'+stages.map(([a,b],i)=>'<article class="review-process-card" aria-label="Stage '+(i+1)+' of five"><h4>'+a+'</h4><p>'+b+'</p></article>').join('')+'</div><div class="review-process-controls"><button type="button" aria-label="Previous stage">←</button><output aria-live="polite">1 / 5</output><button type="button" aria-label="Next stage">→</button></div>';
- zone.querySelector('.home-process-result').before(deck);
- const rail=deck.querySelector('.review-process-rail'), cards=[...rail.children];
- const tabs=[...zone.querySelectorAll('.bambu-phase-tabs button')];
- const [prev,next]=deck.querySelectorAll('button'), out=deck.querySelector('output');
- const reduce=matchMedia('(prefers-reduced-motion:reduce)');let i=0,last=-1,frame=0,start=null;
- const left=n=>cards[n].offsetLeft-cards[0].offsetLeft;
- const clamp=n=>Math.min(cards.length-1,Math.max(0,n));
- const paint=n=>{i=n;prev.disabled=n===0;next.disabled=n===cards.length-1;if(last!==n){last=n;out.textContent=(n+1)+' / '+cards.length;if(tabs[n]&&tabs[n].getAttribute('aria-pressed')!=='true')tabs[n].click();}};
- let syncing=false;
- function go(n,instant=false){n=clamp(n);syncing=true;paint(n);syncing=false;rail.scrollTo({left:left(n),behavior:instant||reduce.matches?'instant':'smooth'});}
- function nearest(){return cards.reduce((best,_,k)=>Math.abs(left(k)-rail.scrollLeft)<Math.abs(left(best)-rail.scrollLeft)?k:best,0);}
- rail.addEventListener('scroll',()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;syncing=true;paint(nearest());syncing=false;});},{passive:true});
- tabs.forEach((b,n)=>{b.addEventListener('click',()=>{if(!syncing&&n!==i)go(n);});b.addEventListener('keydown',e=>{const target={ArrowLeft:clamp(n-1),ArrowRight:clamp(n+1),Home:0,End:4}[e.key];if(target!==undefined)requestAnimationFrame(()=>go(target));});});
- prev.addEventListener('click',()=>go(i-1));next.addEventListener('click',()=>go(i+1));
- rail.addEventListener('keydown',e=>{const n={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:4}[e.key];if(n!==undefined){e.preventDefault();go(n);}});
- rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;start={x:e.clientX,left:rail.scrollLeft,stage:i};rail.classList.add('dragging');rail.setPointerCapture(e.pointerId);});
- rail.addEventListener('pointermove',e=>{if(start)rail.scrollLeft=start.left+start.x-e.clientX;});
- function end(e,cancelled=false){if(!start)return;const dx=e.clientX-start.x,n=cancelled?nearest():Math.abs(dx)>44?start.stage+(dx<0?1:-1):start.stage;start=null;rail.classList.remove('dragging');go(n);}
- rail.addEventListener('pointerup',end);rail.addEventListener('pointercancel',e=>end(e,true));
- paint(0);
  }
 });
 

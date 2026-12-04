@@ -1,7 +1,7 @@
 
 html body main#main.bambu-home > section.bambu-immersive > .relaunch-hero-copy {padding-block:clamp(.7rem,2svh,1.6rem)!important;}
 html body main#main.bambu-home > section.bambu-immersive #home-title{color:#f7f5ef!important;line-height:1.04!important;max-width:100%!important;}
-html body main#main.bambu-home > section.bambu-immersive #home-title .home-character{color:var(--preview-word-tone,#C37D6C)!important;font-size:1.08em!important;}
+html body main#main.bambu-home > section.bambu-immersive #home-title .home-character{color:var(--preview-word-tone,var(--bambu-bronze,#B89B68))!important;font-size:1.08em!important;}
 html body main#main.bambu-home > section.bambu-immersive .home-scene-intro,
 html body main#main.bambu-home > section.bambu-immersive .bambu-floor-area{color:#f1eeea!important;}
 html body main#main.bambu-home > section.bambu-immersive .bambu-hero-destination:is(:hover,:focus-visible){background:#293438!important;color:#fff!important;}
@@ -125,23 +125,7 @@ html body main#main.bambu-home .audience-brief-action .audience-grid-brief{displ
 }
 
 
-#home-process-entry .review-process{position:relative;margin:.7rem 0 1rem}
-#home-process-entry .home-process-result{display:none!important}
-#home-process-entry .home-process-heading h3{font-weight:760}
-#home-process-entry .review-process-instruction{margin:.45rem 0 .9rem;font-size:.95rem;color:#485653}
-#home-process-entry .review-process-rail{display:flex;gap:12px;overflow:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;scrollbar-width:thin;overscroll-behavior-x:contain;padding:2px 2px 8px;touch-action:pan-x pan-y pinch-zoom;cursor:grab;}
 html body main#main #home-process-entry{touch-action:auto;}
-#home-process-entry .review-process-rail.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
-#home-process-entry .review-process-card{flex:0 0 87%;scroll-snap-align:start;box-sizing:border-box;min-width:0;padding:clamp(1rem,4vw,2.2rem);min-height:clamp(145px,19vw,212px);border:1px solid #bdc7c0;border-inline-start:3px solid #00a7cf;border-radius:3px 26px 3px 13px;background:#e9ede8;color:#242629;display:grid;align-content:center;gap:.42rem;}
-#home-process-entry .review-process-card:last-child{flex-basis:100%}
-#home-process-entry .review-process-card h4{font-size:clamp(1.55rem,3.35vw,2.75rem);margin:0;line-height:1.1}
-#home-process-entry .review-process-card p{margin:0;max-width:58ch}
-#home-process-entry .review-process-controls{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:.8rem;}
-#home-process-entry .review-process-controls button{min-width:44px;min-height:44px;border:1px solid #687b72;border-radius:3px 13px 3px 9px;background:#f2f4ee;color:#242629;cursor:pointer;font:inherit;}
-#home-process-entry .review-process-controls button:disabled{opacity:.44;cursor:default;}
-#home-process-entry .review-process-controls output{min-width:4rem;text-align:center;font-variant-numeric:tabular-nums;}
-#home-process-entry .review-process-controls a{display:inline-flex;min-height:44px;align-items:center;margin-inline-start:auto;color:inherit;text-underline-offset:.2em;}
-#home-process-entry .review-process-rail:focus-visible{outline:2px solid #242629;outline-offset:3px;}
 
 html.bambu-navigation-ready body>header [data-nav-group=approach] .bambu-nav-panel__links{max-height:min(55svh,470px);overflow:auto;}
 
@@ -267,4 +251,59 @@ html body > header .masthead .mobile-nav nav details[open] > summary > .preview-
 }
 @media(forced-colors:active){
  html body > header .masthead .mobile-nav nav :is(a,summary):focus-visible{outline:2px solid Highlight!important;}
+}
+
+/* Our experience, Journal and Get in touch share the single blue desktop indicator. */
+html.bambu-navigation-ready body > header .desktop-nav > a:is(.bambu-nav-cases,.nav-contact):any-link {
+  text-decoration:none!important;
+}
+html.bambu-navigation-ready body > header .desktop-nav > a:is(.bambu-nav-cases,.nav-contact)::after{
+  content:none!important;
+}
+
+/* Native stage disclosure. */
+#home-process-entry .bambu-stage-choice{position:relative;display:grid;gap:.45rem;margin:1.15rem 0 1.8rem;min-width:0}
+#home-process-entry .bambu-stage-item{margin:0;padding:0;min-width:0;border:1px solid #d4cfc4;border-radius:5px 27px 5px 17px;background:#fbf9f4;--stage-ink:#62433a;--stage-bg:#f0ddd5;--stage-badge:#d28e7d;overflow:clip}
+#home-process-entry .bambu-stage-item:nth-child(2){--stage-ink:#1c5667;--stage-bg:#e1eff3;--stage-badge:#83bece}
+#home-process-entry .bambu-stage-item:nth-child(3){--stage-ink:#3d5e46;--stage-bg:#e3ebdf;--stage-badge:#a9ba9b}
+#home-process-entry .bambu-stage-item:nth-child(4){--stage-ink:#624c29;--stage-bg:#f0e7d4;--stage-badge:#ceb17a}
+#home-process-entry .bambu-stage-item:nth-child(5){--stage-ink:#584660;--stage-bg:#ece5ee;--stage-badge:#bcacbf}
+#home-process-entry .bambu-stage-item[open]{border-color:transparent;background:var(--stage-bg)}
+#home-process-entry .bambu-stage-item summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;cursor:pointer;min-height:54px;padding:.55rem .85rem;list-style:none;color:#242629;font-weight:750;font-size:clamp(1rem,1.45vw,1.18rem);line-height:1.3;border-radius:inherit}
+#home-process-entry .bambu-stage-item summary::-webkit-details-marker{display:none}
+#home-process-entry .bambu-stage-item summary:focus-visible{outline:2px solid #083f52;outline-offset:-4px}
+#home-process-entry .bambu-stage-item summary:hover{background:var(--stage-bg)}
+#home-process-entry .stage-no{display:grid;place-items:center;min-width:2.1rem;min-height:1.48rem;background:var(--stage-badge);border-radius:3px 10px 3px 7px;font-size:.82rem;color:#202325;font-variant-numeric:tabular-nums}
+#home-process-entry .stage-mark{position:relative;width:1.15rem;height:1.15rem;color:var(--stage-ink)}
+#home-process-entry .stage-mark::before,#home-process-entry .stage-mark::after{content:"";position:absolute;top:50%;left:50%;width:.78rem;height:2px;background:currentColor;transform:translate(-50%,-50%);border-radius:2px}
+#home-process-entry .stage-mark::after{transform:translate(-50%,-50%) rotate(90deg)}
+#home-process-entry .bambu-stage-item[open] .stage-mark::after{display:none}
+#home-process-entry .stage-detail{padding:.6rem 1rem 1.25rem;color:#242629;line-height:1.55}
+#home-process-entry .stage-detail .stage-kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--stage-ink)}
+#home-process-entry .stage-detail h3{margin:.32rem 0 .4rem;line-height:1.13;font-size:clamp(1.3rem,2.7vw,2.25rem);font-weight:760;letter-spacing:-.035em}
+#home-process-entry .stage-detail p{margin:0;max-width:35ch;font-size:clamp(1rem,1.45vw,1.15rem);line-height:1.55}
+#home-process-entry .stage-detail svg{display:none}
+@supports selector(details::details-content){
+ @media(min-width:780px){
+  #home-process-entry .bambu-stage-choice:has(.bambu-stage-item[open]){grid-template-columns:minmax(220px,34%) minmax(0,1fr);column-gap:1rem}
+  #home-process-entry .bambu-stage-item{grid-column:1;overflow:visible}
+  #home-process-entry .bambu-stage-item[open] .stage-detail{position:absolute;inset:0 0 0 calc(34% + 1rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,32%);gap:clamp(.5rem,2vw,1.6rem);align-items:center;padding:clamp(1.1rem,3vw,2.4rem);border-radius:5px 40px 5px 24px;background:var(--stage-bg)}
+  #home-process-entry .stage-detail svg{display:block;width:100%;height:auto;fill:none;stroke:var(--stage-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ }
+}
+
+/* This sits above older editorial nav accents, even where those load later. */
+html.bambu-navigation-ready body > header .masthead nav.desktop-nav > a:any-link,
+html.bambu-navigation-ready body > header .masthead nav.desktop-nav .nav-group-toggle {
+  background-color:transparent!important;
+  background-image:linear-gradient(90deg,#069cc8,#83ecff,#00b9eb)!important;
+  background-position:left .6rem bottom 4px!important;
+  background-repeat:no-repeat!important;
+  background-size:0 2px!important;
+  border-color:transparent!important;
+  text-decoration:none!important;
+}
+html.bambu-navigation-ready body > header .masthead nav.desktop-nav > a:any-link:is(:hover,:focus-visible,:active,[aria-current=page]),
+html.bambu-navigation-ready body > header .masthead nav.desktop-nav .nav-group-toggle:is(:hover,:focus-visible,:active,[aria-expanded=true],.is-current) {
+  background-size:calc(100% - 1.2rem) 2px!important;
 }
