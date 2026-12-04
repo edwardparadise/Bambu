@@ -237,3 +237,34 @@ html body main#main.bambu-home > section.bambu-immersive [data-bambu-hero-scrub]
  cursor:auto!important;
  pointer-events:none!important;
 }
+
+/* Mobile menu: the blue perimeter, not a red fill, signals the opened or tapped tile. */
+html body > header .masthead details.mobile-nav > nav,
+html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav {
+ --bambu-menu-accent:#00B9EB!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav :is(a,summary),
+html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav :is(a,summary):is(:hover,:active,:focus-visible,.is-current,[aria-current=page]),
+html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav .mobile-expertise[open] > summary {
+ background-color:transparent!important;background-image:none!important;color:#F2F0EB!important;
+ border-color:rgba(184,155,104,.33)!important;box-shadow:none!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav .mobile-expertise[open] > summary > span,
+html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav :is(a,summary)[data-blue-trace] > span{color:#70DDFA!important;}
+html body > header .masthead details.mobile-nav[open] > summary svg.bambu-utility-icon path{stroke:#00B9EB!important;}
+html body > header .masthead details.mobile-nav[open] > summary .menu-bars > span{background:#00B9EB!important;}
+html body > header .masthead .mobile-nav nav :is(a,summary):is([data-blue-trace],:focus-visible,[aria-current=page],.is-current)> .preview-nav-outline path,
+html body > header .masthead .mobile-nav nav details[open] > summary > .preview-nav-outline path{
+ opacity:1;stroke:#00B9EB;stroke-width:1.65;stroke-dashoffset:0;
+}
+@media(prefers-reduced-motion:no-preference){
+ html body > header .masthead .mobile-nav nav :is(a,summary)[data-blue-trace] > .preview-nav-outline path,
+ html body > header .masthead .mobile-nav nav details[open] > summary > .preview-nav-outline path {
+  animation:preview-outline .52s cubic-bezier(.22,.68,.24,1) both;
+ }
+}
+@media(forced-colors:active){
+ html body > header .masthead .mobile-nav nav :is(a,summary):focus-visible{outline:2px solid Highlight!important;}
+}
