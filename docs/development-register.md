@@ -83,3 +83,8 @@
 ## 5 December 2026 · Paired Split menu Rev 03
 
 Founder approved paired tiles, close mark, full-width expanded category and contact button, and requested alignment of the X with tile edge; `Deploy` is approval to update the existing private website after release checks. Isolate approved menu from PR #31's unapproved page/content edits. Local Chromium Rev 03 menu checks passed at 320, 390, 430, 768 and 844 CSS px, top and docked, including X alignment, all four submenus and Escape/scroll restoration. Exact isolated candidate CI and live physical-device checks outstanding. Preserve Cloudflare Access and existing production rollback version. No other design or content changes.
+
+
+### Paired Split menu — Rev 04 review
+
+Founder requested actual X stroke aligned to the paired tile edge, larger bronze numbers, uppercase menu tiles, matched header-to-grid and final-row-to-contact spacing, and existing London/Ashford footer addresses in white with bronze headings plus the requested future hello mailbox. Display hello@bambuinteriors.co.uk as plain text only; no change to existing mail routing, no email sent, no claim that this mailbox is operational. Preserve main baa86852b956e5991ea099fb5384e0cdb696e065 and Cloudflare private access; review branch only. Use existing native menu, original route targets and keyboard/motion behaviour. Add focused Chromium/WebKit regression and browser capture workflow. Exact candidate acceptance and cache-key reconciliation pending; no deployment until founder says deploy. No changes to broader PR #31, SPACE or other website pages.
