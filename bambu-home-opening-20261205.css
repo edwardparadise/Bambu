@@ -50,3 +50,35 @@ html body:has(>main.bambu-home) :is(main,footer) svg.bambu-forward-sign{display:
  html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type > div.bambu-wayfinding.bambu-hero-destinations{grid-area:3/1!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px!important;min-height:56px!important;padding-inline:clamp(12px,4.6vw,40px)!important;gap:8px!important}
  html body main#main.bambu-home > section.bambu-immersive > .bambu-hero-destinations > a.bambu-hero-destination{font-size:clamp(.69rem,2.9vw,.86rem)!important;letter-spacing:.025em!important}
 }
+
+/* Connect: the reveal sits on the same inset grid as the opening navigation.
+   Reserve its row to avoid reflow and keep the B drag geometry stationary. */
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type{--connect-gutter:clamp(20px,5.5vw,80px);--connect-surface:#191D1FEE;--connect-rule:#B89B68A0}
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type > div.bambu-hero-playground{
+ margin:32px var(--connect-gutter) 0 0!important;max-width:calc(100% - var(--connect-gutter))!important;
+ border-radius:5px 28px 0 0!important;background:var(--connect-surface)!important;border:1px solid var(--connect-rule)!important;border-bottom:0!important;
+ padding:.55rem .8rem .35rem!important;opacity:1;visibility:visible;transition:opacity .22s ease,visibility .22s;
+}
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type[data-connect-open="false"] > div.bambu-hero-playground{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type > div.bambu-wayfinding.bambu-hero-destinations{
+ grid-template-columns:max-content minmax(0,1fr) minmax(140px,220px) 44px!important;
+ width:calc(100% - 2 * var(--connect-gutter))!important;max-width:none!important;justify-self:center!important;margin:0 0 18px!important;
+ min-height:62px!important;padding:4px 16px!important;gap:clamp(8px,2vw,24px)!important;border:1px solid var(--connect-rule)!important;
+ background:var(--connect-surface)!important;border-radius:22px 5px 22px 5px!important;
+}
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type[data-connect-open="true"] > div.bambu-wayfinding.bambu-hero-destinations{border-top-right-radius:0!important}
+html body main#main.bambu-home .home-connect-toggle{display:flex!important;align-items:center;justify-content:space-between;gap:10px;min-width:0;min-height:48px;width:100%;padding:5px 10px!important;border:1px solid #B89B6865;border-radius:5px 18px 5px 5px;background:#253236;color:#F4F1E9;text-align:left;cursor:pointer;font:inherit}
+html body main#main.bambu-home .home-connect-toggle:is(:hover,:focus-visible,[aria-expanded=true]){border-color:#00B9EB;background:#23393F;outline-offset:3px}
+.home-connect-copy{display:grid;gap:3px;min-width:0;line-height:1.1}.home-connect-copy strong{font-size:.72rem;font-weight:750;letter-spacing:.06em}.home-connect-copy small{color:#D1B481;font-size:.64rem;letter-spacing:.07em}.home-connect-toggle img{display:block!important;flex:0 0 27px;width:27px!important;height:27px!important;object-fit:contain}
+html body main#main.bambu-home .bambu-hero-playground .bambu-hero-playground__help{font-size:.64rem!important;text-transform:uppercase;letter-spacing:.07em!important;line-height:1.4!important;white-space:normal!important;margin:0!important}
+html body main#main.bambu-home .bambu-hero-playground [data-study-open]:not([hidden]){display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-height:44px!important;min-width:44px!important;padding:0!important;border-radius:5px!important}
+.connect-study-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:950px){
+ html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type{--connect-gutter:18px}
+ html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type > div.bambu-hero-playground{margin:18px var(--connect-gutter) 0!important;width:min(100% - 36px,440px)!important;max-width:calc(100% - 36px)!important}
+ html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type > div.bambu-wayfinding.bambu-hero-destinations{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 44px!important;grid-template-rows:auto auto!important;gap:4px 8px!important;padding:5px 10px!important;margin-bottom:12px!important;border-radius:18px 5px 18px 5px!important}
+ html body main#main.bambu-home .home-connect-toggle{grid-area:1/1/2/-1;min-height:44px}
+ html body main#main.bambu-home .bambu-hero-destinations > .bambu-hero-destination{grid-row:2!important}
+ html body main#main.bambu-home .bambu-hero-destinations > .bambu-hero-scroll{grid-area:2/3!important}
+}
+@media(prefers-reduced-motion:reduce){html body main#main.bambu-home > section.bambu-immersive > div.bambu-hero-playground{transition:none!important}}
