@@ -87,7 +87,7 @@
       address.className = 'paired-menu-addresses';
       const email = document.createElement('p');
       email.className = 'paired-menu-email';
-      email.innerHTML = '<span>Please get in touch with us at</span><strong>hello@bambuinteriors.co.uk</strong>';
+      email.innerHTML = '<strong>hello@bambuinteriors.co.uk</strong>';
       offices.append(address,email);
       panel.append(offices);
     }
@@ -450,5 +450,32 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
    right:max(clamp(20px,4.62vw,34px),calc(env(safe-area-inset-right,0px) + 16px))!important;
    width:52px!important;
  }
+}
+
+/* Rev07: compact by available viewport height, not by reducing legibility.
+   Keep the expanded accordion freely scrollable, including at text zoom. */
+@media(max-width:950px){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-addresses strong{text-transform:uppercase!important;letter-spacing:.065em!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email{margin:12px 0 0!important;line-height:1.45!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email strong{margin:0!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-offices a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important;border:0!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-offices a[href^="mailto:"]{color:#D1B481!important;text-decoration:none!important;font:inherit!important}
+}
+@media(max-width:600px) and (orientation:portrait){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:not(:has(> .mobile-expertise[open])){
+   --paired-fit-header:var(--bambu-header-height,76px);
+   --paired-fit-tile:clamp(78px,calc((100dvh - var(--paired-fit-header) - 310px)/3),112px);
+   --paired-section-gap:clamp(14px,2.5dvh,20px);
+   --paired-row-gap:10px;
+   gap:var(--paired-row-gap)!important;
+   padding-bottom:max(14px,env(safe-area-inset-bottom))!important;
+ }
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:not(:has(> .mobile-expertise[open])){--paired-fit-header:var(--bambu-open-band,76px)}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:not(:has(> .mobile-expertise[open])) :is(a[data-cross-row][data-paired-index],.mobile-expertise > summary[data-cross-row][data-paired-index]){
+   --paired-tile-min:var(--paired-fit-tile);padding:34px 12px 12px!important;
+ }
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:not(:has(> .mobile-expertise[open])) > .paired-menu-offices{padding-top:13px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:not(:has(> .mobile-expertise[open])) .paired-menu-addresses{line-height:1.45!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:not(:has(> .mobile-expertise[open])) .paired-menu-addresses strong{margin-bottom:5px!important}
 }
 `;document.head.append(style)})();

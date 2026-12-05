@@ -1,4 +1,4 @@
-"""Focused Rev06 safe-inset acceptance and browser captures; no production requests."""
+"""Focused Rev07 viewport-fit acceptance and browser captures; no production requests."""
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -15,7 +15,7 @@ def main():
         with sync_playwright() as pw:
             for engine in (pw.chromium,pw.webkit):
                 browser=engine.launch()
-                for width,height in [(320,640),(390,844),(430,932),(768,1024),(844,390)]:
+                for width,height in [(320,640),(375,620),(390,650),(393,700),(390,844),(430,932),(440,760),(768,1024),(844,390)]:
                     ctx=browser.new_context(viewport={'width':width,'height':height},is_mobile=True,has_touch=True,reduced_motion='reduce',device_scale_factor=1)
                     page=ctx.new_page()
                     errors=[]
@@ -71,10 +71,24 @@ def main():
                         assert abs((after['x']+after['width']/2)-(after_hit['x']+after_hit['width']/2))<=1,(engine.name,width,docked,'glyph not centred',after,after_hit)
                         assert abs(metrics['firstGap']-metrics['lastGap'])<=3,(engine.name,width,docked,'section gaps',metrics)
                         assert metrics['hit']>=44 and metrics['overflow']<=2,metrics
-                        assert all(x in metrics['offices'] for x in ['Unit 2G Union Court','20-22 Union Road','SW4 6JP','Please get in touch with us at','Tavis House Business Centre','TN24 0YY','hello@bambuinteriors.co.uk']),metrics
+                        assert all(x in metrics['offices'] for x in ['Unit 2G Union Court','20-22 Union Road','SW4 6JP','Tavis House Business Centre','TN24 0YY','hello@bambuinteriors.co.uk']),metrics
                         assert abs(metrics['officeWidth']-metrics['contactWidth'])<=2,metrics
-                        if width==390:
-                            page.screenshot(path=output/f'{engine.name}-390-{"docked" if docked else "top"}.png')
+                        visibility=panel.evaluate("""nav=>{
+                          const office=nav.querySelector('.paired-menu-offices'),email=nav.querySelector('.paired-menu-email');
+                          const rect=nav.getBoundingClientRect(), e=email.getBoundingClientRect();
+                          return {panelHeight:nav.clientHeight,scrollHeight:nav.scrollHeight,remaining:rect.bottom-e.bottom,
+                            email:email.innerText,cityCase:getComputedStyle(office.querySelector('strong')).textTransform};
+                        }""")
+                        assert visibility['cityCase']=='uppercase' and visibility['email'].strip()=='hello@bambuinteriors.co.uk',visibility
+                        if width>=375 and width<=440 and height>=620:
+                            assert visibility['remaining']>=0,(engine.name,width,height,docked,'office email below fold',visibility)
+                        # The shortest viewports and expanded states may scroll; keep contact accessible.
+                        panel.evaluate('el=>el.scrollTop=el.scrollHeight')
+                        assert panel.locator('.paired-menu-email').evaluate("el=>el.getBoundingClientRect().bottom<=el.closest('nav').getBoundingClientRect().bottom+2")
+                        panel.evaluate('el=>el.scrollTop=0')
+                        if (width,height) in [(375,620),(390,650),(393,700),(440,760)]:
+                            page.screenshot(path=output/f'{engine.name}-{width}x{height}-{"docked" if docked else "top"}.png')
+                        print('VISIBILITY',engine.name,width,height,docked,visibility,flush=True)
                         for group in panel.locator(':scope > .mobile-expertise').all():
                             group.locator(':scope > summary').click()
                             expect(group).to_have_attribute('open','')
