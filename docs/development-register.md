@@ -78,3 +78,8 @@
 - Ed approved the enquiry fix. The current site typography and existing Team and Experience pages remain in place. The contact form provides an email draft, a full copy option, selectable text on clipboard failure and a direct email route without JavaScript. The footer was checked byte-for-byte.
 - Desktop and iPhone-width Chromium checks passed using dummy details, including clipboard denial and unavailable mail app behaviour. No email was sent. Static site and Journal checks passed.
 - Rollback is a revert to the previous release, source `e45abd0d6bfb6e004a72c4d682884b0024e2c88a` and Cloudflare Worker version `2c935f76-662a-485d-b2fe-6c99962ec364`.
+
+
+## 5 December 2026 · Refine the existing website
+
+Founder rejected standalone Evolve prototypes as too basic; retain the production website as the foundation. Branch `review/refine-existing-20261205` starts from `ad7ec2b9ace0c811701deba6826d819197c0fb06`. Do not deploy the abandoned Evolve Worker preview. Keep existing private Access unchanged. First scoped change: preserve original homepage reveal, menu, reload script, workbook and full service/guide routes; remove diagram-style audience and journey art, reuse existing pencil artwork, make the proof and process sections quiet warm-paper editorial surfaces, reduce project references to three named previous-career examples and withhold detailed images/claims pending rights, restore approved email draft/direct address/copy/fallback without sending. No new synthetic images. Existing assets retained in repository. Tests updated for intended enquiry recipient and numeric ranges (not editorial dashes). Full browser acceptance, actual artwork review, broader page consistency, and publication decisions remain outstanding. No production or access changes.
