@@ -9,38 +9,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
 });
 
-/* Connect: automatic intro, transient pointer/focus opening and explicit
-   pin/close are separate states. Explicit closing wins until a new action. */
+/* Reveal stays continuously available. Show Design study only after the
+   automatic demonstration or a completed interaction has settled. */
 document.addEventListener('DOMContentLoaded',()=>{
- const hero=document.querySelector('main.bambu-home > [data-bambu-hero-interactive]'),panel=hero?.querySelector('#design-reveal'),toggle=hero?.querySelector('.home-connect-toggle');
- if(!hero||!panel||!toggle)return;
- const stage=panel.querySelector('[data-hero-stage-label]'),readout=toggle.querySelector('[data-connect-stage]');
- const hover=matchMedia('(hover:hover) and (pointer:fine)');
- let pinned=location.hash==='#design-reveal',over=false,timer=0,drag=false,dismissed=false,keyboardFocus=false;
- const set=open=>{hero.dataset.connectOpen=String(open);toggle.setAttribute('aria-expanded',String(open));panel.inert=!open;};
- const shouldOpen=()=>!dismissed&&(pinned||over||drag||keyboardFocus||panel.contains(document.activeElement)||hero.dataset.revealSettled!=='true');
- const reconcile=()=>{clearTimeout(timer);if(shouldOpen())set(true);else timer=setTimeout(()=>{if(!shouldOpen())set(false)},160);};
- const move=e=>{
-   if(hover.matches&&e.pointerType==='mouse'&&!dismissed){over=true;reconcile()}
- };
- const leave=e=>{
-   if(panel.contains(e.relatedTarget)||toggle.contains(e.relatedTarget))return;
-   over=false;dismissed=false;reconcile();
- };
- for(const el of [panel,toggle]){el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave)}
- toggle.addEventListener('focus',()=>{if(toggle.matches(':focus-visible')&&!dismissed){keyboardFocus=true;reconcile()}});
- toggle.addEventListener('blur',()=>{keyboardFocus=false;requestAnimationFrame(reconcile)});
- toggle.addEventListener('click',e=>{
-   if(pinned){pinned=false;over=false;drag=false;keyboardFocus=false;dismissed=true;clearTimeout(timer);set(false)}
-   else{dismissed=false;pinned=true;set(true);if(e.detail===0)panel.querySelector('[data-bambu-hero-stage]')?.focus({preventScroll:true})}
- });
- panel.addEventListener('focusin',()=>{if(!dismissed)set(true)});
- panel.addEventListener('focusout',()=>requestAnimationFrame(reconcile));
- panel.addEventListener('pointerdown',()=>{dismissed=false;drag=true;set(true)});
- for(const event of ['pointerup','pointercancel','touchend','touchcancel'])window.addEventListener(event,()=>{if(drag){drag=false;reconcile()}},{passive:true});
- hero.addEventListener('bambu:reveal-settled',reconcile);
- hero.addEventListener('keydown',e=>{if(e.key==='Escape'&&hero.dataset.connectOpen==='true'&&!document.querySelector('#design-study-modal[open]')){e.preventDefault();pinned=false;over=false;drag=false;keyboardFocus=false;dismissed=true;clearTimeout(timer);toggle.focus({preventScroll:true});set(false)}});
- window.addEventListener('hashchange',()=>{if(location.hash==='#design-reveal'){dismissed=false;pinned=true;set(true)}});
- if(stage&&readout){const sync=()=>readout.textContent=stage.textContent;new MutationObserver(sync).observe(stage,{childList:true,characterData:true,subtree:true});sync()}
- set(true);reconcile();
+ const hero=document.querySelector('main.bambu-home > [data-bambu-hero-interactive]'),panel=hero?.querySelector('#design-reveal');
+ const track=panel?.querySelector('.bambu-hero-range-wrap'),range=panel?.querySelector('[data-bambu-hero-range]'),study=panel?.querySelector('[data-study-open]');
+ if(!hero||!panel||!track||!range||!study)return;
+ let timer=0,active=false;
+ const hide=()=>{clearTimeout(timer);if(!study.matches(':focus'))panel.dataset.studyReady='false'};
+ const settle=()=>{clearTimeout(timer);if(!active)timer=setTimeout(()=>{if(!active)panel.dataset.studyReady='true'},800)};
+ const begin=()=>{active=true;hide()};
+ const end=()=>{if(active){active=false;settle()}};
+ for(const type of ['pointerdown','touchstart'])track.addEventListener(type,begin,{passive:true});
+ for(const type of ['pointerup','pointercancel','touchend','touchcancel'])window.addEventListener(type,end,{passive:true});
+ range.addEventListener('input',()=>{hide();settle()});
+ hero.addEventListener('bambu:reveal-settled',settle);
+ if(hero.dataset.revealSettled==='true')settle();
 });
