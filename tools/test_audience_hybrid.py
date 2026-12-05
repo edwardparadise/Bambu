@@ -1,0 +1,58 @@
+"""Independent acceptance for the homepage audience selector."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
+Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}"
+roles = [("occupier", "tenants"), ("landlord", "landlords"), ("operator", "operators"), ("agent", "agents")]
+try:
+    with sync_playwright() as pw:
+        for name in ("chromium", "webkit"):
+            browser = getattr(pw, name).launch()
+            for width in (320, 390, 430, 768, 1440):
+                page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+                page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+                errors = []
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(base + "/index.html")
+                root = page.locator("#audience-hybrid")
+                root.scroll_into_view_if_needed()
+                tabs = root.get_by_role("tab")
+                expect(tabs).to_have_count(4)
+                expect(tabs.first).to_have_attribute("aria-selected", "true")
+                expect(root.locator(".r2-num, .audience-vignette")).to_have_count(0)
+                for i, (role, path) in enumerate(roles):
+                    tabs.nth(i).click()
+                    panel = root.locator(f'[data-audience-panel="{role}"]')
+                    expect(panel).to_be_visible()
+                    expect(root.locator("[data-audience-panel]:visible")).to_have_count(1)
+                    expect(panel.locator(".audience-hybrid-detail")).to_have_attribute("href", "/" + path)
+                    expect(panel.locator(".audience-hybrid-brief")).to_have_attribute("href", "/contact?role=" + role + "#project-brief")
+                    img = panel.locator("img")
+                    img.scroll_into_view_if_needed()
+                    assert img.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)"), role
+                    assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name, width, role)
+                    assert tabs.nth(i).evaluate("el => el.getBoundingClientRect().height >= 44")
+                tabs.last.focus()
+                page.keyboard.press("Home")
+                expect(tabs.first).to_be_focused()
+                page.keyboard.press("ArrowRight")
+                expect(tabs.nth(1)).to_be_focused()
+                expect(tabs.nth(1)).to_have_attribute("aria-selected", "true")
+                assert not errors, errors
+                page.close()
+                print(f"PASS {name} {width}: all four tabs, images, links, keyboard, overflow", flush=True)
+            page = browser.new_page(java_script_enabled=False, viewport={"width":390,"height":844})
+            page.goto(base + "/index.html")
+            expect(page.locator("#audience-hybrid [data-audience-panel]:visible")).to_have_count(4)
+            expect(page.locator("#audience-hybrid [role=tablist]")).to_be_hidden()
+            page.close()
+            browser.close()
+finally:
+    server.shutdown()
