@@ -468,4 +468,20 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a::after{transition:none!important}
 }
 
+/* Docked geometry is purely CSS, so the icon is aligned on the same frame
+   that docking starts. No asynchronous adjustment after the visitor opens it. */
+@media(max-width:950px){
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open])){
+   --paired-dock-gutter:clamp(14px,4.62vw,34px);
+   --paired-x-half:calc(6.629px + var(--bambu-menu-stroke,4px) * .5);
+   right:max(0px,calc(var(--paired-dock-gutter) + var(--paired-x-half) - 26px))!important;
+   width:52px!important;
+ }
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary{
+   translate:none!important;
+ }
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph{
+   translate:max(0px,calc(26px - var(--paired-dock-gutter) - var(--paired-x-half))) 0!important;
+ }
+}
 `;document.head.append(style)})();
