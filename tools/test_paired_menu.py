@@ -37,9 +37,12 @@ def main():
                             page.evaluate("scrollTo({top:0,behavior:'instant'})")
                             page.wait_for_function("!document.documentElement.classList.contains('bambu-menu-docked')")
                         saved=page.evaluate('scrollY')
+                        before=close.locator('svg.bambu-menu-glyph').bounding_box()
                         close.click()
                         expect(panel).to_be_visible()
                         page.wait_for_timeout(250)
+                        after=close.locator('svg.bambu-menu-glyph').bounding_box()
+                        assert abs((before['x']+before['width']/2)-(after['x']+after['width']/2))<=1,(engine.name,width,docked,'menu glyph moved',before,after)
                         metrics=panel.evaluate("""nav=>{
                           const rows=[...nav.querySelectorAll('[data-paired-index]')];
                           const rect=e=>e.getBoundingClientRect();
@@ -58,7 +61,7 @@ def main():
                         assert abs(metrics['delta'])<=2.5,(engine.name,width,docked,'X alignment',metrics)
                         assert abs(metrics['firstGap']-metrics['lastGap'])<=3,(engine.name,width,docked,'section gaps',metrics)
                         assert metrics['hit']>=44 and metrics['overflow']<=2,metrics
-                        assert all(x in metrics['offices'] for x in ['Wandsworth Road','SW8 3JH','Tavis House Business Centre','TN24 0YY','hello@bambuinteriors.co.uk']),metrics
+                        assert all(x in metrics['offices'] for x in ['Unit 2G Union Court','20-22 Union Road','SW4 6JP','Please get in touch with us at','Tavis House Business Centre','TN24 0YY','hello@bambuinteriors.co.uk']),metrics
                         assert abs(metrics['officeWidth']-metrics['contactWidth'])<=2,metrics
                         if width==390:
                             page.screenshot(path=output/f'{engine.name}-390-{"docked" if docked else "top"}.png')
@@ -67,6 +70,17 @@ def main():
                             expect(group).to_have_attribute('open','')
                             page.wait_for_timeout(100)
                             assert panel.locator(':scope > .mobile-expertise[open]').count()==1
+                            expanded=group.locator(':scope > summary').evaluate("""el=>{
+                              const r=el.getBoundingClientRect(), n=getComputedStyle(el,'::before'), glyph=el.querySelector(':scope > span').getBoundingClientRect(), st=getComputedStyle(el);
+                              const cv=document.createElement('canvas').getContext('2d');
+                              cv.font=n.fontWeight+' '+n.fontSize+' '+n.fontFamily;
+                              return {numberGap:parseFloat(st.paddingLeft)-parseFloat(n.left)-cv.measureText(el.dataset.pairedIndex).width,minusCentre:Math.abs(glyph.top+glyph.height/2-r.top-r.height/2)};
+                            }""")
+                            assert expanded['numberGap']>=9 and expanded['minusCentre']<=2,(engine.name,width,docked,expanded)
+                            link=group.locator(':scope > div a').first
+                            link.hover()
+                            page.wait_for_timeout(50)
+                            expect(link).to_have_css('color','rgb(112, 221, 250)')
                             box=group.bounding_box()
                             contact=panel.locator(':scope > a.bambu-mobile-contact').bounding_box()
                             assert abs(box['width']-contact['width'])<=2,(engine.name,width,docked,box,contact)

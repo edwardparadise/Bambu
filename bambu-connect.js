@@ -83,11 +83,11 @@
       const source = document.querySelector('footer.site-footer .bambu-office-address');
       const address = source && source.querySelectorAll('strong').length === 2
         ? source.cloneNode(true) : document.createElement('address');
-      if (!address.childElementCount) address.innerHTML = '<div><strong>London</strong>811-813 Wandsworth Road<br>London SW8 3JH</div><div><strong>Ashford</strong>Unit 8 Tavis House Business Centre<br>Hall Avenue, Orbital Park<br>Ashford, Kent TN24 0YY</div>';
+      if (!address.childElementCount) address.innerHTML = '<div><strong>London</strong>Unit 2G Union Court<br>20-22 Union Road<br>London SW4 6JP</div><div><strong>Ashford</strong>Unit 8 Tavis House Business Centre<br>Hall Avenue, Orbital Park<br>Ashford, Kent TN24 0YY</div>';
       address.className = 'paired-menu-addresses';
       const email = document.createElement('p');
       email.className = 'paired-menu-email';
-      email.textContent = 'hello@bambuinteriors.co.uk';
+      email.innerHTML = '<span>Please get in touch with us at</span><strong>hello@bambuinteriors.co.uk</strong>';
       offices.append(address,email);
       panel.append(offices);
     }
@@ -141,7 +141,9 @@
     let routeVisible = false;
     const update = () => {
       queued = false;
+      const wasDocked=root.classList.contains('bambu-menu-docked');
       root.classList.toggle('bambu-menu-docked', header.getBoundingClientRect().bottom <= -6);
+      if(wasDocked!==root.classList.contains('bambu-menu-docked')) requestCloseAlignment();
       // On the connected-route diagrams the back-to-top button obscured the
       // final legend label; leave this space clear while the route is visible.
       position.hidden = scrollY < 260 || nativeMenu.open || routeVisible;
@@ -151,35 +153,36 @@
       queued = true;
       requestAnimationFrame(update);
     };
-    // Align the visible X stroke to the same grid as the contact tile.
-    // Keep the native summary inside the viewport, moving the glyph alone
-    // for any residual alignment. Measure real painted paths after motion.
-    const alignPairedClose = () => {
-      if (!summary || !panel || !nativeMenu.open || !matchMedia('(max-width:950px)').matches) return;
-      const glyph = summary.querySelector('.bambu-menu-glyph');
-      const contact = panel.querySelector(':scope > a.bambu-mobile-contact');
-      const paths = glyph && [glyph.querySelector('path:first-child'),glyph.querySelector('path:last-child')];
-      if (!paths || paths.some(p=>!p) || !contact || !summary.getClientRects().length) return;
-      summary.style.setProperty('--paired-close-shift','0px');
-      summary.style.setProperty('--paired-glyph-shift','0px');
-      const bounds = summary.getBoundingClientRect();
-      const painted = Math.max(...paths.map(p=>p.getBoundingClientRect().right + (parseFloat(getComputedStyle(p).strokeWidth)||0)/2));
-      const desired = contact.getBoundingClientRect().right - painted;
-      const shift = Math.max(-bounds.left,Math.min(innerWidth-bounds.right,desired));
-      summary.style.setProperty('--paired-close-shift',shift+'px');
-      summary.style.setProperty('--paired-glyph-shift',(desired-shift)+'px');
+    // Set the control's centre on the shared grid in BOTH states. The
+    // native summary keeps its hit target; only its paths morph to an X.
+    // The overlay has no horizontal scrollbar gutter, so opening and
+    // expanding it cannot change the horizontal grid edge.
+    const alignPairedControl = () => {
+      if (!summary || !panel || !matchMedia('(max-width:950px)').matches) return;
+      const glyph=summary.querySelector('.bambu-menu-glyph');
+      if(!glyph || !summary.getClientRects().length)return;
+      const bounds=summary.getBoundingClientRect();
+      const oldShift=parseFloat(summary.style.getPropertyValue('--paired-close-shift'))||0;
+      const centre=bounds.left+bounds.width/2-oldShift;
+      const stroke=parseFloat(getComputedStyle(glyph.querySelector('path')).strokeWidth)||2;
+      const size=parseFloat(getComputedStyle(glyph).width)||30;
+      const viewport=document.documentElement.clientWidth;
+      const gutter=Math.min(34,Math.max(14,innerWidth*.0462));
+      const xHalf=size*10/(32*Math.SQRT2)+stroke/2;
+      const target=viewport-gutter-xHalf;
+      const safeCentre=Math.max(bounds.width/2,Math.min(viewport-bounds.width/2,target));
+      summary.style.setProperty('--paired-close-shift',(safeCentre-centre)+'px');
+      summary.style.setProperty('--paired-glyph-shift',(target-safeCentre)+'px');
     };
-    let closeAlignmentFrame = 0;
-    const requestCloseAlignment = () => {
+    let closeAlignmentFrame=0;
+    const requestCloseAlignment=()=>{
       cancelAnimationFrame(closeAlignmentFrame);
-      closeAlignmentFrame = requestAnimationFrame(()=>{closeAlignmentFrame=requestAnimationFrame(alignPairedClose);});
+      closeAlignmentFrame=requestAnimationFrame(alignPairedControl);
     };
-    nativeMenu.addEventListener('toggle', requestCloseAlignment);
-    summary?.addEventListener('animationend',requestCloseAlignment);
-    summary?.addEventListener('transitionend',requestCloseAlignment);
-    addEventListener('resize', requestCloseAlignment, {passive:true});
+    addEventListener('resize',requestCloseAlignment,{passive:true});
     window.visualViewport?.addEventListener('resize',requestCloseAlignment,{passive:true});
-    if ('ResizeObserver' in window && panel) new ResizeObserver(()=>{if(nativeMenu.open)requestCloseAlignment();}).observe(panel);
+    if(document.fonts)document.fonts.ready.then(requestCloseAlignment);
+    requestCloseAlignment();
     nativeMenu.addEventListener('toggle', requestUpdate);
     addEventListener('scroll', requestUpdate, { passive:true });
     addEventListener('resize', requestUpdate, { passive:true });
@@ -436,5 +439,33 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > .paired-menu-offices{padding-top:14px!important}
 }
 @media(min-width:951px){.paired-menu-offices{display:none!important}}
+
+
+/* Rev05: stable control centre, precise expanded labels and submenu feedback. */
+@media(max-width:950px){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open])){border:0!important;box-shadow:none!important;background-image:none!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))::before,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))::after,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary::before,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary::after{content:none!important;display:none!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary{translate:var(--paired-close-shift,0px) 0!important;box-shadow:none!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph,html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph{width:30px!important;height:30px!important;translate:var(--paired-glyph-shift,0px) 0!important;animation:none!important;scale:1!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph path{stroke-linecap:round!important}
+ html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary{border:0!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important}
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;min-height:52px!important;max-height:52px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav,html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav{width:100%!important;max-width:100%!important;scrollbar-width:none!important;scrollbar-gutter:auto!important;overflow-y:auto!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav::-webkit-scrollbar{display:none!important;width:0!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:has(> .mobile-expertise[open]) > .mobile-expertise[open] > summary[data-paired-index]{padding:14px 50px 14px 58px!important;align-items:center!important;justify-content:flex-start!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:has(> .mobile-expertise[open]) > .mobile-expertise[open] > summary[data-paired-index]::before{left:14px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav:has(> .mobile-expertise[open]) > .mobile-expertise[open] > summary[data-paired-index] > span{position:absolute!important;right:15px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin:0!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a{position:relative!important;text-decoration:none!important;isolation:isolate;padding-inline:6px!important;transition:background-color .18s ease,color .18s ease!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a::after{content:""!important;display:block!important;position:absolute!important;left:4px!important;right:4px!important;bottom:0!important;top:auto!important;height:2px!important;width:auto!important;pointer-events:none!important;background:#00B9EB!important;opacity:1!important;transform:scaleX(0)!important;transform-origin:left center!important;transition:transform .22s ease!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a:is(:hover,:focus-visible,:active,[aria-current="page"],.is-current){color:#70DDFA!important;background:#25353A!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a:is(:hover,:focus-visible,:active,[aria-current="page"],.is-current)::after{transform:scaleX(1)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a:focus-visible{outline:2px solid #00B9EB!important;outline-offset:2px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email{font-weight:500!important;line-height:1.5!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email span,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email strong{display:block!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email strong{color:#D1B481!important;font-weight:700!important;margin-top:3px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a::after{transition:none!important}
+}
 
 `;document.head.append(style)})();
