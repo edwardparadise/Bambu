@@ -9,6 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
 Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
+# Check every source HTML page (including unlisted landing pages) for the unwanted label.
+import re
+for path in ROOT.rglob("*.html"):
+    if any(part in (".git", "node_modules") for part in path.parts):
+        continue
+    raw = path.read_text(encoding="utf-8")
+    assert not re.search(r"director(?:[’']|&rsquo;|&#8217;|&#39;)s\s+experience", raw, re.I), str(path)
 roles = [("occupier", "tenants"), ("landlord", "landlords"), ("operator", "operators"), ("agent", "agents")]
 try:
     with sync_playwright() as pw:
@@ -42,10 +49,14 @@ try:
                     expect(img).to_have_class("audience-hybrid-photo is-active")
                     expected_photos = {"occupier": "/assets/projects/havas-user-10-02.jpg", "landlord": "/assets/projects/havas-user-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
                     expect(img).to_have_attribute("src", expected_photos[role])
-                    if role in ("occupier", "landlord"):
-                        expect(panel.locator(".audience-hybrid-source-note")).to_have_attribute("href", "/case-studies#case-havas")
-                    else:
-                        expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
+                    expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
+                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(184, 155, 104)'"), (name, width, role, "bronze active")
+                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).color === 'rgb(31, 31, 33)'"), (name, width, role, "charcoal active text")
+                    assert panel.locator(".audience-hybrid-kicker").evaluate("el => getComputedStyle(el).color === 'rgb(184, 155, 104)'")
+                    if width <= 700:
+                        assert root.evaluate("el => el.getBoundingClientRect().height >= innerHeight - 2"), (name, width, role, "full mobile screen")
+                        assert root.locator(".audience-hybrid-inner").evaluate("el => parseFloat(getComputedStyle(el).paddingTop) >= 64")
+                        assert root.locator(".audience-hybrid-intro").evaluate("el => parseFloat(getComputedStyle(el).paddingBottom) >= 115")
                     img.scroll_into_view_if_needed()
                     assert img.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)"), role
                     assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)

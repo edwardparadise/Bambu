@@ -72,7 +72,6 @@ html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-headi
 #audience-hybrid .audience-hybrid-kicker{font-size:.74rem!important;letter-spacing:.14em}
 #audience-hybrid .audience-hybrid-description{max-width:43ch}
 #audience-hybrid .audience-hybrid-actions{gap:5px 22px}
-#audience-hybrid a.audience-hybrid-source-note{display:inline-flex;min-height:30px;align-items:center;font-size:.67rem;font-weight:500;color:#dbd3c3!important;margin-top:8px;text-decoration:underline!important;text-underline-offset:3px;background:none!important;border:0;padding:0}
 @media(max-width:700px){
 #audience-hybrid.audience-cinematic{min-height:0}
 #audience-hybrid .audience-hybrid-inner{max-width:none;padding:36px var(--ah-pad) 35px}
@@ -89,4 +88,32 @@ html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-headi
 #audience-hybrid .audience-hybrid-actions{gap:0 14px}
 #audience-hybrid .audience-hybrid-actions a{font-size:.87rem}
 #audience-hybrid .audience-hybrid-actions a.audience-hybrid-detail{font-size:.76rem}
+}
+
+/* Founder-approved fullscreen refinement: exact existing style.css palette.
+   Charcoal #1F1F21, limestone #F4F3EE, bronze #B89B68, steel #243236.
+   Transparent image scrims use the same charcoal hue. */
+html body main#main.bambu-home>section#bambu-approach{background:var(--charcoal,#1F1F21)!important}
+#audience-hybrid.audience-cinematic{--ah-ivory:var(--limestone,#F4F3EE);--ah-bronze:var(--bronze,#B89B68);--ah-blue:var(--bronze,#B89B68);--ah-charcoal:var(--charcoal,#1F1F21);background:var(--ah-charcoal);min-height:max(760px,90svh)}
+#audience-hybrid:after{background:linear-gradient(90deg,#1f1f21ed 0%,#1f1f21cc 28%,#1f1f2166 56%,#1f1f2100 100%),linear-gradient(0deg,#1f1f21b3,transparent 55%)}
+#audience-hybrid .audience-hybrid-inner{min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(80px,11vh,145px);padding-bottom:clamp(54px,7vh,85px)}
+html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-heading{color:var(--ah-ivory)!important}
+#audience-hybrid .audience-hybrid-intro{padding-bottom:clamp(48px,9vh,110px)}
+#audience-hybrid .audience-hybrid-tabs{background:var(--ah-charcoal);border:1px solid var(--ah-bronze);border-radius:999px;padding:4px;gap:2px;backdrop-filter:none;box-shadow:none}
+#audience-hybrid .audience-hybrid-tabs button{color:var(--ah-ivory);background:transparent;font-weight:650;min-height:44px}
+#audience-hybrid .audience-hybrid-tabs button[aria-selected="true"]{color:var(--ah-charcoal);background:var(--ah-bronze)}
+#audience-hybrid .audience-hybrid-tabs button[aria-selected="false"]:hover{background:var(--steel,#243236);color:var(--ah-ivory)}
+#audience-hybrid .audience-hybrid-tabs button[aria-selected="true"]:hover{background:var(--ah-bronze);color:var(--ah-charcoal)}
+#audience-hybrid .audience-hybrid-kicker{color:var(--ah-bronze)!important}
+#audience-hybrid .audience-hybrid-actions a.audience-hybrid-detail{color:var(--ah-ivory)!important}
+#audience-hybrid .audience-hybrid-actions a:hover{color:var(--ah-bronze)!important}
+#audience-hybrid :is(button,a):focus-visible{outline-color:var(--ah-bronze)}
+#audience-hybrid .audience-hybrid-tabs button[aria-selected="true"]:focus-visible{outline-color:var(--ah-charcoal)}
+@media(max-width:700px){
+#audience-hybrid.audience-cinematic{min-height:100vh;min-height:100svh}
+#audience-hybrid .audience-hybrid-inner{min-height:inherit;padding-top:clamp(64px,10svh,100px);padding-bottom:clamp(35px,5svh,52px);justify-content:flex-end}
+#audience-hybrid .audience-hybrid-intro{padding-bottom:clamp(115px,19svh,180px)}
+#audience-hybrid:after{background:linear-gradient(180deg,#1f1f21bd 0%,#1f1f2199 26%,#1f1f2100 44%,#1f1f211a 53%,#1f1f21c9 72%,#1f1f21f0 100%),linear-gradient(90deg,#1f1f214d,transparent 72%)}
+#audience-hybrid .audience-hybrid-tabs{gap:0;padding:3px}
+#audience-hybrid .audience-hybrid-panel{padding-top:36px;min-height:0}
 }
