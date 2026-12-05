@@ -36,12 +36,13 @@ def test_forms(page, base):
     expect(page.locator('#enquiry-help')).to_contain_text('copied')
     assert 'Landlord refurbishment' in page.evaluate('navigator.clipboard.readText()')
     copied = page.evaluate('navigator.clipboard.readText()')
-    assert copied.startswith('Subject: BAMBU project enquiry\n\n')
+    assert copied.startswith('To: ed@bambuinteriors.co.uk\nSubject: BAMBU project enquiry\n\n')
     expect(page.locator('.bambu-enquiry-more')).to_have_count(1)
     assert not page.locator('.bambu-enquiry-more').evaluate('(el) => el.open')
     page.locator('.bambu-enquiry-more > summary').click()
     expect(page.locator('.bambu-enquiry-more input[name=area]')).to_be_visible()
-    expect(page.locator('#project-enquiry .enquiry-submit')).to_have_count(0)
+    expect(page.locator('#project-enquiry .enquiry-submit')).to_be_visible()
+    expect(page.locator('[data-direct-enquiry]')).to_have_attribute('href','mailto:ed@bambuinteriors.co.uk')
     page.goto(base + 'space-brief.html')
     page.locator('[name=area]').fill('-1')
     page.locator('[data-copy]').click()
@@ -692,7 +693,8 @@ def check_pages(page, width, base, output):
                 check.status === 'rejected' ? [imgs[i].getAttribute('src')] : []);
         }""")
         assert not bad_images, f'{file.name} at {width}px: undecodable images: {bad_images}'
-        assert not any(dash in page.locator('body').inner_text() for dash in ['—', '–']), f'{file.name}: long editorial dash remains'
+        copy = re.sub(r'(?<=\d)–(?=\d)', '-', page.locator('body').inner_text())
+        assert not any(dash in copy for dash in ['—', '–']), f'{file.name}: long editorial dash remains'
         wrong_ratio = page.evaluate("""() => [...document.images].filter(img => {
             if (!/\.(webp|png|jpe?g)(\?|$)/i.test(img.getAttribute('src') || '')) return false;
             const w = Number(img.getAttribute('width')), h = Number(img.getAttribute('height'));

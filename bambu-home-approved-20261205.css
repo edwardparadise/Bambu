@@ -44,3 +44,20 @@ html body:has(>main.bambu-home)>footer.site-footer::before{background:#B89B68!im
 html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite{background:#D5C7B2!important;color:#222729!important;background-image:none!important}
 html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite :is(h2,p,.bambu-footer-invite__first,.bambu-footer-invite__accent,.bambu-footer-invite__cta){color:#222729!important}
 html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite .bambu-visit-arrow{animation:none!important}
+
+/* Refine the existing design, without changing the original hero reveal or its controls. */
+html body main#main.bambu-home > section.bambu-proof-strip{background:#F0EBE2!important;border:0!important;border-top:1px solid #C9BBA5!important;border-bottom:1px solid #C9BBA5!important;border-radius:0!important;margin-bottom:0!important}
+html body main#main.bambu-home > section.bambu-proof-strip > div{border-color:#C9BBA5!important}
+html body #home-process-entry.bambu-client-help{--help-canvas:#F5F2EC;--help-text:#222729;--help-rule:#C9BBA5;--help-accent:#006D87;background:var(--help-canvas)!important;color:var(--help-text)!important;border-radius:0!important;border-top:1px solid #C9BBA5!important;border-bottom:1px solid #C9BBA5!important}
+html body #home-process-entry .help-section-top{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:1rem 2rem}
+#home-process-entry .home-process-pencil{width:100%;max-width:380px;height:auto;object-fit:contain;justify-self:end;mix-blend-mode:multiply}
+#home-process-entry .help-section-top .home-process-kicker{font-size:.72rem;letter-spacing:.14em;font-weight:750;color:#6d5737!important;margin:0 0 .65rem}
+html body #home-process-entry .help-section-top p,html body #home-process-entry .help-scene :is(h3,p),html body #home-process-entry .help-label{color:#222729!important}
+html body #home-process-entry .help-label span{color:#006D87!important}
+html body #home-process-entry .home-stage-controls,html body #home-process-entry .home-stage-controls button{color:#222729!important}
+html body #home-process-entry .home-stage-controls button{border-color:#9D9688!important;border-radius:0!important}
+html body main#main.bambu-home .relaunch-audience-grid > a{border-radius:0!important}
+html body main#main.bambu-home .home-experience-grid a{gap:.3rem;padding:.85rem 0}
+html body main#main.bambu-home .home-selected-experience{margin:0!important;border-bottom:1px solid #C9BBA5}
+html body:has(>main.bambu-home)>footer.site-footer>.bambu-footer-invite{background:#EAE3D8!important}
+@media(max-width:700px){html body #home-process-entry .help-section-top{grid-template-columns:1fr}#home-process-entry .home-process-pencil{max-width:240px;justify-self:end}}

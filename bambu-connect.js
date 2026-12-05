@@ -65,13 +65,14 @@
       const row = entry.matches('a') ? entry : entry.querySelector(':scope > summary');
       if (!row) return;
       row.setAttribute('data-cross-row','');
-      row.style.setProperty('min-height','51px','important');
+      row.style.setProperty('min-height',entry.matches('.bambu-mobile-contact')?'56px':'var(--paired-tile-min,clamp(102px,30vw,132px))','important');
+      if (!entry.matches('.bambu-mobile-contact')) row.setAttribute('data-paired-index',String(i+1).padStart(2,'0'));
       row.style.setProperty('font-size','clamp(1rem,4.15vw,1.125rem)','important');
       row.style.setProperty('font-weight','640','important');
       row.style.setProperty('letter-spacing','-.01em','important');
       entry.setAttribute('data-cross-enter','');
-      entry.style.setProperty('--cross-delay', (185 + i * 24) + 'ms');
-      entry.style.setProperty('--cross-side', i % 2 ? '25px' : '-25px');
+      entry.style.setProperty('--cross-delay', (180 + Math.floor(i / 2) * 65) + 'ms');
+      entry.style.setProperty('--cross-side', i % 2 ? '42px' : '-42px');
     });
     const ns = 'http://www.w3.org/2000/svg';
     const light = document.createElementNS(ns,'svg');
@@ -307,8 +308,8 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
   width:52px!important;height:52px!important;min-height:52px!important;max-height:52px!important;
   box-shadow:none!important;z-index:120!important;
 }
-html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary svg.bambu-menu-glyph{animation:none!important;translate:none!important;width:27px!important;height:27px!important}
-html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]{animation:none!important;translate:none!important}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary svg.bambu-menu-glyph{width:27px!important;height:27px!important}
+html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]{min-width:0!important}
 @media(max-width:950px){
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary,
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary:is(:hover,:active,:focus-visible){border:0!important;box-shadow:none!important;background:transparent!important;}
@@ -320,4 +321,46 @@ html.bambu-menu-docked.bambu-navigation-ready body > header > .masthead{z-index:
 html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current{z-index:1302!important}
 html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav{z-index:1303!important}
 html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary{z-index:1304!important}
+
+/* Paired Split — menu review Rev 02. Preserve native disclosure and links. */
+@media(max-width:950px){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:max-content!important;align-content:start!important;align-items:stretch!important;gap:12px!important;background:#222729!important;padding-top:clamp(14px,5vw,24px)!important}
+ html.bambu-navigation-ready.bambu-menu-docked body > header .masthead details.bambu-cross-current[open] > nav{padding-top:calc(var(--bambu-open-band) + 20px)!important;background:#222729!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > .mobile-expertise[open],html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > a.bambu-mobile-contact{grid-column:1/-1!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]{min-width:0!important;max-width:none!important;width:100%!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav :is(a[data-cross-row][data-paired-index],.mobile-expertise > summary[data-cross-row][data-paired-index]){display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;padding:42px 12px 15px!important;line-height:1.25!important;white-space:normal!important;border-radius:12px!important;font-size:clamp(.93rem,3.9vw,1.12rem)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav :is(a[data-cross-row][data-paired-index],.mobile-expertise > summary[data-cross-row][data-paired-index])::before{content:attr(data-paired-index)!important;display:block!important;position:absolute!important;left:12px!important;top:12px!important;color:#D1B481!important;font-size:10px!important;font-weight:650!important;line-height:1!important;width:auto!important;height:auto!important;background:none!important;transform:none!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav :is(a[data-cross-row][data-paired-index],.mobile-expertise > summary[data-cross-row][data-paired-index]) > span{position:absolute!important;top:10px!important;right:12px!important;margin:0!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > a.bambu-mobile-contact{margin-top:clamp(8px,4vw,20px)!important;background:#123b45!important;border-color:#497684!important;border-radius:12px!important;min-height:56px!important;padding:12px 14px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current > summary svg.bambu-menu-glyph path{stroke-linecap:round!important}
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary:is([aria-expanded],:hover,:active,:focus-visible){z-index:1400!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > a.bambu-mobile-contact[data-cross-row]{background:#123b45!important;border-color:#497684!important}
+ @media(prefers-reduced-motion:no-preference){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current > summary svg.bambu-menu-glyph path{transition:transform .15s cubic-bezier(.2,.7,.25,1),opacity .1s ease!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary svg.bambu-menu-glyph{animation:paired-close .15s ease-out both!important;translate:none!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]{animation:paired-enter .25s cubic-bezier(.18,.75,.25,1) both!important;animation-delay:var(--cross-delay,180ms)!important;translate:none!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > a.bambu-mobile-contact{--cross-side:0px!important;--cross-delay:375ms!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]:focus-within{animation:none!important}
+ @keyframes paired-close{from{opacity:.65;scale:.84}to{opacity:1;scale:1}}
+ @keyframes paired-enter{from{transform:translateX(var(--cross-side,0px));opacity:0}to{transform:translateX(0);opacity:1}}
+ }
+ @media(prefers-reduced-motion:reduce){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary svg.bambu-menu-glyph,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]{animation:none!important;transform:none!important;opacity:1!important}
+ }
+}
+@media(max-width:950px){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > [data-cross-enter] > summary[data-paired-index],
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > a[data-paired-index]{--paired-tile-min:76px;padding:30px 12px 12px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > .mobile-expertise[open] > summary[data-paired-index]{--paired-tile-min:60px;padding:14px 36px!important;align-items:center!important;border-color:#65838B!important;background:#29373A!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > .mobile-expertise[open] > summary[data-paired-index]::before{top:50%!important;transform:translateY(-50%)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > .mobile-expertise[open] > summary[data-paired-index] > span{top:50%!important;transform:translateY(-50%)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise:nth-child(odd)[open]) > a[data-paired-index="06"],
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > [data-cross-enter]:has(+ .mobile-expertise:nth-child(even)[open]){grid-column:1/-1!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > .mobile-expertise[open] > div{width:100%!important;box-sizing:border-box!important;margin:8px 0 0!important;padding:4px 16px!important;border-radius:10px!important;background:#191D1F!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > .mobile-expertise[open] > div a{font-size:.95rem!important;min-height:44px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]){gap:8px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > a.bambu-mobile-contact{margin-top:4px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > .mobile-expertise[open] > summary[data-paired-index] > span{top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;margin:0!important}
+}
+
 `;document.head.append(style)})();
