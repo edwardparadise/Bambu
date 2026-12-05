@@ -167,8 +167,12 @@ def main():
     nav = (ROOT / "site.js").read_text(encoding="utf-8")
     if 'class="bambu-home-services__links bambu-four-capabilities"' in home:
         errors.append("Homepage should not duplicate the Services capability cards")
-    if home.count('class="audience-vignette"') != 4:
-        errors.append("Homepage: expected one original sketch for each audience")
+    for role, route in (("occupier", "tenants"), ("landlord", "landlords"), ("operator", "operators"), ("agent", "agents")):
+        if home.count(f'data-audience-panel="{role}"') != 1 or f'href="/{route}"' not in home or f'/contact?role={role}#project-brief' not in home:
+            errors.append(f"Homepage: missing audience panel, route or brief for {role}")
+    audience_section = home.split('id="bambu-approach"', 1)[-1].split('</section>', 1)[0]
+    if 'class="r2-num"' in audience_section or 'class="audience-vignette"' in audience_section:
+        errors.append("Homepage: outdated numbered audience graphics")
     if len(re.findall(r'class="service-tile"', services)) != 4:
         errors.append("Services: expected four primary capability cards")
     if 'class="bambu-specialist-support"' not in services:
