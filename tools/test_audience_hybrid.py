@@ -40,6 +40,12 @@ try:
                     img = root.locator(f'[data-audience-photo="{role}"]')
                     expect(root.locator(".audience-hybrid-photo.is-active")).to_have_count(1)
                     expect(img).to_have_class("audience-hybrid-photo is-active")
+                    expected_photos = {"occupier": "/assets/projects/havas-user-10-02.jpg", "landlord": "/assets/projects/havas-user-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
+                    expect(img).to_have_attribute("src", expected_photos[role])
+                    if role in ("occupier", "landlord"):
+                        expect(panel.locator(".audience-hybrid-source-note")).to_have_attribute("href", "/case-studies#case-havas")
+                    else:
+                        expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
                     img.scroll_into_view_if_needed()
                     assert img.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)"), role
                     assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)
