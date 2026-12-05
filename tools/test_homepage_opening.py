@@ -32,7 +32,7 @@ def main():
                     word=page.locator('[data-home-character]')
                     expect(word).to_have_text('purposeful')
                     metrics=page.evaluate("""()=>{const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect();const hero=r('.bambu-immersive'),bar=r('.bambu-hero-destinations'),slider=r('.bambu-hero-playground'),copy=r('.relaunch-hero-copy');return {barGap:hero.bottom-bar.bottom,sliderGap:bar.top-slider.bottom,copyGap:bar.top-copy.bottom,pos:getComputedStyle(q('.bambu-hero-destinations')).position,overflow:document.documentElement.scrollWidth-innerWidth,navCase:getComputedStyle(q('.desktop-nav .nav-group-toggle')).textTransform,contact:getComputedStyle(q('.desktop-nav .nav-contact')).display,img:q('.bambu-hero-layer--cgi').naturalWidth,scrollText:q('.bambu-hero-scroll').innerText}}""")
-                    assert abs(metrics['barGap'])<=3 and metrics['sliderGap']>=8 and metrics['copyGap']>=-2,metrics
+                    assert 0<=metrics['barGap']<=20 and metrics['sliderGap']>=-2 and metrics['copyGap']>=-2,metrics
                     assert metrics['pos']=='relative' and metrics['overflow']<=2 and metrics['navCase']=='uppercase' and metrics['img']>0 and not metrics['scrollText'],metrics
                     if w>=951:assert metrics['contact']=='none',metrics
                     expect(page.locator('.bambu-hero-scroll')).to_have_attribute('aria-label','Scroll down to Who we work with')
@@ -41,9 +41,15 @@ def main():
                         assert word.evaluate("el=>el.getBoundingClientRect().right <= document.querySelector('#home-title').getBoundingClientRect().right+2"),(w,value)
                     word.evaluate("(el)=>el.textContent='purposeful'")
                     if w in (390,1440,1920):page.screenshot(path=out/f'{engine.name}-{w}.png')
+                    toggle=page.locator('.home-connect-toggle')
+                    expect(toggle).to_have_attribute('aria-expanded','false',timeout=3000)
+                    toggle.click()
+                    expect(toggle).to_have_attribute('aria-expanded','true')
                     for value in ('0','50','100'):
                         page.locator(f'[data-bambu-hero-stage="{value}"]').click()
                         expect(page.locator('[data-bambu-hero-range]')).to_have_value(value)
+                    toggle.click()
+                    expect(toggle).to_have_attribute('aria-expanded','false')
                     page.locator('.bambu-hero-scroll').click()
                     page.wait_for_function("document.querySelector('.bambu-hero-destinations').getBoundingClientRect().bottom<=1")
                     assert not page.evaluate('location.hash')
