@@ -117,3 +117,49 @@ html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-headi
 #audience-hybrid .audience-hybrid-tabs{gap:0;padding:3px}
 #audience-hybrid .audience-hybrid-panel{padding-top:36px;min-height:0}
 }
+
+/* Continuous homepage: a short, shared charcoal fade joins the two photographic
+   scenes without an added divider, altering the approved hero controls, or
+   changing the photography. */
+html body main#main.bambu-home > section.bambu-immersive .bambu-hero-film::after{
+ content:"";position:absolute;inset:auto 0 0;height:clamp(40px,7svh,72px);
+ pointer-events:none;background:linear-gradient(to bottom,transparent,var(--charcoal,#1F1F21));
+}
+#audience-hybrid .audience-hybrid-photos::after{
+ content:"";position:absolute;inset:0 0 auto;height:clamp(40px,7svh,72px);
+ pointer-events:none;background:linear-gradient(to bottom,var(--charcoal,#1F1F21),transparent);
+}
+#audience-hybrid.audience-cinematic{--ah-pad:clamp(24px,5.5vw,94px)}
+#audience-hybrid .audience-hybrid-tabs button{display:grid;place-items:center;align-content:center;line-height:1.2}
+#audience-hybrid .audience-panel-stack{min-width:0;max-width:610px}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto);
+}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel{
+ grid-column:1;grid-row:1/-1;align-self:stretch;min-width:0;
+}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel[hidden]{
+ display:block!important;visibility:hidden!important;pointer-events:none!important;
+}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel[hidden] *{
+ visibility:hidden!important;pointer-events:none!important;
+}
+/* The longest audience reserves the shared space. Modern browsers additionally
+   align the heading, kicker, body and action rows with nested subgrids. */
+@supports(grid-template-rows:subgrid){
+ #audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel,
+ #audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel[hidden]{
+  display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;
+ }
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-copy{
+  display:grid;grid-column:1;grid-row:1/-1;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;
+  align-items:start;
+ }
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-copy h3{grid-row:1}
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-kicker{grid-row:2}
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-description{grid-row:3}
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-actions{grid-row:4}
+}
+@media(max-width:700px){
+ #audience-hybrid.audience-cinematic{--ah-pad:clamp(18px,5.5vw,40px)}
+}

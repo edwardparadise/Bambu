@@ -11,11 +11,11 @@
   if(tabs.length!==4||panels.some(panel=>!panel||!root.contains(panel))||photos.some(photo=>!photo))return;
   let active=0;
   panels.forEach((panel,i)=>{panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tabs[i].id);panel.tabIndex=0;});
-  const select=(i,focus=false)=>{
+  const select=(i,focus=false,animate=true)=>{
     active=i;
-    tabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;photos[j].classList.toggle('is-active',i===j);});
+    tabs.forEach((tab,j)=>{tab.setAttribute('aria-selected',String(i===j));tab.tabIndex=i===j?0:-1;panels[j].hidden=i!==j;panels[j].inert=i!==j;photos[j].classList.toggle('is-active',i===j);});
     if(focus)tabs[i].focus();
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&panels[i].animate)panels[i].animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+    if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&panels[i].animate)panels[i].animate([{opacity:.5},{opacity:1}],{duration:250,easing:'ease-out'});
   };
   tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
@@ -25,5 +25,5 @@
   let x=0,y=0;
   panels.forEach(panel=>{panel.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});
     panel.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>75&&Math.abs(dx)>1.7*Math.abs(dy))select((active+(dx<0?1:3))%4);},{passive:true});});
-  select(0);list.hidden=false;
+  select(0,false,false);root.dataset.audienceEnhanced='true';list.hidden=false;
 })();
