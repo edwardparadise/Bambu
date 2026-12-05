@@ -54,3 +54,6 @@ html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-headi
 }
 @media(max-width:350px){#audience-hybrid.audience-cinematic{--ah-pad:17px}#audience-hybrid .audience-hybrid-tabs button{font-size:.64rem}}
 @media(prefers-reduced-motion:reduce){#audience-hybrid *{transition:none!important;animation:none!important}}
+
+/* Full-bleed escape from the desktop homepage's centred content width. */
+@media(min-width:701px){html body main#main.bambu-home>section#bambu-approach{width:100vw!important;max-width:100vw!important;margin-inline:calc(50% - 50vw)!important;}}
