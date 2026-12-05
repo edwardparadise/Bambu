@@ -102,3 +102,8 @@ Founder supplied replacement London website address: Unit 2G Union Court, 20-22 
 
 ### Connect opening control — approved direction
 Founder approved integrated Connect concept and instructed deployment, then full website PDF for offline markup. Preserve original homepage reveal; compact inset bar grows into aligned reveal panel on desktop hover or tap/keyboard; no explanatory paragraph, retain illustrative identification and full-study button. Reserve reveal row to prevent movement during interaction; reduced-motion, touch, keyboard, active drag and deep-link paths preserved. No changes to hero text, case studies, public access or routing. Candidate test required before production; no claim of deployment until Cloudflare confirmed.
+
+
+### Connect and Menu Rev05 release follow-up
+
+Founder explicitly requested fixing both blockers and deployment. Run 47501037930: static, cross-engine, targeted navigation passed; focused submenu focus and initial desktop reveal collapse failed; legacy suite progressed past corrected address punctuation to pre-existing missing image dimensions on case-studies. Keep existing content untouched. Refine submenu focus treatment and separate transient pointer/keyboard reveal from explicit pin/close. Add hover-away, close stability, keyboard/Escape checks and expanded-state browser capture. Candidate testing and menu cache version refresh required. No new security, mailbox or hosting configuration changes; prior Worker 73e62994 retained as rollback. Alternative combined-control visual concepts are for review only, not additional deploy scope.
