@@ -37,6 +37,9 @@ try:
                 expect(photos).to_have_count(4)
                 assert len(set(photos.evaluate_all("imgs => imgs.map(i => i.src)"))) == 4
                 assert root.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name, width, "full bleed")
+                assert root.locator("#audiences-heading").evaluate("el => getComputedStyle(el).textTransform === 'none'")
+                assert tabs.first.evaluate("el => getComputedStyle(el).textTransform === 'uppercase'")
+                assert root.locator(".audience-hybrid-tabs").evaluate("el => getComputedStyle(el).borderTopRightRadius === '5px'")
                 positions = []
                 for i, (role, path) in enumerate(roles):
                     tabs.nth(i).click()
