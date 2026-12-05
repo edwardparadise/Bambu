@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'feature-audience.*'
+      - 'assets/visuals/cult-audience/**'
       - 'tools/test_audience_hybrid.py'
       - '.github/workflows/audience-hybrid.yml'
 permissions:
@@ -21,3 +22,10 @@ jobs:
       - run: pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium webkit
       - run: python tools/test_audience_hybrid.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audience-visual-review
+          path: audience-captures/
+          if-no-files-found: ignore
+          retention-days: 7
