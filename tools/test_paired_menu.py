@@ -1,4 +1,4 @@
-"""Focused Rev04 acceptance and browser captures; no production requests."""
+"""Focused Rev06 safe-inset acceptance and browser captures; no production requests."""
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -38,6 +38,10 @@ def main():
                             page.wait_for_function("!document.documentElement.classList.contains('bambu-menu-docked')")
                         saved=page.evaluate('scrollY')
                         before=close.locator('svg.bambu-menu-glyph').bounding_box()
+                        before_hit=close.bounding_box()
+                        if docked:
+                            assert width-(before_hit['x']+before_hit['width'])>=19,(engine.name,width,'closed menu inset',before_hit)
+                            if width==390:page.screenshot(path=output/f'{engine.name}-390-docked-closed.png')
                         close.click()
                         expect(panel).to_be_visible()
                         page.wait_for_timeout(250)
@@ -58,7 +62,13 @@ def main():
                             hit:rect(nav.parentElement.querySelector(':scope > summary')).width,offices:office.innerText,officeWidth:rect(office).width,contactWidth:rect(contact).width,overflow:nav.scrollWidth-nav.clientWidth};
                         }""")
                         assert metrics['count']==6 and metrics['case']=='uppercase' and metrics['contactCase']=='uppercase' and metrics['number']>=14,metrics
-                        assert abs(metrics['delta'])<=2.5,(engine.name,width,docked,'X alignment',metrics)
+                        # Founder withdrew exact painted X-to-tile alignment in favour of a safe edge inset.
+                        after_hit=close.bounding_box()
+                        assert abs(before_hit['x']-after_hit['x'])<=1,(engine.name,width,docked,'hit target moved',before_hit,after_hit)
+                        assert after_hit['x']>=0 and after_hit['x']+after_hit['width']<=width+1,(engine.name,width,docked,'hit target clipped',after_hit)
+                        if docked:
+                            assert width-(after_hit['x']+after_hit['width'])>=19,(engine.name,width,'open menu inset',after_hit)
+                        assert abs((after['x']+after['width']/2)-(after_hit['x']+after_hit['width']/2))<=1,(engine.name,width,docked,'glyph not centred',after,after_hit)
                         assert abs(metrics['firstGap']-metrics['lastGap'])<=3,(engine.name,width,docked,'section gaps',metrics)
                         assert metrics['hit']>=44 and metrics['overflow']<=2,metrics
                         assert all(x in metrics['offices'] for x in ['Unit 2G Union Court','20-22 Union Road','SW4 6JP','Please get in touch with us at','Tavis House Business Centre','TN24 0YY','hello@bambuinteriors.co.uk']),metrics

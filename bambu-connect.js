@@ -141,9 +141,7 @@
     let routeVisible = false;
     const update = () => {
       queued = false;
-      const wasDocked=root.classList.contains('bambu-menu-docked');
       root.classList.toggle('bambu-menu-docked', header.getBoundingClientRect().bottom <= -6);
-      if(wasDocked!==root.classList.contains('bambu-menu-docked')) requestCloseAlignment();
       // On the connected-route diagrams the back-to-top button obscured the
       // final legend label; leave this space clear while the route is visible.
       position.hidden = scrollY < 260 || nativeMenu.open || routeVisible;
@@ -153,36 +151,6 @@
       queued = true;
       requestAnimationFrame(update);
     };
-    // Set the control's centre on the shared grid in BOTH states. The
-    // native summary keeps its hit target; only its paths morph to an X.
-    // The overlay has no horizontal scrollbar gutter, so opening and
-    // expanding it cannot change the horizontal grid edge.
-    const alignPairedControl = () => {
-      if (!summary || !panel || !matchMedia('(max-width:950px)').matches) return;
-      const glyph=summary.querySelector('.bambu-menu-glyph');
-      if(!glyph || !summary.getClientRects().length)return;
-      const bounds=summary.getBoundingClientRect();
-      const oldShift=parseFloat(summary.style.getPropertyValue('--paired-close-shift'))||0;
-      const centre=bounds.left+bounds.width/2-oldShift;
-      const stroke=parseFloat(getComputedStyle(glyph.querySelector('path')).strokeWidth)||2;
-      const size=parseFloat(getComputedStyle(glyph).width)||30;
-      const viewport=document.documentElement.clientWidth;
-      const gutter=Math.min(34,Math.max(14,innerWidth*.0462));
-      const xHalf=size*10/(32*Math.SQRT2)+stroke/2;
-      const target=viewport-gutter-xHalf;
-      const safeCentre=Math.max(bounds.width/2,Math.min(viewport-bounds.width/2,target));
-      summary.style.setProperty('--paired-close-shift',(safeCentre-centre)+'px');
-      summary.style.setProperty('--paired-glyph-shift',(target-safeCentre)+'px');
-    };
-    let closeAlignmentFrame=0;
-    const requestCloseAlignment=()=>{
-      cancelAnimationFrame(closeAlignmentFrame);
-      closeAlignmentFrame=requestAnimationFrame(alignPairedControl);
-    };
-    addEventListener('resize',requestCloseAlignment,{passive:true});
-    window.visualViewport?.addEventListener('resize',requestCloseAlignment,{passive:true});
-    if(document.fonts)document.fonts.ready.then(requestCloseAlignment);
-    requestCloseAlignment();
     nativeMenu.addEventListener('toggle', requestUpdate);
     addEventListener('scroll', requestUpdate, { passive:true });
     addEventListener('resize', requestUpdate, { passive:true });
@@ -468,20 +436,19 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a,html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open]>nav > .mobile-expertise[open] > div a::after{transition:none!important}
 }
 
-/* Docked geometry is purely CSS, so the icon is aligned on the same frame
-   that docking starts. No asynchronous adjustment after the visitor opens it. */
+/* Rev06: a safe inset for the whole floating control takes priority over
+   alignment of the painted X with the tile edge. Both glyphs share one
+   stationary, centred touch target. Preserve native masthead position. */
 @media(max-width:950px){
- html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open])){
-   --paired-dock-gutter:clamp(14px,4.62vw,34px);
-   --paired-x-half:calc(6.629px + var(--bambu-menu-stroke,4px) * .5);
-   right:max(0px,calc(var(--paired-dock-gutter) + var(--paired-x-half) - 26px))!important;
-   width:52px!important;
- }
- html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary{
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary,
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph,
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary,
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph{
    translate:none!important;
  }
- html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open]))>summary svg.bambu-menu-glyph{
-   translate:max(0px,calc(26px - var(--paired-dock-gutter) - var(--paired-x-half))) 0!important;
+ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current:is([open],:not([open])){
+   right:max(clamp(20px,4.62vw,34px),calc(env(safe-area-inset-right,0px) + 16px))!important;
+   width:52px!important;
  }
 }
 `;document.head.append(style)})();
