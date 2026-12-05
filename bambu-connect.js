@@ -67,13 +67,30 @@
       row.setAttribute('data-cross-row','');
       row.style.setProperty('min-height',entry.matches('.bambu-mobile-contact')?'56px':'var(--paired-tile-min,clamp(102px,30vw,132px))','important');
       if (!entry.matches('.bambu-mobile-contact')) row.setAttribute('data-paired-index',String(i+1).padStart(2,'0'));
-      row.style.setProperty('font-size','clamp(1rem,4.15vw,1.125rem)','important');
-      row.style.setProperty('font-weight','640','important');
-      row.style.setProperty('letter-spacing','-.01em','important');
+      row.style.setProperty('font-size','clamp(.88rem,3.85vw,1.125rem)','important');
+      row.style.setProperty('font-weight','700','important');
+      row.style.setProperty('letter-spacing','.015em','important');
+      row.style.setProperty('text-transform','uppercase','important');
       entry.setAttribute('data-cross-enter','');
       entry.style.setProperty('--cross-delay', (180 + Math.floor(i / 2) * 65) + 'ms');
       entry.style.setProperty('--cross-side', i % 2 ? '42px' : '-42px');
     });
+    // Repeat the existing office addresses, without modifying the footer or enquiry routing.
+    if (panel && !panel.querySelector('.paired-menu-offices')) {
+      const offices = document.createElement('div');
+      offices.className = 'paired-menu-offices';
+      offices.setAttribute('aria-label','BAMBU office contact details');
+      const source = document.querySelector('footer.site-footer .bambu-office-address');
+      const address = source && source.querySelectorAll('strong').length === 2
+        ? source.cloneNode(true) : document.createElement('address');
+      if (!address.childElementCount) address.innerHTML = '<div><strong>London</strong>811-813 Wandsworth Road<br>London SW8 3JH</div><div><strong>Ashford</strong>Unit 8 Tavis House Business Centre<br>Hall Avenue, Orbital Park<br>Ashford, Kent TN24 0YY</div>';
+      address.className = 'paired-menu-addresses';
+      const email = document.createElement('p');
+      email.className = 'paired-menu-email';
+      email.textContent = 'hello@bambuinteriors.co.uk';
+      offices.append(address,email);
+      panel.append(offices);
+    }
     const ns = 'http://www.w3.org/2000/svg';
     const light = document.createElementNS(ns,'svg');
     const line = document.createElementNS(ns,'path');
@@ -134,22 +151,35 @@
       queued = true;
       requestAnimationFrame(update);
     };
-    // Align the painted edge of the open close mark with the paired tiles.
+    // Align the visible X stroke to the same grid as the contact tile.
+    // Keep the native summary inside the viewport, moving the glyph alone
+    // for any residual alignment. Measure real painted paths after motion.
     const alignPairedClose = () => {
-      if (!summary || !panel || !nativeMenu.open) return;
+      if (!summary || !panel || !nativeMenu.open || !matchMedia('(max-width:950px)').matches) return;
       const glyph = summary.querySelector('.bambu-menu-glyph');
       const contact = panel.querySelector(':scope > a.bambu-mobile-contact');
-      if (!glyph || !contact || !summary.getClientRects().length) return;
-      summary.style.setProperty('--paired-close-shift', '0px');
+      const paths = glyph && [glyph.querySelector('path:first-child'),glyph.querySelector('path:last-child')];
+      if (!paths || paths.some(p=>!p) || !contact || !summary.getClientRects().length) return;
+      summary.style.setProperty('--paired-close-shift','0px');
+      summary.style.setProperty('--paired-glyph-shift','0px');
       const bounds = summary.getBoundingClientRect();
-      const size = parseFloat(getComputedStyle(glyph).width);
-      const stroke = parseFloat(getComputedStyle(glyph.querySelector('path')).strokeWidth);
-      const right = bounds.left + bounds.width / 2 + size * 10 / (32 * Math.SQRT2) + stroke / 2;
-      summary.style.setProperty('--paired-close-shift', (contact.getBoundingClientRect().right - right) + 'px');
+      const painted = Math.max(...paths.map(p=>p.getBoundingClientRect().right + (parseFloat(getComputedStyle(p).strokeWidth)||0)/2));
+      const desired = contact.getBoundingClientRect().right - painted;
+      const shift = Math.max(-bounds.left,Math.min(innerWidth-bounds.right,desired));
+      summary.style.setProperty('--paired-close-shift',shift+'px');
+      summary.style.setProperty('--paired-glyph-shift',(desired-shift)+'px');
     };
-    const requestCloseAlignment = () => requestAnimationFrame(() => requestAnimationFrame(alignPairedClose));
+    let closeAlignmentFrame = 0;
+    const requestCloseAlignment = () => {
+      cancelAnimationFrame(closeAlignmentFrame);
+      closeAlignmentFrame = requestAnimationFrame(()=>{closeAlignmentFrame=requestAnimationFrame(alignPairedClose);});
+    };
     nativeMenu.addEventListener('toggle', requestCloseAlignment);
+    summary?.addEventListener('animationend',requestCloseAlignment);
+    summary?.addEventListener('transitionend',requestCloseAlignment);
     addEventListener('resize', requestCloseAlignment, {passive:true});
+    window.visualViewport?.addEventListener('resize',requestCloseAlignment,{passive:true});
+    if ('ResizeObserver' in window && panel) new ResizeObserver(()=>{if(nativeMenu.open)requestCloseAlignment();}).observe(panel);
     nativeMenu.addEventListener('toggle', requestUpdate);
     addEventListener('scroll', requestUpdate, { passive:true });
     addEventListener('resize', requestUpdate, { passive:true });
@@ -384,4 +414,26 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
  html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary{translate:var(--paired-close-shift,0px) 0!important}
  html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav::before{background-position:left max(clamp(14px,4.62vw,34px),env(safe-area-inset-left,0px)) bottom 14px!important}
 }
+
+/* Paired Split Rev 04 — align the grid, establish the uppercase navigation
+   hierarchy, and use the space below Contact for existing office details. */
+@media(max-width:950px){
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav{--paired-section-gap:clamp(24px,7.2vw,32px);--paired-row-gap:12px;gap:var(--paired-row-gap)!important;padding-top:var(--paired-section-gap)!important}
+ html.bambu-navigation-ready.bambu-menu-docked body > header .masthead details.bambu-cross-current[open] > nav{padding-top:calc(var(--bambu-open-band) + var(--paired-section-gap))!important;scroll-padding-top:calc(var(--bambu-open-band) + 8px)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]){--paired-row-gap:8px;--paired-section-gap:16px;gap:var(--paired-row-gap)!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > a.bambu-mobile-contact,
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > a.bambu-mobile-contact{margin-top:calc(var(--paired-section-gap) - var(--paired-row-gap))!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav :is(a[data-paired-index],summary[data-paired-index])::before{font-size:clamp(14px,4.1vw,18px)!important;line-height:1.1!important;font-weight:700!important;letter-spacing:.015em!important;color:#D1B481!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav :is(a[data-cross-row],summary[data-cross-row]){text-transform:uppercase!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > summary svg.bambu-menu-glyph{translate:var(--paired-glyph-shift,0px) 0!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav > .paired-menu-offices{grid-column:1/-1!important;display:block!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;padding:18px 0 0!important;margin:calc(var(--paired-section-gap) - var(--paired-row-gap)) 0 0!important;border:0!important;border-top:1px solid #b89b6840!important;background:transparent!important;color:#f7f4ed!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-addresses{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0!important;padding:0!important;color:#f7f4ed!important;font-style:normal!important;font-size:clamp(.75rem,3.35vw,.875rem)!important;line-height:1.55!important;text-align:left!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-addresses > div{min-width:0!important;margin:0!important;padding:0!important;white-space:normal!important;overflow-wrap:break-word!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-addresses strong{display:block!important;color:#D1B481!important;font-size:clamp(.88rem,3.8vw,1rem)!important;font-weight:700!important;letter-spacing:.015em!important;line-height:1.3!important;margin:0 0 7px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] .paired-menu-email{display:block!important;margin:18px 0 0!important;padding:0!important;color:#f7f4ed!important;font-size:clamp(.79rem,3.5vw,.94rem)!important;font-weight:600!important;line-height:1.4!important;overflow-wrap:anywhere!important;text-align:left!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) .paired-menu-addresses strong{margin-bottom:5px!important}
+ html.bambu-navigation-ready body > header .masthead details.bambu-cross-current[open] > nav:has(> .mobile-expertise[open]) > .paired-menu-offices{padding-top:14px!important}
+}
+@media(min-width:951px){.paired-menu-offices{display:none!important}}
+
 `;document.head.append(style)})();
