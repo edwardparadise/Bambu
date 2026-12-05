@@ -5,3 +5,28 @@ body main#main.bambu-home #audience-bambu-rail>a:nth-child(4) .audience-icon{col
 main.r2-audience-page .audience-opening-brief{margin:1rem 0 0}.private-agent-page .agent-viewing-notes,.private-agent-page .agent-source-links{padding-block:clamp(1.75rem,4vw,4rem);border-top:1px solid var(--bambu-route-rule,#d6cbbb)}
 .private-agent-page .intro p{max-width:57ch}.private-agent-page .agent-source-links a{display:inline-flex;min-height:44px;align-items:center;margin:.4rem 1rem .4rem 0}
 @media(max-width:750px){.audience-brief-action{justify-content:flex-start}}
+
+/* Isolated audience selector. Existing pencil art is a review-only stand-in
+   until photographic rights and final crops are verified. */
+#bambu-approach #audience-hybrid{--ah-dark:#191D1F;--ah-ivory:#F4F1E9;--ah-blue:#00B9EB;--ah-bronze:#B89B68;max-width:100%;min-width:0}
+#audience-hybrid [hidden]{display:none!important}
+#audience-hybrid .audience-hybrid-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 1px;background:var(--ah-dark);border-radius:5px 22px 0 0;overflow:hidden}
+#audience-hybrid .audience-hybrid-tabs button{appearance:none;font:700 clamp(.8rem,1.4vw,1.04rem)/1.3 Manrope,Arial,sans-serif;color:var(--ah-ivory);background:transparent;border:0;border-bottom:3px solid transparent;padding:15px 9px;min-height:54px;cursor:pointer;min-width:0;white-space:normal;transition:background .2s,border-color .2s}
+#audience-hybrid .audience-hybrid-tabs button[aria-selected="true"]{border-color:var(--ah-blue);background:#27343A}
+#audience-hybrid .audience-hybrid-tabs button:hover{background:#27343A}
+#audience-hybrid :is(button,a):focus-visible{outline:2px solid var(--ah-blue);outline-offset:-3px}
+#audience-hybrid .audience-hybrid-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--ah-dark);color:var(--ah-ivory);border-radius:0 0 22px 5px;overflow:hidden;min-width:0;margin:0 0 1rem;isolation:isolate}
+#audience-hybrid .audience-hybrid-visual{position:relative;min-height:340px;background:#DED8CC;overflow:hidden;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+#audience-hybrid .audience-hybrid-visual img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+#audience-hybrid .audience-hybrid-visual span{position:absolute;bottom:0;left:0;background:var(--ah-dark);color:var(--ah-ivory);padding:.4rem .7rem;font-size:.68rem}
+#audience-hybrid .audience-hybrid-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.4rem,4vw,3.6rem);gap:.9rem;min-width:0;text-align:left}
+#audience-hybrid .audience-hybrid-copy :is(h3,p){color:var(--ah-ivory);margin:0;max-width:100%;overflow-wrap:break-word}
+#audience-hybrid .audience-hybrid-copy .audience-hybrid-kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ah-bronze);font-weight:700}
+#audience-hybrid .audience-hybrid-copy h3{font-size:clamp(1.65rem,3vw,2.85rem);line-height:1.12;letter-spacing:-.035em;font-weight:700}
+#audience-hybrid .audience-hybrid-copy p:not(.audience-hybrid-kicker){font-size:1rem;line-height:1.6}
+#audience-hybrid .audience-hybrid-copy a{display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;min-height:44px;max-width:100%;font-weight:700;text-decoration:none;color:var(--ah-ivory);line-height:1.3}
+#audience-hybrid .audience-hybrid-detail{border-bottom:1px solid var(--ah-blue)}
+#audience-hybrid .audience-hybrid-brief{border:1px solid var(--ah-bronze);padding:.55rem .8rem;border-radius:5px 16px 5px 5px}
+#audience-hybrid .audience-hybrid-copy a:hover{color:var(--ah-blue)}
+@media(max-width:760px){#audience-hybrid .audience-hybrid-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#audience-hybrid .audience-hybrid-tabs button{min-height:48px}#audience-hybrid .audience-hybrid-panel{grid-template-columns:minmax(0,1fr)}#audience-hybrid .audience-hybrid-visual{min-height:0;aspect-ratio:16/9;clip-path:polygon(0 0,100% 0,100% 87%,0 100%)}#audience-hybrid .audience-hybrid-copy{padding:1.4rem;gap:.8rem}}
+@media(prefers-reduced-motion:reduce){#audience-hybrid *{transition:none!important;animation:none!important}}
