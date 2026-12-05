@@ -25,7 +25,11 @@ try:
                 tabs = root.get_by_role("tab")
                 expect(tabs).to_have_count(4)
                 expect(tabs.first).to_have_attribute("aria-selected", "true")
-                expect(root.locator(".r2-num, .audience-vignette")).to_have_count(0)
+                expect(root.locator(".r2-num, .audience-vignette, .panel-icon, svg")).to_have_count(0)
+                photos = root.locator("[data-audience-photo]")
+                expect(photos).to_have_count(4)
+                assert len(set(photos.evaluate_all("imgs => imgs.map(i => i.src)"))) == 4
+                assert root.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name, width, "full bleed")
                 for i, (role, path) in enumerate(roles):
                     tabs.nth(i).click()
                     panel = root.locator(f'[data-audience-panel="{role}"]')
@@ -33,12 +37,18 @@ try:
                     expect(root.locator("[data-audience-panel]:visible")).to_have_count(1)
                     expect(panel.locator(".audience-hybrid-detail")).to_have_attribute("href", "/" + path)
                     expect(panel.locator(".audience-hybrid-brief")).to_have_attribute("href", "/contact?role=" + role + "#project-brief")
-                    img = panel.locator("img")
+                    img = root.locator(f'[data-audience-photo="{role}"]')
+                    expect(root.locator(".audience-hybrid-photo.is-active")).to_have_count(1)
+                    expect(img).to_have_class("audience-hybrid-photo is-active")
                     img.scroll_into_view_if_needed()
                     assert img.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)"), role
                     assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name, width, role)
                     assert tabs.nth(i).evaluate("el => el.getBoundingClientRect().height >= 44")
+                    assert panel.evaluate("el => el.getBoundingClientRect().top >= document.querySelector(\'.audience-hybrid-tabs\').getBoundingClientRect().bottom - 1")
+                    if width in (390, 1440):
+                        (ROOT / "audience-captures").mkdir(exist_ok=True)
+                        root.screenshot(path=str(ROOT / "audience-captures" / f"{name}-{width}-{role}.png"), animations="disabled")
                 tabs.last.focus()
                 page.keyboard.press("Home")
                 expect(tabs.first).to_be_focused()
