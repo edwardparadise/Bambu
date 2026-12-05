@@ -1,0 +1,23 @@
+name: Audience hybrid acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'feature-audience.*'
+      - 'tools/test_audience_hybrid.py'
+      - '.github/workflows/audience-hybrid.yml'
+permissions:
+  contents: read
+jobs:
+  audience:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tools/test_audience_hybrid.py
