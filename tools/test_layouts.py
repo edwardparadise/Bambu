@@ -112,7 +112,7 @@ def test_page_rhythm_and_original_studies(page, base):
     expect(page.locator('.relaunch-belief, .bambu-founder')).to_have_count(0)
     expect(page.locator('.bambu-home > section').nth(1)).to_have_attribute('id', 'bambu-approach')
     expect(page.locator('.r2-audiences')).to_contain_text('Who we work with')
-    expect(page.locator('.r2-audience-grid > a')).to_have_count(3)
+    expect(page.locator('#audience-hybrid [data-audience-panel]')).to_have_count(4)
     assert page.locator('.bambu-home .bambu-material-story').count() == 0
     assert page.locator('.bambu-home .relaunch-standards').count() == 0
     expect(page.locator('.reveal-range')).to_have_value('0')
@@ -244,31 +244,28 @@ def test_design_review(page, base):
 
 
 def test_mobile_menu_spacing_and_audience_carousel(page, base):
-    """Prevent the 44px nested-summary regression and verify native sideways navigation."""
+    """Prevent the 44px nested-summary regression and verify the audience selector."""
     page.goto(base + 'index.html')
-    rail = page.locator('#audience-bambu-rail')
-    expect(rail.locator('[data-bambu-slide]')).to_have_count(4)
-    controls = page.locator('[data-bambu-controls="audience-bambu-rail"]')
-    width = page.viewport_size['width']
-    if width < 700:
-        assert rail.evaluate("""el =>
-            getComputedStyle(el).display === 'flex' &&
-            getComputedStyle(el).overflowX === 'auto' &&
-            el.scrollWidth > el.clientWidth + 30"""), "Phone audience cards must be swipeable"
-        previous = controls.locator('[data-bambu-prev]')
-        following = controls.locator('[data-bambu-next]')
-        expect(previous).to_be_disabled()
-        expect(following).to_be_enabled()
-        following.click()
-        page.wait_for_function("document.querySelector('#audience-bambu-rail').scrollLeft > 10")
-        expect(previous).to_be_enabled()
-    else:
-        expect(controls).to_be_hidden()
-        expected_columns = 4 if width >= 1150 else 2
-        assert rail.evaluate("""(el, columns) =>
-            getComputedStyle(el).display === 'grid' &&
-            getComputedStyle(el).gridTemplateColumns.split(' ').length === columns &&
-            el.scrollWidth <= el.clientWidth + 2""", expected_columns), "Audience cards must fit on wider screens"
+    root = page.locator('#audience-hybrid')
+    tabs = root.get_by_role('tab')
+    expect(tabs).to_have_count(4)
+    expect(tabs.first).to_have_attribute('aria-selected', 'true')
+    for index, (role, route) in enumerate([('occupier', 'tenants'), ('landlord', 'landlords'), ('operator', 'operators'), ('agent', 'agents')]):
+        tabs.nth(index).click()
+        panel = root.locator(f'[data-audience-panel="{role}"]')
+        expect(panel).to_be_visible()
+        expect(root.locator('[data-audience-panel]:visible')).to_have_count(1)
+        expect(panel.locator('.audience-hybrid-detail')).to_have_attribute('href', '/' + route)
+        expect(panel.locator('.audience-hybrid-brief')).to_have_attribute('href', '/contact?role=' + role + '#project-brief')
+        assert root.evaluate('el => el.scrollWidth <= el.clientWidth + 2')
+        assert panel.evaluate('el => el.scrollWidth <= el.clientWidth + 2')
+    tabs.last.focus()
+    page.keyboard.press('Home')
+    expect(tabs.first).to_be_focused()
+    expect(tabs.first).to_have_attribute('aria-selected', 'true')
+    page.keyboard.press('ArrowRight')
+    expect(tabs.nth(1)).to_be_focused()
+    expect(tabs.nth(1)).to_have_attribute('aria-selected', 'true')
     if page.viewport_size['width'] <= 950:
         page.locator('.mobile-nav > summary').click()
         menu = page.locator('.mobile-nav > nav')
@@ -822,7 +819,7 @@ def test_expertise_destinations(page, base):
         expect(page.locator('.bambu-specialist-support a[href="' + route + '"]')).to_have_count(1)
     page.goto(base + 'index.html')
     expect(page.locator('.bambu-four-capabilities > a')).to_have_count(0)
-    expect(page.locator('#audience-bambu-rail .audience-vignette')).to_have_count(4)
+    expect(page.locator('#audience-hybrid [data-audience-panel]')).to_have_count(4)
     expect(page.locator('#home-process-heading')).to_have_text('The five stages of a workplace fit-out')
     expect(page.locator('#home-process-entry + .relaunch-utility')).to_have_count(1)
 
