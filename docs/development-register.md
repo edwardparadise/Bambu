@@ -78,3 +78,8 @@
 - Ed approved the enquiry fix. The current site typography and existing Team and Experience pages remain in place. The contact form provides an email draft, a full copy option, selectable text on clipboard failure and a direct email route without JavaScript. The footer was checked byte-for-byte.
 - Desktop and iPhone-width Chromium checks passed using dummy details, including clipboard denial and unavailable mail app behaviour. No email was sent. Static site and Journal checks passed.
 - Rollback is a revert to the previous release, source `e45abd0d6bfb6e004a72c4d682884b0024e2c88a` and Cloudflare Worker version `2c935f76-662a-485d-b2fe-6c99962ec364`.
+
+
+## 5 December 2026 · Paired Split menu Rev 03
+
+Founder approved paired tiles, close mark, full-width expanded category and contact button, and requested alignment of the X with tile edge; `Deploy` is approval to update the existing private website after release checks. Isolate approved menu from PR #31's unapproved page/content edits. Local Chromium Rev 03 menu checks passed at 320, 390, 430, 768 and 844 CSS px, top and docked, including X alignment, all four submenus and Escape/scroll restoration. Exact isolated candidate CI and live physical-device checks outstanding. Preserve Cloudflare Access and existing production rollback version. No other design or content changes.
