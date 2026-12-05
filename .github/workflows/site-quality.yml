@@ -121,3 +121,25 @@ jobs:
           path: /tmp/bambu-menu-rev04
           if-no-files-found: ignore
           retention-days: 7
+
+  homepage-opening-review:
+    needs: static-site-audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: node --check bambu-home-opening-20261205.js
+      - run: python tools/test_homepage_opening.py
+      - name: Keep actual opening review captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-opening-review
+          path: /tmp/bambu-home-opening
+          if-no-files-found: ignore
+          retention-days: 7

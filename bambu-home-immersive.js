@@ -131,7 +131,7 @@
   const word = document.querySelector('[data-home-character]');
   if (!word) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const words = ['character', 'life', 'warmth', 'purpose', 'light', 'clarity', 'texture', 'energy', 'balance', 'flexibility'];
+  const words = ['purposeful', 'inspiring', 'welcoming', 'flexible', 'connected', 'distinctive', 'considered', 'balanced', 'productive', 'timeless'];
   let index = 0;
   let interval;
   let fade;
