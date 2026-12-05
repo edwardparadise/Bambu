@@ -78,7 +78,7 @@ def main():
                             }""")
                             assert expanded['numberGap']>=9 and expanded['minusCentre']<=2,(engine.name,width,docked,expanded)
                             link=group.locator(':scope > div a').first
-                            link.hover()
+                            link.focus()
                             page.wait_for_timeout(50)
                             expect(link).to_have_css('color','rgb(112, 221, 250)')
                             box=group.bounding_box()
