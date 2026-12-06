@@ -10,7 +10,7 @@ OUT.mkdir(exist_ok=True)
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
-ids=["01","02B","03C","04B","05D"]
+ids=["01","02B","WHY","03C","04B","05D"]
 try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
@@ -46,15 +46,23 @@ try:
                     expect(active.locator("dialog")).to_be_visible()
                     active.locator("[data-close]").click()
                 if opt=="02B":
-                    assert active.locator(".aud-tabs").evaluate("el=>el.getBoundingClientRect().top > document.querySelector('main:not([hidden]) .aud-panel:not([hidden]) h3').getBoundingClientRect().bottom + 90")
+                    assert active.locator(".aud-tabs").evaluate("el=>el.getBoundingClientRect().top > document.querySelector('main:not([hidden]) .aud-panel:not([hidden]) h3').getBoundingClientRect().bottom + 50")
                     assert active.locator(".aud-panel:not([hidden]) .aud-actions").evaluate("el=>el.getBoundingClientRect().top >= document.querySelector('main:not([hidden]) .aud-tabs').getBoundingClientRect().bottom")
                 if opt=="04B":
-                    expect(active.locator(".chapter-visual img")).to_be_visible()
-                    assert active.locator(".chapter-composition").evaluate("el=>getComputedStyle(el).display") == ("block" if w<=700 else "grid")
+                    expect(active.locator(".process-background img")).to_be_visible()
+                    assert active.locator(".process-chapter").evaluate("el=>getComputedStyle(el).backgroundColor === 'rgb(31, 31, 33)'")
+                    active.locator("[data-step='1']").click()
+                    expect(tabs.nth(1)).to_have_attribute("aria-selected","true")
+                    tabs.first.click()
                 if opt in ("02B","03C","04B"):
-                    assert tabs.first.evaluate("el=>getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.1)'")
+                    assert tabs.first.evaluate("el=>getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.12)'")
                 if opt=="05D":
-                    assert active.locator(".footer-cta").evaluate("el=>getComputedStyle(el).backgroundColor === 'rgb(0, 185, 235)'")
+                    assert active.locator(".footer-cta").evaluate("el=>getComputedStyle(el).color === 'rgb(244, 243, 238)'")
+                if opt=="03C":
+                    assert "previous roles" not in active.inner_text().lower()
+                    assert active.locator(".work-fullbleed").evaluate("el=>getComputedStyle(el).backgroundColor === 'rgb(31, 31, 33)'")
+                if opt=="WHY":
+                    expect(active.locator(".why-drawing-reason")).to_have_count(3)
                 if opt=="04C":
                     active.locator("summary").nth(1).click()
                     expect(active.locator("details").nth(1)).to_have_attribute("open","")
