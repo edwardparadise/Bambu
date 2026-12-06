@@ -157,3 +157,31 @@ Founder requested five options; private review v676 (d2409614-9373-44f3-9f0d-a08
 ### 6 December 2026 · Why BAMBU drawing-board release
 
 Founder approved option 10 Rev02 (review commit f2c9a22c253c9b9fd9ff026c8e6075d47e5ceedc) with a mobile-only limestone edge fade and explicitly requested live deployment. Baseline main 33e04a19cc7c3bc75f78c070ccbfa4c1456cbd36; active Worker 8a1b3516-7500-4c8a-8d03-4b9a246689a6. Integrate only selected option, not the five-option review branch. Preserve exact copy, typography, existing operators sketch, desktop artwork extending across right 67% (65% tablet) and full section height. Mobile preserves image crop/layout and uses subtle gradient overlay (strongest left, softer bottom, very light top, minimal right, no blur). Test original artwork dimensions, geometry, responsive layout, fade, existing audience behaviour and no overflow. Preserve access, menu, CGI, and all other homepage sections. Existing unrelated case-study dimension issue outstanding. Candidate pending verification.
+
+
+### 6 December 2026 · Five-section founder visual review
+
+Baseline main 3fd82b475ac7be02893ffd18166d525da5d50e40, live Worker 735e9c3f-22a5-4959-b09f-36ca629d26a5. Founder supplied five mobile screenshots and requested compact opening control, three audience CTA options with content higher, five project options, five process options, five footer/contact alternatives. Isolated review only, 19 responsive layouts in docs/reviews/homepage-five-sections.html. Actual existing photos and logo/Manrope/approved palette, all existing stage content, project facts and footer legal/address data; Saga building reference identified. No decorative pictograms, no half bronze circle, no blue CTA blob; cookie control in preview only points to existing website and requires integration with current live handler. Actual browser renders at 390/1440 plus 320 layout checks. Do not merge review branch; integrate chosen options only after approval. Existing live site unchanged.
+
+
+Review Rev02: inspected actual captures, corrected collapsed mobile reveal rail and overlapping desktop B/down controls; preserve 44px slider interaction target and 50px compact dark bar. Added geometry assertions. No live changes.
+
+
+### 6 December 2026 · Coordinated homepage review Rev03
+
+Founder requested selected 01 integrated rail (three actions + reveal, single enclosure, limited desktop slider length), 02 audience text at top and controls near bottom to reveal image centre, no underline or heavy bronze CTA, 03C cinematic portfolio, 04B process chapter, 05D contact footer. Apply restrained common charcoal/limestone glass selection states, neutral fine rules and retain bronze only as a small accent, existing logo blue. No change to approved imagery/copy or project provenance. Existing Why BAMBU unchanged; retain legal/address details and cookie handler requirement on integration. Five isolated visual revisions, no production deployment authorised. Actual browser renders and geometry/interaction tests before presentation. Review-only branch, do not merge.
+
+
+### 6 December 2026 · Coordinated homepage review Rev04
+
+Founder approved the design critique and requested individual PNGs. Retain 01, 02B, 03C, 04B, 05D layouts, introduce the existing menu-inspired animated electric blue perimeter trace and thin active blue running-line treatment, soft petrol/blue active tint, and a stronger electric-blue footer contact CTA. Keep bronze confined to small accents and office headings; no large bronze or neutral grey blocks. 04B retains five chapter selectors/copy and gains existing architectural artwork alongside content for desktop, below on mobile. Why BAMBU option 10 remains untouched. No production approval or live changes; test all five layouts and actual trace animation, including reduced-motion handling; screenshots cannot show motion. Existing menu/gallery integration and footer cookie preferences still require production checks. Review only.
+
+
+### 6 December 2026 · Cinematic homepage review Rev05
+
+Founder liked generated visual direction but specifically requires implemented browser PNGs before approval, not new generated mockups. Rev05 implements five selected layouts with real existing assets and adds an unchanged Why BAMBU reference capture. Preserve opening B reveal slider and three integrated actions; full-bleed Havas/Saga/MSCI project selector, remove previous-role wording from this section as requested (no new claims of BAMBU contracting history); charcoal photographic process background with five functional tabs, arrows and progress; compact footer with existing authorised Cult reference background and white CTA text. No petrol background, no pictograms, no invented project imagery, no changes to actual live navigation or legal addresses. Concept boards showed Recursion as fourth project but no verified project image or dedicated case study exists in current source; retain three approved projects rather than inventing. Real source photos differ from generated boards. Existing live Why BAMBU section preserved. Isolated review only; production integration and release approval outstanding. Cookie control and design-study dialog in section-only preview remain demonstration versions requiring existing production handlers upon integration.
+
+
+### 6 December 2026 · Why BAMBU mobile-only editorial refinement (Rev06)
+
+Founder liked all five cinematic layouts and desktop Why BAMBU, but requested a more engaging mobile Why BAMBU with no bronze vertical rules. Retain desktop exactly; mobile-only larger full-width softly faded existing operators sketch, small brand-blue heading detail, integrated 30+ years' combined experience typographic proof point derived from unchanged original copy (decorative, aria-hidden to avoid duplicate screen-reader reading), three clean unboxed text statements with no borders. No changes to the other five sections, no production deployment. Render revised browser PNGs for review.

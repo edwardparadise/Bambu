@@ -1,0 +1,28 @@
+name: Homepage five sections private screenshots
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/reviews/homepage-five-sections.html'
+      - 'tools/render_homepage_five_sections.py'
+      - '.github/workflows/homepage-five-sections.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/render_homepage_five_sections.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homepage-five-sections
+          path: homepage-review-captures/
+          retention-days: 7
