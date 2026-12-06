@@ -48,6 +48,13 @@ try:
                 if opt=="02B":
                     assert active.locator(".aud-tabs").evaluate("el=>el.getBoundingClientRect().top > document.querySelector('main:not([hidden]) .aud-panel:not([hidden]) h3').getBoundingClientRect().bottom + 90")
                     assert active.locator(".aud-panel:not([hidden]) .aud-actions").evaluate("el=>el.getBoundingClientRect().top >= document.querySelector('main:not([hidden]) .aud-tabs').getBoundingClientRect().bottom")
+                if opt=="04B":
+                    expect(active.locator(".chapter-visual img")).to_be_visible()
+                    assert active.locator(".chapter-composition").evaluate("el=>getComputedStyle(el).display") == ("block" if w<=700 else "grid")
+                if opt in ("02B","03C","04B"):
+                    assert tabs.first.evaluate("el=>getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.1)'")
+                if opt=="05D":
+                    assert active.locator(".footer-cta").evaluate("el=>getComputedStyle(el).backgroundColor === 'rgb(0, 185, 235)'")
                 if opt=="04C":
                     active.locator("summary").nth(1).click()
                     expect(active.locator("details").nth(1)).to_have_attribute("open","")
@@ -56,6 +63,13 @@ try:
                     active.screenshot(path=str(OUT/f"{opt}-{'mobile' if w==390 else 'desktop'}.png"),animations="disabled")
                 print(f"PASS {w} {opt}",flush=True)
             page.close()
+        motion = browser.new_page(viewport={"width":390,"height":844},reduced_motion="no-preference")
+        motion.goto(base+"/docs/reviews/homepage-five-sections.html?option=02B")
+        motion.get_by_role("tab").nth(1).click()
+        expect(motion.locator(".brand-trace")).to_have_count(1)
+        assert motion.locator(".brand-trace path").evaluate("el=>el.getAnimations().length>0")
+        expect(motion.locator(".brand-trace")).to_have_count(0, timeout=3000)
+        motion.close()
         browser.close()
 finally:
     server.shutdown()
