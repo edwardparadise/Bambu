@@ -63,6 +63,15 @@ try:
                     assert active.locator(".work-fullbleed").evaluate("el=>getComputedStyle(el).backgroundColor === 'rgb(31, 31, 33)'")
                 if opt=="WHY":
                     expect(active.locator(".why-drawing-reason")).to_have_count(3)
+                    stat=active.locator(".why-mobile-stat")
+                    if w<=700:
+                        expect(stat).to_be_visible()
+                        assert active.locator(".why-drawing-reason").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderLeftWidth==='0px')")
+                        assert active.locator(".why-drawing-art").evaluate("el=>el.getBoundingClientRect().height>=240")
+                        assert stat.evaluate("el=>{const a=el.getBoundingClientRect(),b=el.closest('figure').getBoundingClientRect();return a.left>=b.left&&a.right<=b.right&&a.top>=b.top&&a.bottom<=b.bottom}")
+                    else:
+                        expect(stat).to_be_hidden()
+                        assert active.locator(".why-drawing-reason").first.evaluate("el=>getComputedStyle(el).borderLeftWidth==='2px'")
                 if opt=="04C":
                     active.locator("summary").nth(1).click()
                     expect(active.locator("details").nth(1)).to_have_attribute("open","")
