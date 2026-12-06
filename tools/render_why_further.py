@@ -24,6 +24,13 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width,opt)
                 assert section.evaluate("el => [...el.querySelectorAll('img')].every(i => i.complete && i.naturalWidth > 0)")
                 assert section.evaluate("el => [...el.querySelectorAll('h2,h3,p')].filter(x=>x.getBoundingClientRect().width>0).every(x=>x.getBoundingClientRect().right <= innerWidth+1)")
+                if number==10 and width>=701:
+                    geometry = section.evaluate("""el => {
+                      const s=el.getBoundingClientRect(), f=el.querySelector('.drawing').getBoundingClientRect(), img=el.querySelector('.drawing img').getBoundingClientRect();
+                      return {width:f.width/s.width,height:f.height/s.height,right:Math.abs(f.right-s.right),imageHeight:img.height};
+                    }""")
+                    assert geometry["width"] >= .64 and geometry["height"] >= .98 and geometry["right"] < 2, geometry
+                    assert geometry["imageHeight"] >= 650, geometry
                 if number==8:
                     for i in range(3):
                         section.get_by_role("tab").nth(i).click()

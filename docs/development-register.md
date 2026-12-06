@@ -157,3 +157,8 @@ Founder requested five options; private review v676 (d2409614-9373-44f3-9f0d-a08
 ### 6 December 2026 · Why BAMBU further five options (private screenshot review)
 
 Option 1 was deployed at main 33e04a19cc7c3bc75f78c070ccbfa4c1456cbd36, Cloudflare version 8a1b3516-7500-4c8a-8d03-4b9a246689a6 (100%). Founder requested five further browser screenshot options. Isolated review branch only: 06 Three commitments, 07 The BAMBU standard, 08 One promise at a time, 09 Workplace journal, 10 The drawing board. Preserve original three proof statements, actual Manrope and established palette; no pictograms, no generated imagery. Photo option uses existing Havas case study 10-04 with project link; drawing option reuses approved operators illustration. New lead headlines are proposals only. Screenshot source in docs/reviews/why-bambu-further.html; browser render workflow, no production changes or new Access configuration. Do not merge this review branch; integrate selected section only after approval.
+
+
+### 6 December 2026 · Why BAMBU option 10 Rev02
+
+Founder prefers drawing-board direction but considers desktop artwork too small and composition empty. Rework only option 10 on the existing private review branch: continuous artwork spanning the right 67% of the desktop section, full section height, right-edge crop and soft limestone gradient blending; reduced vertical whitespace, existing copy, typography, colours and artwork preserved. Original mobile styling unchanged. Geometry test verifies full-height and right-edge art at desktop. No production approval or deployment implied; present rendered comparison for review.
