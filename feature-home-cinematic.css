@@ -602,3 +602,7 @@ html body>footer.site-footer.cinematic-home-footer .footer-bottom .bambu-cookie-
 
 /* Respect reduced motion at the same specificity as the approved interactive controls. */
 @media(prefers-reduced-motion:reduce){html body main#main.bambu-home [data-home-scene][data-home-scene]:is([data-home-scene="02B"],[data-home-scene="03C"],[data-home-scene="04B"]) :is(.aud-tabs,.project-tabs,.stage-tabs) button{transition:none!important;animation:none!important;}}
+
+/* Hidden audience panels must participate in the same shared grid sizing. */
+@supports(grid-template-rows:subgrid){html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"][data-enhanced] .aud-panel,html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"][data-enhanced] .aud-panel[hidden]{display:grid!important;grid-template-rows:subgrid!important;align-items:start!important}}
+html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"]:not([data-enhanced]) .aud-panel{display:block!important}

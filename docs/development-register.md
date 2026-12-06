@@ -167,3 +167,5 @@ Founder explicitly approved all six designs including Rev06 Why BAMBU mobile-onl
 Integration check: static audit, opening (16 browser profiles) and paired menu passed. First audience acceptance detected legacy arrow replacement on the newly approved arrow links; scope the legacy transformation away from cinematic scene wrappers, retaining the exact preview arrow style. Re-run dedicated checks before release.
 
 Reduced-motion integration: specific tab transition rules overrode the generic reduced-motion reset; explicitly disable them on the approved selectors. Re-run exact candidate browser acceptance.
+
+Audience geometry regression on 320px: hidden panels were block rather than subgrid participants, causing text row shifts. Apply identical subgrid sizing to active and hidden panels and retain normal no-JS layout.
