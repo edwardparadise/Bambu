@@ -820,7 +820,7 @@ def test_expertise_destinations(page, base):
     page.goto(base + 'index.html')
     expect(page.locator('.bambu-four-capabilities > a')).to_have_count(0)
     expect(page.locator('#audience-hybrid [data-audience-panel]')).to_have_count(4)
-    expect(page.locator('#home-process-heading')).to_have_text('The five stages of a workplace fit-out')
+    expect(page.locator('#home-process-heading')).to_have_text('How we work')
     expect(page.locator('#home-process-entry + .relaunch-utility')).to_have_count(1)
 
     if page.viewport_size['width'] > 950:

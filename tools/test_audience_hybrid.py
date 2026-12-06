@@ -46,7 +46,10 @@ try:
                 if width <= 700:
                     assert art.evaluate("el => getComputedStyle(el).position === 'relative'")
                     assert art.evaluate("el => getComputedStyle(el, '::after').backgroundImage.includes('0.96')")
+                    expect(why.locator(".why-mobile-stat")).to_be_visible()
+                    assert why.locator(".why-drawing-reason").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderLeftWidth==='0px')")
                 else:
+                    expect(why.locator(".why-mobile-stat")).to_be_hidden()
                     assert art.evaluate("el => el.getBoundingClientRect().width / el.closest('section').getBoundingClientRect().width >= .64")
                     assert art.evaluate("el => el.getBoundingClientRect().height / el.closest('section').getBoundingClientRect().height >= .98")
                 assert why.evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(244, 243, 238)'")
@@ -68,7 +71,7 @@ try:
                 assert root.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name, width, "full bleed")
                 assert root.locator("#audiences-heading").evaluate("el => getComputedStyle(el).textTransform === 'none'")
                 assert tabs.first.evaluate("el => getComputedStyle(el).textTransform === 'uppercase'")
-                assert root.locator(".audience-hybrid-tabs").evaluate("el => getComputedStyle(el).borderTopRightRadius === '5px'")
+                assert root.locator(".aud-tabs").evaluate("el => getComputedStyle(el).borderTopRightRadius === '5px'")
                 positions = []
                 for i, (role, path) in enumerate(roles):
                     tabs.nth(i).click()
@@ -79,29 +82,28 @@ try:
                     expect(panel.locator(".audience-hybrid-brief")).to_have_attribute("href", "/contact?role=" + role + "#project-brief")
                     img = root.locator(f'[data-audience-photo="{role}"]')
                     expect(root.locator(".audience-hybrid-photo.is-active")).to_have_count(1)
-                    expect(img).to_have_class("audience-hybrid-photo is-active")
+                    expect(img).to_have_class(re.compile(r"\bis-active\b"))
                     expected_photos = {"occupier": "/assets/projects/havas-user-10-02.jpg", "landlord": "/assets/projects/havas-user-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
                     expect(img).to_have_attribute("src", expected_photos[role])
                     expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
-                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(184, 155, 104)'"), (name, width, role, "bronze active")
-                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).color === 'rgb(31, 31, 33)'"), (name, width, role, "charcoal active text")
-                    assert panel.locator(".audience-hybrid-kicker").evaluate("el => getComputedStyle(el).color === 'rgb(184, 155, 104)'")
+                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.12)'"), (name, width, role, "blue active")
+                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).color === 'rgb(244, 243, 238)'"), (name, width, role, "ivory active text")
+                    assert panel.locator(".kicker").evaluate("el => getComputedStyle(el).color === 'rgb(146, 223, 238)'")
                     if width <= 700:
                         assert root.evaluate("el => el.getBoundingClientRect().height >= innerHeight - 2"), (name, width, role, "full mobile screen")
-                        assert root.locator(".audience-hybrid-inner").evaluate("el => parseFloat(getComputedStyle(el).paddingTop) >= 64")
-                        assert root.locator(".audience-hybrid-intro").evaluate("el => parseFloat(getComputedStyle(el).paddingBottom) >= 115")
+                        assert root.locator(".aud-inner").evaluate("el => parseFloat(getComputedStyle(el).paddingTop) >= 30")
                     img.scroll_into_view_if_needed()
                     assert img.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)"), role
                     assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name, width, role)
                     assert tabs.nth(i).evaluate("el => el.getBoundingClientRect().height >= 44")
-                    assert panel.evaluate("el => el.getBoundingClientRect().top >= document.querySelector(\'.audience-hybrid-tabs\').getBoundingClientRect().bottom - 1")
+                    assert panel.evaluate("el => el.querySelector('h3').getBoundingClientRect().bottom < document.querySelector('.aud-tabs').getBoundingClientRect().top")
                     # Compare coordinates relative to the section, not scroll position.
                     positions.append(root.evaluate("""el => {
                         const r = el.getBoundingClientRect();
                         const panel = el.querySelector('[data-audience-panel]:not([hidden])');
                         const top = selector => panel.querySelector(selector).getBoundingClientRect().top - r.top;
-                        return [r.height,el.querySelector('.audience-hybrid-tabs').getBoundingClientRect().top-r.top,top('h3'),top('.audience-hybrid-kicker'),top('.audience-hybrid-description'),top('.audience-hybrid-actions')];
+                        return [r.height,el.querySelector('.aud-tabs').getBoundingClientRect().top-r.top,top('h3'),top('.kicker'),top('p:not(.kicker)'),top('.aud-actions')];
                     }"""))
                     if width in (390, 1440):
                         (ROOT / "audience-captures").mkdir(exist_ok=True)
@@ -114,6 +116,37 @@ try:
                 page.keyboard.press("ArrowRight")
                 expect(tabs.nth(1)).to_be_focused()
                 expect(tabs.nth(1)).to_have_attribute("aria-selected", "true")
+                for opt,count in (("03C",3),("04B",5)):
+                    scene=page.locator(f'[data-home-scene="{opt}"]')
+                    st=scene.get_by_role("tab")
+                    expect(st).to_have_count(count)
+                    for j in range(count):
+                        st.nth(j).click()
+                        expect(st.nth(j)).to_have_attribute("aria-selected","true")
+                        expect(scene.get_by_role("tabpanel")).to_have_count(1)
+                        assert st.nth(j).evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
+                    st.first.click()
+                    assert scene.evaluate("el=>getComputedStyle(el).backgroundColor==='rgb(31, 31, 33)'")
+                    if opt=="03C": assert "previous roles" not in scene.inner_text().lower()
+                    if opt=="04B":
+                        scene.locator("[data-step='1']").click()
+                        expect(st.nth(1)).to_have_attribute("aria-selected","true")
+                        st.first.click()
+                    if width in (390,1440):
+                        scene.screenshot(path=str(ROOT/"audience-captures"/f"{name}-{width}-{opt}.png"),animations="disabled")
+                footer=page.locator("footer.cinematic-home-footer")
+                expect(footer.locator(".bambu-footer-invite__cta")).to_be_visible()
+                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
+                invitation=footer.locator(".bambu-footer-invite")
+                assert invitation.evaluate("el=>getComputedStyle(el).backgroundImage.includes('landlord-lounge.webp')")
+                expect(footer.locator(".cinematic-footer-logo")).to_be_visible()
+                expect(footer.locator(".footer-brand img")).to_be_hidden()
+                assert footer.locator(".cinematic-footer-logo").evaluate("el=>{const r=el.getBoundingClientRect(),p=el.closest('.bambu-footer-invite').getBoundingClientRect(),h=document.querySelector('#bambu-footer-invite-title').getBoundingClientRect();return r.top>=p.top&&r.bottom<=h.top+1&&r.left>=p.left&&r.right<=p.right}")
+                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).whiteSpace==='nowrap'")
+                expect(footer.locator(".bambu-cookie-settings")).to_have_count(1)
+                expect(footer.locator(".bambu-company-registration")).to_have_count(1)
+                if width in (390,1440):
+                    footer.screenshot(path=str(ROOT/"audience-captures"/f"{name}-{width}-footer.png"),animations="disabled")
                 assert not errors, errors
                 page.close()
                 print(f"PASS {name} {width}: all four tabs, images, links, keyboard, overflow", flush=True)
