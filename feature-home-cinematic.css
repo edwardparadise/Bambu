@@ -599,3 +599,6 @@ html body>footer.site-footer.cinematic-home-footer .footer-bottom .bambu-cookie-
 .brand-trace{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;z-index:5!important;overflow:visible!important}
 .brand-trace path{fill:none!important;stroke:#00B9EB!important;stroke-width:1.75!important;stroke-linecap:round!important;stroke-dasharray:23 77!important;vector-effect:non-scaling-stroke}
 @media(prefers-reduced-motion:reduce){.brand-trace{display:none!important}}
+
+/* Respect reduced motion at the same specificity as the approved interactive controls. */
+@media(prefers-reduced-motion:reduce){html body main#main.bambu-home [data-home-scene][data-home-scene]:is([data-home-scene="02B"],[data-home-scene="03C"],[data-home-scene="04B"]) :is(.aud-tabs,.project-tabs,.stage-tabs) button{transition:none!important;animation:none!important;}}
