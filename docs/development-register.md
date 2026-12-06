@@ -165,3 +165,8 @@ Baseline main 3fd82b475ac7be02893ffd18166d525da5d50e40, live Worker 735e9c3f-22a
 
 
 Review Rev02: inspected actual captures, corrected collapsed mobile reveal rail and overlapping desktop B/down controls; preserve 44px slider interaction target and 50px compact dark bar. Added geometry assertions. No live changes.
+
+
+### 6 December 2026 · Coordinated homepage review Rev03
+
+Founder requested selected 01 integrated rail (three actions + reveal, single enclosure, limited desktop slider length), 02 audience text at top and controls near bottom to reveal image centre, no underline or heavy bronze CTA, 03C cinematic portfolio, 04B process chapter, 05D contact footer. Apply restrained common charcoal/limestone glass selection states, neutral fine rules and retain bronze only as a small accent, existing logo blue. No change to approved imagery/copy or project provenance. Existing Why BAMBU unchanged; retain legal/address details and cookie handler requirement on integration. Five isolated visual revisions, no production deployment authorised. Actual browser renders and geometry/interaction tests before presentation. Review-only branch, do not merge.

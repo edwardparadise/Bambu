@@ -10,7 +10,7 @@ OUT.mkdir(exist_ok=True)
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
-ids=["01","02A","02B","02C","03A","03B","03C","03D","03E","04A","04B","04C","04D","04E","05A","05B","05C","05D","05E"]
+ids=["01","02B","03C","04B","05D"]
 try:
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
@@ -33,12 +33,21 @@ try:
                     tabs.first.click()
                 if opt=="01":
                     assert active.locator(".compact-actions").evaluate("el=>el.getBoundingClientRect().height<=54")
-                    assert active.locator(".slim-rail").evaluate("el=>el.getBoundingClientRect().width>=150")
+                    assert active.locator(".unified-rail").evaluate("el=>el.getBoundingClientRect().height<=104")
+                    assert active.locator(".unified-rail [data-study]").count()==1
+                    assert active.locator(".unified-rail input").count()==1
+                    assert active.locator(".slim-rail").evaluate("el=>el.getBoundingClientRect().width>=100")
                     assert active.locator(".slider-visual img").evaluate("el=>{const b=el.getBoundingClientRect(),d=document.querySelector('main:not([hidden]) .down').getBoundingClientRect();return b.right<=d.left||b.bottom<=d.top||b.top>=d.bottom}")
                     r=active.locator("input[type=range]")
                     r.evaluate("el=>{el.value=50;el.dispatchEvent(new Event('input'))}")
                     assert active.locator(".cad").evaluate("el=>getComputedStyle(el).opacity==='1'")
                     r.evaluate("el=>{el.value=100;el.dispatchEvent(new Event('input'))}")
+                    active.locator("[data-study]").click()
+                    expect(active.locator("dialog")).to_be_visible()
+                    active.locator("[data-close]").click()
+                if opt=="02B":
+                    assert active.locator(".aud-tabs").evaluate("el=>el.getBoundingClientRect().top > document.querySelector('main:not([hidden]) .aud-panel:not([hidden]) h3').getBoundingClientRect().bottom + 90")
+                    assert active.locator(".aud-panel:not([hidden]) .aud-actions").evaluate("el=>el.getBoundingClientRect().top >= document.querySelector('main:not([hidden]) .aud-tabs').getBoundingClientRect().bottom")
                 if opt=="04C":
                     active.locator("summary").nth(1).click()
                     expect(active.locator("details").nth(1)).to_have_attribute("open","")
