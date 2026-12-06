@@ -33,6 +33,8 @@ try:
                     tabs.first.click()
                 if opt=="01":
                     assert active.locator(".compact-actions").evaluate("el=>el.getBoundingClientRect().height<=54")
+                    assert active.locator(".slim-rail").evaluate("el=>el.getBoundingClientRect().width>=150")
+                    assert active.locator(".slider-visual img").evaluate("el=>{const b=el.getBoundingClientRect(),d=document.querySelector('main:not([hidden]) .down').getBoundingClientRect();return b.right<=d.left||b.bottom<=d.top||b.top>=d.bottom}")
                     r=active.locator("input[type=range]")
                     r.evaluate("el=>{el.value=50;el.dispatchEvent(new Event('input'))}")
                     assert active.locator(".cad").evaluate("el=>getComputedStyle(el).opacity==='1'")

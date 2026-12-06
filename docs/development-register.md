@@ -162,3 +162,6 @@ Founder approved option 10 Rev02 (review commit f2c9a22c253c9b9fd9ff026c8e6075d4
 ### 6 December 2026 · Five-section founder visual review
 
 Baseline main 3fd82b475ac7be02893ffd18166d525da5d50e40, live Worker 735e9c3f-22a5-4959-b09f-36ca629d26a5. Founder supplied five mobile screenshots and requested compact opening control, three audience CTA options with content higher, five project options, five process options, five footer/contact alternatives. Isolated review only, 19 responsive layouts in docs/reviews/homepage-five-sections.html. Actual existing photos and logo/Manrope/approved palette, all existing stage content, project facts and footer legal/address data; Saga building reference identified. No decorative pictograms, no half bronze circle, no blue CTA blob; cookie control in preview only points to existing website and requires integration with current live handler. Actual browser renders at 390/1440 plus 320 layout checks. Do not merge review branch; integrate chosen options only after approval. Existing live site unchanged.
+
+
+Review Rev02: inspected actual captures, corrected collapsed mobile reveal rail and overlapping desktop B/down controls; preserve 44px slider interaction target and 50px compact dark bar. Added geometry assertions. No live changes.
