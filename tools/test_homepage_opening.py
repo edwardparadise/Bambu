@@ -33,7 +33,7 @@ def main():
                     word=page.locator('[data-home-character]')
                     expect(word).to_have_text('purposeful')
                     metrics=page.evaluate("""()=>{const q=s=>document.querySelector(s),r=s=>q(s).getBoundingClientRect();const hero=r('.bambu-immersive'),bar=r('.bambu-hero-destinations'),slider=r('.bambu-hero-playground'),copy=r('.relaunch-hero-copy');return {barGap:hero.bottom-bar.bottom,sliderGap:slider.top-bar.top,barHeight:bar.height,sliderHeight:slider.height,sliderContained:slider.left>=bar.left-1&&slider.right<=bar.right+1&&slider.bottom<=bar.bottom+1,copyGap:bar.top-copy.bottom,pos:getComputedStyle(q('.bambu-hero-destinations')).position,overflow:document.documentElement.scrollWidth-innerWidth,navCase:getComputedStyle(q('.desktop-nav .nav-group-toggle')).textTransform,contact:getComputedStyle(q('.desktop-nav .nav-contact')).display,img:q('.bambu-hero-layer--cgi').naturalWidth,scrollText:q('.bambu-hero-scroll').innerText}}""")
-                    assert 0<=metrics['barGap']<=20 and metrics['sliderGap']>=-2 and metrics['sliderContained'] and metrics['sliderHeight']<=56 and metrics['barHeight']<=(112 if w<951 else 76) and metrics['copyGap']>=-2,metrics
+                    assert 0<=metrics['barGap']<=20 and metrics['sliderGap']>=-2 and metrics['sliderContained'] and metrics['sliderHeight']<=56 and metrics['barHeight']<=(104 if w<951 else 76) and metrics['copyGap']>=-2,metrics
                     assert metrics['pos']=='relative' and metrics['overflow']<=2 and metrics['navCase']=='uppercase' and metrics['img']>0 and not metrics['scrollText'],metrics
                     if w>=951:assert metrics['contact']=='none',metrics
                     expect(page.locator('.bambu-hero-scroll')).to_have_attribute('aria-label','Scroll down to Who we work with')
@@ -48,6 +48,8 @@ def main():
                     expect(page.locator('.home-connect-toggle')).to_have_count(0)
                     expect(page.locator('#design-reveal .bambu-hero-stages')).to_be_hidden()
                     expect(study).to_be_visible(timeout=3000)
+                    expect(page.locator('.bambu-hero-destinations [data-study-open]')).to_have_count(1)
+                    assert study.evaluate("el=>{const a=el.getBoundingClientRect(),b=el.closest('.bambu-hero-destinations').getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1}")
                     range_control.focus()
                     page.keyboard.press('Home')
                     expect(range_control).to_have_value('0')
@@ -57,7 +59,7 @@ def main():
                     if w>=951:
                         page.mouse.move(box['x']+box['width']*.98,box['y']+box['height']/2)
                         page.mouse.down()
-                        expect(study).to_be_hidden()
+                        expect(study).to_be_visible()
                         page.mouse.move(box['x']+box['width']*.5,box['y']+box['height']/2)
                         assert abs(int(range_control.input_value())-50)<=3
                         page.mouse.up()
