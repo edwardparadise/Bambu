@@ -1,0 +1,27 @@
+name: Why BAMBU further private review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/reviews/why-bambu-further.html'
+      - 'tools/render_why_further.py'
+      - '.github/workflows/why-further-review.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/render_why_further.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: why-further-review
+          path: why-further-captures/
+          retention-days: 7
