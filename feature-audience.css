@@ -117,3 +117,84 @@ html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-headi
 #audience-hybrid .audience-hybrid-tabs{gap:0;padding:3px}
 #audience-hybrid .audience-hybrid-panel{padding-top:36px;min-height:0}
 }
+
+/* Continuous homepage: a short, shared charcoal fade joins the two photographic
+   scenes without an added divider, altering the approved hero controls, or
+   changing the photography. */
+html body main#main.bambu-home > section.bambu-immersive .bambu-hero-film::after{
+ content:"";position:absolute;inset:auto 0 0;height:clamp(40px,7svh,72px);
+ pointer-events:none;background:linear-gradient(to bottom,transparent,var(--charcoal,#1F1F21));
+}
+#audience-hybrid .audience-hybrid-photos::after{
+ content:"";position:absolute;inset:0 0 auto;height:clamp(40px,7svh,72px);
+ pointer-events:none;background:linear-gradient(to bottom,var(--charcoal,#1F1F21),transparent);
+}
+#audience-hybrid.audience-cinematic{--ah-pad:clamp(24px,5.5vw,94px)}
+#audience-hybrid .audience-hybrid-tabs button{display:grid;place-items:center;align-content:center;line-height:1.2}
+#audience-hybrid .audience-panel-stack{min-width:0;max-width:610px}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto);
+}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel{
+ grid-column:1;grid-row:1/-1;align-self:stretch;min-width:0;
+}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel[hidden]{
+ display:block!important;visibility:hidden!important;pointer-events:none!important;
+}
+#audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel[hidden] *{
+ visibility:hidden!important;pointer-events:none!important;
+}
+/* The longest audience reserves the shared space. Modern browsers additionally
+   align the heading, kicker, body and action rows with nested subgrids. */
+@supports(grid-template-rows:subgrid){
+ #audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel,
+ #audience-hybrid[data-audience-enhanced="true"] .audience-panel-stack>.audience-hybrid-panel[hidden]{
+  display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;
+ }
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-copy{
+  display:grid;grid-column:1;grid-row:1/-1;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;
+  align-items:start;
+ }
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-copy h3{grid-row:1}
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-kicker{grid-row:2}
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-description{grid-row:3}
+ #audience-hybrid[data-audience-enhanced="true"] .audience-hybrid-actions{grid-row:4}
+}
+@media(max-width:700px){
+ #audience-hybrid.audience-cinematic{--ah-pad:clamp(18px,5.5vw,40px)}
+}
+
+/* Rev02: the opening hero is the design-system reference, not a separate
+   visual concept. Retain the approved copy, palette and audience images. */
+html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-heading{
+ font-size:clamp(2.15rem,min(4.9vw,8.7svh),5.4rem)!important;
+ font-weight:620!important;line-height:1.055!important;
+ letter-spacing:-.055em!important;text-transform:none!important;
+ max-width:12ch!important;text-shadow:0 2px 18px #0006;
+}
+#audience-hybrid .audience-hybrid-intro>p{
+ font-size:clamp(.96rem,1.32vw,1.2rem)!important;font-weight:500!important;line-height:1.5!important;max-width:37ch!important;
+}
+#audience-hybrid .audience-hybrid-tabs{
+ border-radius:22px 5px 22px 5px;padding:4px;gap:2px;
+}
+#audience-hybrid .audience-hybrid-tabs button{
+ border-radius:16px 3px 16px 3px;font-size:clamp(.71rem,.94vw,.88rem);
+ font-weight:700;text-transform:uppercase;letter-spacing:.035em;
+}
+#audience-hybrid .audience-hybrid-copy h3{
+ font-weight:620!important;letter-spacing:-.055em!important;line-height:1.055!important;
+}
+#audience-hybrid .audience-hybrid-actions a{
+ font-weight:700;letter-spacing:.035em;text-transform:uppercase;font-size:.8rem;
+}
+#audience-hybrid .audience-hybrid-actions a.audience-hybrid-detail{font-weight:700;font-size:.8rem}
+@media(max-width:950px){
+ #audience-hybrid.audience-cinematic{--ah-pad:clamp(18px,5vw,40px)}
+ html body main#main.bambu-home #bambu-approach #audience-hybrid #audiences-heading{
+  font-size:clamp(2.05rem,9.7vw,4.8rem)!important;
+ }
+ #audience-hybrid .audience-hybrid-tabs{border-radius:18px 5px 18px 5px;gap:0;padding:3px}
+ #audience-hybrid .audience-hybrid-tabs button{border-radius:13px 3px 13px 3px;font-size:clamp(.60rem,2.7vw,.80rem);letter-spacing:.02em}
+ #audience-hybrid .audience-hybrid-actions a,#audience-hybrid .audience-hybrid-actions a.audience-hybrid-detail{font-size:clamp(.66rem,2.6vw,.8rem)}
+}

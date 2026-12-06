@@ -37,6 +37,10 @@ try:
                 expect(photos).to_have_count(4)
                 assert len(set(photos.evaluate_all("imgs => imgs.map(i => i.src)"))) == 4
                 assert root.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name, width, "full bleed")
+                assert root.locator("#audiences-heading").evaluate("el => getComputedStyle(el).textTransform === 'none'")
+                assert tabs.first.evaluate("el => getComputedStyle(el).textTransform === 'uppercase'")
+                assert root.locator(".audience-hybrid-tabs").evaluate("el => getComputedStyle(el).borderTopRightRadius === '5px'")
+                positions = []
                 for i, (role, path) in enumerate(roles):
                     tabs.nth(i).click()
                     panel = root.locator(f'[data-audience-panel="{role}"]')
@@ -63,9 +67,18 @@ try:
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name, width, role)
                     assert tabs.nth(i).evaluate("el => el.getBoundingClientRect().height >= 44")
                     assert panel.evaluate("el => el.getBoundingClientRect().top >= document.querySelector(\'.audience-hybrid-tabs\').getBoundingClientRect().bottom - 1")
+                    # Compare coordinates relative to the section, not scroll position.
+                    positions.append(root.evaluate("""el => {
+                        const r = el.getBoundingClientRect();
+                        const panel = el.querySelector('[data-audience-panel]:not([hidden])');
+                        const top = selector => panel.querySelector(selector).getBoundingClientRect().top - r.top;
+                        return [r.height,el.querySelector('.audience-hybrid-tabs').getBoundingClientRect().top-r.top,top('h3'),top('.audience-hybrid-kicker'),top('.audience-hybrid-description'),top('.audience-hybrid-actions')];
+                    }"""))
                     if width in (390, 1440):
                         (ROOT / "audience-captures").mkdir(exist_ok=True)
                         root.screenshot(path=str(ROOT / "audience-captures" / f"{name}-{width}-{role}.png"), animations="disabled")
+                for position in positions[1:]:
+                    assert all(abs(a-b)<2 for a,b in zip(position,positions[0])), (name,width,positions)
                 tabs.last.focus()
                 page.keyboard.press("Home")
                 expect(tabs.first).to_be_focused()
