@@ -137,6 +137,12 @@ try:
                 footer=page.locator("footer.cinematic-home-footer")
                 expect(footer.locator(".bambu-footer-invite__cta")).to_be_visible()
                 assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
+                invitation=footer.locator(".bambu-footer-invite")
+                assert invitation.evaluate("el=>getComputedStyle(el).backgroundImage.includes('landlord-lounge.webp')")
+                expect(footer.locator(".cinematic-footer-logo")).to_be_visible()
+                expect(footer.locator(".footer-brand img")).to_be_hidden()
+                assert footer.locator(".cinematic-footer-logo").evaluate("el=>{const r=el.getBoundingClientRect(),p=el.closest('.bambu-footer-invite').getBoundingClientRect(),h=document.querySelector('#bambu-footer-invite-title').getBoundingClientRect();return r.top>=p.top&&r.bottom<=h.top+1&&r.left>=p.left&&r.right<=p.right}")
+                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).whiteSpace==='nowrap'")
                 expect(footer.locator(".bambu-cookie-settings")).to_have_count(1)
                 expect(footer.locator(".bambu-company-registration")).to_have_count(1)
                 if width in (390,1440):

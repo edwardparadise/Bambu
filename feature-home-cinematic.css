@@ -606,3 +606,30 @@ html body>footer.site-footer.cinematic-home-footer .footer-bottom .bambu-cookie-
 /* Hidden audience panels must participate in the same shared grid sizing. */
 @supports(grid-template-rows:subgrid){html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"][data-enhanced] .aud-panel,html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"][data-enhanced] .aud-panel[hidden]{display:grid!important;grid-template-rows:subgrid!important;align-items:start!important}}
 html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"]:not([data-enhanced]) .aud-panel{display:block!important}
+
+/* Final visual acceptance: override older homepage invitation and brand-grid rules. */
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer>.bambu-footer-invite{
+ background-color:#1F1F21!important;
+ background-image:linear-gradient(90deg,#1f1f21f5,#1f1f21b0 42%,transparent),linear-gradient(0deg,#1f1f21,transparent 38%),url('/assets/visuals/cult-audience/landlord-lounge.webp')!important;
+ background-size:cover!important;background-position:right center!important;background-repeat:no-repeat!important;color:#F4F3EE!important;
+}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__inner{padding:40px clamp(20px,5vw,80px)!important;min-height:330px!important;gap:22px!important;position:relative!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .cinematic-footer-logo{display:block!important;position:static!important;width:150px!important;height:auto!important;max-width:100%!important;object-fit:contain!important;align-self:flex-start!important;margin:0!important;transform:none!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer[data-cinematic-footer-ready] .footer-brand img{display:none!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__cta.bambu-visit-link,
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__cta.bambu-visit-link:is(:hover,:focus-visible,:active){
+ display:inline-flex!important;width:auto!important;max-width:100%!important;min-width:0!important;white-space:nowrap!important;
+ flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:14px!important;
+ background:#00b9eb1f!important;border:1px solid #00B9EB!important;color:#F4F3EE!important;
+ padding:10px 20px!important;border-radius:16px 5px 16px 5px!important;min-height:48px!important
+}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__cta.bambu-visit-link>span{width:auto!important;max-width:none!important;min-width:0!important;white-space:nowrap!important;flex:0 0 auto!important;color:#F4F3EE!important;background:transparent!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__cta.bambu-visit-link>span:last-child{width:auto!important;height:auto!important;flex:0 0 auto!important;box-shadow:none!important;background:transparent!important;border:0!important;color:#00B9EB!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__cta .bambu-visit-arrow{color:#00B9EB!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .footer-bottom .page-position.is-in-footer{border-color:#00b9eb70!important;color:#00B9EB!important;background:#1F1F21!important}
+html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .footer-bottom .page-position.is-in-footer svg{color:#00B9EB!important;stroke:currentColor!important}
+@media(max-width:700px){
+ html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer>.bambu-footer-invite{background-image:linear-gradient(90deg,#1f1f21e6,#1f1f2140),linear-gradient(0deg,#1f1f21,transparent 45%),url('/assets/visuals/cult-audience/landlord-lounge.webp')!important;background-position:62% center!important}
+ html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__inner{padding:29px clamp(18px,5vw,40px)!important;min-height:280px!important;gap:18px!important}
+ html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .cinematic-footer-logo{width:125px!important}
+}

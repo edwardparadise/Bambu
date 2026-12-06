@@ -169,3 +169,5 @@ Integration check: static audit, opening (16 browser profiles) and paired menu p
 Reduced-motion integration: specific tab transition rules overrode the generic reduced-motion reset; explicitly disable them on the approved selectors. Re-run exact candidate browser acceptance.
 
 Audience geometry regression on 320px: hidden panels were block rather than subgrid participants, causing text row shifts. Apply identical subgrid sizing to active and hidden panels and retain normal no-JS layout.
+
+Integrated screenshot review: all ten dedicated Chromium/WebKit profiles passed at ea817eef. Real footer capture revealed a legacy high-specificity beige invitation rule and logo positioning inside the address wrapper; correct the cascade and mount the same logo in the invitation before the headline, with a non-wrapping ivory CTA and existing functional cookie/legal controls. Recheck actual screenshots and integrated regression before release.
