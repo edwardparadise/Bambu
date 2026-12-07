@@ -236,3 +236,5 @@ Rev10f: actual public Cult asset measurement from CI run 47822394833: width=1600
 
 
 Rev10g: the chapter height suite advanced to the independent audience layout assertion, which detected varying heading/body baselines at 320px while changing audience tabs. Restore shared four-row subgrid sizing for all four panels (including hidden inert panels) instead of weakening the coordinate assertion; match panel padding on mobile and retain the intended desktop split, mobile cinematic composition, and no-JS fallback. Retest. No production deployment.
+
+Rev10h: general audit progressed beyond corrected Cult sofa image to an independently verified partnership sketch ratio mismatch (declared 540×360, actual 380×337). Correct dimensions without changing asset, copy or co-brand design. Add read-only comprehensive page image probe to report all remaining dimensions at 360 and 1440, in parallel with strict existing acceptance rather than bypassing failures. No deployment.
