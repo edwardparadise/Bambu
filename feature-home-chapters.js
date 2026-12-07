@@ -37,7 +37,10 @@ const desktop=matchMedia('(min-width:951px) and (hover:hover) and (pointer:fine)
 let wheelGesture=null,wheelTimer=0;
 function clearWheel(){wheelGesture=null;clearTimeout(wheelTimer)}
 function wheelAllowed(el){if(!desktop.matches||!(el instanceof Element)||document.documentElement.classList.contains('bambu-chapter-zoomed')||document.querySelector('dialog[open],details.mobile-nav[open],details.bambu-cross-current[open]'))return false;if(el.closest('input,textarea,select,[contenteditable],dialog,[role=dialog],.bambu-hero-range-wrap,.study-viewport'))return false;for(let p=el;p&&p!==document.body;p=p.parentElement){const st=getComputedStyle(p);if(/auto|scroll/.test(st.overflowY)&&p.scrollHeight>p.clientHeight+3)return false}return true}
-function settleWheel(){const g=wheelGesture;clearWheel();if(!g||g.amount<32)return;let i=0;for(let j=1;j<sections.length;j++)if(g.start>=top(j)-3)i=j;const h=viewport(),start=top(i),end=i===5?document.documentElement.scrollHeight:top(i+1);
+function settleWheel(){const g=wheelGesture;clearWheel();if(!g||g.amount<32)return;let i=0;for(let j=1;j<sections.length;j++)if(g.start>=top(j)-3)i=j;const h=viewport();const candidateEnd=i===5?document.documentElement.scrollHeight:top(i+1);
+ // A wheel event can arrive after the browser has already moved a few pixels. For viewport-sized chapters choose the closest boundary instead of the preceding one.
+ if(candidateEnd-top(i)<=h+6&&i<sections.length-1&&Math.abs(g.start-top(i+1))<Math.abs(g.start-top(i)))i++;
+ const start=top(i),end=i===5?document.documentElement.scrollHeight:top(i+1);
  if(end-start>h+6){if(g.dir>0&&scrollY+h<end-12)return;if(g.dir<0&&scrollY>start+12)return}
  const next=Math.max(0,Math.min(sections.length-1,i+g.dir));if(next!==i)go(next,false);else if(end-start<=h+6)go(i,false)
 }

@@ -69,3 +69,12 @@ html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersiv
 
 /* Rev09c: native snap on touch/mobile; tested wheel settling on fine-pointer desktops only. */
 @media(min-width:951px) and (hover:hover) and (pointer:fine){html.bambu-native-chapters{scroll-snap-type:none!important}}
+
+/* Keep the approved photographic footer untouched. Remove excess white workbook spacing only. */
+@media(max-width:700px){
+ html body main#main.bambu-home > section.relaunch-utility{padding-block:8px!important}
+ html body main#main.bambu-home > section.relaunch-utility .kicker{margin:0 0 6px!important}
+ html body main#main.bambu-home > section.relaunch-utility h2{margin:0 0 6px!important}
+ html body main#main.bambu-home > section.relaunch-utility p:not(.kicker){margin:0!important}
+ html body main#main.bambu-home > section.relaunch-utility a[href*="office-move-and-refurbishment-workbook.pdf"]{margin:4px 0 0!important;min-height:44px!important}
+}
