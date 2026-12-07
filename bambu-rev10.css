@@ -50,9 +50,9 @@ html.bambu-rev10.bambu-navigation-ready body>header .masthead details.bambu-cros
 html.bambu-rev10.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav .menu-tile-light path{stroke:#A1B1C2!important}
 html.bambu-rev10.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open] .paired-menu-addresses strong{color:#A1B1C2!important}
 html.bambu-rev10 body>header .desktop-nav :is(a,.nav-group-toggle):not(.nav-contact):is(:hover,:focus-visible){color:#A1B1C2!important}
-html.bambu-rev10 body main#main:not(.bambu-home) :is(a.cta,button[type=submit],button.cta){border-radius:3px 14px 3px 10px!important;box-shadow:none!important}
+html.bambu-rev10 body main#main:not(.bambu-home) :is(a.cta,button[type=submit],button.cta){border-radius:4px!important;box-shadow:none!important}
 html.bambu-rev10 body main#main :is(button,a):focus-visible{outline:2px solid #A1B1C2!important;outline-offset:3px!important}
-html.bambu-rev10 body main#main.bambu-home :is(.aud-actions a,.feature-overlay .underlink,.process-chapter>.underlink){border-radius:3px 14px 3px 10px!important}
+html.bambu-rev10 body main#main.bambu-home :is(.aud-actions a,.feature-overlay .underlink,.process-chapter>.underlink){border-radius:4px!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-actions a.brief{background:#191B1F!important;box-shadow:inset 0 0 0 1px #A1B1C2!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-actions a.brief .arrow{color:#A1B1C2!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] :is(.aud-tabs,.project-tabs,.stage-tabs) button:hover{background:#475A6E!important;box-shadow:inset 0 0 0 1px #A1B1C2!important}
@@ -83,7 +83,7 @@ html.bambu-rev10 body main#main.bambu-home .project-copy h3{font-family:"BAMBU M
 .rev10-gallery{display:flex;flex-direction:column;min-width:0;align-self:stretch;gap:8px}
 .rev10-photo-frame{height:clamp(300px,53vh,590px);display:grid;grid-template-columns:1fr 1fr;gap:7px;position:relative;background:#24282E;overflow:hidden;border-radius:0 28px 0 0}
 .rev10-photo-frame img{position:static!important;display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important;max-width:none!important;min-width:0!important}
-.rev10-photo-frame button{position:absolute;bottom:12px;right:12px;background:#191B1F;color:#F4F5F3;border:1px solid #A1B1C2;border-radius:0 15px 0 8px;padding:8px 12px;min-height:44px;font:600 12px "BAMBU Manrope",Manrope,Arial,sans-serif}
+.rev10-photo-frame button{position:absolute;bottom:12px;right:12px;background:#191B1F;color:#F4F5F3;border:1px solid #A1B1C2;border-radius:4px;padding:8px 12px;min-height:44px;font:600 12px "BAMBU Manrope",Manrope,Arial,sans-serif}
 .rev10-photo-controls{display:flex;gap:10px;align-items:center;color:#F4F5F3;font:500 12px "BAMBU Manrope",Manrope,Arial,sans-serif}
 .rev10-photo-controls button{background:none;border:0;color:#A1B1C2;font-size:24px;min-width:44px;min-height:44px}
 .rev10-photo-controls .rule{height:1px;background:#A1B1C2;flex:1}
@@ -100,14 +100,14 @@ html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][da
 .rev10-lifecycle .life-segment.completed{stroke:#F4F5F3}
 .rev10-lifecycle text{font-family:"BAMBU Manrope",Manrope,Arial,sans-serif;fill:#A1B1C2}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .stage-tabs{display:grid!important;grid-template-columns:repeat(5,1fr)!important;width:min(100%,1100px)!important;max-width:none!important;gap:6px!important;margin:0!important;background:transparent!important;border:none!important;padding:0!important}
-html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .stage-tabs button{min-height:62px!important;background:#475A6E!important;border:1px solid #A1B1C266!important;grid-column:auto!important;border-radius:2px 17px 2px 10px!important}
+html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .stage-tabs button{min-height:62px!important;background:#475A6E!important;border:1px solid #A1B1C266!important;grid-column:auto!important;border-radius:4px!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .stage-tabs button[aria-selected=true]{border-color:#A1B1C2!important;box-shadow:inset 0 -2px #AA4850!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .chapter-composition{max-width:min(100%,1100px)!important;width:100%!important;flex:1!important;margin:0!important;padding:18px 0!important;display:grid!important;grid-template-columns:1fr 190px!important;gap:40px!important;align-items:center!important}
 html.bambu-rev10 body main#main.bambu-home .stage-panel h3{font-family:"BAMBU Manrope",Manrope,Arial,sans-serif!important;font-weight:500!important;font-size:clamp(34px,4vw,64px)!important}
 html.bambu-rev10 body main#main.bambu-home .stage-panel p{max-width:48ch!important}
 .rev10-stage-motif{width:100%;max-width:190px;align-self:center}
 .rev10-stage-motif svg{width:100%;height:auto}
-html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] :is(.aud-actions a,.feature-overlay .underlink,.process-chapter>.underlink){border-radius:2px 32px 32px 2px!important;min-height:56px!important;padding:12px 20px!important;border:1px solid #A1B1C2!important;box-shadow:none!important;background:#475A6E!important}
+html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] :is(.aud-actions a,.feature-overlay .underlink,.process-chapter>.underlink){border-radius:4px!important;min-height:56px!important;padding:12px 20px!important;border:1px solid #A1B1C2!important;box-shadow:none!important;background:#475A6E!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-actions a.brief{border-color:#A1B1C2!important;background:#191B1F!important}
 html.bambu-rev10 body main#main.bambu-home .rev10-sketch-action{border-left-style:dashed!important;border-top-style:dashed!important}
 html.bambu-rev10 body main#main.bambu-home .rev10-sketch-action:hover{border-left-style:solid!important;border-top-style:solid!important}
@@ -119,7 +119,7 @@ html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][da
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-stack{align-items:flex-end!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-panel:not([hidden]){padding:14px!important;background:#191B1FE8!important;border:1px solid #A1B1C255!important;border-radius:2px 26px 2px 14px!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-actions{margin-top:12px!important;gap:6px!important}
-html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] :is(.aud-actions a,.feature-overlay .underlink,.process-chapter>.underlink){min-height:44px!important;padding:9px 14px!important;border-radius:3px 14px 3px 10px!important}
+html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] :is(.aud-actions a,.feature-overlay .underlink,.process-chapter>.underlink){min-height:44px!important;padding:9px 14px!important;border-radius:4px!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .work-fullbleed{padding:24px 18px 62px!important;gap:10px!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .cinematic-project:not([hidden]){display:flex!important;flex-direction:column!important;gap:8px!important}
 .rev10-photo-frame{height:clamp(255px,38vh,350px);grid-template-columns:1fr}
@@ -168,7 +168,7 @@ html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][da
 .rev10-gallery{touch-action:pan-y}.rev10-photo-frame{touch-action:pan-y}
 .rev10-photo-dialog button{min-height:44px}
 .rev10-photo-dialog .rev10-dialog-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.rev10-case-expand{position:absolute;bottom:12px;right:12px;z-index:5;background:#191B1F;color:#F4F5F3;border:1px solid #A1B1C2;padding:10px;min-height:44px;border-radius:2px 15px 2px 8px}
+.rev10-case-expand{position:absolute;bottom:12px;right:12px;z-index:5;background:#191B1F;color:#F4F5F3;border:1px solid #A1B1C2;padding:10px;min-height:44px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.rev10-lifecycle *,.rev10-gallery *{animation:none!important;transition:none!important}}
 
 html.bambu-rev10 body main#main:not(.bambu-home) a.cta[href*="contact"]{background:#AA4850!important;border-color:#AA4850!important;color:#F4F5F3!important}
