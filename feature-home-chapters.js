@@ -32,7 +32,20 @@ function measure(){
 // Native CSS scroll snapping owns all touch and wheel momentum. No gesture-induced scrollTo.
 sections.slice(1).forEach(s=>s.classList.add('bambu-snap-chapter'));
 document.documentElement.classList.add('bambu-native-chapters');
-window.addEventListener('scroll',schedule,{passive:true});
+// Fine-pointer desktops retain a wheel-only settling controller; mobile touch is always native.
+const desktop=matchMedia('(min-width:951px) and (hover:hover) and (pointer:fine)');
+let wheelGesture=null,wheelTimer=0;
+function clearWheel(){wheelGesture=null;clearTimeout(wheelTimer)}
+function wheelAllowed(el){if(!desktop.matches||!(el instanceof Element)||document.documentElement.classList.contains('bambu-chapter-zoomed')||document.querySelector('dialog[open],details.mobile-nav[open],details.bambu-cross-current[open]'))return false;if(el.closest('input,textarea,select,[contenteditable],dialog,[role=dialog],.bambu-hero-range-wrap,.study-viewport'))return false;for(let p=el;p&&p!==document.body;p=p.parentElement){const st=getComputedStyle(p);if(/auto|scroll/.test(st.overflowY)&&p.scrollHeight>p.clientHeight+3)return false}return true}
+function settleWheel(){const g=wheelGesture;clearWheel();if(!g||g.amount<32)return;let i=0;for(let j=1;j<sections.length;j++)if(g.start>=top(j)-3)i=j;const h=viewport(),start=top(i),end=i===5?document.documentElement.scrollHeight:top(i+1);
+ if(end-start>h+6){if(g.dir>0&&scrollY+h<end-12)return;if(g.dir<0&&scrollY>start+12)return}
+ const next=Math.max(0,Math.min(sections.length-1,i+g.dir));if(next!==i)go(next,false);else if(end-start<=h+6)go(i,false)
+}
+function scheduleWheel(){if(wheelGesture){clearTimeout(wheelTimer);wheelTimer=setTimeout(settleWheel,180)}}
+window.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY||!wheelAllowed(e.target)){clearWheel();return}const dir=Math.sign(e.deltaY);if(!wheelGesture||wheelGesture.dir!==dir)wheelGesture={start:scrollY,dir,amount:0};wheelGesture.amount+=Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?viewport():1);scheduleWheel()},{passive:true});
+window.addEventListener('scroll',()=>{schedule();scheduleWheel()},{passive:true});
+for(const event of ['pointerdown','touchstart','keydown'])window.addEventListener(event,clearWheel,{passive:true,capture:true});
+desktop.addEventListener('change',clearWheel);
 window.addEventListener('wheel',cancel,{passive:true,capture:true});
 window.addEventListener('touchstart',cancel,{passive:true,capture:true});
 window.addEventListener('resize',measure,{passive:true});window.visualViewport?.addEventListener('resize',measure,{passive:true});

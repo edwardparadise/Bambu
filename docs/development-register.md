@@ -199,3 +199,7 @@ Founder screenshot after returning to top with iPhone toolbar collapsed shows ne
 
 ### Rev09 release verification
 First run 47767330957 confirmed Chromium 390 section landings within 1px but stopped on the scroll-snap computed-style assertion. CSS serializes the default proximity value as `y` in some engines; accept either `y` or `y proximity` and log active modal/menu/root state if disabled. Do not relax the actual wheel and section geometry checks. Existing unrelated Cult remote image dimensions failure persists. Founder explicitly authorised live release once verified.
+
+
+### Rev09c — desktop wheel and mobile native scrolling separated
+Run 47768906852 completed all eight geometry profiles, both mobile browser resize/return checks, all arrow landings and Chromium wheel checks; only WebKit desktop native wheel failed to advance from Why BAMBU (next section remained 900px below). Keep native CSS proximity snapping on touch/mobile; restore the previously tested wheel-only settling approach for fine-pointer desktop, with no touch repositioning. Disable native snap on that desktop media query to avoid competing scroll mechanisms. Retest both directions and existing menus/sliders. No footer changes beyond Rev09 restoration. At 390×744 the restored footer + workbook can exceed viewport by roughly 100px; preserve the requested design and allow natural scrolling rather than clip content. Physical iPhone swipes remain unverified.

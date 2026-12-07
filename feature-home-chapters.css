@@ -66,3 +66,6 @@ html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersiv
  min-height:max(0px,calc(var(--chapter-vh,100dvh) - var(--chapter-opening-offset,var(--bambu-header-height,76px))))!important;
  height:auto!important;max-height:none!important;
 }
+
+/* Rev09c: native snap on touch/mobile; tested wheel settling on fine-pointer desktops only. */
+@media(min-width:951px) and (hover:hover) and (pointer:fine){html.bambu-native-chapters{scroll-snap-type:none!important}}

@@ -73,7 +73,7 @@ try:
                         if abs(top)>2:failures.append((engine,width,height,i,"reverse",top))
                 if width in (390,1440):
                     snap=page.evaluate("""()=>({type:getComputedStyle(document.documentElement).scrollSnapType,root:document.documentElement.className,dialogs:[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className),menu:!!document.querySelector('details.mobile-nav[open]')})""")
-                    assert snap["type"] in ("y","y proximity"),snap
+                    assert snap["type"] in (("y","y proximity") if width<950 else ("none",)),snap
                     # Native scroll destination samples in both directions. WebKit mobile does not expose a real swipe API.
                     for idx in (2,3,2):
                         page.locator(selectors[idx]).evaluate("el=>window.scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY),behavior:'instant'})")
@@ -82,7 +82,8 @@ try:
                         if abs(position)>2:failures.append((engine,width,height,"native destination",idx,position))
                     if engine=="chromium" or width>950:
                         page.mouse.move(width//2,height//2)
-                        for idx,delta in ((3,height*.94),(2,-height*.94)):
+                        step=150 if width>950 else height*.94
+                        for idx,delta in ((3,step),(2,-step)):
                             page.mouse.wheel(0,delta)
                             page.wait_for_timeout(1100)
                             position=page.locator(selectors[idx]).evaluate("el=>el.getBoundingClientRect().top")
