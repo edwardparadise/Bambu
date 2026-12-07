@@ -678,7 +678,8 @@ def check_pages(page, width, base, output):
             assert footer_geometry['trailing'] >= -3, (file.name, width, footer_geometry)
             assert footer_geometry['mobileBounce'] == 'none', (file.name, width, footer_geometry)
         if file.stem == 'concept':
-            page.wait_for_function("location.hash === '#design-reveal' && !!document.querySelector('[data-reveal]')")
+            page.wait_for_function("location.pathname.endsWith('/workplace-design.html') || location.pathname.endsWith('/workplace-design')")
+            expect(page.locator("main.strategy-design")).to_be_visible()
         bad_images = page.evaluate("""async () => {
             const imgs = [...document.images];
             const checks = await Promise.allSettled(imgs.map(img => {
