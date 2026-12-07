@@ -173,14 +173,15 @@ def main():
     audience_section = home.split('id="bambu-approach"', 1)[-1].split('</section>', 1)[0]
     if 'class="r2-num"' in audience_section or 'class="audience-vignette"' in audience_section:
         errors.append("Homepage: outdated numbered audience graphics")
-    if len(re.findall(r'class="service-tile(?:\s[^"]*)?"', services)) != 4:
+    card_pattern = r'class="sr-route"' if "services-reset" in services else r'class="service-tile(?:\s[^"]*)?"'
+    if len(re.findall(card_pattern, services)) != 4:
         errors.append("Services: expected four primary capability cards")
     if "service-showcase-rail" in services:
         expected = ("workplace-design","commercial-fit-out","landlord-refurbishment","furniture-ff-e","construction-management","office-refurbishment","av-technology","maintenance-aftercare")
         for i, route in enumerate(expected, 1):
             if not re.search(r'id="service-card-' + str(i) + r'" href="' + route + r'"', services):
                 errors.append(f"Services: missing directly accessible showcase card for {route}")
-    if 'class="bambu-specialist-support"' not in services:
+    if 'class="bambu-specialist-support"' not in services and 'class="sr-support"' not in services:
         errors.append("Services: keep specialist delivery pages discoverable")
     if 'id="copy-enquiry"' not in contact or 'class="bambu-optional-details bambu-enquiry-more"' not in contact:
         errors.append("Contact: simple enquiry and mail-app fallback must remain available")
