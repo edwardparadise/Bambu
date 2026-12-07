@@ -233,3 +233,6 @@ Rev10e diagnostic: corrected archive logo expectation allowed full browser audit
 
 
 Rev10f: actual public Cult asset measurement from CI run 47822394833: width=1600 and width=1200 variants both return 1008×800, width=800 variant returns 800×635. Replace erroneous 1600×1100 HTML dimensions and duplicate oversized srcset descriptors with truthful 1008×800 and 800w/1008w. Same approved external image and attribution; no new photography. Rev10e focused eight-profile tests passed. Full general and chapter regression require exact new candidate. No production deployment.
+
+
+Rev10g: the chapter height suite advanced to the independent audience layout assertion, which detected varying heading/body baselines at 320px while changing audience tabs. Restore shared four-row subgrid sizing for all four panels (including hidden inert panels) instead of weakening the coordinate assertion; match panel padding on mobile and retain the intended desktop split, mobile cinematic composition, and no-JS fallback. Retest. No production deployment.
