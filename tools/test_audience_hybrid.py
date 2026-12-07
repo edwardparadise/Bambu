@@ -54,7 +54,7 @@ try:
                     expect(why.locator(".why-mobile-stat")).to_be_hidden()
                     assert art.evaluate("el => el.getBoundingClientRect().width / el.closest('section').getBoundingClientRect().width >= .64")
                     assert art.evaluate("el => el.getBoundingClientRect().height / el.closest('section').getBoundingClientRect().height >= .98")
-                assert why.evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(244, 243, 238)'")
+                assert why.evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(244, 245, 243)'")
                 assert why.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name,width,"why full bleed")
                 assert why.evaluate("el => el.scrollWidth <= el.clientWidth + 2")
                 assert why.locator(".why-drawing-inner").evaluate("el => getComputedStyle(el).display") == ("block" if width <= 700 else "grid")
@@ -88,9 +88,9 @@ try:
                     expected_photos = {"occupier": "/assets/projects/havas-meeting-room-10-02.jpg", "landlord": "/assets/projects/havas-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
                     expect(img).to_have_attribute("src", expected_photos[role])
                     expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
-                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.12)'"), (name, width, role, "blue active")
-                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).color === 'rgb(244, 243, 238)'"), (name, width, role, "ivory active text")
-                    assert panel.locator(".kicker").evaluate("el => getComputedStyle(el).color === 'rgb(146, 223, 238)'")
+                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(71, 90, 110)'"), (name, width, role, "slate active")
+                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).color === 'rgb(244, 245, 243)'"), (name, width, role, "ivory active text")
+                    assert panel.locator(".kicker").evaluate("el => getComputedStyle(el).color === 'rgb(206, 210, 213)'")
                     if width <= 700:
                         assert root.evaluate("el => el.getBoundingClientRect().height >= innerHeight - 2"), (name, width, role, "full mobile screen")
                         assert root.locator(".aud-inner").evaluate("el => parseFloat(getComputedStyle(el).paddingTop) >= 30")
@@ -99,7 +99,7 @@ try:
                     assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name, width, role)
                     assert tabs.nth(i).evaluate("el => el.getBoundingClientRect().height >= 44")
-                    assert panel.evaluate("el => el.querySelector('h3').getBoundingClientRect().bottom < document.querySelector('.aud-tabs').getBoundingClientRect().top")
+                    assert panel.evaluate("el => el.querySelector('h3').getBoundingClientRect().top >= document.querySelector('.aud-tabs').getBoundingClientRect().bottom - 1")
                     # Compare coordinates relative to the section, not scroll position.
                     positions.append(root.evaluate("""el => {
                         const r = el.getBoundingClientRect();
@@ -126,10 +126,10 @@ try:
                         st.nth(j).click()
                         expect(st.nth(j)).to_have_attribute("aria-selected","true")
                         expect(scene.get_by_role("tabpanel")).to_have_count(1)
-                        assert st.nth(j).evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
+                        assert st.nth(j).evaluate("el=>getComputedStyle(el).color==='rgb(244, 245, 243)'")
                     st.first.click()
-                    assert scene.evaluate("el=>getComputedStyle(el).backgroundColor==='rgb(31, 31, 33)'")
-                    if opt=="03C": assert "previous roles" not in scene.inner_text().lower()
+                    assert scene.evaluate("el=>getComputedStyle(el).backgroundColor==='rgb(25, 27, 31)'")
+                    if opt=="03C": assert "previous roles" in scene.inner_text().lower()
                     if opt=="04B":
                         st.nth(1).click()
                         expect(st.nth(1)).to_have_attribute("aria-selected","true")
@@ -138,7 +138,7 @@ try:
                         scene.screenshot(path=str(ROOT/"audience-captures"/f"{name}-{width}-{opt}.png"),animations="disabled")
                 footer=page.locator("footer.cinematic-home-footer")
                 expect(footer.locator(".bambu-footer-invite__cta")).to_be_visible()
-                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
+                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).color==='rgb(244, 245, 243)'")
                 invitation=footer.locator(".bambu-footer-invite")
                 assert invitation.evaluate("el=>getComputedStyle(el).backgroundImage.includes('landlord-lounge.webp')")
                 expect(footer.locator(".cinematic-footer-logo")).to_be_visible()

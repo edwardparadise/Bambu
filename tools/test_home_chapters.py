@@ -22,11 +22,11 @@ try:
                 page.goto(base+"/index.html",wait_until="load")
                 page.evaluate("document.fonts.ready")
                 page.wait_for_timeout(650)
-                assert page.locator(".bambu-hero-range-wrap").evaluate("el=>getComputedStyle(el).getPropertyValue('--bambu-rail').trim().toLowerCase()")=="#b89b68"
+                assert page.locator(".bambu-hero-range-wrap").evaluate("el=>getComputedStyle(el).getPropertyValue('--bambu-rail').trim().toLowerCase()")=="#a1b1c2"
                 assert page.locator(".chapter-nav-button[data-chapter-direction=up]:visible").count()==(0 if width<=950 else 4)
                 assert page.locator(".chapter-nav-button[data-chapter-direction=down]:visible").count()==4
                 assert page.locator(".aud-actions .chapter-nav-button").count()==0
-                assert page.locator(".chapter-nav-button svg path").first.evaluate("el=>getComputedStyle(el).stroke")=="rgb(244, 243, 238)"
+                assert page.locator(".chapter-nav-button svg path").first.evaluate("el=>getComputedStyle(el).stroke")=="rgb(244, 245, 243)"
                 # Simulate expanded/collapsed browser chrome by changing viewport height,
                 # including a return from a lower chapter. This is not physical Safari chrome testing.
                 if width in (390,430):

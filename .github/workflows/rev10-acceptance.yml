@@ -1,0 +1,32 @@
+name: Rev10 actual-source acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'bambu-rev10*'
+      - 'tools/test_rev10.py'
+      - '.github/workflows/rev10-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  rev10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check bambu-rev10-interactions.js
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python tools/probe_cult_dimensions.py
+      - run: python tools/test_rev10.py
+      - run: python tools/probe_image_metadata.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rev10-actual-browser
+          path: rev10-captures/
+          if-no-files-found: ignore
+          retention-days: 7

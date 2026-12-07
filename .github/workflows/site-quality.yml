@@ -21,6 +21,8 @@ jobs:
           python-version: '3.12'
       - name: Validate HTML structure and internal links
         run: python3 tools/audit_site.py
+      - name: Compile Python test sources
+        run: python -m compileall -q tools editorial
       - name: Check JavaScript syntax
         run: |
           node --check site.js

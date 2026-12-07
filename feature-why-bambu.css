@@ -2,7 +2,7 @@
    Keep the existing artwork and exact review typography and content.
    Scope strictly to the homepage proof section. */
 html body main#main.bambu-home > section.bambu-proof-strip.why-drawing{
- --why-edge:clamp(24px,5.5vw,96px);--why-paper:#F4F3EE;--why-ink:#1F1F21;--why-bronze:#B89B68;
+ --why-edge:clamp(24px,5.5vw,96px);--why-paper:#f4f5f3;--why-ink:#191b1f;--why-bronze:#a1b1c2;
  display:block!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;
  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
  background:var(--why-paper)!important;color:var(--why-ink)!important;overflow:hidden;
@@ -40,12 +40,12 @@ html body main#main.bambu-home > section.why-drawing .why-drawing-reason p{
 }
 .why-drawing .why-drawing-art{position:absolute;inset:0 0 0 33%;margin:0!important;z-index:-1;align-self:stretch;overflow:hidden;mix-blend-mode:normal}
 .why-drawing .why-drawing-art img{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:right center;mix-blend-mode:multiply;filter:none}
-.why-drawing .why-drawing-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--why-paper) 0%,rgba(244,243,238,.98) 10%,rgba(244,243,238,.70) 23%,rgba(244,243,238,0) 49%),linear-gradient(180deg,var(--why-paper) 0%,rgba(244,243,238,0) 10%,rgba(244,243,238,0) 90%,var(--why-paper) 100%)}
+.why-drawing .why-drawing-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--why-paper) 0%,rgba(244,245,243,.98) 10%,rgba(244,245,243,.70) 23%,rgba(244,245,243,0) 49%),linear-gradient(180deg,var(--why-paper) 0%,rgba(244,245,243,0) 10%,rgba(244,245,243,0) 90%,var(--why-paper) 100%)}
 @media(min-width:701px){html body main#main.bambu-home > section.bambu-proof-strip.why-drawing{width:100vw!important;max-width:100vw!important;margin-inline:calc(50% - 50vw)!important}}
 @media(min-width:701px) and (max-width:1000px){
  html body main#main.bambu-home > section.why-drawing > .why-drawing-inner{grid-template-columns:minmax(0,52%) minmax(0,1fr);min-height:650px}
  .why-drawing .why-drawing-art{inset:0 0 0 35%}
- .why-drawing .why-drawing-art::after{background:linear-gradient(90deg,var(--why-paper) 0%,rgba(244,243,238,.98) 19%,rgba(244,243,238,.65) 35%,rgba(244,243,238,0) 63%),linear-gradient(180deg,var(--why-paper),rgba(244,243,238,0) 10%,rgba(244,243,238,0) 90%,var(--why-paper))}
+ .why-drawing .why-drawing-art::after{background:linear-gradient(90deg,var(--why-paper) 0%,rgba(244,245,243,.98) 19%,rgba(244,245,243,.65) 35%,rgba(244,245,243,0) 63%),linear-gradient(180deg,var(--why-paper),rgba(244,245,243,0) 10%,rgba(244,245,243,0) 90%,var(--why-paper))}
 }
 @media(max-width:700px){
  html body main#main.bambu-home > section.bambu-proof-strip.why-drawing{--why-edge:clamp(18px,5vw,40px)}
@@ -57,8 +57,8 @@ html body main#main.bambu-home > section.why-drawing .why-drawing-reason p{
  /* Limestone edge fade: strongest left; soft bottom; light top; minimal right.
     No blur, no change to the image crop or layout. */
  .why-drawing .why-drawing-art::after{background:
- linear-gradient(90deg,rgba(244,243,238,.96) 0%,rgba(244,243,238,.82) 7%,rgba(244,243,238,.44) 16%,rgba(244,243,238,.12) 26%,transparent 34%,transparent 92%,rgba(244,243,238,.18) 100%),
- linear-gradient(180deg,rgba(244,243,238,.18) 0%,transparent 8%,transparent 76%,rgba(244,243,238,.14) 84%,rgba(244,243,238,.34) 92%,rgba(244,243,238,.78) 100%)}
+ linear-gradient(90deg,rgba(244,245,243,.96) 0%,rgba(244,245,243,.82) 7%,rgba(244,245,243,.44) 16%,rgba(244,245,243,.12) 26%,transparent 34%,transparent 92%,rgba(244,245,243,.18) 100%),
+ linear-gradient(180deg,rgba(244,245,243,.18) 0%,transparent 8%,transparent 76%,rgba(244,245,243,.14) 84%,rgba(244,245,243,.34) 92%,rgba(244,245,243,.78) 100%)}
  html body main#main.bambu-home > section.why-drawing .why-drawing-reason{margin-bottom:23px!important}
  html body main#main.bambu-home > section.why-drawing .why-drawing-reason h3{font-size:1.24rem!important}
  html body main#main.bambu-home > section.why-drawing .why-drawing-reason p{font-size:.98rem!important}
@@ -69,11 +69,11 @@ html body main#main.bambu-home > section.why-drawing .why-drawing-reason p{
 @media(max-width:700px){
  html body main#main.bambu-home > section.why-drawing > .why-drawing-inner{padding:39px var(--why-edge) 42px!important}
  html body main#main.bambu-home > section.why-drawing #home-why-title{display:flex;align-items:center;gap:10px;margin:0 0 19px!important}
- .why-drawing #home-why-title::before{content:"";display:block;width:24px;height:2px;background:#00B9EB;flex:none}
+ .why-drawing #home-why-title::before{content:"";display:block;width:24px;height:2px;background:#a1b1c2;flex:none}
  html body main#main.bambu-home > section.why-drawing .why-drawing-lead{margin:0 0 15px!important}
  .why-drawing .why-drawing-art{height:clamp(240px,68vw,345px);margin:0 calc(-1 * var(--why-edge)) 22px!important;isolation:isolate}
  .why-drawing .why-drawing-art img{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:right center}
- .why-drawing .why-drawing-art::after{z-index:1;background:linear-gradient(90deg,rgba(244,243,238,.99),rgba(244,243,238,.96) 12%,rgba(244,243,238,.72) 27%,rgba(244,243,238,.15) 43%,transparent 57%,transparent 94%,rgba(244,243,238,.12)),linear-gradient(180deg,var(--why-paper),rgba(244,243,238,0) 14%,rgba(244,243,238,0) 77%,var(--why-paper))}
+ .why-drawing .why-drawing-art::after{z-index:1;background:linear-gradient(90deg,rgba(244,245,243,.99),rgba(244,245,243,.96) 12%,rgba(244,245,243,.72) 27%,rgba(244,245,243,.15) 43%,transparent 57%,transparent 94%,rgba(244,245,243,.12)),linear-gradient(180deg,var(--why-paper),rgba(244,245,243,0) 14%,rgba(244,245,243,0) 77%,var(--why-paper))}
  .why-drawing .why-mobile-stat{display:flex;flex-direction:column;position:absolute;left:var(--why-edge);bottom:27px;z-index:2;gap:5px;width:128px;color:var(--why-ink)}
  .why-drawing .why-stat-number{font-size:clamp(3.25rem,15vw,4.5rem);font-weight:620;letter-spacing:-.085em;line-height:.92}
  .why-drawing .why-stat-number span{color:#007D9D;font-size:.75em;vertical-align:top;letter-spacing:-.03em}

@@ -104,6 +104,8 @@
     const current = sheets[stage];
     modal.dataset.stage = stage;
     picture.alt = current.alt;
+    picture.width = stage === 'cgi' ? 1536 : 768;
+    picture.height = stage === 'cgi' ? 1024 : 512;
     picture.src = current.src;
     find("[data-study-heading]").textContent = current.title;
     find("[data-study-description]").textContent = current.caption;
