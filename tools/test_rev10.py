@@ -14,7 +14,7 @@ server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 origin=f"http://127.0.0.1:{server.server_port}"
 names=["opening","audience","why","work","lifecycle","footer"]
-selectors=[".relaunch-hero","#bambu-approach",".why-drawing","[aria-labelledby=home-experience-title]","#home-process-entry",".relaunch-utility"]
+selectors=[".relaunch-hero","#bambu-approach",".why-drawing","[aria-labelledby=home-experience-title]","#home-process-entry","footer.cinematic-home-footer"]
 failures=[]
 try:
  with sync_playwright() as p:
@@ -44,6 +44,14 @@ try:
      assert page.locator(".aud-actions a.brief").first.evaluate("el=>getComputedStyle(el).backgroundColor")== "rgb(170, 72, 80)"
      assert page.locator(".aud-actions a.detail").first.evaluate("el=>getComputedStyle(el).backgroundColor")== "rgba(0, 0, 0, 0)"
      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"Horizontal overflow"
+     assert page.locator("main .relaunch-utility").count()==0, "Workbook must not interrupt homepage journey"
+     assert page.locator("footer .footer-workbook").count()==1, "Workbook footer link missing"
+     assert page.locator("footer .footer-workbook").get_attribute("href").endswith(".pdf")
+     assert page.locator("footer .footer-workbook").evaluate("el=>el.hasAttribute(\"download\")")
+     assert page.locator(".aud-actions a.brief .bambu-line-arrow svg").count()==4
+     if w<700:
+      assert page.locator(".chapter-nav-pair:visible").count()==0, "Mobile should scroll without chapter buttons"
+      assert page.locator(".aud-panel:not([hidden]) .aud-actions a").evaluate_all("links=>links.every(a=>{const r=a.getBoundingClientRect(),p=a.closest(\".aud-panel\").getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1&&r.height>=44&&a.scrollWidth<=a.clientWidth+1})"), "Mobile CTA fit"
      assert page.locator(".rev10-gallery img").evaluate_all("imgs=>imgs.every(i=>i.width>0 && i.height>0 && +i.getAttribute(\"width\")>0 && +i.getAttribute(\"height\")>0)")
      assert page.locator(".rev10-photo-dialog").count()==0
      g=page.locator(".cinematic-project:not([hidden]) .rev10-gallery")
