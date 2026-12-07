@@ -19,6 +19,8 @@ P.add_argument("--engine", choices=["chromium","webkit"], required=True)
 P.add_argument("--width", type=int, required=True)
 P.add_argument("--height", type=int, required=True)
 P.add_argument("--output", type=Path, required=True)
+P.add_argument("--interaction-pass", action="store_true")
+P.add_argument("--focused", action="store_true")
 A = P.parse_args()
 ROOT = Path(__file__).resolve().parents[1]
 BASE = A.baseline.resolve()
@@ -26,7 +28,7 @@ OUT = A.output.resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 CAP = OUT / "captures"
 CAP.mkdir(exist_ok=True)
-BASE_SHA = "469235cec54eff1d7dce736ff9dd847da51cccd2"
+BASE_SHA = "1ac596955746a1cf0ff5a538fd128d0d67026967" if A.interaction_pass else "469235cec54eff1d7dce736ff9dd847da51cccd2"
 MOBILE = A.width <= 950
 
 class CleanRoutes(SimpleHTTPRequestHandler):
@@ -73,16 +75,33 @@ def source_guard():
     # remain byte-for-byte unchanged. Only additive shared CSS/JS are allowed.
     old=subprocess.check_output(["git","ls-files","-z"],cwd=BASE).decode().split("\0")
     allowed={"bambu-rev10.css","site.js","docs/development-register.md","docs/HANDOVER.md"}
+    if A.interaction_pass:
+        allowed.update(["services.html","case-studies.html","index.html","bambu-rev10.css","site.js","bambu-case-studies-carousel.js","feature-home-chapters.js","bambu-home-immersive.js","bambu-home-opening-20261205.js","process-horizontal.js","bambu-refined-sliders.js","feature-process.js","strategy-design.js","home-scroll.js","brand-opening.js","bambu-editorial-interactions.js","process-story.js","occupier-tech.js","tools/audit_site.py","tools/test_sitewide_rollout.py",".github/workflows/rev11-sitewide-review.yml","docs/development-register.md","docs/HANDOVER.md","docs/SITEWIDE-ROLLOUT.md","feature-home-cinematic.js","bambu-rev10-interactions.js"])
     changed=[]
     for name in filter(None,old):
         src,dst=BASE/name,ROOT/name
         if not dst.is_file(): changed.append(name);continue
         if src.read_bytes()!=dst.read_bytes() and name not in allowed: changed.append(name)
     assert not changed,f"Protected source files changed: {changed}"
-    for name in ("bambu-rev10.css","site.js"):
-        assert (ROOT/name).read_bytes().startswith((BASE/name).read_bytes()),f"Prior shared source rewritten: {name}"
-    assert (ROOT/"index.html").read_bytes()==(BASE/"index.html").read_bytes()
-    return {"baseline":actual,"protected_file_count":len(list(filter(None,old))),"homepage_html_identical":True}
+    if not A.interaction_pass:
+        for name in ("bambu-rev10.css","site.js"):
+            assert (ROOT/name).read_bytes().startswith((BASE/name).read_bytes()),f"Prior shared source rewritten: {name}"
+    # The only permitted homepage HTML change is cache-busting of existing CSS/JS.
+    strip_versions=lambda s:re.sub(r'\?v=[^"\'\s>]+','?v=VERSION',s)
+    assert strip_versions((ROOT/"index.html").read_text())==strip_versions((BASE/"index.html").read_text()),"Homepage content/markup changed"
+    if A.interaction_pass:
+        for name in ("services.html","case-studies.html"):
+            src=(BASE/name).read_text();dst=(ROOT/name).read_text()
+            for pattern in (r'<title>.*?</title>',r'<meta[^>]*name="description"[^>]*>',r'<link[^>]*rel="canonical"[^>]*>'):
+                assert re.findall(pattern,src,re.S)==re.findall(pattern,dst,re.S),f"SEO changed: {name}"
+        # Keep every prior service destination and project claim, with no new
+        # media file or protected content modification.
+        src=(BASE/"case-studies.html").read_text()
+        dst=(ROOT/"case-studies.html").read_text()
+        for name in ("havas","saga","msci"):
+            assert f'id="case-{name}"' in dst
+        assert re.findall(r'<p class="bambu-cs-(?:card__description|card__facts|photo-credit)"[^>]*>.*?</p>',src,re.S)==re.findall(r'<p class="bambu-cs-(?:card__description|card__facts|photo-credit)"[^>]*>.*?</p>',dst,re.S)
+    return {"baseline":actual,"protected_file_count":len(list(filter(None,old))),"homepage_content_identical":True}
 
 # Record all failures rather than let the first stale legacy assertion hide
 # issues on other pages. Check candidate and the unchanged baseline separately.
@@ -231,6 +250,134 @@ def verify_special(page,origin,item):
         # Opening slide control remains unchanged from frozen reference.
         assert page.locator("#design-reveal").count()==1
 
+
+def verify_interaction_redesign(page,origin):
+    """Focused actual browser checks; Chromium dispatches real emulated
+    touch events, WebKit checks native overflow and explicit controls.
+    Physical iPhone hardware is a separate acceptance gate."""
+    route=urlsplit(page.url).path.rstrip("/") or "/"
+    if route=="/services":
+        rail=page.locator("#service-showcase")
+        cards=rail.locator(".interaction-service-card")
+        assert cards.count()==8,"Eight directly accessible existing service routes"
+        assert page.locator(".service-showcase-index a").count()==8
+        assert rail.evaluate("el=>el.scrollWidth>el.clientWidth+20"),"Showcase must be horizontally browseable"
+        rail.scroll_into_view_if_needed()
+        y=page.evaluate("scrollY")
+        selectors=page.locator(".service-showcase-index a")
+        selectors.nth(3).click()
+        page.wait_for_timeout(250)
+        assert rail.evaluate("el=>el.scrollLeft")>10
+        assert selectors.nth(3).get_attribute("aria-current")=="true"
+        # Explicit controls and keyboard navigate in both directions.
+        prev=page.locator("[data-service-prev]");nxt=page.locator("[data-service-next]")
+        prev.click();page.wait_for_timeout(200)
+        assert selectors.nth(2).get_attribute("aria-current")=="true"
+        nxt.click();page.wait_for_timeout(200)
+        assert selectors.nth(3).get_attribute("aria-current")=="true"
+        rail.focus()
+        page.keyboard.press("Home");page.wait_for_timeout(250)
+        assert rail.evaluate("el=>el.scrollLeft")<=3
+        # At narrow widths the next card must be partly visible.
+        if MOBILE:
+            assert rail.evaluate("""el=>{const r=el.getBoundingClientRect(),c=el.children[1].getBoundingClientRect();return c.left<r.right&&c.right>r.right}"""),"No next-card peek"
+        if A.engine=="chromium" and MOBILE:
+            cdp=page.context.new_cdp_session(page)
+            rail.scroll_into_view_if_needed()
+            b=rail.bounding_box()
+            x1=b["x"]+b["width"]*.80;x2=b["x"]+b["width"]*.16
+            y1=max(110,min(A.height-85,b["y"]+min(120,b["height"]*.35)))
+            def swipe(a,b):
+                cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":a,"y":y1}]})
+                for i in range(1,13):
+                    cdp.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":a+(b-a)*i/12,"y":y1}]})
+                    page.wait_for_timeout(18)
+                cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+                page.wait_for_timeout(500)
+            swipe(x1,x2);left=rail.evaluate("el=>el.scrollLeft")
+            assert left>20,"Native touch swipe did not advance"
+            swipe(x2,x1);assert rail.evaluate("el=>el.scrollLeft")<left-10,"Native touch swipe did not return"
+            cdp.detach()
+        else:
+            # WebKit automation has no native swipe injection. Horizontal
+            # scrolling and keyboard/selection remain tested without pretending.
+            rail.evaluate("el=>el.scrollLeft=el.clientWidth")
+            page.wait_for_timeout(200);assert rail.evaluate("el=>el.scrollLeft")>20
+            rail.evaluate("el=>el.scrollLeft=0");page.wait_for_timeout(200)
+            assert rail.evaluate("el=>el.scrollLeft")<=3
+        # A vertical scroll beginning over the horizontal rail must move the
+        # document instead of being redirected into the service carousel.
+        rail.scroll_into_view_if_needed()
+        before=page.evaluate("scrollY")
+        b=rail.bounding_box();page.mouse.move(b["x"]+b["width"]/2,max(90,min(A.height-90,b["y"]+80)))
+        page.mouse.wheel(0,120);page.wait_for_timeout(500)
+        assert page.evaluate("scrollY")>before+25,"Vertical scroll trapped"
+        page.locator(".service-showcase-index a").first.click()
+        cards.first.click();page.wait_for_url("**/workplace-design")
+        page.go_back();page.wait_for_load_state("domcontentloaded")
+        assert page.locator("#service-showcase").count()==1,"Back navigation lost showcase"
+    elif route=="/case-studies":
+        grid=page.locator(".project-document-grid")
+        assert grid.count()==1 and grid.locator("article.bambu-cs-card").count()==3
+        assert grid.evaluate("el=>getComputedStyle(el).overflowX==='visible'&&el.scrollWidth<=el.clientWidth+3"),"Outer project carousel remains"
+        page.locator("#project-index a").nth(1).click()
+        assert urlsplit(page.url).fragment=="case-saga"
+        card=page.locator("#case-saga")
+        assert card.locator(".bambu-cs-project-name").is_visible()
+        track=card.locator("[data-photo-track]")
+        card.locator("[data-photo-next]").click();page.wait_for_timeout(350)
+        assert track.evaluate("el=>el.scrollLeft")>5
+        card.locator("[data-photo-prev]").click();page.wait_for_timeout(350)
+        assert track.evaluate("el=>el.scrollLeft")<=3
+        trigger=card.locator(".rev10-case-expand")
+        trigger.click();dialog=page.locator(".rev10-photo-dialog[open]")
+        assert dialog.count()==1
+        dialog.locator("[data-next]").click()
+        dialog.locator("[data-close]").click()
+        assert trigger.evaluate("el=>document.activeElement===el"),"Gallery did not restore focus"
+        card.locator(".project-back-link").click()
+        assert urlsplit(page.url).fragment=="project-index"
+    elif route in ("/approach","/tenants"):
+        flow=page.locator(".bambu-journey-flow")
+        assert flow.count()==1 and flow.locator(".tube-stations>li:visible").count()==5
+        assert page.locator(".bambu-process-toolbar:visible").count()==0
+        assert page.locator(".bambu-journey-index a").count()==5
+        page.locator(".bambu-journey-index a").nth(3).click()
+        assert urlsplit(page.url).fragment
+        assert flow.evaluate("el=>el.scrollWidth<=el.clientWidth+3"),"Journey overflow"
+    elif route=="/operators":
+        assert page.locator(".operator-roadmap.interaction-reading-grid>li:visible").count()==5
+        assert page.locator(".bambu-journey-index a").count()==5
+    elif route in ("/landlords","/agents"):
+        role="landlord" if route=="/landlords" else "agent"
+        assert page.locator(f'a[href="/contact?role={role}#project-brief"]').count()>0
+    elif route=="/":
+        assert page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")== "none"
+        assert page.locator(".chapter-nav-pair:visible").count()==0
+        slider=page.locator("[data-bambu-hero-range]")
+        assert slider.input_value()=="100"
+        slider.focus()
+        page.keyboard.press("Home");assert slider.input_value()=="0"
+        page.keyboard.press("End");assert slider.input_value()=="100"
+        hit=page.locator("[data-bambu-hero-hit]")
+        assert hit.evaluate("el=>el.getBoundingClientRect().height>=43")
+        study=page.locator("[data-study-open]")
+        assert study.is_visible(),"Existing study link unavailable at rest"
+        study.click()
+        assert page.locator("#design-study-modal[open]").count()==1
+        page.keyboard.press("Escape")
+        assert page.locator("#design-study-modal[open]").count()==0
+        page.evaluate("window.scrollTo(0,0)")
+        page.wait_for_timeout(400)
+        start=page.evaluate("scrollY")
+        page.mouse.move(A.width//2,A.height//2);page.mouse.wheel(0,100);page.wait_for_timeout(600)
+        assert 25<page.evaluate("scrollY")-start<220,"Homepage wheel forced to another chapter"
+        page.mouse.wheel(0,-100);page.wait_for_timeout(500)
+        assert page.evaluate("scrollY")<50,"Homepage cannot scroll back naturally"
+        tab=page.locator(".aud-tabs button")
+        tab.nth(1).click();assert page.locator('.aud-panel:not([hidden]) a[href="/landlords"]').count()==1
+        tab.nth(3).click();assert page.locator('.aud-panel:not([hidden]) a[href="/agents"]').count()==1
+
 def record(browser,origin,items,label):
     c=context(browser,origin)
     result=[]
@@ -279,6 +426,9 @@ def record(browser,origin,items,label):
                 except Exception as e:fail.append("Navigation/focus: "+str(e))
                 try:verify_special(page,origin,item)
                 except Exception as e:fail.append("Interaction/download: "+str(e))
+                if A.interaction_pass and label=="candidate":
+                    try:verify_interaction_redesign(page,origin)
+                    except Exception as e:fail.append("Rev12 interaction: "+str(e))
                 if errors:fail.append("JavaScript errors: "+json.dumps(errors))
         except Exception as e:
             fail.append(type(e).__name__+": "+str(e))
@@ -317,15 +467,17 @@ items,sitemap=inventory(ROOT)
 assert len(items)==46,len(items)
 with serve(BASE) as old,serve(ROOT) as new,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
-    before=record(browser,old,items,"baseline")
+    if A.focused:
+        items=[x for x in items if x["route"] in ("/","/services","/case-studies","/approach","/tenants","/operators","/landlords","/agents","/contact")]
+    before=[] if A.focused else record(browser,old,items,"baseline")
     after=record(browser,new,items,"candidate")
-    differences=home_diff(home_captures(browser,old),home_captures(browser,new))
+    differences=[] if A.focused else home_diff(home_captures(browser,old),home_captures(browser,new))
     browser.close()
 by_file={r["file"]:r for r in before}
 new_failures=[]
 for r in after:
-    r["new_failures"]=sorted(set(r["failures"])-set(by_file[r["file"]]["failures"]))
-    old_cls=by_file[r["file"]].get("metrics",{}).get("cls")
+    r["new_failures"]=sorted(set(r["failures"])-set(by_file.get(r["file"],{}).get("failures",[])))
+    old_cls=by_file.get(r["file"],{}).get("metrics",{}).get("cls")
     new_cls=r.get("metrics",{}).get("cls")
     if r["kind"]=="public" and old_cls is not None and new_cls is not None:
         r["observed_layout_shift_delta"]=new_cls-old_cls
@@ -338,4 +490,7 @@ report={"engine":A.engine,"width":A.width,"height":A.height,"source_guard":guard
 print("SUMMARY",json.dumps({"routes":len(items),"sitemap":len(sitemap),"baseline_failed":sum(bool(x["failures"]) for x in before),"candidate_failed":sum(bool(x["failures"]) for x in after),"candidate_only":len(new_failures),"homepage_comparison":differences}),flush=True)
 # Existing defects are visible, not suppressed; this is a review, not a release.
 assert not any(x["failures"] for x in after),"Candidate has outstanding route failures; see report"
-assert all(x["changed_pixel_fraction"]<=.001 for x in differences),"Homepage capture mismatch; investigate"
+if not A.interaction_pass:
+    assert all(x["changed_pixel_fraction"]<=.001 for x in differences),"Homepage capture mismatch; investigate"
+# In the interaction pass visible controls intentionally change. Retain the
+# pixel delta for review, but enforce unchanged source/metadata separately.

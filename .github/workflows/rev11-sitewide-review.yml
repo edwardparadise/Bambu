@@ -1,7 +1,5 @@
 name: Rev11 isolated whole-site review
 on:
-  push:
-    branches: [review/rev11-sitewide-20261207]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +8,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 9869c8a32e48b69921ca2998e059a202fcce0e74
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,6 +40,8 @@ jobs:
             height: 900
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 9869c8a32e48b69921ca2998e059a202fcce0e74
       - uses: actions/checkout@v4
         with:
           ref: 469235cec54eff1d7dce736ff9dd847da51cccd2

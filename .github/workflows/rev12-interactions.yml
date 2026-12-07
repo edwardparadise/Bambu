@@ -1,0 +1,127 @@
+name: Rev12 interaction acceptance
+on:
+  push:
+    branches: [review/rev11-sitewide-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rev12-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static-source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/audit_site.py
+      - run: for f in *.js; do node --check "$f"; done
+      - run: python -m compileall -q tools editorial
+  focused-interactions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            width: 320
+            height: 568
+          - engine: chromium
+            width: 390
+            height: 844
+          - engine: chromium
+            width: 1440
+            height: 900
+          - engine: webkit
+            width: 390
+            height: 844
+          - engine: webkit
+            width: 1440
+            height: 900
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 1ac596955746a1cf0ff5a538fd128d0d67026967
+          path: baseline-review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual-source interaction review
+        run: |
+          mv baseline-review "$RUNNER_TEMP/bambu-baseline"
+          python tools/test_sitewide_rollout.py --interaction-pass --focused --baseline "$RUNNER_TEMP/bambu-baseline" --engine ${{ matrix.engine }} --width ${{ matrix.width }} --height ${{ matrix.height }} --output "$RUNNER_TEMP/bambu-review"
+      - name: Retain machine-readable results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/bambu-review/route-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain actual browser screenshots only in private repository
+        if: always() && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-private-captures-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/bambu-review/captures/
+          if-no-files-found: ignore
+          retention-days: 7
+  all-routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            width: 320
+            height: 568
+          - engine: chromium
+            width: 390
+            height: 844
+          - engine: chromium
+            width: 1440
+            height: 900
+          - engine: webkit
+            width: 390
+            height: 844
+          - engine: webkit
+            width: 1440
+            height: 900
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 1ac596955746a1cf0ff5a538fd128d0d67026967
+          path: baseline-review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual-source interaction review
+        run: |
+          mv baseline-review "$RUNNER_TEMP/bambu-baseline"
+          python tools/test_sitewide_rollout.py --interaction-pass --baseline "$RUNNER_TEMP/bambu-baseline" --engine ${{ matrix.engine }} --width ${{ matrix.width }} --height ${{ matrix.height }} --output "$RUNNER_TEMP/bambu-review"
+      - name: Retain machine-readable results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: routes-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/bambu-review/route-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain actual browser screenshots only in private repository
+        if: always() && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: routes-private-captures-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/bambu-review/captures/
+          if-no-files-found: ignore
+          retention-days: 7
