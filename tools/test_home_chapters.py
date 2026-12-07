@@ -27,6 +27,30 @@ try:
                 assert page.locator(".chapter-nav-button[data-chapter-direction=down]:visible").count()==4
                 assert page.locator(".aud-actions .chapter-nav-button").count()==0
                 assert page.locator(".chapter-nav-button svg path").first.evaluate("el=>getComputedStyle(el).stroke")=="rgb(244, 243, 238)"
+                # Simulate expanded/collapsed browser chrome by changing viewport height,
+                # including a return from a lower chapter. This is not physical Safari chrome testing.
+                if width in (390,430):
+                    def check_opening(label):
+                        metrics=page.evaluate("""()=>({next:document.querySelector('#bambu-approach').getBoundingClientRect().top,viewport:window.visualViewport.height,scroll:scrollY,hero:document.querySelector('.relaunch-hero').getBoundingClientRect().height})""")
+                        if abs(metrics["scroll"])>2 or abs(metrics["next"]-metrics["viewport"])>3:
+                            failures.append((engine,width,height,label,metrics))
+                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_timeout(300)
+                    check_opening("initial opening")
+                    page.locator(".bambu-hero-scroll").click()
+                    page.wait_for_timeout(650)
+                    page.set_viewport_size({"width":width,"height":height+100})
+                    page.wait_for_timeout(400)
+                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_timeout(400)
+                    check_opening("returned with collapsed chrome")
+                    if width==390:
+                        page.screenshot(path=str(OUT/f"rev09-{engine}-{width}-opening-tall.png"),animations="disabled")
+                    page.set_viewport_size({"width":width,"height":height})
+                    page.wait_for_timeout(400)
+                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_timeout(400)
+                    check_opening("returned with expanded chrome")
                 for i,sel in enumerate(selectors):
                     if i==1:
                         page.locator(".bambu-hero-scroll").click()

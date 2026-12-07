@@ -60,3 +60,9 @@ html.bambu-native-chapters{scroll-snap-type:y proximity!important;scroll-padding
 html.bambu-native-chapters body>header,html.bambu-native-chapters main#main.bambu-home>section.bambu-snap-chapter{scroll-snap-align:start!important;scroll-snap-stop:normal!important;scroll-margin-top:0!important}
 html.bambu-native-chapters:has(dialog[open]),html.bambu-native-chapters:has(details.mobile-nav[open]),html.bambu-native-chapters.bambu-chapter-zoomed{scroll-snap-type:none!important}
 @media(prefers-reduced-motion:reduce){html.bambu-native-chapters{scroll-behavior:auto!important}}
+
+/* Rev09b: the header plus opening hero fill the CURRENT visible viewport, not the smallest Safari viewport. Height can grow naturally for short screens and larger text. */
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type{
+ min-height:max(0px,calc(var(--chapter-vh,100dvh) - var(--chapter-opening-offset,var(--bambu-header-height,76px))))!important;
+ height:auto!important;max-height:none!important;
+}
