@@ -187,3 +187,27 @@ Visual comparison verified three matching existing project images with larger so
 
 ### 7 December 2026 · Release acceptance follow-up
 Exact candidate ba29667 passed chapter acceptance (eight Chromium/WebKit viewport profiles, including wheel settling and mobile WebKit simulated touch), all ten audience/project/process regression profiles, opening and paired-menu checks. General layout suite moved beyond the corrected case-study image dimensions and stopped on obsolete concept redirect assertion: source concept.html already redirects to workplace-design.html, not homepage reveal. Correct test to assert existing actual destination and main element. Docked-menu test sampled programmatic scroll during the approved startup reset (y=0); wait beyond the documented 360ms reset before sampling, matching existing reload check. No production behaviour modified in this test-only follow-up. Rerun all checks; do not claim deployment until live verification. Founder confirmed release approval and requested autonomous corrections within scope.
+
+
+### 7 December 2026 · Rev09 founder physical iPhone feedback
+Rev08 was deployed as 93ba09f / Worker 98bf16db-9289-4463-b605-fc870b013f82 at 100%. Founder reports swipe reversals/glitches on physical iPhone, despite simulated browser acceptance, and dislikes compressed footer. Restore exact Rev06 photographic footer styling; reduce only workbook whitespace and allow natural overflow if necessary. Remove custom directional touch/wheel repositioning, use native CSS proximity snap with explicit arrow alignment; disable snap for menu/dialog/zoom. Preserve all image upgrades, opening bronze rail/blue B and agreed responsive arrow visibility. Founder floated unboxed pulsing arrows for discussion; do not implement until approved. Candidate only; physical iPhone testing still outstanding, no production cutover until verified. Scope to homepage. Record remaining Cult image dimension issue separately.
+
+
+### Rev09b — opening viewport regression
+Founder screenshot after returning to top with iPhone toolbar collapsed shows next section entering the opening view. Existing opening CSS uses 100svh (small viewport), whereas later chapters use measured visual viewport. Override the opening minimum height with current measured viewport minus its actual document offset (header and any pre-hero flow), without changing content, typography, rail, or image; preserve natural growth for short/large-text views. Skip measurement during pinch zoom, remeasure on viewport/header changes. Add 390/430px browser viewport resize/return-to-top regressions for both Chromium and WebKit. Browser resize approximates browser chrome changes; physical Safari toolbar/swipe still needs confirmation. Retain Rev09 native proximity snapping and restored footer; do not deploy until checks and approval. No arrow styling change.
+
+
+### Rev09 release verification
+First run 47767330957 confirmed Chromium 390 section landings within 1px but stopped on the scroll-snap computed-style assertion. CSS serializes the default proximity value as `y` in some engines; accept either `y` or `y proximity` and log active modal/menu/root state if disabled. Do not relax the actual wheel and section geometry checks. Existing unrelated Cult remote image dimensions failure persists. Founder explicitly authorised live release once verified.
+
+
+### Rev09c — desktop wheel and mobile native scrolling separated
+Run 47768906852 completed all eight geometry profiles, both mobile browser resize/return checks, all arrow landings and Chromium wheel checks; only WebKit desktop native wheel failed to advance from Why BAMBU (next section remained 900px below). Keep native CSS proximity snapping on touch/mobile; restore the previously tested wheel-only settling approach for fine-pointer desktop, with no touch repositioning. Disable native snap on that desktop media query to avoid competing scroll mechanisms. Retest both directions and existing menus/sliders. No footer changes beyond Rev09 restoration. At 390×744 the restored footer + workbook can exceed viewport by roughly 100px; preserve the requested design and allow natural scrolling rather than clip content. Physical iPhone swipes remain unverified.
+
+
+### Rev09d — reverse wheel boundary and workbook whitespace
+Run 47769440766 passed mobile viewport resize/arrow/native destination checks and WebKit desktop wheel; Chromium desktop upward wheel overshot by one chapter. Resolve the initial chapter from the closest boundary for standard-height chapters because native wheel movement can precede event sampling; preserve ordinary scrolling within oversized content. Also tighten only the workbook panel margins and padding, not the restored photographic footer, to reduce overflow. Keep the exact previous artwork, footer layout and all copy. Repeat focused checks without weakening the wheel assertions. No physical iPhone test claimed.
+
+
+### Rev09e — final chapter reachability
+Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.

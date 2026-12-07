@@ -38,15 +38,6 @@ html body main#main.bambu-home .chapter-nav-button:active{background:#243236!imp
  html body main#main.bambu-home > section.why-drawing .why-drawing-reason p{line-height:1.38!important}
  html body main#main.bambu-home > section.relaunch-utility{padding:18px clamp(18px,5vw,40px)!important;margin:0!important}
  html body main#main.bambu-home > section.relaunch-utility>div{padding-block:0!important}
- html body main#main.bambu-home > section.relaunch-utility h2{font-size:clamp(1.35rem,5.9vw,1.85rem)!important;line-height:1.12!important;margin:4px 0 8px!important}
- html body main#main.bambu-home > section.relaunch-utility p{margin:0 0 6px!important;line-height:1.35!important}
- html body main#main.bambu-home > section.relaunch-utility .cta{margin-top:4px!important;min-height:44px!important}
- html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer>.bambu-footer-invite{min-height:0!important}
- html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-invite__inner{padding:14px clamp(18px,5vw,40px)!important;min-height:0!important;gap:9px!important}
- html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer #bambu-footer-invite-title{font-size:clamp(1.55rem,7vw,2.1rem)!important}
- html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .footer-top{padding:12px 0 8px!important}
- html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .bambu-footer-curated{margin-top:10px!important}
- html body:has(>main#main.bambu-home)>footer.site-footer.cinematic-home-footer .footer-bottom{padding:8px 0 10px!important}
 }
 @media(prefers-reduced-motion:reduce){html body main#main.bambu-home .chapter-nav-button{transition:none!important;animation:none!important}}
 
@@ -62,4 +53,28 @@ html body main#main.bambu-home .bambu-hero-destinations #design-reveal .bambu-he
  html body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-inner{padding-bottom:24px!important}
  html body main#main.bambu-home > section.why-drawing .why-drawing-reasons{padding-right:0!important}
  html body main#main.bambu-home > section.why-drawing .why-drawing-reason:last-child{padding-right:54px!important}
+}
+
+/* Rev09: let the browser handle momentum and directional snapping. No custom gesture capture. */
+html.bambu-native-chapters{scroll-snap-type:y proximity!important;scroll-padding-top:0!important}
+html.bambu-native-chapters body>header,html.bambu-native-chapters main#main.bambu-home>section.bambu-snap-chapter{scroll-snap-align:start!important;scroll-snap-stop:normal!important;scroll-margin-top:0!important}
+html.bambu-native-chapters:has(dialog[open]),html.bambu-native-chapters:has(details.mobile-nav[open]),html.bambu-native-chapters.bambu-chapter-zoomed{scroll-snap-type:none!important}
+@media(prefers-reduced-motion:reduce){html.bambu-native-chapters{scroll-behavior:auto!important}}
+
+/* Rev09b: the header plus opening hero fill the CURRENT visible viewport, not the smallest Safari viewport. Height can grow naturally for short screens and larger text. */
+html body main#main.bambu-home > section.relaunch-hero.home-scene.bambu-immersive:first-of-type{
+ min-height:max(0px,calc(var(--chapter-vh,100dvh) - var(--chapter-opening-offset,var(--bambu-header-height,76px))))!important;
+ height:auto!important;max-height:none!important;
+}
+
+/* Rev09c: native snap on touch/mobile; tested wheel settling on fine-pointer desktops only. */
+@media(min-width:951px) and (hover:hover) and (pointer:fine){html.bambu-native-chapters{scroll-snap-type:none!important}}
+
+/* Keep the approved photographic footer untouched. Remove excess white workbook spacing only. */
+@media(max-width:700px){
+ html body main#main.bambu-home > section.relaunch-utility{padding-block:8px!important}
+ html body main#main.bambu-home > section.relaunch-utility .kicker{margin:0 0 6px!important}
+ html body main#main.bambu-home > section.relaunch-utility h2{margin:0 0 6px!important}
+ html body main#main.bambu-home > section.relaunch-utility p:not(.kicker){margin:0!important}
+ html body main#main.bambu-home > section.relaunch-utility a[href*="office-move-and-refurbishment-workbook.pdf"]{margin:4px 0 0!important;min-height:44px!important}
 }

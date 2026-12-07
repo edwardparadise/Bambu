@@ -27,6 +27,30 @@ try:
                 assert page.locator(".chapter-nav-button[data-chapter-direction=down]:visible").count()==4
                 assert page.locator(".aud-actions .chapter-nav-button").count()==0
                 assert page.locator(".chapter-nav-button svg path").first.evaluate("el=>getComputedStyle(el).stroke")=="rgb(244, 243, 238)"
+                # Simulate expanded/collapsed browser chrome by changing viewport height,
+                # including a return from a lower chapter. This is not physical Safari chrome testing.
+                if width in (390,430):
+                    def check_opening(label):
+                        metrics=page.evaluate("""()=>({next:document.querySelector('#bambu-approach').getBoundingClientRect().top,viewport:window.visualViewport.height,scroll:scrollY,hero:document.querySelector('.relaunch-hero').getBoundingClientRect().height})""")
+                        if abs(metrics["scroll"])>2 or abs(metrics["next"]-metrics["viewport"])>3:
+                            failures.append((engine,width,height,label,metrics))
+                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_timeout(300)
+                    check_opening("initial opening")
+                    page.locator(".bambu-hero-scroll").click()
+                    page.wait_for_timeout(650)
+                    page.set_viewport_size({"width":width,"height":height+100})
+                    page.wait_for_timeout(400)
+                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_timeout(400)
+                    check_opening("returned with collapsed chrome")
+                    if width==390:
+                        page.screenshot(path=str(OUT/f"rev09-{engine}-{width}-opening-tall.png"),animations="disabled")
+                    page.set_viewport_size({"width":width,"height":height})
+                    page.wait_for_timeout(400)
+                    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+                    page.wait_for_timeout(400)
+                    check_opening("returned with expanded chrome")
                 for i,sel in enumerate(selectors):
                     if i==1:
                         page.locator(".bambu-hero-scroll").click()
@@ -35,11 +59,11 @@ try:
                     page.wait_for_timeout(650)
                     metrics=page.locator(sel).evaluate("""(el)=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height,viewport:window.visualViewport.height,remaining:document.documentElement.scrollHeight-scrollY})""")
                     if width in (390,1440):
-                        page.screenshot(path=str(OUT/f"rev08-{engine}-{width}-{i+1:02}.png"),animations="disabled")
+                        page.screenshot(path=str(OUT/f"rev09-{engine}-{width}-{i+1:02}.png"),animations="disabled")
                     print(engine,width,height,i,metrics,flush=True)
                     if i>0 and abs(metrics["top"])>2:failures.append((engine,width,height,i,"landing",metrics))
                     if width in (390,430) and i in (1,2,3,4) and abs(metrics["height"]-metrics["viewport"])>3:failures.append((engine,width,height,i,"height",metrics))
-                    if width in (390,430) and i==5 and abs(metrics["remaining"]-metrics["viewport"])>3:failures.append((engine,width,height,i,"footer fit",metrics))
+                    if width in (390,430) and i==5 and metrics['remaining']<metrics['viewport']-3:failures.append((engine,width,height,i,'footer reachability',metrics))
                 # Desktop mouse wheel; mobile Chromium wheel and WebKit touch-controller simulation (not a physical iPhone test).
                 if width>950:
                     for i in (4,3,2,1):
@@ -48,24 +72,29 @@ try:
                         top=page.evaluate("scrollY") if i==1 else page.locator(selectors[i-1]).evaluate("el=>el.getBoundingClientRect().top")
                         if abs(top)>2:failures.append((engine,width,height,i,"reverse",top))
                 if width in (390,1440):
-                    page.locator(selectors[2]).evaluate("el=>window.scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY),behavior:'instant'})")
-                    page.wait_for_timeout(300)
-                    def gesture(direction):
-                        if engine=="webkit" and width<700:
-                            # WebKit mobile does not expose Playwright mouse.wheel.
-                            # Model the native scroll between touchstart and touchend; test the real settling controller.
-                            page.evaluate("""d=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);const start={clientX:innerWidth/2,clientY:innerHeight/2};const finish={clientX:start.clientX,clientY:start.clientY-d*150};for(const [type,props] of [['touchstart',{touches:[start]}],['touchend',{changedTouches:[finish]}]]){if(type==='touchend')window.scrollBy({top:d*150,behavior:'instant'});const ev=new Event(type,{bubbles:true});for(const [k,v] of Object.entries(props))Object.defineProperty(ev,k,{value:v});e.dispatchEvent(ev)}}""",direction)
-                        else:
-                            page.mouse.move(width//2,height//2)
-                            page.mouse.wheel(0,150*direction)
-                    gesture(1)
-                    page.wait_for_timeout(1100)
-                    position=page.locator(selectors[3]).evaluate("el=>el.getBoundingClientRect().top")
-                    if abs(position)>2:failures.append((engine,width,height,"wheel down",position))
-                    gesture(-1)
-                    page.wait_for_timeout(1100)
-                    position=page.locator(selectors[2]).evaluate("el=>el.getBoundingClientRect().top")
-                    if abs(position)>2:failures.append((engine,width,height,"wheel up",position))
+                    snap=page.evaluate("""()=>({type:getComputedStyle(document.documentElement).scrollSnapType,root:document.documentElement.className,dialogs:[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className),menu:!!document.querySelector('details.mobile-nav[open]')})""")
+                    assert snap["type"] in (("y","y proximity") if width<950 else ("none",)),snap
+                    # Native scroll destination samples in both directions. WebKit mobile does not expose a real swipe API.
+                    for idx in (2,3,2):
+                        page.locator(selectors[idx]).evaluate("el=>window.scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY),behavior:'instant'})")
+                        page.wait_for_timeout(650)
+                        position=page.locator(selectors[idx]).evaluate("el=>el.getBoundingClientRect().top")
+                        if abs(position)>2:failures.append((engine,width,height,"native destination",idx,position))
+                    if engine=="chromium" or width>950:
+                        page.mouse.move(width//2,height//2)
+                        step=150 if width>950 else height*.94
+                        for idx,delta in ((3,step),(2,-step)):
+                            page.mouse.wheel(0,delta)
+                            page.wait_for_timeout(1100)
+                            position=page.locator(selectors[idx]).evaluate("el=>el.getBoundingClientRect().top")
+                            if abs(position)>3:failures.append((engine,width,height,"native wheel",idx,position))
+                    # Footer styling should match approved Rev06, not Rev08 compression.
+                    if width<700:
+                        assert page.locator(".bambu-footer-invite__inner").evaluate("el=>parseFloat(getComputedStyle(el).minHeight)")>=280
+                    # All footer content must be reachable, including return to top.
+                    page.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+                    page.wait_for_timeout(450)
+                    assert page.locator(".bambu-cookie-settings").is_visible()
                 page.close()
             browser.close()
 finally:server.shutdown()
