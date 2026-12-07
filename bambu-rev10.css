@@ -175,3 +175,10 @@ html.bambu-rev10 body main#main:not(.bambu-home) a.cta[href*="contact"]{backgrou
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-actions a.brief{background:#AA4850!important;border-color:#AA4850!important;box-shadow:none!important;color:#F4F5F3!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .aud-actions a.brief .arrow{color:#F4F5F3!important}
 html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene] .cinematic-project:not(.rev10-gallery-ready)>img{display:block!important}
+
+/* Keep native page scroll, usable touch targets and existing attribution. */
+html.bambu-rev10 body main#main.bambu-home .chapter-nav-button svg path{stroke:#F4F5F3!important}
+html.bambu-rev10 body main#main.bambu-home .rev10-photo-dialog{max-width:96vw}
+html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-tabs button{min-height:44px!important}
+html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-inner{padding-top:32px!important}
+html.bambu-rev10 body main#main.bambu-home .rev10-photo-frame button{min-height:44px}
