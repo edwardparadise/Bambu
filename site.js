@@ -564,6 +564,7 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
   const links = pageLinks[slug] || [['About us','about'],['How we work','approach']];
   const footerColumns = footer.querySelector('.footer-top');
   if (footerColumns) {
+    const workbook = footerColumns.querySelector('.footer-workbook');
     footerColumns.querySelectorAll(':scope > div:not(.footer-brand)').forEach(column => column.remove());
     const curated = document.createElement('div');
     curated.className = 'bambu-footer-curated';
@@ -574,6 +575,7 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
       link.textContent = label;
       curated.append(link);
     });
+    if (workbook) curated.append(workbook);
     footerColumns.append(curated);
   }
   footer.querySelector('.footer-bottom > a[href="#main"]')?.remove();
