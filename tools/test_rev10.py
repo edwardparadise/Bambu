@@ -39,6 +39,10 @@ try:
       if w in (390,1440):
        page.screenshot(path=str(OUT/f"{engine.name}-{w}-{i+1}-{names[i]}.png"),animations="disabled")
      assert "bambu-rev10-dark.svg" in page.locator("header img.unified-wordmark").get_attribute("src")
+     assert page.locator(".home-title-accessible").inner_text()=="We design and build spaces that are purposeful."
+     assert page.locator(".aud-actions a.brief").first.evaluate("el=>getComputedStyle(el).borderTopLeftRadius")== "4px"
+     assert page.locator(".aud-actions a.brief").first.evaluate("el=>getComputedStyle(el).backgroundColor")== "rgb(170, 72, 80)"
+     assert page.locator(".aud-actions a.detail").first.evaluate("el=>getComputedStyle(el).backgroundColor")== "rgba(0, 0, 0, 0)"
      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"Horizontal overflow"
      assert page.locator(".rev10-gallery img").evaluate_all("imgs=>imgs.every(i=>i.width>0 && i.height>0 && +i.getAttribute(\"width\")>0 && +i.getAttribute(\"height\")>0)")
      assert page.locator(".rev10-photo-dialog").count()==0
@@ -47,8 +51,16 @@ try:
      assert g.locator(".count").inner_text()=="02 / 04"
      g.get_by_role("button",name="Expand photograph").click(timeout=5000)
      assert page.locator(".rev10-photo-dialog").evaluate("el=>el.open")
+     dialog=page.locator(".rev10-photo-dialog")
+     assert dialog.locator("p").inner_text().startswith("2 / 4")
+     dialog.get_by_role("button",name="Next photograph").click(timeout=5000)
+     assert dialog.locator("p").inner_text().startswith("3 / 4")
+     dialog.press("ArrowLeft")
+     assert dialog.locator("p").inner_text().startswith("2 / 4")
      if w in (390,1440):page.screenshot(path=str(OUT/f"{engine.name}-{w}-expanded.png"))
-     page.locator(".rev10-photo-dialog button").click(timeout=5000)
+     dialog.locator("[data-close]").click(timeout=5000)
+     assert g.get_by_role("button",name="Expand photograph").evaluate("el=>document.activeElement===el")
+     assert g.locator(".count").inner_text()=="02 / 04"
      page.locator(".project-tabs button").nth(1).click(timeout=5000)
      assert page.locator(".cinematic-project:not([hidden]) .count").inner_text()=="01 / 03"
      for i in range(5):
@@ -60,6 +72,11 @@ try:
      assert page.locator(".rev10-case-expand").count()==3
      page.locator(".rev10-case-expand").first.click(timeout=5000)
      assert page.locator(".rev10-photo-dialog").evaluate("el=>el.open")
+     page.goto(origin+"/contact.html",wait_until="load")
+     assert page.locator(".bambu-wayfinding__link").first.get_attribute("href")=="#project-brief"
+     assert page.locator("#project-enquiry").is_hidden()
+     assert page.locator("#project-brief").is_visible()
+     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
      assert not errors,errors
      print(engine.name,w,"PASS",flush=True)
     except Exception as e:
