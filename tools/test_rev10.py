@@ -5,7 +5,7 @@ from functools import partial
 from threading import Thread
 from playwright.sync_api import sync_playwright
 from PIL import Image,ImageOps,ImageDraw,ImageFont
-import json
+import json, traceback
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"rev10-captures";OUT.mkdir(exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
@@ -80,7 +80,7 @@ try:
      assert not errors,errors
      print(engine.name,w,"PASS",flush=True)
     except Exception as e:
-     failures.append(f"{engine.name} {w}: {e}")
+     failures.append(f"{engine.name} {w}: {type(e).__name__}: {e}\n{traceback.format_exc()}")
      page.screenshot(path=str(OUT/f"{engine.name}-{w}-failure.png"),animations="disabled")
      print(failures[-1],flush=True)
     page.close()
