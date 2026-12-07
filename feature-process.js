@@ -70,49 +70,7 @@
     workbook.before(section);
     select(0);
   }
-  function mountApproach() {
-    const section=document.querySelector('main.approach-redesign #approach-process');
-    if (!section||section.dataset.phaseSupplement==='ready')return;
-    const group=section.querySelector('.bambu-phase-tabs');
-    const rail=section.querySelector('#approach-phases-rail');
-    const stations=Array.from(rail?.querySelectorAll('.tube-stations>li')||[]);
-    const tabs=Array.from(group?.querySelectorAll('[data-phase-index]')||[]);
-    if(stations.length!==5||tabs.length!==5)return;
-    section.dataset.phaseSupplement='ready';
-    stations.forEach((station,index)=>{
-      const stage=stages[index];
-      const box=station.querySelector('.bambu-route-output');
-      if(!box)return;
-
-      tabs[index].setAttribute('aria-controls',station.id);
-    });
-    // Delegate selection to process-horizontal.js, the controller for native scroll, touring,
-    // hover, arrows, counter and reduced motion. Its arrow keys previously only moved focus.
-    group.addEventListener('keydown',e=>{
-      const index=tabs.indexOf(e.target.closest('button'));
-      if(index<0)return;
-      const next=keyStage(e,index);
-      if(next===null)return;
-      e.preventDefault();e.stopPropagation();
-      tabs[next].focus({preventScroll:true});
-      tabs[next].click();
-    },true);
-    function restoreStageLink() {
-      const index=stages.findIndex(stage=>'#'+stage.id===location.hash);
-      if(index<0)return;
-      // Let layout and native fragment handling settle before aligning the existing rail.
-      requestAnimationFrame(()=>{
-        if(location.hash!=='#'+stages[index].id)return;
-        tabs[index].click();
-        rail.scrollTo({left:rail.clientWidth*index,behavior:'instant'});
-        section.scrollIntoView({block:'start',behavior:'instant'});
-      });
-    }
-    window.addEventListener('hashchange',restoreStageLink);
-    window.addEventListener('pageshow',event=>{if(!event.persisted)restoreStageLink();});
-    restoreStageLink();
-  }
-  function mount(){mountHome();mountApproach();}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
-  else mount();
+  // Rev12: native fragment links now target the actual visible ordered stages.
+  function mount(){mountHome();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

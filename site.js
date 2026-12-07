@@ -802,3 +802,65 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
     if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
   }
 })();
+
+
+/* Rev12: service selection is a local rail action, projects are document
+   sections, and technical content is readable without carousel controls. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.documentElement,main=document.querySelector('body>main#main');
+ if(!root.classList.contains('bambu-rev10')||!main||/noindex/i.test(document.querySelector('meta[name="robots"]')?.content||''))return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const behavior=()=>reduced.matches?'auto':'smooth';
+ const rail=main.querySelector('#service-showcase');
+ if(rail){
+   const cards=[...rail.querySelectorAll('.interaction-service-card')],nav=main.querySelector('.service-showcase-index'),links=[...nav.querySelectorAll('a')];
+   const controls=main.querySelector('.service-showcase-controls'),prev=controls.querySelector('[data-service-prev]'),next=controls.querySelector('[data-service-next]'),count=controls.querySelector('[data-service-position]');
+   let requested=null,frame=0,timer=0;
+   const max=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
+   const inset=()=>rail.getBoundingClientRect().left+(parseFloat(getComputedStyle(rail).paddingLeft)||0);
+   const active=()=>{if(rail.scrollLeft>=max()-2&&max()>2)return cards.length-1;
+    return cards.reduce((best,c,i)=>Math.abs(c.getBoundingClientRect().left-inset())<Math.abs(cards[best].getBoundingClientRect().left-inset())?i:best,0)};
+   const sync=()=>{frame=0;const i=requested??active();links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+    count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max()-2;};
+   const schedule=()=>{if(!frame)frame=requestAnimationFrame(sync);};
+   const settle=()=>{clearTimeout(timer);timer=setTimeout(()=>{requested=null;schedule()},180);};
+   const move=i=>{i=Math.max(0,Math.min(cards.length-1,i));requested=i;
+    const x=rail.scrollLeft+cards[i].getBoundingClientRect().left-inset();
+    rail.scrollTo({left:Math.max(0,Math.min(max(),x)),behavior:behavior()});sync();settle();};
+   links.forEach((a,i)=>a.addEventListener('click',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();move(i)}));
+   prev.addEventListener('click',()=>move(active()-1));next.addEventListener('click',()=>move(active()+1));
+   rail.addEventListener('scroll',()=>{schedule();settle()},{passive:true});
+   rail.addEventListener('pointerdown',()=>{requested=null;clearTimeout(timer)},{passive:true});
+   rail.addEventListener('keydown',e=>{if(e.target!==rail||e.altKey||e.ctrlKey||e.metaKey)return;
+     const n={ArrowLeft:active()-1,ArrowRight:active()+1,Home:0,End:cards.length-1}[e.key];if(n!==undefined){e.preventDefault();move(n)}});
+   if('ResizeObserver'in window)new ResizeObserver(schedule).observe(rail);
+   controls.hidden=false;sync();
+   const initial=cards.findIndex(c=>'#'+c.id===location.hash);if(initial>=0)requestAnimationFrame(()=>move(initial));
+ }
+ const projectIndex=main.querySelector('#project-index');
+ if(projectIndex){
+   main.querySelectorAll('.project-document-grid article.bambu-cs-card').forEach(card=>{
+     const body=card.querySelector('.bambu-cs-card__body');if(!body)return;
+     const back=document.createElement('a');back.href='#project-index';back.className='project-back-link';back.textContent='All projects';body.append(back);
+   });
+ }
+ // Existing non-photographic content deserves a grid or ordered list rather
+ // than one-card-at-a-time paging. Leave interactive planning tools untouched.
+ for(const sel of ['.bambu-company-principles__grid','main[data-study="delivery-network"] .about-articles','.operator-roadmap','#occupier-tech-rail']){
+   const list=main.querySelector(sel);if(!list)continue;
+   list.classList.add('interaction-reading-grid');
+   list.removeAttribute('tabindex');
+   const cue=list.closest('section')?.querySelector('.bambu-slider-cue,.occupier-tech__controls');
+   if(cue)cue.hidden=true;
+ }
+ const roadmap=main.querySelector('.operator-roadmap');
+ if(roadmap){
+   const nav=document.createElement('nav');nav.className='bambu-journey-index';nav.setAttribute('aria-label','Jump to an operator stage');
+   [...roadmap.children].forEach((li,i)=>{const h=li.querySelector('h3');if(!h)return;li.id=li.id||'operator-stage-'+(i+1);const a=document.createElement('a');a.href='#'+li.id;a.textContent=h.textContent.trim();nav.append(a)});
+   roadmap.before(nav);
+ }
+ // Direct audience routes already exist in the approved homepage tabs and
+ // Who we work with menu. Preserve them, including distinct landlord/agent
+ // destinations and role-prefilled enquiry links.
+});
