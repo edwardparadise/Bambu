@@ -207,3 +207,7 @@ Run 47768906852 completed all eight geometry profiles, both mobile browser resiz
 
 ### Rev09d — reverse wheel boundary and workbook whitespace
 Run 47769440766 passed mobile viewport resize/arrow/native destination checks and WebKit desktop wheel; Chromium desktop upward wheel overshot by one chapter. Resolve the initial chapter from the closest boundary for standard-height chapters because native wheel movement can precede event sampling; preserve ordinary scrolling within oversized content. Also tighten only the workbook panel margins and padding, not the restored photographic footer, to reduce overflow. Keep the exact previous artwork, footer layout and all copy. Repeat focused checks without weakening the wheel assertions. No physical iPhone test claimed.
+
+
+### Rev09e — final chapter reachability
+Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.

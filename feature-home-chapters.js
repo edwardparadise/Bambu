@@ -27,6 +27,9 @@ function measure(){
  if(h>0&&root.style.getPropertyValue('--chapter-vh')!==h+'px')root.style.setProperty('--chapter-vh',h+'px');
  const px=Math.round(offset*100)/100+'px';
  if(root.style.getPropertyValue('--chapter-opening-offset')!==px)root.style.setProperty('--chapter-opening-offset',px);
+ // Ensure the last chapter has a reachable top even when its natural content is shorter than the viewport. Keep the restored footer's intrinsic content and spacing; only add charcoal background if needed.
+ const footer=document.querySelector('footer.cinematic-home-footer');
+ if(footer){const distance=footer.getBoundingClientRect().top-sections[5].getBoundingClientRect().top;const min=Math.max(0,Math.ceil(h-distance))+'px';if(footer.style.getPropertyValue('min-height')!==min)footer.style.setProperty('min-height',min,'important')}
  schedule()
 }
 // Native CSS scroll snapping owns all touch and wheel momentum. No gesture-induced scrollTo.
