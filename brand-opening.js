@@ -8,7 +8,7 @@
   if (!drawing || !header || !overlay.showModal || reduced.matches || document.hidden || location.hash) return;
 
   const replay = new URLSearchParams(location.search).get('intro') === '1';
-  if (!replay && document.referrer && new URL(document.referrer).origin === location.origin) return;
+  if (!replay) return; // Rev12: no automatic introduction or blocking modal.
   try {
     const key = 'bambu-fullscreen-opening-seen';
     if (!replay && sessionStorage.getItem(key)) return;

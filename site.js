@@ -741,7 +741,7 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
    Only replace recognised interface arrow glyphs, never editorial copy. */
 (() => {
   const root=document.documentElement, main=document.querySelector('body>main#main');
-  if(!root.classList.contains('bambu-rev10') || !main || main.classList.contains('bambu-home') ||
+  if(!root.classList.contains('bambu-rev10') || !main ||
     /noindex/i.test(document.querySelector('meta[name="robots"]')?.content||'')) return;
   const NS='http://www.w3.org/2000/svg';
   const glyph=/^[↗→←↓↑][\uFE0E\uFE0F]?$/u;
@@ -762,7 +762,8 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
     return span;
   }
   function convert(control) {
-    for(const span of control.querySelectorAll('span[aria-hidden="true"]:not([data-bambu-ui-arrow])')) {
+    if(main.classList.contains('bambu-home')&&!control.closest('.rev10-gallery,.rev10-photo-dialog'))return;
+    for(const span of control.querySelectorAll('span[aria-hidden="true"]:not([data-bambu-ui-arrow]),b[aria-hidden="true"]:not([data-bambu-ui-arrow])')) {
       if(!span.children.length && glyph.test(span.textContent.trim())) decorate(span,direction(span.textContent.trim()[0]));
     }
     for(const svg of control.querySelectorAll('svg.link-arrow[aria-hidden="true"]:not([data-bambu-ui-arrow])')) {
@@ -815,25 +816,25 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(rail){
    const cards=[...rail.querySelectorAll('.interaction-service-card')],nav=main.querySelector('.service-showcase-index'),links=[...nav.querySelectorAll('a')];
    const controls=main.querySelector('.service-showcase-controls'),prev=controls.querySelector('[data-service-prev]'),next=controls.querySelector('[data-service-next]'),count=controls.querySelector('[data-service-position]');
-   let requested=null,frame=0,timer=0;
+   let requested=null,selected=0,frame=0,timer=0;
    const max=()=>Math.max(0,rail.scrollWidth-rail.clientWidth);
    const inset=()=>rail.getBoundingClientRect().left+(parseFloat(getComputedStyle(rail).paddingLeft)||0);
    const active=()=>{if(rail.scrollLeft>=max()-2&&max()>2)return cards.length-1;
     return cards.reduce((best,c,i)=>Math.abs(c.getBoundingClientRect().left-inset())<Math.abs(cards[best].getBoundingClientRect().left-inset())?i:best,0)};
-   const sync=()=>{frame=0;const i=requested??active();links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   const sync=()=>{frame=0;const i=requested??active();selected=i;links.forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
     count.textContent=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
-    prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft>=max()-2;};
+    prev.disabled=i===0;next.disabled=i===cards.length-1;};
    const schedule=()=>{if(!frame)frame=requestAnimationFrame(sync);};
-   const settle=()=>{clearTimeout(timer);timer=setTimeout(()=>{requested=null;schedule()},180);};
+   const settle=()=>{clearTimeout(timer);timer=setTimeout(schedule,180);};
    const move=i=>{i=Math.max(0,Math.min(cards.length-1,i));requested=i;
     const x=rail.scrollLeft+cards[i].getBoundingClientRect().left-inset();
     rail.scrollTo({left:Math.max(0,Math.min(max(),x)),behavior:behavior()});sync();settle();};
    links.forEach((a,i)=>a.addEventListener('click',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();move(i)}));
-   prev.addEventListener('click',()=>move(active()-1));next.addEventListener('click',()=>move(active()+1));
+   prev.addEventListener('click',()=>move(selected-1));next.addEventListener('click',()=>move(selected+1));
    rail.addEventListener('scroll',()=>{schedule();settle()},{passive:true});
-   rail.addEventListener('pointerdown',()=>{requested=null;clearTimeout(timer)},{passive:true});
+   rail.addEventListener('pointerdown',()=>{requested=null;clearTimeout(timer)},{passive:true});rail.addEventListener('wheel',()=>{requested=null;clearTimeout(timer)},{passive:true});
    rail.addEventListener('keydown',e=>{if(e.target!==rail||e.altKey||e.ctrlKey||e.metaKey)return;
-     const n={ArrowLeft:active()-1,ArrowRight:active()+1,Home:0,End:cards.length-1}[e.key];if(n!==undefined){e.preventDefault();move(n)}});
+     const n={ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:cards.length-1}[e.key];if(n!==undefined){e.preventDefault();move(n)}});
    if('ResizeObserver'in window)new ResizeObserver(schedule).observe(rail);
    controls.hidden=false;sync();
    const initial=cards.findIndex(c=>'#'+c.id===location.hash);if(initial>=0)requestAnimationFrame(()=>move(initial));

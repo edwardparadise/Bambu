@@ -9,7 +9,7 @@
  cue.addEventListener('click',event=>{
    event.preventDefault();
    target.setAttribute('tabindex','-1');
-   window.scrollTo({top:Math.ceil(target.getBoundingClientRect().top+window.scrollY),behavior:reduce.matches?'instant':'smooth'});
+   target.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
    target.focus({preventScroll:true});
  });
 })();
