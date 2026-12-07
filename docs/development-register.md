@@ -211,3 +211,7 @@ Run 47769440766 passed mobile viewport resize/arrow/native destination checks an
 
 ### Rev09e — final chapter reachability
 Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.
+
+
+### Design decision review: twelve desktop/audience/project/photo alternatives
+Founder requested three options per category. Keep Signature palette, logo geometry and both approved menu structures. Capture-only branch; actual existing audience and case study source text, links and photographs; Bodoni Moda candidate and Manrope. 12 desktop prototypes plus nine mobile counterparts, native axis distinction in the prototype galleries, no deployment and no claim of resolved production swipe behaviour. Project imagery retains previous-role attribution and Saga building reference label. Do not merge. Options to be approved before implementation.
