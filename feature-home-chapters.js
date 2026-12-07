@@ -10,6 +10,7 @@ function measure(){
  if(h>0&&root.style.getPropertyValue('--chapter-vh')!==h+'px')root.style.setProperty('--chapter-vh',h+'px');
  const px=Math.round(offset*100)/100+'px';
  if(root.style.getPropertyValue('--chapter-opening-offset')!==px)root.style.setProperty('--chapter-opening-offset',px);
+ const footer=document.querySelector('footer.cinematic-home-footer');if(footer&&h>0&&footer.style.getPropertyValue('min-height')!==h+'px')footer.style.setProperty('min-height',h+'px','important');
 }
 root.classList.remove('bambu-native-chapters');
 window.addEventListener('resize',measure,{passive:true});

@@ -865,3 +865,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  // Who we work with menu. Preserve them, including distinct landlord/agent
  // destinations and role-prefilled enquiry links.
 });
+
+/* Collision guard for the existing homepage menu and approved reveal bar. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const main=document.querySelector('main.bambu-home'),root=document.documentElement;
+ const menu=document.querySelector('header details.mobile-nav'),summary=menu?.querySelector(':scope>summary');
+ const reveal=main?.querySelector('#design-reveal');if(!summary||!reveal)return;
+ const study=main.querySelector('[data-study-open]');let frame=0;
+ function update(){frame=0;const a=summary.getBoundingClientRect();
+ const overlap=el=>{if(!el)return false;const b=el.getBoundingClientRect();return b.width>0&&b.height>0&&a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6};
+ root.classList.toggle('bambu-slider-collision',root.classList.contains('bambu-menu-docked')&&!menu.open&&(overlap(reveal)||overlap(study)));}
+ const queue=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});menu.addEventListener('toggle',queue);window.visualViewport?.addEventListener('resize',queue,{passive:true});queue();
+});

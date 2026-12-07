@@ -721,7 +721,10 @@ html.bambu-rev10:has(>body>main#main:not([hidden])):not(:has(>head meta[name="ro
 }
 html.bambu-rev10:has(>body>main#main:not([hidden])):not(:has(>head meta[name="robots"][content*="noindex"])) body>main.bambu-home .bambu-hero-range-wrap [data-bambu-hero-hit]{min-height:44px!important}
 @media(max-width:950px){
- html.bambu-rev10:has(>body>main#main:not([hidden])):not(:has(>head meta[name="robots"][content*="noindex"])) body:has(>main.bambu-home)>header{position:sticky!important;top:0!important;z-index:100!important;background:#191B1F!important}
- html.bambu-rev10:has(>body>main#main:not([hidden])):not(:has(>head meta[name="robots"][content*="noindex"])):has(>body>main.bambu-home){scroll-padding-top:calc(var(--inner-header-height,76px) + 8px)!important}
- html.bambu-rev10:has(>body>main#main:not([hidden])):not(:has(>head meta[name="robots"][content*="noindex"])) body>main.bambu-home #design-reveal{scroll-margin-top:12px}
+ 
+ 
+ 
 }
+
+/* Rev12b: keep the approved docked header, without covering the reveal. */
+html.bambu-rev10.bambu-slider-collision.bambu-menu-docked body:has(>main.bambu-home)>header .masthead details.mobile-nav:not([open])>summary:not(:focus){visibility:hidden!important;pointer-events:none!important}

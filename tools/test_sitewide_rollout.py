@@ -76,7 +76,7 @@ def source_guard():
     old=subprocess.check_output(["git","ls-files","-z"],cwd=BASE).decode().split("\0")
     allowed={"bambu-rev10.css","site.js","docs/development-register.md","docs/HANDOVER.md"}
     if A.interaction_pass:
-        allowed.update(["services.html","case-studies.html","index.html","bambu-rev10.css","site.js","bambu-case-studies-carousel.js","feature-home-chapters.js","bambu-home-immersive.js","bambu-home-opening-20261205.js","process-horizontal.js","bambu-refined-sliders.js","feature-process.js","strategy-design.js","home-scroll.js","brand-opening.js","bambu-editorial-interactions.js","process-story.js","occupier-tech.js","tools/audit_site.py","tools/test_sitewide_rollout.py",".github/workflows/rev11-sitewide-review.yml","docs/development-register.md","docs/HANDOVER.md","docs/SITEWIDE-ROLLOUT.md","feature-home-cinematic.js","bambu-rev10-interactions.js"])
+        allowed.update(["approach.html","tenants.html","services.html","case-studies.html","index.html","bambu-rev10.css","site.js","bambu-case-studies-carousel.js","feature-home-chapters.js","bambu-home-immersive.js","bambu-home-opening-20261205.js","process-horizontal.js","bambu-refined-sliders.js","feature-process.js","strategy-design.js","home-scroll.js","brand-opening.js","bambu-editorial-interactions.js","process-story.js","occupier-tech.js","tools/audit_site.py","tools/test_sitewide_rollout.py",".github/workflows/rev11-sitewide-review.yml","docs/development-register.md","docs/HANDOVER.md","docs/SITEWIDE-ROLLOUT.md","feature-home-cinematic.js","bambu-rev10-interactions.js"])
     changed=[]
     for name in filter(None,old):
         src,dst=BASE/name,ROOT/name
@@ -310,8 +310,14 @@ def verify_interaction_redesign(page,origin):
         rail.scroll_into_view_if_needed()
         before=page.evaluate("scrollY")
         b=rail.bounding_box();page.mouse.move(b["x"]+b["width"]/2,max(90,min(A.height-90,b["y"]+80)))
-        page.mouse.wheel(0,120);page.wait_for_timeout(500)
-        assert page.evaluate("scrollY")>before+25,"Vertical scroll trapped"
+        if A.engine=="webkit" and MOBILE:
+            # Mobile WebKit does not implement Playwright mouse.wheel.
+            page.evaluate("window.scrollBy(0,120)");page.wait_for_timeout(350)
+            assert page.evaluate("scrollY")>before+25,"WebKit native vertical scrolling failed"
+        else:
+            page.mouse.wheel(0,120);page.wait_for_timeout(500)
+            delta=page.evaluate("scrollY")-before
+            assert delta>25,f"Vertical wheel scroll trapped: delta={delta}, origin={before}, rail={b}"
         page.locator(".service-showcase-index a").first.click()
         cards.first.click();page.wait_for_url("**/workplace-design")
         page.go_back();page.wait_for_load_state("domcontentloaded")
@@ -370,9 +376,16 @@ def verify_interaction_redesign(page,origin):
         page.evaluate("window.scrollTo(0,0)")
         page.wait_for_timeout(400)
         start=page.evaluate("scrollY")
-        page.mouse.move(A.width//2,A.height//2);page.mouse.wheel(0,100);page.wait_for_timeout(600)
-        assert 25<page.evaluate("scrollY")-start<220,"Homepage wheel forced to another chapter"
-        page.mouse.wheel(0,-100);page.wait_for_timeout(500)
+        page.mouse.move(A.width//2,A.height//2)
+        if A.engine=="webkit" and MOBILE:
+            page.evaluate("window.scrollBy(0,100)");page.wait_for_timeout(350)
+            assert 25<page.evaluate("scrollY")-start<220,"WebKit native scroll was not free"
+            page.evaluate("window.scrollBy(0,-100)");page.wait_for_timeout(350)
+        else:
+            page.mouse.wheel(0,100);page.wait_for_timeout(600)
+            delta=page.evaluate("scrollY")-start
+            assert 25<delta<220,f"Homepage wheel movement outside expected range: delta={delta}"
+            page.mouse.wheel(0,-100);page.wait_for_timeout(500)
         assert page.evaluate("scrollY")<50,"Homepage cannot scroll back naturally"
         tab=page.locator(".aud-tabs button")
         tab.nth(1).click();assert page.locator('.aud-panel:not([hidden]) a[href="/landlords"]').count()==1
@@ -387,8 +400,17 @@ def record(browser,origin,items,label):
         page.on("pageerror",lambda e: errors.append(str(e)))
         rec={**item,"variant":label}
         try:
-            response=ready(page,origin,item["route"] if item["kind"]=="public" else "/"+item["file"])
-            if not response or response.status>=400:fail.append("HTTP load failed")
+            if item["kind"]=="redirect":
+                old_path="/"+item["file"]
+                page.goto(origin+old_path,wait_until="commit",timeout=20000)
+                page.wait_for_function("(old)=>location.pathname!==old",arg=old_path,timeout=6000)
+                page.wait_for_load_state("domcontentloaded",timeout=10000)
+                page.wait_for_timeout(300)
+                rec["redirect_destination"]=urlsplit(page.url).path
+                response=None
+            else:
+                response=ready(page,origin,item["route"] if item["kind"]=="public" else "/"+item["file"])
+                if not response or response.status>=400:fail.append("HTTP load failed")
             m=read_metrics(page);rec["metrics"]=m
             if item["kind"]=="redirect":
                 # Legacy aliases must resolve to an existing page, without

@@ -4,7 +4,7 @@
 (()=>{
  for(const controls of document.querySelectorAll('[data-process-controls]')){
   const rail=document.getElementById(controls.dataset.processControls);
-  if(!rail)continue;
+  if(!rail||rail.classList.contains('bambu-journey-flow'))continue;
   const section=controls.closest('section'),stations=[...rail.querySelectorAll('.tube-stations>li')];
   const group=section?.querySelector('.bambu-phase-tabs');
   const tabs=[...(group?.querySelectorAll('[data-phase-index]')||[])];
