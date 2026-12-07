@@ -860,7 +860,14 @@ def test_mobile_edition(page, base):
     expect(page.locator('.masthead img.unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-rev10-dark\.svg(?:\?|$)'))
     expect(page.locator('.bambu-connect-launch')).to_have_count(0)
     expect(page.locator('.hero-study-link, .home-scroll-cue')).to_have_count(0)
-    assert page.locator('.home-scene .relaunch-actions .cta').evaluate("el => getComputedStyle(el).borderTopWidth") == '0px'
+    # Rev09/10 cinematic opening replaces the old relaunch-actions group.
+    contact = page.locator('.bambu-hero-destination--contact')
+    expect(contact).to_have_count(1)
+    expect(contact).to_have_attribute('href', 'contact')
+    expect(page.locator('.bambu-hero-destinations a[href="case-studies"]')).to_have_count(1)
+    expect(page.locator('.bambu-hero-scroll')).to_have_attribute('href', '#bambu-approach')
+    if contact.is_visible():
+        assert contact.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(170, 72, 80)'
     expect(page.locator('.bambu-home .bambu-wayfinding__link')).to_be_visible()
     cue = page.locator('.bambu-home .bambu-wayfinding__link').bounding_box()
     assert cue['y'] >= 0 and cue['y'] + cue['height'] <= page.viewport_size['height'], cue

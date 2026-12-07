@@ -1,0 +1,42 @@
+name: Rev10 legacy regression comparison (diagnostic)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/probe_regression_functions.py'
+      - 'tools/test_layouts.py'
+      - '.github/workflows/rev10-regression-comparison.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [360, 1440]
+        source: [candidate, baseline]
+    env:
+      BAMBU_CHROMIUM: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - uses: actions/checkout@v4
+        if: matrix.source == 'baseline'
+        with:
+          ref: c3da6abf3dbef642cdfa9553bc38f51589ff85b6
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0
+      - run: python candidate/tools/probe_regression_functions.py ${{ matrix.source }} ${{ matrix.width }} ${{ matrix.source }} diagnostic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-diagnostic-${{ matrix.source }}-${{ matrix.width }}
+          path: diagnostic/
+          if-no-files-found: ignore
+          retention-days: 7
