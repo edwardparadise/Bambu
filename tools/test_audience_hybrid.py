@@ -85,7 +85,7 @@ try:
                     img = root.locator(f'[data-audience-photo="{role}"]')
                     expect(root.locator(".audience-hybrid-photo.is-active")).to_have_count(1)
                     expect(img).to_have_class(re.compile(r"\bis-active\b"))
-                    expected_photos = {"occupier": "/assets/projects/havas-user-10-02.jpg", "landlord": "/assets/projects/havas-user-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
+                    expected_photos = {"occupier": "/assets/projects/havas-meeting-room-10-02.jpg", "landlord": "/assets/projects/havas-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
                     expect(img).to_have_attribute("src", expected_photos[role])
                     expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
                     assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.12)'"), (name, width, role, "blue active")

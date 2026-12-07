@@ -40,7 +40,7 @@ try:
                     if i>0 and abs(metrics["top"])>2:failures.append((engine,width,height,i,"landing",metrics))
                     if width in (390,430) and i in (1,2,3,4) and abs(metrics["height"]-metrics["viewport"])>3:failures.append((engine,width,height,i,"height",metrics))
                     if width in (390,430) and i==5 and abs(metrics["remaining"]-metrics["viewport"])>3:failures.append((engine,width,height,i,"footer fit",metrics))
-                # Test desktop up buttons; mobile upward and downward wheel gestures use the same native-scroll settling path.
+                # Desktop mouse wheel; mobile Chromium wheel and WebKit touch-controller simulation (not a physical iPhone test).
                 if width>950:
                     for i in (4,3,2,1):
                         page.locator(selectors[i]+" [data-chapter-target='"+str(i-1)+"']:visible").first.click()
@@ -50,12 +50,19 @@ try:
                 if width in (390,1440):
                     page.locator(selectors[2]).evaluate("el=>window.scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY),behavior:'instant'})")
                     page.wait_for_timeout(300)
-                    page.mouse.move(width//2,height//2)
-                    page.mouse.wheel(0,150)
+                    def gesture(direction):
+                        if engine=="webkit" and width<700:
+                            # WebKit mobile does not expose Playwright mouse.wheel.
+                            # Model the native scroll between touchstart and touchend; test the real settling controller.
+                            page.evaluate("""d=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);const start={clientX:innerWidth/2,clientY:innerHeight/2};const finish={clientX:start.clientX,clientY:start.clientY-d*150};for(const [type,props] of [['touchstart',{touches:[start]}],['touchend',{changedTouches:[finish]}]]){if(type==='touchend')window.scrollBy({top:d*150,behavior:'instant'});const ev=new Event(type,{bubbles:true});for(const [k,v] of Object.entries(props))Object.defineProperty(ev,k,{value:v});e.dispatchEvent(ev)}}""",direction)
+                        else:
+                            page.mouse.move(width//2,height//2)
+                            page.mouse.wheel(0,150*direction)
+                    gesture(1)
                     page.wait_for_timeout(1100)
                     position=page.locator(selectors[3]).evaluate("el=>el.getBoundingClientRect().top")
                     if abs(position)>2:failures.append((engine,width,height,"wheel down",position))
-                    page.mouse.wheel(0,-150)
+                    gesture(-1)
                     page.wait_for_timeout(1100)
                     position=page.locator(selectors[2]).evaluate("el=>el.getBoundingClientRect().top")
                     if abs(position)>2:failures.append((engine,width,height,"wheel up",position))
