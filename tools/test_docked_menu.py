@@ -27,6 +27,8 @@ def main():
                             expect(page.locator('.bambu-opening')).to_be_hidden()
                             page.wait_for_function("document.querySelector('[data-bambu-hero-interactive]').dataset.revealSettled === 'true'",timeout=15000)
                         page.evaluate("document.fonts.ready")
+                        # Let the approved initial load/pageshow reset finish before sampling a programmatic scroll. User input cancels that reset immediately.
+                        if route=="index.html": page.wait_for_timeout(500)
                         page.evaluate("scrollTo({top:Math.max(300,(document.documentElement.scrollHeight-innerHeight)/2),behavior:'instant'})")
                         try:
                             page.wait_for_function("document.documentElement.classList.contains('bambu-menu-docked')",timeout=8000)
