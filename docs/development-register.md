@@ -211,3 +211,7 @@ Run 47769440766 passed mobile viewport resize/arrow/native destination checks an
 
 ### Rev09e — final chapter reachability
 Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.
+
+
+### Rev10 final founder approval — 7 December 2026
+Founder approved recommended original wordmark geometry, thicker INTERIORS (3.3), two-colour charcoal/red light and off-white/red dark, #AA4850, and requested live release. Start isolated implementation from Rev09; preserve current site until full acceptance. #58. New master vectors created in branch; not deployed. Existing physical iPhone navigation remains release gate; prior #54–57 reviews are capture-only.
