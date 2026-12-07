@@ -215,3 +215,5 @@ Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks
 
 ### Rev10 final founder approval — 7 December 2026
 Founder approved recommended original wordmark geometry, thicker INTERIORS (3.3), two-colour charcoal/red light and off-white/red dark, #AA4850, and requested live release. Start isolated implementation from Rev09; preserve current site until full acceptance. #58. New master vectors created in branch; not deployed. Existing physical iPhone navigation remains release gate; prior #54–57 reviews are capture-only.
+
+Rev10 actual-source homepage and case study candidate: port reviewed CSS and gallery/lifecycle controls into explicit source files. Existing original imagery, source text and menus preserved. New icon and slider B. Remaining shared pages, palette migration, visual acceptance and physical iPhone navigation outstanding. No deployment.
