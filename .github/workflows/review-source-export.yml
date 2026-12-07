@@ -1,0 +1,26 @@
+name: Read-only website source export
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/review-source-export.yml'
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ad7ec2b9ace0c811701deba6826d819197c0fb06
+          persist-credentials: false
+      - name: Package existing public website files for offline review
+        run: |
+          mkdir -p "$RUNNER_TEMP/review"
+          git archive --format=zip --output="$RUNNER_TEMP/review/website-source.zip" HEAD -- . ':!drafts' ':!docs' ':!.github' ':!editorial' ':!tools'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: existing-website-source
+          path: ${{ runner.temp }}/review/website-source.zip
+          retention-days: 1
