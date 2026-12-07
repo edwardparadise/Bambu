@@ -200,7 +200,7 @@ html.bambu-rev10 body main#main.bambu-home .rev10-photo-frame button{min-height:
  html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="03C"] .feature-overlay .underlink{margin:0!important;min-height:44px!important}
  html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="03C"] .work-switch>.underlink{min-height:44px!important;margin:0!important}
  .rev10-gallery{gap:4px}
- .rev10-photo-frame{height:clamp(190px,calc(var(--chapter-vh,100dvh) - 450px),350px)}
+ .rev10-photo-frame{height:clamp(190px,calc(var(--chapter-vh,100dvh) - 478px),350px)}
  .rev10-photo-controls{min-height:44px}
  .rev10-credit{line-height:1.3}
 }
