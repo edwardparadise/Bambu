@@ -72,7 +72,8 @@ try:
                         top=page.evaluate("scrollY") if i==1 else page.locator(selectors[i-1]).evaluate("el=>el.getBoundingClientRect().top")
                         if abs(top)>2:failures.append((engine,width,height,i,"reverse",top))
                 if width in (390,1440):
-                    assert page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")=="y proximity"
+                    snap=page.evaluate("""()=>({type:getComputedStyle(document.documentElement).scrollSnapType,root:document.documentElement.className,dialogs:[...document.querySelectorAll('dialog[open]')].map(x=>x.id||x.className),menu:!!document.querySelector('details.mobile-nav[open]')})""")
+                    assert snap["type"] in ("y","y proximity"),snap
                     # Native scroll destination samples in both directions. WebKit mobile does not expose a real swipe API.
                     for idx in (2,3,2):
                         page.locator(selectors[idx]).evaluate("el=>window.scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY),behavior:'instant'})")

@@ -195,3 +195,7 @@ Rev08 was deployed as 93ba09f / Worker 98bf16db-9289-4463-b605-fc870b013f82 at 1
 
 ### Rev09b — opening viewport regression
 Founder screenshot after returning to top with iPhone toolbar collapsed shows next section entering the opening view. Existing opening CSS uses 100svh (small viewport), whereas later chapters use measured visual viewport. Override the opening minimum height with current measured viewport minus its actual document offset (header and any pre-hero flow), without changing content, typography, rail, or image; preserve natural growth for short/large-text views. Skip measurement during pinch zoom, remeasure on viewport/header changes. Add 390/430px browser viewport resize/return-to-top regressions for both Chromium and WebKit. Browser resize approximates browser chrome changes; physical Safari toolbar/swipe still needs confirmation. Retain Rev09 native proximity snapping and restored footer; do not deploy until checks and approval. No arrow styling change.
+
+
+### Rev09 release verification
+First run 47767330957 confirmed Chromium 390 section landings within 1px but stopped on the scroll-snap computed-style assertion. CSS serializes the default proximity value as `y` in some engines; accept either `y` or `y proximity` and log active modal/menu/root state if disabled. Do not relax the actual wheel and section geometry checks. Existing unrelated Cult remote image dimensions failure persists. Founder explicitly authorised live release once verified.
