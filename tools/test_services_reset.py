@@ -66,6 +66,9 @@ def check(p,w,stack=False):
     assert p.locator(".sr-sketch img").evaluate("i=>i.complete&&i.naturalWidth>0"),"Sketch missing"
     assert p.evaluate("document.fonts.check('16px \"BAMBU Manrope\"')"),"Manrope unavailable"
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"Document overflow"
+    assert "brief to handover." in p.locator("#services-title").text_content(), "Headline words joined"
+    assert p.locator(".sr-view-all").is_visible()==(w<=700 and not stack), "Incorrect View all visibility"
+    assert p.locator(".sr-view-swipe").is_visible()==(w<=700 and stack), "Incorrect return-link visibility"
     rail=p.locator(".sr-routes")
     data=rail.evaluate("""r=>{const b=r.getBoundingClientRect(),c=[...r.children].map(a=>{const t=a.getBoundingClientRect();return{left:t.left,right:t.right,top:t.top,bottom:t.bottom,width:t.width}});return {width:r.clientWidth,scrollWidth:r.scrollWidth,box:{left:b.left,right:b.right},cards:c,overflow:getComputedStyle(r).overflowX}}""")
     if w>1020 or stack:
@@ -135,7 +138,7 @@ with serve(A.original) as old,serve(ROOT) as new,sync_playwright() as pw:
             if A.engine=="chromium" and w!=320:capture(p,f"candidate-{w}")
             if w<701:
                 p.locator(".sr-view-all").click();p.wait_for_load_state("load");check(p,w,True)
-                p.evaluate("window.scrollTo(0,0)");p.wait_for_timeout(250)
+                ready(p,new,"/services?view=all")
                 if A.engine=="chromium" and w==390:capture(p,"stack-390")
             assert not err,err
             c.close();results.append({"engine":A.engine,"width":w,"status":"PASS","rail":data})
