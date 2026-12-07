@@ -695,7 +695,7 @@ def check_pages(page, width, base, output):
             if (!/\.(webp|png|jpe?g)(\?|$)/i.test(img.getAttribute('src') || '')) return false;
             const w = Number(img.getAttribute('width')), h = Number(img.getAttribute('height'));
             return !w || !h || Math.abs(w / h - img.naturalWidth / img.naturalHeight) > .005;
-        }).map(img => img.getAttribute('src'))""")
+        }).map(img => ({src:img.getAttribute('src'),currentSrc:img.currentSrc,declared:[img.getAttribute('width'),img.getAttribute('height')],natural:[img.naturalWidth,img.naturalHeight]}))""")
         assert not wrong_ratio, f'{file.name}: incorrect image dimensions: {wrong_ratio}'
         overflow = page.evaluate('document.documentElement.scrollWidth - innerWidth')
         if overflow > 1:

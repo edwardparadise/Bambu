@@ -20,6 +20,7 @@ jobs:
       - run: node --check bambu-rev10-interactions.js
       - run: pip install playwright==1.56.0 Pillow
       - run: python -m playwright install --with-deps chromium webkit
+      - run: python tools/probe_cult_dimensions.py
       - run: python tools/test_rev10.py
       - uses: actions/upload-artifact@v4
         if: always()
