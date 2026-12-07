@@ -262,6 +262,17 @@ def verify_interaction_redesign(page,origin):
         assert cards.count()==8,"Eight directly accessible existing service routes"
         assert page.locator(".service-showcase-index a").count()==8
         assert rail.evaluate("el=>el.scrollWidth>el.clientWidth+20"),"Showcase must be horizontally browseable"
+        if page.locator('[data-service-redesign="12c"]').count():
+            page.wait_for_function("document.querySelector('#service-showcase').dataset.serviceReady==='12c'")
+            assert cards.first.evaluate("el=>getComputedStyle(el).backgroundColor")== "rgb(25, 27, 31)","Dedicated dark card styling lost to legacy CSS"
+            assert rail.evaluate("el=>getComputedStyle(el).overflowX==='scroll'"),"Dedicated native overflow missing"
+            assert page.locator(".service-swipe-cue").is_visible()
+            if MOBILE:
+                # Verify the first photograph is visible without navigating or
+                # scrolling past a large legacy hero.
+                top=cards.first.locator("img").evaluate("el=>el.getBoundingClientRect().top+window.scrollY")
+                assert top<A.height-30,f"Service showcase below opening viewport: image top={top}"
+
         rail.scroll_into_view_if_needed()
         y=page.evaluate("scrollY")
         selectors=page.locator(".service-showcase-index a")
