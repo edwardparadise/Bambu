@@ -176,7 +176,17 @@ def verify_special(page,origin,item):
     route=item["route"]
     if route=="/contact":
         # Deliberately use fictional data and never submit a form.
-        assert page.locator("#project-enquiry").is_hidden(),"Paused form unexpectedly visible"
+        # Existing site.js intentionally reveals the copy-only form on load.
+        # Its online submission remains paused. Do not mistake visibility for
+        # a transmission path, and do not hide approved copy functionality.
+        form=page.locator("#project-enquiry")
+        assert form.is_visible(),"Copy-only enquiry form missing"
+        assert page.locator("[data-direct-enquiry]").count()==0,"Unexpected live recipient"
+        assert form.locator("button[type=submit],input[type=submit]").count()==0,"Unexpected submit control"
+        form.locator("[name=name]").fill("Fictional QA Visitor")
+        form.locator("[name=email]").fill("qa@example.invalid")
+        form.locator("#copy-enquiry").click()
+        page.wait_for_function("document.querySelector('#enquiry-help').textContent.includes('copied') || !document.querySelector('#enquiry-copy-fallback').hidden",timeout=5000)
         role=page.locator('[name="private-role"][value="occupier"]')
         role.check()
         page.locator("[data-brief-next]").click()
@@ -237,7 +247,7 @@ def record(browser,origin,items,label):
                 # Legacy aliases must resolve to an existing page, without
                 # changing their original meta-refresh or link markup.
                 page.wait_for_timeout(700)
-                if urlsplit(page.url).path=="/"+item["file"]:warnings.append("Redirect destination not observed")
+                if urlsplit(page.url).path=="/"+item["file"]:fail.append("Redirect destination not observed")
             elif item["kind"]=="archive":
                 if not re.search("noindex",m["robots"],re.I):fail.append("Archive lost noindex")
                 if m["innerSystem"]:fail.append("Archive unexpectedly restyled")
@@ -315,6 +325,13 @@ by_file={r["file"]:r for r in before}
 new_failures=[]
 for r in after:
     r["new_failures"]=sorted(set(r["failures"])-set(by_file[r["file"]]["failures"]))
+    old_cls=by_file[r["file"]].get("metrics",{}).get("cls")
+    new_cls=r.get("metrics",{}).get("cls")
+    if r["kind"]=="public" and old_cls is not None and new_cls is not None:
+        r["observed_layout_shift_delta"]=new_cls-old_cls
+        if new_cls>.1 and new_cls-old_cls>.05:
+            r["failures"].append("Observed layout shifts increased by more than .05")
+            r["new_failures"].append("Observed layout shifts increased by more than .05")
     if r["new_failures"]:new_failures.append({"file":r["file"],"failures":r["new_failures"]})
 report={"engine":A.engine,"width":A.width,"height":A.height,"source_guard":guard,"sitemap_count":len(sitemap),"route_count":len(items),"baseline":before,"candidate":after,"homepage_comparison":differences,"candidate_only_failures":new_failures}
 (OUT/"route-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
