@@ -1,0 +1,71 @@
+name: Rev11 isolated whole-site review
+on:
+  push:
+    branches: [review/rev11-sitewide-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/audit_site.py
+      - run: node --check site.js
+      - run: python -m compileall -q tools editorial
+  route-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            width: 320
+            height: 568
+          - engine: chromium
+            width: 390
+            height: 844
+          - engine: chromium
+            width: 1440
+            height: 900
+          - engine: webkit
+            width: 390
+            height: 844
+          - engine: webkit
+            width: 1440
+            height: 900
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 469235cec54eff1d7dce736ff9dd847da51cccd2
+          path: baseline-review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Run all routes against frozen source and candidate
+        run: |
+          mv baseline-review "$RUNNER_TEMP/bambu-baseline"
+          python tools/test_sitewide_rollout.py --baseline "$RUNNER_TEMP/bambu-baseline" --engine ${{ matrix.engine }} --width ${{ matrix.width }} --height ${{ matrix.height }} --output "$RUNNER_TEMP/bambu-review"
+      - name: Retain machine-readable results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: route-review-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/bambu-review/route-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Retain actual browser captures only in a private repository
+        if: always() && github.event.repository.private
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-captures-${{ matrix.engine }}-${{ matrix.width }}
+          path: ${{ runner.temp }}/bambu-review/captures/
+          if-no-files-found: ignore
+          retention-days: 7
