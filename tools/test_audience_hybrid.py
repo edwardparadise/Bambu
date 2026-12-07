@@ -1,5 +1,7 @@
 """Independent acceptance for the homepage audience selector."""
 from pathlib import Path
+import subprocess, sys
+subprocess.run([sys.executable, str(Path(__file__).with_name("test_home_chapters.py"))], check=True)
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
@@ -34,7 +36,7 @@ try:
                 expect(why.locator(".why-drawing-reason")).to_have_count(3)
                 expect(why.locator(".why-drawing-reason h3")).to_have_text(["Experience that informs decisions.", "Commercial clarity from the outset.", "Directors who stay involved."])
                 expect(why.locator(".why-drawing-reason p")).to_have_text(["Our founders bring more than 30 years of design and build experience between them.", "We test the brief, budget and building constraints before you commit.", "Our directors remain involved and our hands-on site teams adapt around your operations."])
-                expect(why.locator("svg, button")).to_have_count(0)
+                expect(why.locator(".chapter-nav-button")).to_have_count(2)
                 art = why.locator(".why-drawing-art")
                 image = art.locator("img")
                 expect(image).to_have_count(1)
@@ -64,7 +66,7 @@ try:
                 tabs = root.get_by_role("tab")
                 expect(tabs).to_have_count(4)
                 expect(tabs.first).to_have_attribute("aria-selected", "true")
-                expect(root.locator(".r2-num, .audience-vignette, .panel-icon, svg")).to_have_count(0)
+                expect(root.locator(".r2-num, .audience-vignette, .panel-icon")).to_have_count(0)
                 photos = root.locator("[data-audience-photo]")
                 expect(photos).to_have_count(4)
                 assert len(set(photos.evaluate_all("imgs => imgs.map(i => i.src)"))) == 4
@@ -129,7 +131,7 @@ try:
                     assert scene.evaluate("el=>getComputedStyle(el).backgroundColor==='rgb(31, 31, 33)'")
                     if opt=="03C": assert "previous roles" not in scene.inner_text().lower()
                     if opt=="04B":
-                        scene.locator("[data-step='1']").click()
+                        st.nth(1).click()
                         expect(st.nth(1)).to_have_attribute("aria-selected","true")
                         st.first.click()
                     if width in (390,1440):

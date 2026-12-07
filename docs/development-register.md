@@ -171,3 +171,7 @@ Reduced-motion integration: specific tab transition rules overrode the generic r
 Audience geometry regression on 320px: hidden panels were block rather than subgrid participants, causing text row shifts. Apply identical subgrid sizing to active and hidden panels and retain normal no-JS layout.
 
 Integrated screenshot review: all ten dedicated Chromium/WebKit profiles passed at ea817eef. Real footer capture revealed a legacy high-specificity beige invitation rule and logo positioning inside the address wrapper; correct the cascade and mount the same logo in the invitation before the headline, with a non-wrapping ivory CTA and existing functional cookie/legal controls. Recheck actual screenshots and integrated regression before release.
+
+
+### 7 December 2026 · Rev07 chapter navigation candidate
+Founder requires actual browser PNGs, not AI mockups. Preserve Rev06 and opening; cyan border / bronze full arrows, separate hit areas inside audience action bars, paired right-hand arrows on Why/work/process, remove visible horizontal process controls, compact workbook + footer. No new header, copy, imagery or deployment. Existing photo resolution blocker retained (originals required). Isolated review branch from ff40472; candidate only, no visual or runtime acceptance claimed. New Playwright capture/check uses existing audience acceptance workflow. Related issue #50. Existing footer return-to-top retained as requested. Short/zoomed screens may grow naturally; exact physical iPhone alignment remains to be verified.
