@@ -40,6 +40,8 @@ try:
        page.screenshot(path=str(OUT/f"{engine.name}-{w}-{i+1}-{names[i]}.png"),animations="disabled")
      assert "bambu-rev10-dark.svg" in page.locator("header img.unified-wordmark").get_attribute("src")
      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),"Horizontal overflow"
+     assert page.locator(".rev10-gallery img").evaluate_all("imgs=>imgs.every(i=>i.width>0 && i.height>0 && +i.getAttribute(\"width\")>0 && +i.getAttribute(\"height\")>0)")
+     assert page.locator(".rev10-photo-dialog").count()==0
      g=page.locator(".cinematic-project:not([hidden]) .rev10-gallery")
      g.get_by_role("button",name="Next photograph").click(timeout=5000)
      assert g.locator(".count").inner_text()=="02 / 04"

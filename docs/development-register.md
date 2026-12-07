@@ -222,3 +222,6 @@ Rev10 candidate source updated on 41 non-redirect public pages, shared palette a
 
 
 Rev10b: prior actual-source focused tests passed eight profiles; static audit and opening acceptance passed. Broader chapter tests identified mobile work chapter ~100–135px too tall. Compact inherited gallery margins, heading and control spacing with viewport-aware photo height, retaining natural growth for short screens and 44px controls. Correct legacy cyan submenu hover and update active logo filename assertions, retaining historical review and all geometry checks. Candidate requires rerun; physical iPhone remains unverified. No deployment.
+
+
+Rev10c: Rev10b focused actual-source test, static audit, menu and opening passed. General regression reached archived noindex brand-review.html, where original logo intentionally remains. Make that route-specific expectation explicit without loosening active-page assertion. Source-derived dimensions added to all ten existing gallery photographs; defer photo dialog insertion until a real image is set, so no empty image is present on load. Preserve native touch behaviour, accessibility and all existing checks. Full regression and physical iPhone confirmation remain outstanding; no production deployment.

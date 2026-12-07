@@ -734,7 +734,8 @@ def check_pages(page, width, base, output):
                 };
             }""")
             if brand:
-                assert urlparse(brand['headerSrc']).path.lstrip('/') == 'assets/brand/bambu-rev10-dark.svg', (file.name,brand)
+                expected_logo = 'assets/brand/bambu-a1-primary.svg' if file.stem == 'brand-review' else 'assets/brand/bambu-rev10-dark.svg'
+                assert urlparse(brand['headerSrc']).path.lstrip('/') == expected_logo, (file.name,brand)
                 assert urlparse(brand['footerSrc']).path.lstrip('/') == urlparse(brand['headerSrc']).path.lstrip('/'), (file.name,brand)
                 assert abs(brand['headOffset']) <= 14, (file.name,width,'header brand gutter',brand)
                 # The compact footer may place the strapline alongside the wordmark.
