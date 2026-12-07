@@ -55,7 +55,10 @@ try:
                     if i==1:
                         page.locator(".bambu-hero-scroll").click()
                     elif i>1:
-                        page.locator(selectors[i-1]+" [data-chapter-target='"+str(i)+"']:visible").first.click()
+                        if width<=950:
+                            page.locator(sel).evaluate("el=>window.scrollTo({top:Math.round(el.getBoundingClientRect().top+scrollY),behavior:'instant'})")
+                        else:
+                            page.locator(selectors[i-1]+" [data-chapter-target='"+str(i)+"']:visible").first.click()
                     page.wait_for_timeout(650)
                     metrics=page.locator(sel).evaluate("""(el)=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height,viewport:window.visualViewport.height,remaining:document.documentElement.scrollHeight-scrollY})""")
                     if width in (390,1440):
