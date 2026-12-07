@@ -211,3 +211,7 @@ Run 47769440766 passed mobile viewport resize/arrow/native destination checks an
 
 ### Rev09e — final chapter reachability
 Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.
+
+
+### White / steel branding comparison — 7 December 2026
+Founder requested actual-source browser previews in attached white/steel palette following lifecycle review #56. Screenshot sampled approximate swatches: #191B1F charcoal, #F4F5F3 gallery white, #CED2D5 mineral, #A1B1C2 steel, #475A6E slate, #934A4B oxide. Preserve original logo path geometry, re-colour white and steel, B slider geometry, use existing Manrope for direct comparison with attached reference. Retain six homepage chapters, existing menus, content, real photos and prior review lifecycle and gallery. Capture homepage both sizes, all stages, expanded image, menus, and key secondary pages. Review-only temporary browser styling; no production source or deployment changes; no final colour/type approval implied; Coda swipe work remains separate. Do not merge.
