@@ -608,7 +608,17 @@ def check_pages(page, width, base, output):
             'fit-out-guide','fitout-readiness','lease-decision','landlord-readiness',
             'space-brief','working-with-bambu','project-glossary'
         }
-        if file.stem in editorial_openings:
+        if file.stem == 'workplace-design':
+            # This page uses its approved strategy opening with a nested process link.
+            cue = page.locator('.strategy-opening .strategy-opening-copy > a.strategy-jump')
+            expect(cue).to_have_count(1)
+            expect(cue).to_be_visible()
+            expect(cue).to_have_attribute('href', '#design-process')
+            expect(page.locator('#design-process')).to_have_count(1)
+            box = cue.bounding_box()
+            assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, width, box)
+            assert cue.evaluate("el => el.previousElementSibling.getBoundingClientRect().bottom <= el.getBoundingClientRect().top"), (file.name,width,'strategy opening overlap')
+        elif file.stem in editorial_openings:
             # Both the original editorial hero and the newer visual service hero have an in-page next action.
             cue = page.locator('main > section:first-of-type > :is(.bambu-wayfinding,.bambu-visual-next)')
             expect(cue).to_have_count(1)
