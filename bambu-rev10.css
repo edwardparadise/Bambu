@@ -280,3 +280,224 @@ html.bambu-rev10.bambu-native-chapters body>footer.cinematic-home-footer{scroll-
  html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="04B"] .chapter-composition{max-width:100%!important;padding-top:8px!important}
  html.bambu-rev10 body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="04B"] .process-fullbleed{padding-bottom:24px!important}
 }
+
+/* Rev11 inner-page design system — intentionally does not match the approved
+   homepage, redirects, or noindex archives. Keep source content/assets intact.
+   Tokens inherit the approved homepage system rather than invent new colours. */
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) {
+  --inner-paper:var(--rev10-paper,#F4F5F3);
+  --inner-ink:var(--rev10-dark,#191B1F);
+  --inner-slate:var(--rev10-graphite,#475A6E);
+  --inner-red:var(--rev10-red,#AA4850);
+  --inner-steel:#A1B1C2;
+  --inner-mineral:#CED2D5;
+  --inner-edge:clamp(16px,5vw,76px);
+  --inner-space:clamp(20px,4vw,56px);
+  --inner-radius:4px;
+  --inner-reading:68ch;
+  --inner-header-height:76px;
+}
+/* Shared editorial typography and action fit. Never hide overflow to disguise
+   an oversized control; allow labels and long technical words to wrap. */
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(h1,h2,h3,h4) {
+  font-family:"BAMBU Manrope",Manrope,Arial,sans-serif!important;
+  max-inline-size:100%;min-inline-size:0;overflow-wrap:break-word;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(p,li,dd,label,legend) {
+  overflow-wrap:break-word;min-inline-size:0;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(a.cta,button.cta,.enquiry-copy,.bambu-contact-quick,.bambu-project-chips button,.private-brief-actions button,.bambu-wayfinding__link,.journal-read-link,.journal-supplier-link,.pa-section a.cta) {
+  box-sizing:border-box!important;max-inline-size:100%!important;min-inline-size:0!important;
+  min-block-size:44px!important;white-space:normal!important;line-height:1.35!important;
+  overflow-wrap:anywhere;align-items:center;gap:.55rem!important;
+  border-radius:var(--inner-radius)!important;box-shadow:none!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(a.cta[href*="contact"],button.cta[type="submit"]) {
+  background:var(--inner-red)!important;color:var(--inner-paper)!important;border-color:var(--inner-red)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(a.cta:not([href*="contact"]),button.cta:not([type="submit"])) {
+  background:var(--inner-slate)!important;color:var(--inner-paper)!important;border-color:var(--inner-slate)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.text-link,.journal-read-link,.journal-supplier-link,.journal-back,.service-tile__action) {
+  text-underline-offset:4px;text-decoration-thickness:1px;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.journal-read-link,.journal-back) {
+  color:var(--inner-slate)!important;text-decoration-color:var(--inner-red)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,input,select,textarea,summary):focus-visible {
+  outline:2px solid var(--inner-paper)!important;outline-offset:3px!important;
+  box-shadow:0 0 0 5px var(--inner-ink)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) [data-bambu-ui-arrow] {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 18px!important;width:18px!important;height:18px!important;
+  min-width:18px!important;min-height:0!important;max-width:18px!important;
+  padding:0!important;margin:0!important;position:relative!important;inset:auto!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  color:inherit!important;transform:none!important;animation:none!important;line-height:1!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) [data-bambu-ui-arrow]::before,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) [data-bambu-ui-arrow]::after {
+  content:none!important;display:none!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) [data-bambu-ui-arrow] svg,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) svg[data-bambu-ui-arrow] {
+  display:inline-block!important;width:16px!important;height:16px!important;flex:none!important;
+  stroke:currentColor!important;fill:none!important;pointer-events:none!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) [data-bambu-ui-arrow] svg path,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary) svg[data-bambu-ui-arrow] path {
+  stroke:currentColor!important;fill:none!important;stroke-width:1.6!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>footer.site-footer .bambu-footer-invite__cta {
+  background:var(--inner-red)!important;color:var(--inner-paper)!important;
+  border-color:var(--inner-red)!important;border-radius:var(--inner-radius)!important;
+  box-shadow:none!important;max-width:100%!important;min-height:44px!important;gap:.6rem!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>footer.site-footer .bambu-footer-invite__cta>span:first-child {min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>a.page-position:not(.is-in-footer) {display:none!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>footer .page-position.is-in-footer {border-radius:var(--inner-radius)!important}
+
+/* Service and audience library — use existing cards, imagery and navigation.
+   Prefer flat materials, readable service names and a clear single route. */
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .bambu-four-capability-grid {
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(12px,2vw,24px)!important;align-items:stretch!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile {
+  background:var(--inner-paper)!important;color:var(--inner-ink)!important;
+  border:1px solid var(--inner-mineral)!important;border-radius:var(--inner-radius)!important;
+  box-shadow:none!important;min-width:0!important;min-height:0!important;height:auto!important;
+  transition:background-color .18s ease,border-color .18s ease;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile__number {color:var(--inner-red)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile__content h3 {color:var(--inner-ink)!important;line-height:1.16!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile__content p {color:var(--inner-slate)!important;line-height:1.55!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile__action {color:var(--inner-slate)!important;min-width:0;white-space:normal!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile img {max-inline-size:100%;object-fit:contain}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile:focus-visible {border-color:var(--inner-red)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.related-services-grid>a,.service-directory-grid>a,.approach-service-grid>a,.bambu-capability-card,.guide-step,.bambu-audit-panel,.bambu-tool-summary,.bambu-optional-details,.strategy-stage,.pa-section,.team-card) {
+  min-inline-size:0;max-inline-size:100%;border-radius:var(--inner-radius)!important;box-shadow:none!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.related-services-grid>a,.service-directory-grid>a,.approach-service-grid>a) {
+  white-space:normal!important;overflow-wrap:anywhere;border-color:var(--inner-mineral)!important;min-height:44px;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.guide-step,.bd-service,.bambu-decision-note,.strategy-stage,.pa-section,.bambu-company-approach,.occupier-reading-panel,.operator-intelligence) p:not(.kicker) {
+  line-height:1.58!important;max-inline-size:var(--inner-reading);
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.guide-page .guide-steps>.guide-step {
+  background:var(--inner-paper)!important;color:var(--inner-ink)!important;border-color:var(--inner-mineral)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.guide-page .guide-steps>.guide-step h2,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.guide-page .guide-steps>.guide-step h3 {color:var(--inner-ink)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.guide-page .guide-steps>.guide-step p:not(.kicker) {color:var(--inner-slate)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.bambu-team-model,.bambu-company-principles,.bambu-company-approach) :is(p,li):not(.kicker) {line-height:1.58}
+
+/* Experience — retain every project, photo track, credit and client logo.
+   Larger photographs, quiet containers and robust controls. */
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs article.bambu-cs-card {
+  background:var(--inner-paper)!important;border:1px solid var(--inner-mineral)!important;
+  border-radius:var(--inner-radius)!important;box-shadow:none!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs article.bambu-cs-card .bambu-cs-card__media {
+  background:var(--inner-ink)!important;border-radius:var(--inner-radius)!important;
+  height:clamp(320px,38vw,560px)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs article.bambu-cs-card .bambu-cs-card__media img {
+  filter:none!important;object-fit:contain!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs :is(.bambu-cs-photo-arrow,.bambu-cs-tools button,.rev10-case-expand) {
+  background:var(--inner-ink)!important;color:var(--inner-paper)!important;
+  border:1px solid var(--inner-steel)!important;border-radius:var(--inner-radius)!important;
+  box-shadow:none!important;min-width:44px!important;min-height:44px!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs .bambu-cs-photo-count {right:auto!important;left:.65rem!important;bottom:.65rem!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs .bambu-cs-card__row h2.bambu-cs-project-name {color:var(--inner-ink)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs :is(.bambu-cs-card__description,.bambu-cs-photo-credit) {color:var(--inner-slate)!important;line-height:1.55!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs .bambu-cs-project-thumbs button[aria-current="true"] {border-color:var(--inner-red)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body .rev10-photo-dialog {box-sizing:border-box;max-width:96vw;max-height:96dvh}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body .rev10-photo-dialog button {border-radius:var(--inner-radius)!important;min-height:44px;min-width:44px}
+
+/* Journal and legal: an editorial reading rhythm, not homepage chapters. */
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature {
+  background:var(--inner-paper)!important;color:var(--inner-ink)!important;
+  border-block:1px solid var(--inner-mineral)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature .journal-feature-copy {
+  background:var(--inner-paper)!important;padding:clamp(24px,4.5vw,64px)!important;min-width:0;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature .journal-feature-copy .kicker,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign .journal-label {color:var(--inner-red)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature h2 {
+  color:var(--inner-ink)!important;font-weight:620!important;line-height:1.12!important;
+  font-size:clamp(1.65rem,3.6vw,3.5rem)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature p:not(.kicker) {
+  color:var(--inner-slate)!important;line-height:1.62!important;max-width:60ch!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature figure {background:var(--inner-mineral)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature figure img {filter:none!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-article-page .news-entry :is(p,li),
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main .privacy-notice :is(p,li) {
+  max-inline-size:var(--inner-reading);line-height:1.72!important;overflow-wrap:break-word;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-article-page .news-entry h2,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main .privacy-notice h2 {
+  font-size:clamp(1.45rem,2.4vw,2.15rem)!important;line-height:1.18!important;
+  margin-block:1.6em .6em!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-article-page .news-entry a,
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main .privacy-notice a {
+  overflow-wrap:anywhere;text-underline-offset:3px;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-article-page .hrb-full-grid {min-width:0;gap:var(--inner-space)}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-article-page .hrb-full-grid>* {min-width:0;max-width:100%}
+
+/* Contact / tools — keep the paused enquiry and copy-only brief exactly as is. */
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main[data-study="contact"]>.bambu-contact-enquiry {
+  background:var(--inner-paper)!important;border-color:var(--inner-mineral)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main[data-study="contact"] .enquiry-section>h2 {color:var(--inner-ink)!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main[data-study="contact"] .enquiry-section>p {color:var(--inner-slate)!important;line-height:1.6!important}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main[data-study="contact"]>.bambu-contact-prep {
+  background:var(--inner-ink)!important;color:var(--inner-paper)!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(fieldset,.enquiry-grid,.private-brief-fields,.tool-fields,.private-brief-output) {min-inline-size:0;max-inline-size:100%}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.enquiry-form,[data-private-brief],.interactive-tool) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) {
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+  min-height:44px!important;border:1px solid var(--inner-slate)!important;
+  border-radius:var(--inner-radius)!important;background:#FFF!important;color:var(--inner-ink)!important;
+  font-family:"BAMBU Manrope",Manrope,Arial,sans-serif!important;box-shadow:none!important;
+}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(input[type="radio"],input[type="checkbox"]) {accent-color:var(--inner-red)}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.private-brief-actions,.bambu-enquiry-actions,.bambu-services-hero-actions) {flex-wrap:wrap;min-width:0}
+html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main .bambu-project-chips button[aria-pressed="true"] {
+  background:var(--inner-slate)!important;color:var(--inner-paper)!important;border-color:var(--inner-red)!important;
+}
+
+/* Narrow screens: the menu belongs in the masthead, never in a floating box
+   above content. Keep anchor landings below the measured masthead. */
+@media(max-width:950px){
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) {scroll-padding-top:calc(var(--inner-header-height) + 12px)}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>header {position:sticky!important;top:0!important;z-index:100!important;background:var(--inner-ink)!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.bambu-wayfinding,.bambu-services-hero-actions,.private-brief-actions,.bambu-enquiry-actions) {min-width:0!important;max-width:100%!important;flex-wrap:wrap!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.bambu-wayfinding__link,.journal-read-link,.journal-supplier-link,.cta,.enquiry-copy) {font-size:clamp(.78rem,3.2vw,.96rem)!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main .bambu-wayfinding__link {height:auto!important;white-space:normal!important}
+}
+@media(max-width:700px){
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .bambu-four-capability-grid {grid-template-columns:minmax(0,1fr)!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile {padding:clamp(16px,5vw,24px)!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile__content {min-width:0}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-cs article.bambu-cs-card .bambu-cs-card__media {height:clamp(260px,86vw,440px)!important;min-height:0!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-article-page .hrb-full-grid {grid-template-columns:minmax(0,1fr)!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.journal-redesign>.journal-feature .journal-feature-copy {padding:clamp(18px,5vw,30px)!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.enquiry-form,[data-private-brief],.interactive-tool) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea) {font-size:16px!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main :is(.enquiry-grid,.bambu-optional-grid,.tool-fields) {grid-template-columns:minmax(0,1fr)!important}
+}
+@media(hover:hover) and (pointer:fine){
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body>main#main.bambu-services-page .service-tile:hover {background:var(--inner-paper)!important;border-color:var(--inner-slate)!important;box-shadow:none!important;transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) {scroll-behavior:auto!important}
+  html.bambu-rev10:has(>body>main#main:not(.bambu-home)):not(:has(>head meta[name="robots"][content*="noindex"])) body :is(a,button,summary,[data-bambu-ui-arrow]) {animation:none!important;transition:none!important}
+}

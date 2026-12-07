@@ -734,3 +734,71 @@ document.querySelectorAll('.team-detail').forEach(detail => {
 
 // Keep personal addresses out of the rendered site; enquiries use the contact form.
 document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEach(a=>{if(/(?:ed|joe)@bambuinteriors\.co\.uk/i.test(a.getAttribute('href'))){a.href='/contact#project-enquiry';a.textContent='Start an enquiry';}});
+
+
+/* Rev11 shared inner-page icons and masthead measurement.
+   Do not run on the approved homepage, redirects or noindex archives.
+   Only replace recognised interface arrow glyphs, never editorial copy. */
+(() => {
+  const root=document.documentElement, main=document.querySelector('body>main#main');
+  if(!root.classList.contains('bambu-rev10') || !main || main.classList.contains('bambu-home') ||
+    /noindex/i.test(document.querySelector('meta[name="robots"]')?.content||'')) return;
+  const NS='http://www.w3.org/2000/svg';
+  const glyph=/^[↗→←↓↑][\uFE0E\uFE0F]?$/u;
+  const direction=c=>c==='←'?'left':c==='↓'?'down':c==='↑'?'up':'right';
+  const paths={right:'M4 12h15m-6-6 6 6-6 6',left:'M20 12H5m6-6-6 6 6 6',down:'M12 4v15m-6-6 6 6 6-6',up:'M12 20V5m-6 6 6-6 6 6'};
+  function line(svg,d) {
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');
+    svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');
+    svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('focusable','false');
+    const p=document.createElementNS(NS,'path');p.setAttribute('d',paths[d]);svg.replaceChildren(p);
+    return svg;
+  }
+  function decorate(span,d) {
+    span.dataset.bambuUiArrow=d;span.setAttribute('aria-hidden','true');
+    span.replaceChildren(line(document.createElementNS(NS,'svg'),d));
+    return span;
+  }
+  function convert(control) {
+    for(const span of control.querySelectorAll('span[aria-hidden="true"]:not([data-bambu-ui-arrow])')) {
+      if(!span.children.length && glyph.test(span.textContent.trim())) decorate(span,direction(span.textContent.trim()[0]));
+    }
+    for(const svg of control.querySelectorAll('svg.link-arrow[aria-hidden="true"]:not([data-bambu-ui-arrow])')) {
+      svg.dataset.bambuUiArrow='right';line(svg,'right');
+    }
+    // Arrow-only controls must already have an accessible name before removing
+    // the visual glyph. For text actions preserve all words and destinations.
+    for(const node of Array.from(control.childNodes)) {
+      if(node.nodeType!==Node.TEXT_NODE)continue;
+      const value=node.nodeValue||'';
+      if(glyph.test(value.trim())) {
+        if(control.getAttribute('aria-label')||control.getAttribute('aria-labelledby')||
+           Array.from(control.childNodes).some(n=>n!==node&&n.textContent.trim()&&!n.matches?.('[aria-hidden="true"]'))) {
+          node.replaceWith(decorate(document.createElement('span'),direction(value.trim()[0])));
+        }
+        continue;
+      }
+      const before=value.match(/^(\s*)([←↑→↓↗])[\uFE0E\uFE0F]?\s+(?=\S)/u);
+      const after=value.match(/\s+([←↑→↓↗])[\uFE0E\uFE0F]?(\s*)$/u);
+      if(before) node.replaceWith(document.createTextNode(before[1]),decorate(document.createElement('span'),direction(before[2])),document.createTextNode(' '+value.slice(before[0].length)));
+      else if(after) node.replaceWith(document.createTextNode(value.slice(0,after.index)+' '),decorate(document.createElement('span'),direction(after[1])),document.createTextNode(after[2]));
+    }
+  }
+  function scan(){document.querySelectorAll('body :is(a,button,summary)').forEach(convert)}
+  scan();
+  // Later existing scripts initialise galleries and footer/menu controls.
+  // Observe only added/changed content and coalesce scans; own SVG mutations
+  // cannot be transformed a second time.
+  let pending=false;
+  const queue=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;scan()})}};
+  new MutationObserver(records=>{if(records.some(r=>r.type==='childList'&&!r.target.closest?.('[data-bambu-ui-arrow]')))queue()})
+    .observe(document.body,{childList:true,subtree:true});
+  const header=document.querySelector('body>header');
+  if(header){
+    const measure=()=>{const h=header.getBoundingClientRect().height;if(h>0)root.style.setProperty('--inner-header-height',Math.ceil(h)+'px')};
+    measure();window.addEventListener('resize',measure,{passive:true});
+    if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
+  }
+})();
