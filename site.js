@@ -813,7 +813,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const behavior=()=>reduced.matches?'auto':'smooth';
  const rail=main.querySelector('#service-showcase');
- if(rail){
+ if(rail&&!rail.hasAttribute('data-native-service-rail')){
    const cards=[...rail.querySelectorAll('.interaction-service-card')],nav=main.querySelector('.service-showcase-index'),links=[...nav.querySelectorAll('a')];
    const controls=main.querySelector('.service-showcase-controls'),prev=controls.querySelector('[data-service-prev]'),next=controls.querySelector('[data-service-next]'),count=controls.querySelector('[data-service-position]');
    let requested=null,selected=0,frame=0,timer=0;
