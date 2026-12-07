@@ -9,7 +9,7 @@
  const logo=document.querySelector('header img.unified-wordmark');
  // The standalone SVG spans 86 design units; the header master spans 540.
  let iconSize=32;
- function measureIcon(){const w=logo?.getBoundingClientRect().width;iconSize=w>0?w*86/540:32;wrap.style.setProperty('--bambu-b-size',iconSize.toFixed(3)+'px');}
+ function measureIcon(){const w=logo?.getBoundingClientRect().width;iconSize=Math.max(30,Math.min(40,w>0?w*86/540:32));wrap.style.setProperty('--bambu-b-size',iconSize.toFixed(3)+'px');}
  let revealSettled=false;
  function settleReveal(){if(revealSettled)return;revealSettled=true;root.dataset.revealSettled='true';root.dispatchEvent(new Event('bambu:reveal-settled'));}
  let value=100, demoFrame=0, demoTimer=0, interrupted=false, touch=null, pointerId=null, lastStage=-1;
@@ -90,74 +90,8 @@
  const resize=()=>{measureIcon();draw(value);};
  if(logo&&typeof ResizeObserver==='function'){const ro=new ResizeObserver(resize);ro.observe(logo);}
  window.addEventListener('resize',resize,{passive:true});
- // Show one short, interruptible demonstration after the brand-opening overlay is gone.
- function startDemo(){
-  if(interrupted||reduced.matches||document.hidden||!hit.getClientRects().length){settleReveal();return;}
-  if(document.documentElement.classList.contains('intro-running')){demoTimer=setTimeout(startDemo,100);return;}
-  let seen=false;try{seen=sessionStorage.getItem('bambu-slider-demo-v3')==='1';}catch{}
-  if(seen){settleReveal();return;}
-  try{sessionStorage.setItem('bambu-slider-demo-v3','1');}catch{}
-  const begin=performance.now(), ease=t=>t*t*(3-2*t);
-  function frame(now){
-   if(interrupted||document.hidden||reduced.matches){pauseIntro();return;}
-   const elapsed=now-begin;
-   if(elapsed<1100)draw(100*(1-ease(elapsed/1100)));
-   else if(elapsed<1550)draw(0);
-   else if(elapsed<3200)draw(100*ease((elapsed-1550)/1650));
-   else {draw(100);demoFrame=0;settleReveal();return;}
-   demoFrame=requestAnimationFrame(frame);
-  }
-  demoFrame=requestAnimationFrame(frame);
- }
- function schedule(){demoTimer=setTimeout(startDemo,400);}
- if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
- function pauseIntro(){
-  const autoRunning=demoFrame!==0&&!interrupted;
-  stop();release();
-  if(autoRunning)draw(100);
- }
- // Scrolling away or switching apps must never leave a half-played demo.
- if(typeof IntersectionObserver==='function'){
-  const observer=new IntersectionObserver(entries=>{
-   if(demoFrame&&!interrupted&&entries.some(e=>!e.isIntersecting))pauseIntro();
-  });
-  observer.observe(root);
- }
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseIntro();});
- window.addEventListener('pagehide',pauseIntro,{once:true});
-})();
-
-(() => {
-  const word = document.querySelector('[data-home-character]');
-  if (!word) return;
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const words = ['purposeful', 'inspiring', 'welcoming', 'flexible', 'connected', 'distinctive', 'considered', 'balanced', 'productive', 'timeless'];
-  let index = 0;
-  let interval;
-  let fade;
-  const hero=word.closest('[data-bambu-hero-interactive]');
-  let ready=!hero||hero.dataset.revealSettled==='true';
-  if(!ready)hero.addEventListener('bambu:reveal-settled',()=>{ready=true;updateRotation();},{once:true});
-  function updateRotation() {
-    window.clearInterval(interval);
-    window.clearTimeout(fade);
-    word.classList.remove('is-fading');
-    if (motion.matches) {
-      index = 0;
-      word.textContent = words[index];
-      return;
-    }
-    if (document.hidden || !ready) return;
-    interval = window.setInterval(() => {
-      word.classList.add('is-fading');
-      fade = window.setTimeout(() => {
-        index = (index + 1) % words.length;
-        word.textContent = words[index];
-        word.classList.remove('is-fading');
-      }, 200);
-    }, 4200);
-  }
-  motion.addEventListener('change', updateRotation);
-  document.addEventListener('visibilitychange', updateRotation);
-  updateRotation();
+ // User-controlled reveal only: initial CGI, no timed motion.
+ settleReveal();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
+ window.addEventListener('pagehide',release,{once:true});
 })();
