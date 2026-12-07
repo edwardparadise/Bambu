@@ -211,3 +211,7 @@ Run 47769440766 passed mobile viewport resize/arrow/native destination checks an
 
 ### Rev09e — final chapter reachability
 Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.
+
+
+### London Modernism colour study — review only
+Founder requested three red alternatives visualised across the actual website; compare oxide #A33F32, vermilion #BC4935, carmine #85343E within the fixed charcoal/graphite/gallery-white/concrete/bronze/blue palette. Isolated capture-only branch from production c3da6ab; no page source or production settings changed. Render original photographs and layout in Chromium via temporary in-browser CSS overrides. Capture six homepage scenes at 390 and 1440 for each red, plus representative existing secondary pages with oxide. Selected states red; secondary outlines bronze; logo, B and priority actions retain blue. Unboxed navigation arrows shown as a design proposal only. Existing swipe and gallery functionality unchanged. Do not merge this review branch; approve visual direction separately.

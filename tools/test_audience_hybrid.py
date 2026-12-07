@@ -1,5 +1,8 @@
 """Independent acceptance for the homepage audience selector."""
 from pathlib import Path
+# Isolated design review: render colour treatments before unchanged acceptance checks.
+import subprocess, sys
+subprocess.run([sys.executable, str(Path(__file__).with_name("capture_london_modernism.py"))], check=True)
 import subprocess, sys
 subprocess.run([sys.executable, str(Path(__file__).with_name("test_home_chapters.py"))], check=True)
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
