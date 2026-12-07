@@ -804,8 +804,8 @@ def test_expertise_destinations(page, base):
         ('approach','approach'),('delivery-network','approach'),('material-innovation','approach'),
         ('about','about'),('team','about')
     ]
-    services = ['workplace-design','commercial-fit-out','landlord-refurbishment',
-                'furniture-ff-e']
+    services = ['workplace-design','commercial-fit-out','construction-management',
+                'furniture-ff-e','av-technology','maintenance-aftercare','furniture-partnership']
     routes.extend((service,'services') for service in services)
     for route, group in routes:
         page.goto(base + 'index.html')
@@ -831,6 +831,348 @@ def test_expertise_destinations(page, base):
     expect(page.locator('.services-grid .service-tile')).to_have_count(4)
     expect(page.locator('.bambu-specialist-support nav a')).to_have_count(4)
     expect(page.locator('.services-hero')).to_contain_text('Cat A+')
+    # Landlord & Cat A+ works is an approved capability card, not a submenu item.
+    page.locator('.services-grid .service-tile[href="landlord-refurbishment"]').click()
+    expect(page).to_have_url(re.compile(re.escape(base + 'landlord-refurbishment') + r'(?:\.html)?
+    for route in ['construction-management','office-refurbishment','av-technology','maintenance-aftercare']:
+        expect(page.locator('.bambu-specialist-support a[href="' + route + '"]')).to_have_count(1)
+    page.goto(base + 'index.html')
+    expect(page.locator('.bambu-four-capabilities > a')).to_have_count(0)
+    expect(page.locator('#audience-hybrid [data-audience-panel]')).to_have_count(4)
+    expect(page.locator('#home-process-heading')).to_have_text('How we work')
+    expect(page.locator('#home-process-entry + .relaunch-utility')).to_have_count(1)
+
+    if page.viewport_size['width'] > 950:
+        page.goto(base + 'journal.html')
+        button = page.locator('.bambu-nav-group[data-nav-group="clients"] .nav-group-toggle')
+        button.focus()
+        page.keyboard.press('ArrowDown')
+        expect(page.locator('.bambu-nav-group[data-nav-group="clients"] .bambu-nav-panel a').first).to_be_focused()
+        page.keyboard.press('Escape')
+        expect(button).to_be_focused()
+        expect(page.locator('.bambu-nav-group[data-nav-group="clients"] .bambu-nav-panel')).to_be_hidden()
+
+
+def test_mobile_edition(page, base):
+    page.goto(base + 'index.html')
+    expect(page.locator('.masthead img.unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-rev10-dark\.svg(?:\?|$)'))
+    expect(page.locator('.bambu-connect-launch')).to_have_count(0)
+    expect(page.locator('.hero-study-link, .home-scroll-cue')).to_have_count(0)
+    assert page.locator('.home-scene .relaunch-actions .cta').evaluate("el => getComputedStyle(el).borderTopWidth") == '0px'
+    expect(page.locator('.bambu-home .bambu-wayfinding__link')).to_be_visible()
+    cue = page.locator('.bambu-home .bambu-wayfinding__link').bounding_box()
+    assert cue['y'] >= 0 and cue['y'] + cue['height'] <= page.viewport_size['height'], cue
+    page.locator('.bambu-home .bambu-wayfinding__link').click()
+    page.wait_for_function("scrollY > 80")
+    expect(page.locator('#bambu-approach')).to_be_focused()
+    expect(page.locator('#bambu-approach')).to_be_in_viewport()
+    assert page.evaluate('scrollY') > 80  # Editorial navigation reaches the next section
+    expect(page.locator('.page-position')).to_be_visible()
+    page.evaluate("scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'})")
+    page.wait_for_function("scrollY > 260")
+    expect(page.locator('.page-position')).to_be_visible()
+    page.locator('.page-position').click()
+    page.wait_for_function("scrollY < 10")
+    expect(page.locator('.page-position')).to_be_hidden()
+    page.goto(base + 'journal.html')
+    assert page.locator('.journal-label').evaluate("el => getComputedStyle(el).color") == 'rgb(128, 97, 47)'
+    if page.viewport_size['width'] <= 800:
+        assert page.locator('main').bounding_box()['x'] == 0
+        assert page.locator('.journal-intro').bounding_box()['x'] == 0
+        assert page.locator('.journal-feature').bounding_box()['x'] == 0
+        assert abs(page.locator('main').bounding_box()['width'] - page.viewport_size['width']) < 1
+
+
+
+def test_connected_colour_system(page, base):
+    """Four discipline colours, two new infographics and real operator controls."""
+    page.goto(base + 'index.html')
+    # Sculptural folds live at box edges, not over the architectural sketch.
+    expect(page.locator('.bambu-organic-mark--hero')).to_have_count(0)
+    expect(page.locator('.bambu-organic-mark--home-services')).to_have_count(1)
+    expect(page.locator('.bambu-organic-card-detail')).to_have_count(4)
+    expect(page.locator('footer .bambu-organic-mark--footer')).to_have_count(0)
+    assert page.locator('.bambu-organic-mark--home-services').evaluate(
+        "(el) => getComputedStyle(el).backgroundImage.includes('bambu-organic-fold.svg')")
+    assert page.locator('.bambu-organic-mark--home-services').evaluate(
+        "(el) => getComputedStyle(el).pointerEvents === 'none'")
+    assert page.locator('footer .bambu-footer-invite__cta').evaluate(
+        "(el) => getComputedStyle(el).backgroundColor !== 'rgb(0, 185, 235)'")
+    assert page.locator('footer .bambu-footer-invite__cta > span:last-child').evaluate(
+        "(el) => getComputedStyle(el).backgroundColor === 'rgb(0, 185, 235)'")
+    page.goto(base + 'services.html')
+    expect(page.locator('.bambu-organic-mark--services')).to_have_count(1)
+    if page.viewport_size['width'] <= 600:
+        offset = page.locator('.bambu-organic-mark--services').evaluate(
+            '(el) => el.getBoundingClientRect().left')
+        assert offset >= page.viewport_size['width'] - 92, offset
+    expect(page.locator('.bambu-organic-card-detail')).to_have_count(4)
+    page.goto(base + 'index.html')
+    expect(page.locator('.relaunch-focus')).to_have_count(0)
+    expect(page.locator('main .relaunch-utility')).to_have_count(1)
+    expect(page.locator('.site-footer .bambu-footer-invite')).to_have_count(1)
+    page.goto(base + 'working-with-bambu.html')
+    expect(page.locator('.bambu-organic-mark--journey')).to_have_count(0)
+    expect(page.locator('.bambu-route-phases > .bambu-route-phase')).to_have_count(3)
+    expect(page.locator('.bambu-route-step')).to_have_count(6)
+    expect(page.locator('.bambu-delivery-route .bambu-route-step[href="feasibility"]')).to_have_count(1)
+    assert page.locator('.bambu-route-phases').evaluate(
+        "(el) => getComputedStyle(el).display") == 'grid'
+    page.goto(base + 'approach.html')
+    expect(page.locator('.approach-resource-links a[href^="working-with-bambu"]')).to_have_count(1)
+    expect(page.locator('.bambu-interchange-inputs > li')).to_have_count(4)
+    expect(page.locator('.bambu-interchange-paths path')).to_have_count(4)
+    expect(page.locator('.bambu-interchange-output a')).to_have_attribute(
+        'href', 'construction-management')
+    assert page.locator('.bambu-interchange-inputs > li').first.evaluate(
+        "(el) => getComputedStyle(el).borderLeftWidth") == '4px'
+    page.goto(base + 'landlords.html')
+    expect(page.locator('.asset-roadmap > li')).to_have_count(5)
+    # CSS counter values are not exposed as resolved strings by computedStyle.
+    # Verify the list increments exactly once, then visually QA the 01–05 nodes.
+    assert page.locator('.asset-roadmap > li:first-child').evaluate(
+        "(el) => getComputedStyle(el).counterIncrement") == 'asset-step 1'
+    assert page.locator('.asset-roadmap > li:first-child').evaluate(
+        "(el) => getComputedStyle(el, '::before').counterIncrement") == 'none'
+    page.goto(base + 'operators.html')
+    expect(page.locator('.bambu-organic-mark--operator')).to_have_count(0)
+    controls = page.locator('.bambu-operator-interchange > button')
+    expect(controls).to_have_count(5)
+    expect(controls.first).to_have_attribute('aria-pressed', 'true')
+    controls.nth(2).click()
+    page.wait_for_function("""() => {
+        const el = document.querySelector('.operator-roadmap.bambu-pager-rail');
+        return el && el.scrollLeft >= el.clientWidth * 1.7;
+    }""", timeout=3500)
+    expect(controls.nth(2)).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('.operator-roadmap-section .bambu-pager-count')).to_have_text('03 / 05')
+    page.goto(base + 'material-innovation.html')
+    expect(page.locator('.r2-responsibility-grid > article')).to_have_count(4)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+
+
+def test_unique_illustrations_and_semantic_icons(page, base):
+    """No cross-page repeats in rotating website sketches; correct icon per subject."""
+    screens={
+        'tenants.html': '.expertise-opening .expertise-scene.sketch-story img',
+        'landlords.html': '.expertise-opening .expertise-scene.sketch-story img',
+        'operators.html': '.expertise-opening .expertise-scene.sketch-story img',
+        'approach.html': '.expertise-opening .expertise-scene.sketch-story img',
+        'material-innovation.html': '.expertise-opening .expertise-scene.sketch-story img',
+        'delivery-network.html': '.expertise-opening .expertise-scene.sketch-story img',
+        'contact.html': '.bambu-contact-drawing img'
+    }
+    seen={}
+    for route, selector in screens.items():
+        page.goto(base + route)
+        imgs=page.locator(selector)
+        expect(imgs).to_have_count(6)
+        for src in imgs.evaluate_all("els=>els.map(e=>e.getAttribute('src'))"):
+            assert src not in seen, f'{route} reuses {src} from {seen.get(src)}'
+            seen[src]=route
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), route
+    page.goto(base+'tenants.html')
+    expected=['tech-network-av','tech-environment','tech-approvals','tech-safety','tech-standards']
+    assert page.locator('.occupier-tech-card__schematic img').evaluate_all(
+        "els=>els.map(e=>e.getAttribute('src').split('/').pop().replace('.svg',''))") == expected
+    page.goto(base+'operators.html')
+    expect(page.locator('.bambu-workstream-icon img')).to_have_count(5)
+    expect(page.locator('.bambu-intelligence-icon')).to_have_count(4)
+    page.goto(base+'delivery-network.html')
+    expect(page.locator('.bambu-delivery-heading')).to_have_count(1)
+    expect(page.locator('.bambu-delivery-art img')).to_have_count(6)
+    expect(page.locator('.bambu-practice-glyph')).to_have_count(3)
+    expect(page.locator('.bambu-practice-more')).to_have_count(3)
+
+
+def test_laptop_section_first_view(page, base):
+    """Full section with key heading, rail and controls at 1366x768."""
+    if page.viewport_size['width'] != 1366:
+        return
+    for route, selector in [
+       ('operators.html','.operator-roadmap-section'),
+       ('tenants.html','.occupier-tech'),
+       ('delivery-network.html','.bambu-delivery-heading')
+    ]:
+        page.goto(base+route)
+        section=page.locator(selector)
+        box=section.bounding_box()
+        assert box and box['height'] < 690, (route,'section',box)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), route
+    page.goto(base+'operators.html')
+    rail=page.locator('.operator-roadmap.bambu-pager-rail')
+    card=rail.locator('li').first.bounding_box()
+    assert card and card['height'] <= 345, card
+    assert rail.locator('li').first.evaluate(
+        'el => el.scrollHeight <= el.clientHeight + 2'), 'Operator card content is clipped'
+    page.goto(base+'delivery-network.html')
+    gallery=page.locator('.about-articles.bambu-pager-rail')
+    visible=gallery.bounding_box()
+    second=gallery.locator('article').nth(1).bounding_box()
+    assert second['x'] >= visible['x'] + visible['width'] - 2, (
+        'Next delivery card unexpectedly visible', visible, second)
+
+def test_mobile_a1_logo_scale_and_optical_alignment(page, base):
+    """The mobile A1 wordmark must be quieter than the hero and align with its copy."""
+    width = page.viewport_size["width"]
+    if width > 950:
+        return
+    page.goto(base + 'index.html', wait_until='load')
+    page.wait_for_function(
+        "document.documentElement.classList.contains('bambu-navigation-ready')"
+    )
+    metrics = page.evaluate("""() => {
+      const logo = document.querySelector('header .header-lockup img.unified-wordmark');
+      const title = document.querySelector('main h1');
+      const toggle = document.querySelector('header .mobile-nav > summary');
+      const footLogo = document.querySelector('.site-footer .footer-brand img');
+      const footText = document.querySelector('.site-footer .footer-brand p');
+      const a = logo.getBoundingClientRect();
+      const h = title.getBoundingClientRect();
+      const t = toggle.getBoundingClientRect();
+      const f = footLogo.getBoundingClientRect();
+      const p = footText.getBoundingClientRect();
+      return {width:a.width,left:a.left,titleLeft:h.left,menuLeft:t.left,
+        right:a.right,footVisualLeft:f.left+f.width*(18/540),
+        footTextLeft:p.left};
+    }""")
+    if width <= 450:
+        assert metrics["width"] <= max(142, width * .38 + 2), metrics
+    assert abs(metrics["left"] + metrics["width"]*(18/540) - metrics["titleLeft"]) <= 11, metrics
+    assert metrics["right"] <= metrics["menuLeft"] - 10, metrics
+    assert abs(metrics["footVisualLeft"] - metrics["footTextLeft"]) <= 12, metrics
+
+
+def main():
+    output = Path(os.environ['BAMBU_SCREENSHOTS']) if os.getenv('BAMBU_SCREENSHOTS') else None
+    if output:
+        output.mkdir(parents=True, exist_ok=True)
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(StaticFiles, directory=ROOT)) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        base = os.getenv('BAMBU_TEST_URL') or f'http://127.0.0.1:{server.server_port}/'
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.getenv('BAMBU_CHROMIUM'))
+            first_visit = browser.new_context(viewport={'width':402,'height':760})
+            intro = first_visit.new_page()
+            intro.goto(base, wait_until='domcontentloaded')
+            opening = intro.locator('.bambu-opening')
+            expect(opening).to_be_visible()
+            expect(opening.locator('.opening-letter')).to_have_count(5)
+            intro.keyboard.press('Escape')
+            expect(opening).to_be_hidden()
+            expect(intro.locator('.skip')).to_be_focused()
+            intro.goto(base + '?intro=1', wait_until='domcontentloaded')
+            expect(opening).to_be_visible()
+            expect(opening).to_be_hidden(timeout=3500)
+            expect(intro.locator('header .logo')).not_to_be_focused()
+            assert not intro.locator('main').evaluate('el => el.inert')
+            expect(intro.locator('[data-colour-toggle]')).to_have_count(0)
+            word = intro.locator('[data-home-character]')
+            expect(word).to_have_text('purposeful')
+            intro.wait_for_function("document.querySelector('[data-bambu-hero-interactive]').dataset.revealSettled === 'true'", timeout=10000)
+            expect(word).to_have_text('purposeful')
+            expect(word).not_to_have_text('purposeful', timeout=6000)
+            intro.goto(base + 'about.html')
+            expect(intro.locator('[data-process-reel]')).to_have_count(0)
+            expect(intro.locator('.bambu-company-principles__grid article')).to_have_count(4)
+            intro.goto(base)
+            expect(opening).to_be_hidden()
+            expect(intro.locator('header .unified-wordmark')).to_be_visible()
+            assert not intro.locator('main').evaluate('el => el.inert')
+            first_visit.close()
+            for w,h in [(360,740),(375,667),(390,844),(402,760),(430,932),(440,956),(768,1024),(1024,768),(1366,768),(1440,900),(1920,1080),(2560,1440)]:
+                ctx = browser.new_context(viewport={'width':w,'height':h}, reduced_motion='reduce',
+                                          permissions=['clipboard-read','clipboard-write'])
+                page = ctx.new_page()
+                # Keep normal navigation tests focused on site UX after a visitor
+                # rejects optional analytics. Consent itself is tested here too.
+                page.goto(base + 'contact.html', wait_until='domcontentloaded')
+                expect(page.locator('.bambu-analytics-consent')).to_be_visible(timeout=3000)
+                expect(page.locator('script[data-bambu-analytics]')).to_have_count(0)
+                page.get_by_role('button', name='Reject optional').click()
+                expect(page.locator('.bambu-analytics-consent')).to_have_count(0)
+                expect(page.locator('script[data-bambu-analytics]')).to_have_count(0)
+                # With explicit opt-in, the GA4 library is requested and the
+                # correct config command is placed on the tag data layer.
+                page.locator('footer .bambu-cookie-settings').click()
+                expect(page.locator('.bambu-analytics-consent')).to_be_visible()
+                with page.expect_request(re.compile(r'googletagmanager.com/gtag/js\?id=G-KR7H49KVEQ')):
+                    page.get_by_role('button', name='Accept analytics').click()
+                expect(page.locator('script[data-bambu-analytics]')).to_have_attribute(
+                    'src', 'https://www.googletagmanager.com/gtag/js?id=G-KR7H49KVEQ')
+                assert page.evaluate("""() => window.dataLayer.some(command =>
+                    command[0] === 'config' && command[1] === 'G-KR7H49KVEQ')""")
+                errors = []
+                page.on('pageerror', lambda error: errors.append(str(error)))
+                check_pages(page,w,base,output)
+                test_mobile_a1_logo_scale_and_optical_alignment(page,base)
+                test_expertise_destinations(page,base)
+                test_mobile_edition(page,base)
+                test_mobile_menu_spacing_and_audience_carousel(page,base)
+                test_persistent_menu_and_horizontal_process(page,base)
+                test_connected_journey_and_wayfinding(page,base)
+                test_connected_colour_system(page,base)
+                if w in (390, 1366):
+                    test_unique_illustrations_and_semantic_icons(page,base)
+                test_laptop_section_first_view(page,base)
+                test_no_page_change_jump(page,base)
+                test_restored_visual_language_and_footer_colours(page,base)
+                test_occupier_tech_and_gutters(page,base)
+                test_real_project_story(page,base)
+                test_compact_unified_footer(page,base)
+                test_forms(page,base)
+                test_process_story(page,base)
+                test_design_review(page,base)
+                test_editorial_redesign(page,base)
+                test_operator_page_and_feasibility_end(page,base)
+                test_sitewide_sketch_art_direction(page,base)
+                test_page_rhythm_and_original_studies(page,base)
+                test_terracotta_visual_layers(page,base)
+                page.goto(base)
+                expect(page.locator('.bambu-opening')).to_be_hidden()
+                for value in ['0','50','100']:
+                    page.locator(f'button[data-reveal-stage="{value}"]').first.click()
+                    slider = page.locator('.reveal-range')
+                    expect(slider).to_have_value(value)
+                    fill = slider.evaluate("""el => {
+                        const width = el.getBoundingClientRect().width;
+                        const thumb = parseFloat(getComputedStyle(el).getPropertyValue('--reveal-thumb-size'));
+                        const actual = parseFloat(el.style.getPropertyValue('--reveal-fill'));
+                        const expected = thumb / 2 + Math.max(0, width - thumb) * Number(el.value) / 100;
+                        return {width, thumb, actual, expected};
+                    }""")
+                    assert fill['width'] > 0 and abs(fill['actual'] - fill['expected']) < 1.2, (value, fill)
+
+                assert not errors, errors
+                ctx.close()
+            # Check narrow tablet and landscape breakpoints without repeating the full site suite.
+            for w in [801, 825, 860, 900, 950, 1024]:
+                middle = browser.new_context(viewport={'width':w,'height':820}, reduced_motion='reduce')
+                mid_page = middle.new_page()
+                for route in ['about.html', 'index.html']:
+                    mid_page.goto(base + route, wait_until='load')
+                    overflow = mid_page.evaluate('document.documentElement.scrollWidth - innerWidth')
+                    assert overflow <= 1, (route, w, overflow)
+                middle.close()
+            hd = browser.new_context(viewport={'width':1440,'height':900}, device_scale_factor=2, reduced_motion='reduce')
+            quality = hd.new_page()
+            for route in ['index.html', 'about.html', 'journal-introducing-bambu.html']:
+                quality.goto(base + route, wait_until='load')
+                expect(quality.locator('footer.site-footer')).to_have_count(1)
+                assert quality.evaluate('devicePixelRatio') == 2
+                assert quality.evaluate('document.documentElement.scrollWidth - innerWidth') <= 1
+                if output:
+                    quality.screenshot(path=output / ('2x-' + route.replace('.html','.jpg')), type='jpeg', quality=85)
+            hd.close()
+            browser.close()
+        server.shutdown()
+
+
+if __name__ == '__main__':
+    main()
+))
+    expect(page.locator('h1')).to_be_visible()
+    page.goto(base + 'services.html')
     for route in ['construction-management','office-refurbishment','av-technology','maintenance-aftercare']:
         expect(page.locator('.bambu-specialist-support a[href="' + route + '"]')).to_have_count(1)
     page.goto(base + 'index.html')
