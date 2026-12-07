@@ -655,7 +655,11 @@ def check_pages(page, width, base, output):
                         };
                     }""")
                     assert geometry['start'] is not None, (file.name, geometry)
-                    if not geometry['visual']:
+                    if file.stem == 'index':
+                        # Approved cinematic opening uses clamp(18px,4vh,42px), not legacy editorial hero padding.
+                        expected = min(42, max(18, geometry['viewportHeight'] * .04))
+                        assert abs(geometry['start'] - expected) <= 3, (file.name, width, geometry)
+                    elif not geometry['visual']:
                         assert 55 <= geometry['start'] <= 153, (file.name, width, geometry)
                     else:
                         assert geometry['start'] >= 0, (file.name, width, geometry)
