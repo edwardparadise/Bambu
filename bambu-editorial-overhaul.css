@@ -1,6 +1,6 @@
 /* BAMBU editorial image and typography quality pass — November 2026.
    Added after existing system styles; avoids changing interaction logic. */
-:root{--bambu-editorial-stone:#c8beb0;--bambu-editorial-ink:#242729;--bambu-editorial-bronze:#b89b68;}
+:root{--bambu-editorial-stone:#c8beb0;--bambu-editorial-ink:#242729;--bambu-editorial-bronze:#a1b1c2;}
 /* iOS: leave comfortable breathing room around logo and menu affordance */
 @media (max-width:950px){
   html.bambu-navigation-ready body > header .masthead .header-lockup img.unified-wordmark{
@@ -421,7 +421,7 @@ body main#main.bambu-services-page .bambu-specialist-support{
   gap:clamp(1.6rem,4vw,4rem);
   margin-top:clamp(2.2rem,5vw,4.5rem);
   padding:clamp(1.7rem,3.7vw,3.2rem);
-  border-top:3px solid #b89b68;
+  border-top:3px solid #a1b1c2;
   background:#ebe6dc;
   color:#272827;
 }
@@ -453,7 +453,7 @@ body main#main.bambu-services-page .bambu-specialist-support nav a{
   padding:1rem;
   border:1px solid #d0c5b6;
   color:#272827;
-  background:#f7f4ed;
+  background:#f4f5f3;
   text-decoration:none!important;
   font-weight:620;
   line-height:1.35;

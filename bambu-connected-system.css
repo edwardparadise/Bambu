@@ -6,9 +6,9 @@
    The illustrated full-bleed openers, signature and typography remain intact. */
 
 :root {
- --bambu-route-people:#00b9eb;
+ --bambu-route-people:#a1b1c2;
  --bambu-route-design:#af4f39;
- --bambu-route-commercial:#b89b68;
+ --bambu-route-commercial:#a1b1c2;
  --bambu-route-delivery:#527e68;
  --bambu-route-ink:#252725;
  --bambu-route-paper:#f7f4ec;
@@ -771,7 +771,7 @@ body main#main.guide-page .faq-list details[open] summary::after{
  color:var(--bambu-service-route)!important;
 }
 body main#main.guide-page .faq-list details[open]{
- background:rgba(184,155,104,.055)!important;
+ background:rgba(161,177,194,.055)!important;
 }
 
 /* DELIVERY NETWORK / Principles receive the same colour meaning as the line
@@ -823,8 +823,8 @@ body footer.site-footer::after{
 :root{
  --bambu-studio-ink:#2a2b29;
  --bambu-studio-paper:#f4f1ea;
- --bambu-studio-cyan:#00b9eb;
- --bambu-studio-bronze:#b89b68;
+ --bambu-studio-cyan:#a1b1c2;
+ --bambu-studio-bronze:#a1b1c2;
  --bambu-studio-clay:#af614b;
  --bambu-studio-green:#527e68;
 }
@@ -1188,7 +1188,7 @@ body main#main[data-study="delivery-network"]>.about-articles.bambu-pager-rail>a
  align-content:center;
  background:#faf8f3!important;
  border:1px solid #d4c9b9!important;
- border-top:3px solid var(--delivery-tone,#b89b68)!important;
+ border-top:3px solid var(--delivery-tone,#a1b1c2)!important;
  padding:clamp(1.25rem,2.6vw,2.3rem)!important;
  transition:background-color .22s,border-color .22s!important;
 }
@@ -1230,8 +1230,8 @@ body main#main[data-study="delivery-network"] .bambu-delivery-art img{
 
 /* DELIVERY / BAMBU IN PRACTICE: three stages with distinct colour and a
    functioning related-service link on every card. */
-body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(1){--journey-tone:#00b9eb;--journey-paper:#f1f7f7;}
-body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(2){--journey-tone:#b89b68;--journey-paper:#f8f3e9;}
+body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(1){--journey-tone:#a1b1c2;--journey-paper:#f1f7f7;}
+body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(2){--journey-tone:#a1b1c2;--journey-paper:#f8f3e9;}
 body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(3){--journey-tone:#527e68;--journey-paper:#f1f6f0;}
 body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(n){
  background:var(--journey-paper)!important;
@@ -1320,12 +1320,12 @@ body main#main .bambu-studio-annotations>span{
 }
 body main#main .bambu-studio-annotations i{
  width:9px;height:9px;border-radius:50%;display:block;
- background:#f3eee6;border:2px solid var(--dot-tone,#b89b68);
+ background:#f3eee6;border:2px solid var(--dot-tone,#a1b1c2);
  box-shadow:0 0 0 3px #f6f2ea;
 }
-body main#main .bambu-studio-annotations>span:nth-child(1){--dot-tone:#00b9eb;}
+body main#main .bambu-studio-annotations>span:nth-child(1){--dot-tone:#a1b1c2;}
 body main#main .bambu-studio-annotations>span:nth-child(2){--dot-tone:#af614b;}
-body main#main .bambu-studio-annotations>span:nth-child(3){--dot-tone:#b89b68;}
+body main#main .bambu-studio-annotations>span:nth-child(3){--dot-tone:#a1b1c2;}
 body main#main .bambu-studio-annotations>span:nth-child(4){--dot-tone:#527e68;}
 body main#main .bambu-studio-annotations::before{
  content:"";position:absolute;z-index:-1;

@@ -90,11 +90,11 @@ def main():
                             link=group.locator(':scope > div a').first
                             link.focus()
                             page.wait_for_timeout(50)
-                            expect(link).to_have_css('color','rgb(112, 221, 250)')
+                            expect(link).to_have_css('color','rgb(210, 220, 231)')
                             assert link.evaluate("el=>getComputedStyle(el,'::after').transform")== 'matrix(1, 0, 0, 1, 0, 0)'
                             if width==390 and docked:
                                 link.hover()
-                                expect(link).to_have_css('color','rgb(112, 221, 250)')
+                                expect(link).to_have_css('color','rgb(210, 220, 231)')
                             box=group.bounding_box()
                             contact=panel.locator(':scope > a.bambu-mobile-contact').bounding_box()
                             assert abs(box['width']-contact['width'])<=2,(engine.name,width,docked,box,contact)

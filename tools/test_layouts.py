@@ -423,8 +423,8 @@ def test_persistent_menu_and_horizontal_process(page, base):
     expect(page.locator('header .mobile-nav > nav')).to_be_visible()
     expect(page.locator('header')).not_to_have_class(re.compile(r'bambu-floating-header'))
     assert page.locator('header .mobile-nav > nav').evaluate("el => getComputedStyle(el).position === 'fixed'")
-    assert page.locator('header .mobile-nav > nav').evaluate("el => getComputedStyle(el, '::before').backgroundImage.includes('bambu-a1-primary.svg')")
-    expect(page.locator('header .unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-a1-primary\.svg(?:\?|$)'))
+    assert page.locator('header .mobile-nav > nav').evaluate("el => getComputedStyle(el, '::before').backgroundImage.includes('bambu-rev10-dark.svg')")
+    expect(page.locator('header .unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-rev10-dark\.svg(?:\?|$)'))
     expect(page.locator('header .mobile-expertise > summary')).to_have_count(4)
     page.locator('header .mobile-expertise[data-nav-group="about"] > summary').click()
     expect(page.locator('header .mobile-nav > nav a[href="about"]')).to_be_visible()
@@ -608,7 +608,17 @@ def check_pages(page, width, base, output):
             'fit-out-guide','fitout-readiness','lease-decision','landlord-readiness',
             'space-brief','working-with-bambu','project-glossary'
         }
-        if file.stem in editorial_openings:
+        if file.stem == 'workplace-design':
+            # This page uses its approved strategy opening with a nested process link.
+            cue = page.locator('.strategy-opening .strategy-opening-copy > a.strategy-jump')
+            expect(cue).to_have_count(1)
+            expect(cue).to_be_visible()
+            expect(cue).to_have_attribute('href', '#design-process')
+            expect(page.locator('#design-process')).to_have_count(1)
+            box = cue.bounding_box()
+            assert box and box['x'] >= 12 and box['x'] + box['width'] <= width - 12, (file.name, width, box)
+            assert cue.evaluate("el => el.previousElementSibling.getBoundingClientRect().bottom <= el.getBoundingClientRect().top"), (file.name,width,'strategy opening overlap')
+        elif file.stem in editorial_openings:
             # Both the original editorial hero and the newer visual service hero have an in-page next action.
             cue = page.locator('main > section:first-of-type > :is(.bambu-wayfinding,.bambu-visual-next)')
             expect(cue).to_have_count(1)
@@ -655,7 +665,11 @@ def check_pages(page, width, base, output):
                         };
                     }""")
                     assert geometry['start'] is not None, (file.name, geometry)
-                    if not geometry['visual']:
+                    if file.stem == 'index':
+                        # Approved cinematic opening uses clamp(18px,4vh,42px), not legacy editorial hero padding.
+                        expected = min(42, max(18, geometry['viewportHeight'] * .04))
+                        assert abs(geometry['start'] - expected) <= 3, (file.name, width, geometry)
+                    elif not geometry['visual']:
                         assert 55 <= geometry['start'] <= 153, (file.name, width, geometry)
                     else:
                         assert geometry['start'] >= 0, (file.name, width, geometry)
@@ -695,7 +709,7 @@ def check_pages(page, width, base, output):
             if (!/\.(webp|png|jpe?g)(\?|$)/i.test(img.getAttribute('src') || '')) return false;
             const w = Number(img.getAttribute('width')), h = Number(img.getAttribute('height'));
             return !w || !h || Math.abs(w / h - img.naturalWidth / img.naturalHeight) > .005;
-        }).map(img => img.getAttribute('src'))""")
+        }).map(img => ({src:img.getAttribute('src'),currentSrc:img.currentSrc,declared:[img.getAttribute('width'),img.getAttribute('height')],natural:[img.naturalWidth,img.naturalHeight]}))""")
         assert not wrong_ratio, f'{file.name}: incorrect image dimensions: {wrong_ratio}'
         overflow = page.evaluate('document.documentElement.scrollWidth - innerWidth')
         if overflow > 1:
@@ -734,7 +748,8 @@ def check_pages(page, width, base, output):
                 };
             }""")
             if brand:
-                assert urlparse(brand['headerSrc']).path.lstrip('/') == 'assets/brand/bambu-a1-primary.svg', (file.name,brand)
+                expected_logo = 'assets/brand/bambu-a1-primary.svg' if file.stem == 'brand-review' else 'assets/brand/bambu-rev10-dark.svg'
+                assert urlparse(brand['headerSrc']).path.lstrip('/') == expected_logo, (file.name,brand)
                 assert urlparse(brand['footerSrc']).path.lstrip('/') == urlparse(brand['headerSrc']).path.lstrip('/'), (file.name,brand)
                 assert abs(brand['headOffset']) <= 14, (file.name,width,'header brand gutter',brand)
                 # The compact footer may place the strapline alongside the wordmark.
@@ -789,8 +804,8 @@ def test_expertise_destinations(page, base):
         ('approach','approach'),('delivery-network','approach'),('material-innovation','approach'),
         ('about','about'),('team','about')
     ]
-    services = ['workplace-design','commercial-fit-out','landlord-refurbishment',
-                'furniture-ff-e']
+    services = ['workplace-design','commercial-fit-out','construction-management',
+                'furniture-ff-e','av-technology','maintenance-aftercare','furniture-partnership']
     routes.extend((service,'services') for service in services)
     for route, group in routes:
         page.goto(base + 'index.html')
@@ -816,6 +831,11 @@ def test_expertise_destinations(page, base):
     expect(page.locator('.services-grid .service-tile')).to_have_count(4)
     expect(page.locator('.bambu-specialist-support nav a')).to_have_count(4)
     expect(page.locator('.services-hero')).to_contain_text('Cat A+')
+    # Cat A+ is an approved capability card, not a submenu item.
+    page.locator('.services-grid .service-tile[href="landlord-refurbishment"]').click()
+    expect(page).to_have_url(re.compile(re.escape(base + 'landlord-refurbishment') + r'(?:\.html)?$'))
+    expect(page.locator('h1')).to_be_visible()
+    page.goto(base + 'services.html')
     for route in ['construction-management','office-refurbishment','av-technology','maintenance-aftercare']:
         expect(page.locator('.bambu-specialist-support a[href="' + route + '"]')).to_have_count(1)
     page.goto(base + 'index.html')
@@ -837,10 +857,17 @@ def test_expertise_destinations(page, base):
 
 def test_mobile_edition(page, base):
     page.goto(base + 'index.html')
-    expect(page.locator('.masthead img.unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-a1-primary\.svg(?:\?|$)'))
+    expect(page.locator('.masthead img.unified-wordmark')).to_have_attribute('src', re.compile(r'^/assets/brand/bambu-rev10-dark\.svg(?:\?|$)'))
     expect(page.locator('.bambu-connect-launch')).to_have_count(0)
     expect(page.locator('.hero-study-link, .home-scroll-cue')).to_have_count(0)
-    assert page.locator('.home-scene .relaunch-actions .cta').evaluate("el => getComputedStyle(el).borderTopWidth") == '0px'
+    # Rev09/10 cinematic opening replaces the old relaunch-actions group.
+    contact = page.locator('.bambu-hero-destination--contact')
+    expect(contact).to_have_count(1)
+    expect(contact).to_have_attribute('href', 'contact')
+    expect(page.locator('.bambu-hero-destinations a[href="case-studies"]')).to_have_count(1)
+    expect(page.locator('.bambu-hero-scroll')).to_have_attribute('href', '#bambu-approach')
+    if contact.is_visible():
+        assert contact.evaluate("el => getComputedStyle(el).backgroundColor") == 'rgb(170, 72, 80)'
     expect(page.locator('.bambu-home .bambu-wayfinding__link')).to_be_visible()
     cue = page.locator('.bambu-home .bambu-wayfinding__link').bounding_box()
     assert cue['y'] >= 0 and cue['y'] + cue['height'] <= page.viewport_size['height'], cue

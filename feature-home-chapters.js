@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const main=document.querySelector('main#main.bambu-home');if(!main)return;
-const sections=[main.querySelector('.relaunch-hero'),main.querySelector('#bambu-approach'),main.querySelector('.why-drawing'),main.querySelector('[aria-labelledby="home-experience-title"]'),main.querySelector('#home-process-entry'),main.querySelector('.relaunch-utility')];
+const sections=[main.querySelector('.relaunch-hero'),main.querySelector('#bambu-approach'),main.querySelector('.why-drawing'),main.querySelector('[aria-labelledby="home-experience-title"]'),main.querySelector('#home-process-entry'),document.querySelector('footer.cinematic-home-footer')];
 if(sections.some(s=>!s))return;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let target=null,settle=0,late=0,anchor=null;
