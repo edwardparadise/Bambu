@@ -18,6 +18,10 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
+      - name: Obtain open-source editorial font for review only
+        run: |
+          curl --fail --location --silent --show-error --retry 2 "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf" -o /tmp/bambu-bodoni-review.ttf
+          test "$(git hash-object /tmp/bambu-bodoni-review.ttf)" = c5d582f8003ae692761dd8e9ce69de23cb9fea53
       - run: python tools/capture_signature_review.py
       - uses: actions/upload-artifact@v4
         if: always()

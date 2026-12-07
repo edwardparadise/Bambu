@@ -32,19 +32,34 @@ slugs=[urlparse(u).path.strip("/") or "index" for u in re.findall(r"<loc>(.*?)</
 slugs=list(dict.fromkeys(slugs+["privacy"]))
 selectors=[".relaunch-hero","#bambu-approach",".why-drawing","[aria-labelledby=home-experience-title]","#home-process-entry",".relaunch-utility"]
 names=["01-opening","02-who-we-work-with","03-why-bambu","04-our-work","05-how-we-work","06-workbook-footer"]
-manifest={"source":"c3da6abf3dbef642cdfa9553bc38f51589ff85b6","mode":"actual browser captures with temporary CSS, no deployment","pages":slugs,"captures":[],"warnings":[],"font":"Liberation Serif or Georgia fallback, review only"}
+manifest={"source":"c3da6abf3dbef642cdfa9553bc38f51589ff85b6","mode":"actual browser captures with temporary CSS, no deployment","pages":slugs,"captures":[],"warnings":[],"font":"Bodoni Moda candidate with Manrope; fallback Liberation Serif only if unavailable; not approved"}
 # Use installed serif as a reproducible editorial stand-in, not a final typeface selection.
-font=Path("/usr/share/fonts/truetype/liberation2/LiberationSerif-Regular.ttf")
+font=Path("/tmp/bambu-bodoni-review.ttf")
+if not font.exists():font=Path("/usr/share/fonts/truetype/liberation2/LiberationSerif-Regular.ttf")
 if not font.exists():font=Path("/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf")
 if font.exists():
- CSS="@font-face{font-family:'BAMBU Review Serif';src:url(data:font/ttf;base64,"+base64.b64encode(font.read_bytes()).decode()+") format('truetype');font-weight:400;font-display:swap}\n"+CSS
+ CSS="@font-face{font-family:'BAMBU Review Serif';src:url(data:font/ttf;base64,"+base64.b64encode(font.read_bytes()).decode()+") format('truetype');font-weight:100 900;font-display:swap}\n"+CSS
 logo=(ROOT/"assets/brand/bambu-a1-primary.svg").read_text().replace("#B89B68","#BFB5A1")
 logo_uri="data:image/svg+xml;base64,"+base64.b64encode(logo.encode()).decode()
+def final_type_and_menu(page):
+ # Apply selected headline styles directly, overriding the legacy !important selectors without editing source.
+ page.evaluate("""()=>{const serif='"BAMBU Review Serif", Georgia, serif';
+ const selectors='main h1,main h2,main .why-drawing-lead,main .why-drawing-reason h3,main .headline,main .feature-title,main .chapter-title,main .project-title,main .aud-title,footer #bambu-footer-invite-title';
+ for(const e of document.querySelectorAll(selectors)){
+ if(e.matches('.kicker,.eyebrow,.section-kicker,.why-drawing-label,#home-why-title')||e.closest('form,button,[role=tab],nav,dialog'))continue;
+ e.style.setProperty('font-family',serif,'important');e.style.setProperty('font-weight','500','important');e.style.setProperty('letter-spacing','-.035em','important');
+ for(const s of e.querySelectorAll('span,strong,em')){if(s.matches('.home-welcome-prefix,.home-title-accessible')||s.closest('.home-welcome-prefix'))continue;s.style.setProperty('font-family',serif,'important');s.style.setProperty('font-weight','500','important');}
+ }
+ const w=document.querySelector('#home-title .home-character');if(w){w.style.setProperty('color','#CC737B','important');w.style.setProperty('font-style','italic','important')}
+ for(const p of document.querySelectorAll('header .bambu-menu-glyph path,header .bambu-menu-glyph line'))p.style.setProperty('stroke','#BFB5A1','important');
+ }""")
+ page.evaluate("document.fonts.ready")
 def add_review(page):
  page.evaluate(MAPPING)
  page.add_style_tag(content=CSS)
  page.evaluate("""uri=>{for(const img of document.querySelectorAll('img.unified-wordmark,.cinematic-footer-logo')){if(img.closest('picture')){for(const s of img.closest('picture').querySelectorAll('source'))s.removeAttribute('srcset')}img.removeAttribute('srcset');img.src=uri}}""",logo_uri)
  page.evaluate("document.fonts.ready")
+ final_type_and_menu(page)
  page.evaluate("""()=>{for(const i of document.images)i.loading='eager'}""")
  page.wait_for_timeout(180)
 def shot(page,path,full=False):
@@ -53,6 +68,10 @@ def shot(page,path,full=False):
 def load(page,slug):
  page.goto(origin+"/"+slug+".html",wait_until="load",timeout=25000)
  page.evaluate("document.fonts.ready")
+ try:
+  reject=page.get_by_role("button",name="Reject optional",exact=True)
+  if reject.count() and reject.first.is_visible():reject.first.click(timeout=1500)
+ except Exception:pass
  if slug=="index":page.wait_for_timeout(650)
  add_review(page)
  page.evaluate("scrollTo({top:0,behavior:'instant'})")
@@ -80,6 +99,7 @@ try:
       if width<700:
        page.locator("header .mobile-nav>summary").click(timeout=5000)
        page.wait_for_timeout(600)
+       final_type_and_menu(page)
        shot(page,Path("details")/"mobile-menu-open.png")
        page.keyboard.press("Escape")
       else:
