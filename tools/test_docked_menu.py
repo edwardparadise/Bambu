@@ -53,7 +53,7 @@ def main():
                                   first: first.top,closeBottom:close.bottom,closeWidth:close.width,menuTop:b.top,
                                   overflow:document.documentElement.scrollWidth-innerWidth};
                         }""")
-                        assert 'bambu-a1-primary.svg' in metrics['brand'] and metrics['display']!='none' and metrics['visibility']=='visible', (route,width,metrics)
+                        assert 'bambu-rev10-dark.svg' in metrics['brand'] and metrics['display']!='none' and metrics['visibility']=='visible', (route,width,metrics)
                         assert metrics['first']>=metrics['band'] and metrics['first']>=metrics['closeBottom'], (route,width,metrics)
                         assert metrics['closeWidth']>=44 and metrics['overflow']<=2,(route,width,metrics)
                         if route=='index.html' and width==390:
