@@ -9,13 +9,15 @@
   const mobile=document.querySelector('header .mobile-nav > nav');
   if(!desktop || !mobile) return;
   // Seven direct destinations. The pages themselves explain their related services.
-  document.documentElement.classList.add('bambu-simple-menu','bambu-natural-editorial');
+  document.documentElement.classList.add('bambu-simple-menu','bambu-natural-editorial','bambu-review-four');
   const groups=[
     {id:'about',name:'About us',href:'/about',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'team',name:'Meet the Team',href:'/team',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
     {id:'experience',name:'Our experience',href:'/case-studies',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
     {id:'services',name:'Our services',href:'/services',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'cult',name:'Cult Furniture',href:'/furniture-partnership',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
     {id:'approach',name:'How we work',href:'/approach',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
-    {id:'clients',name:'Who we work with',href:'/#bambu-approach',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'clients',name:'Who we work with',href:'/who-we-work-with',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
     {id:'journal',name:'Journal',href:'/journal',desktopClass:'bambu-nav-cases bambu-nav-journal',mobileClass:'bambu-mobile-cases bambu-mobile-journal'},
     {id:'contact',name:'Get in touch',href:'/contact',desktopClass:'nav-contact',mobileClass:'bambu-mobile-contact'}
   ];
@@ -442,22 +444,26 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
 })();
 
 
-/* One shared review footer, retaining approved company details and consent. */
+/* Restore the approved photographic invitation, with one compact footer across every route. */
 (()=>{
  const footer=document.querySelector('footer.site-footer');if(!footer)return;
  const slug=(location.pathname.split('/').filter(Boolean).pop()||'index').replace(/\.html$/,'');
  const top=footer.querySelector('.footer-top'),bottom=footer.querySelector('.footer-bottom'),brand=top?.querySelector('.footer-brand');
  if(!top||!bottom||!brand)return;
- footer.classList.remove('cinematic-home-footer');footer.classList.add('bambu-consistent-footer');
+ footer.classList.remove('cinematic-home-footer','bambu-consistent-footer');footer.classList.add('bambu-photo-footer');
  footer.querySelector('.bambu-footer-invite')?.remove();
- const invite=document.createElement('div');invite.className='bambu-unified-invite';
- invite.innerHTML='<div><p class="kicker">BAMBU / START A CONVERSATION</p><h2>Let’s talk about your workplace.</h2><p>Tell us about your space, your plans and the decisions you need to make.</p></div><a class="bambu-unified-contact" href="/contact">Get in touch</a>';
- if(slug==='contact')invite.querySelector('a').href='#project-enquiry';footer.prepend(invite);
- const line=brand.querySelector('p');if(line)line.textContent='Commercial interiors. London and across the UK.';
+ const invite=document.createElement('div');invite.className='bambu-photo-invitation';
+ const inner=document.createElement('div');inner.className='bambu-photo-invitation-copy';
+ const logo=brand.querySelector('img');if(logo){logo.classList.add('bambu-footer-wordmark');inner.append(logo)}
+ const h=document.createElement('h2');h.textContent='Let’s talk about your workplace.';inner.append(h);
+ const a=document.createElement('a');a.className='bambu-photo-contact';a.href=slug==='contact'?'#project-enquiry':'/contact';a.innerHTML='Get in touch <span aria-hidden="true">—›</span>';inner.append(a);invite.append(inner);footer.prepend(invite);
+ brand.querySelector('p')?.remove();
  top.querySelectorAll(':scope>div:not(.footer-brand)').forEach(e=>e.remove());
- const links=document.createElement('nav');links.className='bambu-unified-links';links.setAttribute('aria-label','More from BAMBU');
- links.innerHTML='<a href="/services">Our services</a><a href="/about">About us</a><a href="/team">Meet the Team</a><a href="/furniture-partnership">Cult Furniture partnership</a><a href="/journal">Journal</a><a class="bambu-unified-email" href="mailto:hello@bambuinteriors.co.uk">hello@bambuinteriors.co.uk</a>';
- top.append(links);const back=bottom.querySelector('a[href="#main"]');if(back)back.textContent='Back to top';
+ const links=document.createElement('nav');links.className='bambu-photo-footer-links';links.setAttribute('aria-label','More from BAMBU');
+ links.innerHTML='<a href="/services">Our services</a><a href="/about">About us</a><a href="/team">Meet the Team</a><a href="/furniture-partnership">Cult Furniture</a><a href="/who-we-work-with">Who we work with</a><a href="/journal">Journal</a><a class="bambu-photo-email" href="mailto:hello@bambuinteriors.co.uk">hello@bambuinteriors.co.uk</a>';
+ top.append(links);
+ const back=bottom.querySelector('a[href="#main"]');if(back){back.className='bambu-photo-back';back.setAttribute('aria-label','Back to top');back.href='#bambu-page-top';back.innerHTML='<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7m-9 9 9-9 9 9"/></svg>';back.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})}
+ const consent=bottom.querySelector('.bambu-cookie-settings');if(consent)consent.textContent='Privacy & cookies';
  document.querySelectorAll('main .relaunch-final,main .about-outro,main .exp-next,main .approach-outro,main .operator-last-word,main .about-end,main .end-cta').forEach(e=>{e.hidden=true;e.classList.add('bambu-redundant-invite')});
 })();
  
@@ -638,13 +644,13 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
   const main=document.querySelector('main#main:not(.bambu-home)');
   if(main){
    const opening=main.querySelector(':scope>section:first-of-type');
-   const oldArt=opening?.querySelector(':scope > .bambu-pencil-scene,:scope > .strategy-sketch,:scope > .team-opening-study,:scope > .pa-art');
+   const oldArt=opening?.querySelector(':scope > .bambu-pencil-scene,:scope > .strategy-sketch,:scope > .team-opening-study,:scope > .pa-art,:scope > .journal-opening-art');
    const originalImage=oldArt?.matches('img')?oldArt:oldArt?.querySelector('img');
-   if(opening&&oldArt&&originalImage&&/(pencil-heroes|strategy-design-sketch|meeting-room-graphite|brand-colour-sketch)/.test(originalImage.getAttribute('src')||'')){
+   if(opening&&oldArt&&originalImage&&/(pencil-heroes|strategy-design-sketch|meeting-room-graphite|brand-colour-sketch|process\/bambu\/|process\/outline-|process\/rough-)/.test(originalImage.getAttribute('src')||'')){
     const copy=document.createElement('div');copy.className='bambu-paper-copy';
     const art=oldArt.matches('img')?document.createElement('div'):oldArt;
     if(oldArt.matches('img')){oldArt.before(art);art.append(oldArt)}
-    art.classList.remove('bambu-pencil-scene','team-opening-study','pa-art');
+    art.classList.remove('bambu-pencil-scene','team-opening-study','pa-art','journal-opening-art');
     originalImage.classList.remove('strategy-sketch');
     art.classList.add('bambu-paper-art');
     // Keep the old image/figure and meaningful IDs. Move original top-level
@@ -667,7 +673,7 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
      'fitout-readiness':['before work starts.','slate'],'project-glossary':['language of fit-out.','bronze'],
      'working-with-bambu':['from day one.','red'],'material-innovation':['A palette shaped around you.','sage'],
      team:['Team.','red'],'delivery-network':['One coordinated plan.','slate'],contact:['what you’re planning.','red'],
-     'furniture-partnership':['considered together.','red']
+     'furniture-partnership':['considered together.','red'],journal:['from the studio.','bronze']
     }[slug];
     if(accent){
      opening.dataset.paperAccent=accent[1];
@@ -681,6 +687,17 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
        heading.replaceChildren(document.createTextNode(prefix),span);
       }
      }
+    }
+    // Match Why BAMBU: the title, drawing and supporting copy sit on one
+    // continuous paper composition. Mobile and tablet art follows the title,
+    // with the explanatory text below rather than above a boxed illustration.
+    const heading=copy.querySelector('h1'),kicker=copy.querySelector('.kicker,.journal-label');
+    if(heading){
+     const headline=document.createElement('div');headline.className='bambu-sketch-headline';
+     if(kicker)headline.append(kicker);headline.append(heading);
+     const body=document.createElement('div');body.className='bambu-sketch-body';
+     [...copy.children].forEach(e=>body.append(e));copy.append(headline,body);
+     opening.classList.add('bambu-why-composition');
     }
    }
   }

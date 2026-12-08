@@ -66,6 +66,7 @@
       const row = entry.matches('a') ? entry : entry.querySelector(':scope > summary');
       if (!row) return;
       row.setAttribute('data-cross-row','');
+      if(simpleMenu&&entry.matches('.bambu-mobile-contact')){row.style.setProperty('background','transparent','important');row.style.setProperty('background-image','none','important');row.style.setProperty('color','#00B9EB','important');row.style.setProperty('box-shadow','none','important');row.style.setProperty('border','0','important');row.style.setProperty('border-bottom','1px solid #B89B6840','important');row.style.setProperty('border-radius','0','important');}
       row.style.setProperty('min-height',simpleMenu?'48px':entry.matches('.bambu-mobile-contact')?'56px':'var(--paired-tile-min,clamp(102px,30vw,132px))','important');
       if (!simpleMenu&&!entry.matches('.bambu-mobile-contact')) row.setAttribute('data-paired-index',String(i+1).padStart(2,'0'));
       row.style.setProperty('font-size','clamp(.88rem,3.85vw,1.125rem)','important');
@@ -142,7 +143,12 @@
     let routeVisible = false;
     const update = () => {
       queued = false;
+      const footer=document.querySelector('footer.site-footer'),bounds=footer?.getBoundingClientRect();
+      const inFooter=!!bounds&&bounds.top<innerHeight-Math.min(140,innerHeight*.2)&&bounds.bottom>0;
+      root.classList.toggle('bambu-footer-in-view',inFooter);
       root.classList.toggle('bambu-menu-docked', !root.classList.contains('bambu-natural-editorial')&&header.getBoundingClientRect().bottom <= -6);
+      for(const el of header.querySelectorAll('.masthead > .logo,.masthead > .desktop-nav'))el.inert=inFooter;
+      if(root.classList.contains('bambu-review-four'))position.style.setProperty('display','none','important');
       // On the connected-route diagrams the back-to-top button obscured the
       // final legend label; leave this space clear while the route is visible.
       position.hidden = scrollY < 260 || nativeMenu.open || routeVisible;
