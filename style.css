@@ -1862,3 +1862,6 @@ html.bambu-simple-menu.bambu-editorial-review.bambu-navigation-ready body>header
 html.bambu-simple-menu.bambu-editorial-review.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav .paired-menu-offices{margin-top:10px!important;padding-top:9px!important;border-top:1px solid #B89B684D!important;max-width:100%!important}
 html.bambu-simple-menu.bambu-editorial-review.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav .bambu-view-tools{padding:4px 0!important;border:0!important}
 html.bambu-simple-menu.bambu-editorial-review.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav .deck-menu-sections{display:none!important}
+
+/* Simple navigation: utility links are a distinct compact group. */
+html.bambu-simple-menu.bambu-navigation-ready body>header .masthead details.mobile-nav[open]>nav>a.bambu-cookie-settings:not([data-bambu-primary-nav]){display:flex!important;align-items:center!important;min-height:44px!important;font-size:.85rem!important;font-weight:550!important;padding:6px 0!important;max-width:100%!important;width:auto!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important;color:#343c3c!important;text-decoration:underline!important}

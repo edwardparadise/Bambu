@@ -84,6 +84,7 @@ with serve() as origin,sync_playwright() as pw:
                 else:
                     assert p.locator("html.bambu-pitch-ready").count()==0
                     assert p.locator("main>[data-pitch-source-hidden]").count()==0
+                    assert p.locator("main>.bambu-pitch").count()==0
                 if route=="/":
                     assert p.locator("[data-bambu-hero-range]").count()==1
                     if w==390:
@@ -130,7 +131,10 @@ with serve() as origin,sync_playwright() as pw:
             menu=p.locator("header details.mobile-nav")
             menu.locator("summary").first.click()
             assert menu.evaluate("e=>e.open")
-            assert menu.locator("nav > a[data-cross-row]").count()==7
+            primary=menu.locator("nav > a[data-bambu-primary-nav]")
+            assert primary.count()==7,menu.locator("nav > a").evaluate_all("els=>els.map(a=>[a.textContent,a.getAttribute('href'),a.getAttribute('data-cross-row'),a.dataset.bambuPrimaryNav])")
+            assert primary.evaluate_all("els=>els.every(a=>a.hasAttribute('data-cross-row'))")
+            assert menu.locator("nav > a.bambu-cookie-settings").count()==1
             assert menu.locator("nav > a[href='/services']").count()==1
             if A.engine=="chromium":p.screenshot(path=str(OUT/f"menu-{w}.png"),animations="disabled")
             results.append({"phone_width":w,"pitch_routes":4,"peek":True,"full_detail":True,"back":True,"classic":True,"menu":True,"status":"PASS"})

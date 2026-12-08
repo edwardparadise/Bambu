@@ -62,7 +62,7 @@
 
     // Trace the four actual corner radii of a top-level menu tile.
     const panel = nativeMenu.querySelector('nav');
-    panel?.querySelectorAll(':scope > a, :scope > .mobile-expertise').forEach((entry,i) => {
+    panel?.querySelectorAll(simpleMenu?':scope > a[data-bambu-primary-nav]':':scope > a, :scope > .mobile-expertise').forEach((entry,i) => {
       const row = entry.matches('a') ? entry : entry.querySelector(':scope > summary');
       if (!row) return;
       row.setAttribute('data-cross-row','');

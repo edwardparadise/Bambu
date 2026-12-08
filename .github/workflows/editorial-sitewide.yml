@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check site.js && node --check strategy-design.js && node --check process-horizontal.js && node --check feature-process.js && node --check bambu-refined-sliders.js && node --check feature-delivery.js && node --check bambu-rhythm.js
+      - run: node --check site.js && node --check bambu-connect.js && node --check original-blue-stack-20261208.js && node --check strategy-design.js && node --check process-horizontal.js && node --check feature-process.js && node --check bambu-refined-sliders.js && node --check feature-delivery.js && node --check bambu-rhythm.js
       - run: pip install playwright==1.56.0 Pillow
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
       - name: Site-wide route and card verification
