@@ -1,6 +1,5 @@
-/* Original blue card deck. Native document scroll, no wheel or touch
-   interception on the vertical axis. Positions derive from independent
-   flow anchors, not transformed section bounding boxes or sticky offsets. */
+/* Mobile-only native card deck. The original desktop retains all source
+   sections, footer, menu, normal wheel scrolling and hover effects. */
 (()=>{
  const root=document.documentElement,main=document.querySelector('main#main.bambu-home');
  const header=document.querySelector('body>header'),footer=document.querySelector('footer.cinematic-home-footer');
@@ -9,6 +8,11 @@
  if(initial.length!==5)return;
  function init(){
   if(root.classList.contains('deck-ready'))return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  // Do not load a deck, move footer or attach swipe handlers on desktop.
+  if(!root.classList.contains('mobile-deck')){
+   root.classList.add('desktop-original-ready');applyButtons(initial,footer,false);return;
+  }
   const invite=footer.querySelector('.bambu-footer-invite'),top=footer.querySelector('.footer-top'),bottom=footer.querySelector('.footer-bottom');
   if(!invite||!top||!bottom)return; // fail open: original contact/footer remain
   const utility=main.querySelector('.relaunch-utility'),download=utility?.querySelector('a[download]');
@@ -31,39 +35,43 @@
    svg.setAttribute('class','deck-contact-arrow');svg.setAttribute('viewBox','0 0 20 20');svg.setAttribute('aria-hidden','true');
    path.setAttribute('d','M3 10h13m-5-5 5 5-5 5');path.setAttribute('stroke-width','1.5');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path);contact.replaceChildren(label,svg);
   }
+
   const chapters=[...initial,section],labels=['Welcome','Who we work with','Why BAMBU','Our experience','How we work','Contact'];
   const ids=['home-welcome','bambu-approach','why-bambu','home-experience','home-process-entry','contact-bambu'];
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const nav=document.createElement('div');nav.className='deck-navigation';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Homepage cards');
-  nav.innerHTML='<button type="button" data-deck-prev aria-label="Previous card"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><label><select aria-label="Jump to a homepage card"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-width="1.5"/></svg></label><button type="button" data-deck-next aria-label="Next card"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 8 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
-  const picker=nav.querySelector('select'),prev=nav.querySelector('[data-deck-prev]'),next=nav.querySelector('[data-deck-next]');
-  labels.forEach((label,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=String(i+1).padStart(2,'0')+' / '+String(labels.length).padStart(2,'0')+' · '+label;picker.append(o)});
-  header.append(nav);
   const anchors=chapters.map((s,i)=>{
    if(!s.id)s.id=ids[i];s.setAttribute('data-original-stack','');s.style.setProperty('--original-layer',String(i+1));
    const a=document.createElement('div');a.className='deck-anchor';a.setAttribute('aria-hidden','true');s.before(a);return a;
   });
-  let starts=[],heights=[],head=0,vh=0,available=0,index=0,layoutFrame=0,paintFrame=0,zoomed=false;
-  function select(i){if(i<0||i>=chapters.length)return;index=i;if(document.activeElement!==picker)picker.value=String(i);prev.disabled=i===0;next.disabled=i===chapters.length-1}
+  // Preload the opening photo of every scene. Other variants retain lazy
+  // loading; no full-page reveal gate or arbitrary timeout.
+  initial.forEach(s=>{
+   const img=s.querySelector('.aud-photos img.on,.cinematic-project img,.why-drawing-art img,.process-background img');
+   if(img){img.loading='eager';img.fetchPriority='low';img.decode?.().catch(()=>{})}
+  });
+  const background=new Image();background.src='/assets/visuals/cult-audience/landlord-lounge.webp';
+  let starts=[],head=0,available=0,layoutFrame=0,paintFrame=0,lastEntering=-1,zoomed=false;
+  const menu=header.querySelector('details.mobile-nav'),panel=menu?.querySelector('nav');
+  if(panel){
+   const shortcuts=document.createElement('details');shortcuts.className='deck-menu-sections';
+   const title=document.createElement('summary');title.textContent='Explore the homepage';
+   const group=document.createElement('div');labels.forEach((label,i)=>{
+    const a=document.createElement('a');a.href='#'+ids[i];a.textContent=label;
+    a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();menu.open=false;shortcuts.open=false;requestAnimationFrame(()=>go(i,true))});group.append(a);
+   });
+   shortcuts.append(title,group);const offices=panel.querySelector('.paired-menu-offices');panel.insertBefore(shortcuts,offices||null);
+  }
   function paint(){
    paintFrame=0;if(starts.length!==chapters.length)return;
    const y=scrollY+head;
-   let active=0;
-   for(let i=1;i<starts.length;i++)if(starts[i]<=y+4)active=i;
-   // No transform or hidden layers when reduced motion or pinch zoom is on.
-   const animated=!reduce.matches&&!zoomed;
-   for(let i=0;i<chapters.length;i++){
-    const s=chapters[i],end=i+1<starts.length?starts[i+1]:Infinity;
-    // A tall card scrolls normally to its bottom before remaining behind
-    // the next. The prior layer is hidden only once its successor covers it.
-    const lift=animated&&i<chapters.length-1?Math.max(0,Math.min(y-starts[i]-Math.max(0,heights[i]-available),end-starts[i]+available)):0;
-    s.style.setProperty('--deck-lift',Math.round(lift*100)/100+'px');
-    const covered=animated&&y>=end-1;
-    s.toggleAttribute('data-deck-covered',covered);
-    s.toggleAttribute('data-deck-entering',animated&&i>active&&starts[i]>y+4&&starts[i]<y+available-4);
-    s.inert=covered;
+   let entering=-1;
+   if(!reduce.matches&&!zoomed){
+    for(let i=1;i<starts.length;i++)if(starts[i]>y+5&&starts[i]<y+available-5){entering=i;break}
    }
-   select(active);
+   if(entering!==lastEntering){
+    if(lastEntering>=0)chapters[lastEntering].removeAttribute('data-deck-entering');
+    if(entering>=0)chapters[entering].setAttribute('data-deck-entering','');
+    lastEntering=entering;
+   }
   }
   function requestPaint(){if(!paintFrame)paintFrame=requestAnimationFrame(paint)}
   function measure(){
@@ -71,53 +79,97 @@
    root.classList.toggle('deck-zoomed',zoomed);
    if(!zoomed){
     head=Math.round(header.getBoundingClientRect().height);
-    vh=Math.round(window.innerHeight||root.clientHeight);
-    available=Math.max(1,vh-head);
-    root.style.setProperty('--deck-header',head+'px');root.style.setProperty('--deck-viewport',vh+'px');
+    const viewport=Math.round(window.innerHeight||root.clientHeight);
+    available=Math.max(1,viewport-head);
+    root.style.setProperty('--deck-header',head+'px');root.style.setProperty('--deck-viewport',viewport+'px');
    }
+   // All reads use non-sticky anchors; do not use a pinned section's top.
    starts=anchors.map(a=>a.getBoundingClientRect().top+scrollY);
-   heights=chapters.map(s=>s.offsetHeight);
-   anchors.forEach((a,i)=>a.style.scrollMarginBottom=Math.max(0,heights[i]-1)+'px');
-   root.classList.toggle('deck-tall',heights.some(h=>h>available+4));
-   root.classList.toggle('deck-snap',!reduce.matches&&!zoomed);
-   paint();
+   const heights=chapters.map(s=>s.offsetHeight);
+   chapters.forEach((s,i)=>{const excess=Math.max(0,heights[i]-available);s.style.setProperty('--deck-excess',excess+'px');anchors[i].style.scrollMarginBottom=Math.max(0,heights[i]-1)+'px'});
+   root.classList.toggle('deck-snap',!reduce.matches&&!zoomed);paint();
   }
   function requestMeasure(){if(!layoutFrame)layoutFrame=requestAnimationFrame(measure)}
   function go(i,focus=false){
-   i=Math.max(0,Math.min(chapters.length-1,i));if(starts.length!==chapters.length)measure();
-   const y=Math.max(0,starts[i]-head);
-   window.scrollTo({top:y,behavior:reduce.matches?'instant':'smooth'});
+   if(i<0||i>=chapters.length)return;
+   // Resolve the destination fresh, including after a mobile browser's
+   // address-bar resize or an expanded disclosure.
+   const pos=Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-header.getBoundingClientRect().height);
+   window.scrollTo({top:pos,behavior:reduce.matches?'instant':'smooth'});
    if(focus){chapters[i].tabIndex=-1;chapters[i].focus({preventScroll:true})}
   }
   root.classList.add('deck-ready');measure();
-  picker.addEventListener('change',()=>go(Number(picker.value)));
-  prev.addEventListener('click',()=>go(index-1));next.addEventListener('click',()=>go(index+1));
-  picker.addEventListener('blur',()=>{picker.value=String(index)});
-  // Preserve original direct tabs and allow sideways gestures anywhere on
-  // the non-control surface, never on the CGI range or a link.
+  // Native document scroll on the vertical axis. Sideways selection acts
+  // only within the existing photo/choice scenes, not browser navigation.
   for(const scene of main.querySelectorAll('[data-home-scene]')){
    const tabs=[...scene.querySelectorAll('[role=tab]')];if(tabs.length<2)continue;
    let start=null;
-   scene.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,a,input,select,textarea,dialog')){start=null;return}const t=e.changedTouches[0];start={x:t.clientX,y:t.clientY,id:t.identifier}},{passive:true,capture:true});
+   scene.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||e.target.closest('button,a,input,select,textarea,dialog')||e.touches[0].clientX<22||e.touches[0].clientX>innerWidth-22){start=null;return}
+    const t=e.changedTouches[0];start={x:t.clientX,y:t.clientY,id:t.identifier};
+   },{passive:true,capture:true});
    scene.addEventListener('touchcancel',()=>{start=null},{passive:true});
    scene.addEventListener('touchend',e=>{
     if(!start)return;const t=[...e.changedTouches].find(x=>x.identifier===start.id),s=start;start=null;
-    if(!t)return;const dx=t.clientX-s.x,dy=t.clientY-s.y;if(Math.abs(dx)<65||Math.abs(dx)<1.7*Math.abs(dy))return;
-    e.stopPropagation();const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');const j=Math.max(0,Math.min(tabs.length-1,i+(dx<0?1:-1)));tabs[j].click();requestMeasure();
+    if(!t)return;const dx=t.clientX-s.x,dy=t.clientY-s.y;
+    if(Math.abs(dx)<65||Math.abs(dx)<1.7*Math.abs(dy))return;
+    e.stopPropagation();const i=tabs.findIndex(t=>t.getAttribute('aria-selected')==='true');
+    const j=Math.max(0,Math.min(tabs.length-1,i+(dx<0?1:-1)));
+    if(j!==i){const incoming=scene.querySelector('#'+CSS.escape(tabs[j].getAttribute('aria-controls')));tabs[j].click();
+     if(!reduce.matches&&incoming?.animate)incoming.animate([{opacity:0.4,transform:'translateX('+(dx<0?12:-12)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:180,easing:'ease-out'});}
+    requestMeasure();
    },{passive:true,capture:true});
    scene.addEventListener('click',e=>{if(e.target.closest('[role=tab]'))requestMeasure()});
   }
   main.querySelector('.bambu-hero-scroll')?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go(1,true)},true);
   main.addEventListener('focusin',e=>{
-   if(reduce.matches||zoomed)return;const s=e.target.closest('[data-original-stack]'),i=chapters.indexOf(s);if(i<0)return;
-   const r=e.target.getBoundingClientRect();
-   if(r.top<head-2||r.bottom>innerHeight+2){const pos=Math.max(0,starts[i]-head+Math.max(0,r.top-s.getBoundingClientRect().top-available+Math.min(available,r.height)+12));window.scrollTo({top:pos,behavior:'instant'});requestPaint()}
+   if(reduce.matches||zoomed)return;const s=e.target.closest('[data-original-stack]'),i=chapters.indexOf(s);
+   if(i<0||e.target===s)return;const r=e.target.getBoundingClientRect();
+   const x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(head+1,Math.min(innerHeight-1,r.top+r.height/2));
+   if(r.top<head-2||r.bottom>innerHeight+2||!s.contains(document.elementFromPoint(x,y))){
+    const relative=r.top-s.getBoundingClientRect().top;
+    const pos=Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-head+Math.max(0,relative-available+r.height+12));
+    window.scrollTo({top:pos,behavior:'instant'});
+   }
   });
   if('ResizeObserver'in window){const observer=new ResizeObserver(requestMeasure);observer.observe(header);chapters.forEach(s=>observer.observe(s))}
   details.addEventListener('toggle',requestMeasure);
   window.addEventListener('scroll',requestPaint,{passive:true});window.addEventListener('resize',requestMeasure,{passive:true});window.visualViewport?.addEventListener('resize',requestMeasure,{passive:true});
-  reduce.addEventListener('change',requestMeasure);document.fonts?.ready.then(requestMeasure);window.addEventListener('load',requestMeasure,{once:true});
+  reduce.addEventListener('change',requestMeasure);document.fonts?.ready.then(requestMeasure);
+  applyButtons(chapters,footer,true);
   const target=location.hash.slice(1);if(target){const i=chapters.findIndex(s=>s.id===target||s.querySelector('[id="'+CSS.escape(target)+'"]'));if(i>=0)requestAnimationFrame(()=>go(i))}
+ }
+ /* A small, actual button review system. No editing shared route content.
+    Default mobile tests only the first card; other cards change only when
+    an explicit card/button pair is requested. Desktop default is original. */
+ function applyButtons(chapters,footer,mobile){
+  const query=new URLSearchParams(location.search),card=query.get('card'),style=query.get('button');
+  const kinds=['curve','material','open','dimension','grid','junction','continuous','marker'];
+  const keys=['welcome','audience','why','experience','process','contact'];
+  const selected=keys.indexOf(card),explicit=selected>=0&&kinds.includes(style);
+  if(!mobile&&!explicit)return;
+  const arrow='<span class="arch-end" aria-hidden="true"><svg class="arch-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  function enhance(a,kind){
+   if(!a||a.classList.contains('bambu-arch-action'))return;
+   const clone=a.cloneNode(true);clone.querySelectorAll('[aria-hidden="true"],svg').forEach(e=>e.remove());
+   const text=clone.textContent.trim().replace(/\s*[↗→]\s*$/u,'').trim();if(!text)return;
+   a.classList.add('bambu-arch-action');a.classList.remove('bambu-visit-link','bambu-visit-cue');a.dataset.archKind=kind;
+   const label=document.createElement('span');label.className='arch-label';label.textContent=text;a.replaceChildren(label);a.insertAdjacentHTML('beforeend',arrow);
+   if(kind==='marker'){const marker=document.createElement('span');marker.className='arch-marker';marker.setAttribute('aria-hidden','true');marker.innerHTML='<b>B</b><i>01</i>';a.append(marker)}
+  }
+  root.classList.add('bambu-home-button-review');
+  if(mobile||selected===0){
+   const hero=chapters[0];enhance(hero.querySelector('.bambu-hero-destination--contact'),explicit&&selected===0?style:'curve');
+   enhance(hero.querySelector('.bambu-hero-destination:not(.bambu-hero-destination--contact)'),explicit&&selected===0&&style==='material'?'open':'material');
+  }
+  if(!explicit||selected===0)return;
+  if(selected===1)chapters[1]?.querySelectorAll('.aud-actions a').forEach(a=>enhance(a,a.classList.contains('brief')?style:'open'));
+  if(selected===2){
+   const target=chapters[2]?.querySelector('.why-drawing-inner');if(target){const a=document.createElement('a');a.href='/case-studies';a.textContent='Our experience';a.className='review-why-action';target.append(a);enhance(a,style)}
+  }
+  if(selected===3)chapters[3]?.querySelectorAll('.underlink').forEach(a=>enhance(a,style));
+  if(selected===4)chapters[4]?.querySelectorAll('.process-chapter>.underlink').forEach(a=>enhance(a,style));
+  if(selected===5)enhance(footer.querySelector('.bambu-footer-invite__cta'),style);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

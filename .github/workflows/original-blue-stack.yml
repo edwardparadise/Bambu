@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check original-blue-stack-20261208.js
+      - run: node --check original-blue-stack-20261208.js && node --check original-blue-hero-20261208.js
       - run: pip install playwright==1.56.0 Pillow
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
       - name: Actual homepage browser verification

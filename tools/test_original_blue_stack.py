@@ -12,7 +12,7 @@ P.add_argument("--output",type=Path,required=True)
 P.add_argument("--engine",choices=["chromium","webkit"],required=True)
 A=P.parse_args();ROOT=Path(__file__).resolve().parents[1];OUT=A.output.resolve();OUT.mkdir(parents=True,exist_ok=True)
 BASE="df3857fd9eaeb9ae8508c0f8fbf39d021f352582"
-allowed={"index.html","original-blue-stack-20261208.css","original-blue-stack-20261208.js","docs/ORIGINAL-BLUE-STACK.md","docs/development-register.md","tools/test_original_blue_stack.py","tools/curved-homepage-recipient.pem",".github/workflows/original-blue-stack.yml"}
+allowed={"index.html","original-blue-stack-20261208.css","original-blue-stack-20261208.js","docs/ORIGINAL-BLUE-STACK.md","docs/development-register.md","tools/test_original_blue_stack.py","tools/curved-homepage-recipient.pem",".github/workflows/original-blue-stack.yml","original-blue-hero-20261208.js","original-blue-buttons-20261208.css"}
 changed=subprocess.check_output(["git","diff","--name-only",BASE,"HEAD"],cwd=ROOT,text=True).splitlines()
 assert set(changed)<=allowed,changed
 assert (ROOT/"site.js").read_bytes()==subprocess.check_output(["git","show",BASE+":site.js"],cwd=ROOT)
@@ -37,7 +37,7 @@ def ready(p,origin,path="/"):
     p.evaluate("document.fonts.ready");p.wait_for_timeout(180)
     reject=p.get_by_role("button",name="Reject optional",exact=True)
     if reject.count() and reject.first.is_visible():reject.first.click(timeout=4000)
-    p.wait_for_function("document.documentElement.classList.contains('deck-ready')",timeout=5000)
+    p.wait_for_function("document.documentElement.classList.contains('deck-ready')||document.documentElement.classList.contains('desktop-original-ready')",timeout=5000)
 def swipe(cdp,p,x1,y1,x2,y2):
     cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x1,"y":y1}]})
     for n in range(1,15):
@@ -47,71 +47,81 @@ def swipe(cdp,p,x1,y1,x2,y2):
     cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]});p.wait_for_timeout(600)
 
 
-def go(p,i):
-    p.locator(".deck-navigation select").select_option(str(i))
-    p.wait_for_timeout(800)
-    p.wait_for_function("""i=>{const a=[...document.querySelectorAll('.deck-anchor')][i],h=document.querySelector('body>header');return Math.abs(a.getBoundingClientRect().top-h.getBoundingClientRect().bottom)<=5}""",arg=i,timeout=7000)
+
+def jump(p,i):
+    p.evaluate("""i=>{const a=document.querySelectorAll('.deck-anchor')[i],h=document.querySelector('body>header');document.documentElement.style.setProperty('scroll-snap-type','none','important');scrollTo({top:Math.max(0,a.getBoundingClientRect().top+scrollY-h.getBoundingClientRect().height),behavior:'instant'})}""",i)
+    p.wait_for_timeout(260)
+    a=p.evaluate("""i=>{const a=document.querySelectorAll('.deck-anchor')[i],h=document.querySelector('body>header');return {anchor:a.getBoundingClientRect().top,header:h.getBoundingClientRect().bottom}}""",i)
+    assert abs(a["anchor"]-a["header"])<=6,a
 
 def verify(p,c,origin,w,h,motion):
-    chapters=p.locator("main.bambu-home>section[data-original-stack]")
-    assert chapters.count()==6
-    assert p.locator(".chapter-nav-pair").count()==0
-    assert p.locator(".relaunch-utility").count()==0
-    assert p.locator("main .deck-contact footer.site-footer").count()==1
+    assert p.locator(".bambu-opening").count()==0,"No delayed intro overlay"
+    assert p.locator(".deck-navigation").count()==0,"No numbered extra masthead"
+    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"Page overflow"
+    if w>700:
+        assert p.locator("main.bambu-home>section[data-original-stack]").count()==0
+        assert p.locator("body>footer.cinematic-home-footer").count()==1 and p.locator(".relaunch-utility").count()==1
+        assert p.evaluate("getComputedStyle(document.documentElement).scrollSnapType==='none'")
+        assert p.locator(".bambu-arch-action").count()==0
+        p.mouse.wheel(0,150);p.wait_for_timeout(350)
+        assert 20<p.evaluate("scrollY")<400
+        p.mouse.wheel(0,-150);p.wait_for_timeout(350)
+        if A.engine=="chromium":p.screenshot(path=str(OUT/"desktop-original.png"),animations="disabled")
+        return {"width":w,"status":"PASS","desktop_original":True}
+    assert p.locator("main.bambu-home>section[data-original-stack]").count()==6
+    assert p.locator(".deck-menu-sections a").count()==6
     assert p.locator(".deck-contact-details .deck-workbook").get_attribute("href").endswith("office-move-and-refurbishment-workbook.pdf")
     assert p.locator(".deck-contact-details .bambu-company-registration").count()==1
-    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"Page overflow"
-    go(p,0)
-    initial=p.evaluate("""()=>{const h=document.querySelector('body>header').getBoundingClientRect(),a=document.querySelector('.relaunch-hero').getBoundingClientRect(),b=document.querySelector('#bambu-approach').getBoundingClientRect();return {header:h.bottom,opening:a.top,bottom:a.bottom,next:b.top,height:innerHeight}}""")
-    assert abs(initial["opening"]-initial["header"])<=5 and initial["bottom"]>=initial["height"]-4 and initial["next"]>=initial["height"]-4,initial
-    if A.engine=="chromium":p.screenshot(path=str(OUT/f"opening-{w}-{motion}.png"),animations="disabled")
+    assert p.locator("header .bambu-header-geometry").is_hidden()
+    assert p.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(32, 33, 35)'")
+    jump(p,0)
+    initial=p.evaluate("""()=>{const a=document.querySelector('.relaunch-hero').getBoundingClientRect(),b=document.querySelector('#bambu-approach').getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect();return {top:a.top,bottom:a.bottom,next:b.top,header:h.bottom,vh:innerHeight}}""")
+    assert abs(initial["top"]-initial["header"])<=6 and initial["bottom"]>=initial["vh"]-4 and initial["next"]>=initial["vh"]-4,initial
+    if A.engine=="chromium":p.screenshot(path=str(OUT/f"mobile-opening-{w}-{motion}.png"),animations="disabled")
     overlap={"reduced_motion":True}
     if motion=="no-preference":
-        p.evaluate("""()=>{const r=document.documentElement,a=document.querySelectorAll('.deck-anchor')[1],h=document.querySelector('body>header').getBoundingClientRect().height;r.style.setProperty('scroll-snap-type','none','important');scrollTo({top:a.getBoundingClientRect().top+scrollY-h-(innerHeight-h)*.45,behavior:'instant'})}""")
-        p.wait_for_timeout(300)
-        overlap=p.evaluate("""()=>{const a=document.querySelector('.relaunch-hero'),b=document.querySelector('#bambu-approach'),r=a.getBoundingClientRect(),s=b.getBoundingClientRect(),h=document.querySelector('body>header').getBoundingClientRect().bottom,top=document.elementFromPoint(innerWidth*.67,Math.min(innerHeight-8,s.top+15));return {priorTop:r.top,nextTop:s.top,priorBottom:r.bottom,header:h,covered:b.contains(top),lift:a.style.getPropertyValue('--deck-lift'),priorHeight:r.height,available:innerHeight-h}}""")
-        assert overlap["nextTop"]<overlap["priorBottom"]-10 and overlap["covered"] and float(overlap["lift"].replace("px",""))>0,overlap
-        if overlap["priorHeight"]<=overlap["available"]+4:assert abs(overlap["priorTop"]-overlap["header"])<=5,overlap
-        if A.engine=="chromium":p.screenshot(path=str(OUT/f"overlap-{w}.png"),animations="disabled")
-        p.evaluate("document.documentElement.style.removeProperty('scroll-snap-type')")
-    go(p,1)
+        p.evaluate("""()=>{const a=document.querySelectorAll('.deck-anchor')[1],h=document.querySelector('header').getBoundingClientRect().height;scrollTo({top:Math.max(0,a.getBoundingClientRect().top+scrollY-h-(innerHeight-h)*.45),behavior:'instant'})}""");p.wait_for_timeout(300)
+        overlap=p.evaluate("""()=>{const a=document.querySelector('.relaunch-hero'),b=document.querySelector('#bambu-approach'),r=a.getBoundingClientRect(),s=b.getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect().bottom,t=document.elementFromPoint(innerWidth*.7,Math.min(innerHeight-8,s.top+15));return {priorTop:r.top,priorBottom:r.bottom,nextTop:s.top,header:h,position:getComputedStyle(a).position,covered:b.contains(t),height:r.height,available:innerHeight-h}}""")
+        assert overlap["position"]=="sticky" and overlap["nextTop"]<overlap["priorBottom"]-10 and overlap["covered"],overlap
+        if overlap["height"]<=overlap["available"]+4:assert abs(overlap["priorTop"]-overlap["header"])<=6,overlap
+        if A.engine=="chromium":p.screenshot(path=str(OUT/f"mobile-overlap-{w}.png"),animations="disabled")
     for card,selector,count in [(1,'[data-home-scene="02B"]',4),(3,'[data-home-scene="03C"]',3),(4,'[data-home-scene="04B"]',5)]:
-        go(p,card);scene=p.locator(selector);tabs=scene.locator('[role=tab]')
+        jump(p,card);scene=p.locator(selector);tabs=scene.locator('[role=tab]')
         assert tabs.count()==count
         for i in [count-1,0]:
             tabs.nth(i).click(timeout=7000)
             assert tabs.nth(i).get_attribute("aria-selected")=="true"
             assert scene.locator('[role=tabpanel]:visible').count()==1
-            if card==1:
-                assert scene.evaluate("""e=>{const a=e.querySelector('.aud-tabs').getBoundingClientRect(),b=e.querySelector('.aud-panel:not([hidden]) .aud-actions').getBoundingClientRect();return b.top>=a.bottom-1}"""),"Audience buttons cover selector"
+            if card==1:assert scene.evaluate("""e=>{const a=e.querySelector('.aud-tabs').getBoundingClientRect(),b=e.querySelector('.aud-panel:not([hidden]) .aud-actions').getBoundingClientRect();return b.top>=a.bottom-1}"""),"Audience overlap"
         if A.engine=="chromium":p.screenshot(path=str(OUT/f"card-{card}-{w}-{motion}.png"),animations="disabled")
-    go(p,5)
+    jump(p,5)
     assert p.locator(".deck-contact-email").get_attribute("href")=="mailto:hello@bambuinteriors.co.uk"
-    assert p.locator(".deck-contact .bambu-footer-invite__cta").get_attribute("href")=="/contact"
     p.locator(".deck-contact-details>summary").click(timeout=7000)
-    assert p.locator(".deck-contact-details").evaluate("e=>e.open")
     assert p.locator(".deck-contact-details .deck-workbook").is_visible()
     p.locator(".deck-contact-details>summary").click(timeout=7000)
     if A.engine=="chromium":p.screenshot(path=str(OUT/f"contact-{w}-{motion}.png"),animations="disabled")
-    go(p,0)
-    slider=p.locator("[data-bambu-hero-range]");slider.focus();slider.press("Home")
-    assert slider.input_value()=="0"
+    jump(p,0)
+    assert p.locator(".bambu-hero-destinations a[data-arch-kind='curve']").count()==1
+    assert p.locator(".bambu-hero-destinations a[data-arch-kind='material']").count()==1
+    assert p.locator(".bambu-hero-destinations a.bambu-arch-action").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=43&&e.scrollWidth<=e.clientWidth+2)")
+    slider=p.locator("[data-bambu-hero-range]");slider.focus();slider.press("Home");assert slider.input_value()=="0"
     slider.evaluate("e=>{e.value='50';e.dispatchEvent(new Event('input',{bubbles:true}))}")
     p.locator("[data-study-open]").click(timeout=7000);assert p.locator("#design-study-modal[open]").count()==1
     p.locator("[data-study-close]").click();slider.press("End");assert slider.input_value()=="100"
     if A.engine=="chromium" and w==390 and motion=="no-preference":
-        go(p,0);cdp=c.new_cdp_session(p);swipe(cdp,p,w*.87,h*.79,w*.87,h*.26);p.wait_for_timeout(450)
+        jump(p,0);p.evaluate("document.documentElement.style.removeProperty('scroll-snap-type')")
+        cdp=c.new_cdp_session(p);swipe(cdp,p,w*.81,h*.76,w*.81,h*.25);p.wait_for_timeout(450)
         forward=p.evaluate("scrollY");assert forward>100,forward
-        swipe(cdp,p,w*.87,h*.26,w*.87,h*.79);p.wait_for_timeout(450)
-        assert p.evaluate("scrollY")<forward-40
+        swipe(cdp,p,w*.81,h*.25,w*.81,h*.76);p.wait_for_timeout(450);assert p.evaluate("scrollY")<forward-40
         cdp.detach()
-    go(p,3)
-    if w<=700:
-        menu=p.locator("header details.mobile-nav");menu.locator(":scope>summary").click(timeout=7000);assert menu.evaluate("e=>e.open")
-        assert menu.locator("a[href='/services']").count()>=1
-        menu.locator(":scope>summary").click(timeout=7000)
-    else:assert p.locator("header nav.desktop-nav a[href='/services']").count()==1
-    p.locator("#w-p-0 a.underlink").click(timeout=7000);p.wait_for_url("**/case-studies#case-havas")
+    jump(p,3)
+    menu=p.locator("header details.mobile-nav");menu.locator(":scope>summary").click(timeout=7000);assert menu.evaluate("e=>e.open")
+    assert menu.locator("a[href='/services']").count()>=1
+    menu.locator(".deck-menu-sections>summary").click(timeout=7000)
+    menu.locator(".deck-menu-sections a[href='#home-welcome']").click(timeout=7000)
+    p.wait_for_timeout(900);assert not menu.evaluate("e=>e.open")
+    assert abs(p.evaluate("scrollY"))<=12
+    jump(p,3);p.locator("#w-p-0 a.underlink").click(timeout=7000);p.wait_for_url("**/case-studies#case-havas")
     assert p.locator("#case-havas").count()==1
     return {"width":w,"motion":motion,"status":"PASS","opening":initial,"overlap":overlap}
 results=[];failures=[]
@@ -120,10 +130,21 @@ with serve() as origin,sync_playwright() as pw:
     for w,h,motion in [(1440,900,"no-preference"),(390,844,"no-preference"),(320,568,"no-preference"),(390,844,"reduce")]:
         c=context(browser,origin,w,h,motion);p=c.new_page();err=[];p.on("pageerror",lambda e:err.append(str(e)))
         try:
-            ready(p,origin);p.wait_for_timeout(500)
+            ready(p,origin);p.wait_for_timeout(450)
             results.append(verify(p,c,origin,w,h,motion));assert not err,err
         except Exception as e:failures.append({"viewport":w,"motion":motion,"error":str(e),"trace":traceback.format_exc()})
         finally:c.close()
+    # Actual first-card show-and-tell variants, with original href preserved.
+    c=context(browser,origin,390,844,"reduce");p=c.new_page()
+    try:
+        for kind in ["curve","material","open"]:
+            ready(p,origin,"/?card=welcome&button="+kind)
+            a=p.locator(".bambu-hero-destination--contact")
+            assert a.get_attribute("data-arch-kind")==kind and a.get_attribute("href")=="contact"
+            if A.engine=="chromium":p.screenshot(path=str(OUT/f"welcome-button-{kind}.png"),animations="disabled")
+        results.append({"button_variants":"welcome","status":"PASS"})
+    except Exception as e:failures.append({"button_variants":"welcome","error":str(e),"trace":traceback.format_exc()})
+    finally:c.close()
     browser.close()
 report={"engine":A.engine,"head":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"results":results,"failures":failures,"physical_iphone":False}
 (OUT/"review-results.json").write_text(json.dumps(report,indent=2));print(json.dumps(report),flush=True)
