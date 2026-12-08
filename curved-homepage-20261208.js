@@ -9,7 +9,7 @@
  const logo=document.querySelector('header img.unified-wordmark');
  // The standalone SVG spans 86 design units; the header master spans 540.
  let iconSize=32;
- function measureIcon(){const w=logo?.getBoundingClientRect().width;iconSize=Math.max(28,Math.min(40,w>0?w*86/540:32));wrap.style.setProperty('--bambu-b-size',iconSize.toFixed(3)+'px');}
+ function measureIcon(){const w=logo?.getBoundingClientRect().width;iconSize=Math.max(26,Math.min(34,w>0?w*86/540:30));wrap.style.setProperty('--bambu-b-size',iconSize.toFixed(3)+'px');}
  let revealSettled=false;
  function settleReveal(){if(revealSettled)return;revealSettled=true;root.dataset.revealSettled='true';root.dispatchEvent(new Event('bambu:reveal-settled'));}
  let value=100, demoFrame=0, demoTimer=0, interrupted=false, touch=null, pointerId=null, lastStage=-1;
@@ -157,6 +157,10 @@
   select(0);
  }
  const footer=document.querySelector('footer.flow-footer');
+ if(document.documentElement.classList.contains('flow-premium-review')){
+  const description=footer?.querySelector('.bambu-footer-invite__description');
+  if(description)description.textContent='Start a conversation about your next project.';
+ }
  const action=footer?.querySelector('.bambu-footer-invite__cta');
  if(action){
   action.classList.remove('bambu-visit-link','bambu-visit-cue');

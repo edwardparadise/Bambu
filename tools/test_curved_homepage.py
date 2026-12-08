@@ -55,13 +55,16 @@ def verify(p,origin,w,h):
         assert p.locator("#home-title .flow-title-line").evaluate_all("a=>a.every(e=>{const r=document.createRange();r.selectNodeContents(e);const lines=[...r.getClientRects()].filter(b=>b.width>1&&b.height>1);return new Set(lines.map(b=>Math.round(b.top))).size<=1})"),"Intended three-line headline wrapped"
     assert [x.strip().title() for x in p.locator(".reference-audience-links a").all_inner_texts()]==["Occupiers","Landlords","Operators","Agents"]
     assert p.locator(".reference-audience-links a").evaluate_all("a=>a.map(e=>e.getAttribute('href'))")==["/tenants","/landlords","/operators","/agents"]
-    assert p.locator(".reference-extra").evaluate("e=>!e.open")
+    assert p.locator(".reference-extra").count()==0,"Duplicated site content in footer"
     assert p.locator(".flow-aud-tabs a").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2)")
-    assert p.locator(".flow-project").count()==3
-    assert p.locator(".flow-project .credit").text_content()=="Building reference photograph"
-    services=p.locator(".flow-capability-links a")
-    assert services.count()==4,"Four distinct service destinations required"
-    assert services.evaluate_all("a=>a.map(x=>x.getAttribute('href'))")==["/workplace-design","/commercial-fit-out","/landlord-refurbishment","/furniture-ff-e"]
+    assert p.locator(".premium-featured-work").count()==1
+    assert p.locator(".premium-featured-work").get_attribute("href")=="/case-studies#case-havas"
+    assert p.locator(".premium-featured-photo img").evaluate("i=>i.complete&&i.naturalWidth>0")
+    assert p.locator(".premium-featured-caption").is_visible()
+    assert p.locator(".flow-hero-lead").inner_text()=="We’re workplace designers and creative builders."
+    assert p.locator("footer .bambu-footer-curated a[href='services']").count()==1
+    for url in ("/services","/workplace-design","/commercial-fit-out","/landlord-refurbishment","/furniture-ff-e","/case-studies"):
+        assert p.request.get(origin+url).ok, f"Existing destination unavailable: {url}"
     assert p.locator("#audiences-heading").text_content()=="Design and build expertise for ambitious spaces."
     assert p.locator("#home-process-heading").inner_text()=="A cradle-to-grave journey."
     assert p.locator(".flow-stage-tabs a").count()==5
@@ -98,9 +101,10 @@ def verify(p,origin,w,h):
     assert p.locator(".flow-why-layout").evaluate("""e=>{const s=e.querySelector('.flow-why-credential').getBoundingClientRect(),a=e.querySelector('.flow-experience-link').getBoundingClientRect();return Math.abs((s.top+s.bottom)/2-(a.top+a.bottom)/2)<=6&&a.left>=s.right-1&&a.right<=e.getBoundingClientRect().right+1}"""),"Experience must align beside credential"
     assert p.locator(".reference-process .flow-section-lead").is_visible()
     assert p.locator("footer .bambu-footer-invite__description").is_visible()
+    assert p.locator("footer .bambu-footer-invite__description").inner_text()=="Start a conversation about your next project."
     assert p.locator("footer .bambu-footer-invite__cta .flow-detail-marker:visible").count()==0
     assert p.locator("html").get_attribute("data-flow-buttons")=="selected"
-    assert p.locator(".flow-why-layout > .flow-experience-link").evaluate("""e=>{const c=getComputedStyle(e.querySelector('.flow-arrow'));return c.backgroundColor==='rgb(184, 155, 104)'&&parseFloat(c.borderTopRightRadius)>0}"""),"Chosen split material button missing"
+    assert p.locator(".flow-why-layout > .flow-experience-link").evaluate("""e=>{const a=getComputedStyle(e),b=getComputedStyle(e.querySelector('.flow-arrow'));return a.backgroundColor==='rgb(52, 70, 74)'&&parseFloat(a.borderTopRightRadius)>0&&b.backgroundColor==='rgba(0, 0, 0, 0)'&&parseFloat(b.borderLeftWidth)>0}"""),"Selected integrated material button missing"
     # Real touch taps or mouse clicks at the overlay ends, followed by
     # keyboard and study-modal interaction. No synthetic style-only pass.
     hit=p.locator("[data-bambu-hero-hit]")
@@ -140,18 +144,20 @@ def verify(p,origin,w,h):
     assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
     p.locator(".reference-stage-links a").last.click()
     assert p.locator(".reference-stage-reading").is_hidden()
-    p.locator(".reference-extra > summary").click()
-    assert p.locator(".reference-extra").evaluate("e=>e.open")
-    assert p.locator(".flow-capability-links a").evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=44&&x.scrollWidth<=x.clientWidth+3)")
-    assert p.locator(".reference-aud-grid .flow-aud-panel:visible").count()==4
-    assert p.locator(".flow-project:visible").count()==3
-    p.locator(".reference-extra > summary").click()
-    assert p.locator(".reference-extra").evaluate("e=>!e.open")
+    # A single visible real project is reachable directly, with the other
+    # original project stories remaining at their dedicated case-study route.
+    p.locator(".premium-featured-work").click()
+    p.wait_for_url("**/case-studies#case-havas")
+    assert p.locator("#case-havas").count()==1
+    assert p.locator("#case-saga").count()==1 and p.locator("#case-msci").count()==1
+    p.go_back();ready(p,origin)
     sizes=p.evaluate("""()=>{const out={};for(const [key,selector] of Object.entries({header:'body>header',hero:'.flow-hero',why:'.flow-why',audience:'.reference-audience',process:'.reference-process',contact:'footer>.bambu-footer-invite'})){const r=document.querySelector(selector).getBoundingClientRect();out[key]=Math.round(r.height)}const order=[...document.querySelectorAll('main.flow-home>section')].map(e=>e.className);return {...out,primaryHeight:Math.round(document.querySelector('footer>.bambu-footer-invite').getBoundingClientRect().bottom+scrollY),order}}""")
     assert sizes["order"][:4]==["flow-hero flow-dark","flow-why flow-light","flow-audience flow-dark reference-audience","flow-process flow-light reference-process"],sizes
     if w<=700:
-        assert sizes["hero"]<=280 and sizes["why"]<=180 and sizes["audience"]<=170 and sizes["process"]<=180,sizes
-        assert sizes["primaryHeight"]<=1020,sizes
+        # Comfortable reading and a single project photograph take priority
+        # over fitting the entire homepage into one screenshot.
+        assert sizes["hero"]<=340 and sizes["why"]<=235 and sizes["audience"]<=200 and sizes["process"]<=205,sizes
+        assert sizes["primaryHeight"]<=1150,sizes
     # Contact destination, menu availability, no actual message.
     assert p.locator(".flow-hero-copy a.flow-primary").get_attribute("href")=="/contact"
     assert p.locator(".flow-hero-copy a[href=\"/services\"]").count()==0,"Duplicate hero Services button remains"

@@ -306,3 +306,190 @@ html.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepa
  html.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links::before{top:17.5px!important}
  html.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-glyph{width:21px!important;height:21px!important}
 }
+
+
+/* PREMIUM EDITORIAL PASS
+   The attached composition is the guide: an uninterrupted graphite opening,
+   a quiet light credential, four direct audience routes, five process
+   symbols and a restrained invitation. Let one real project carry the
+   evidence, not another long homepage or a footer accordion. */
+html.flow-premium-review.flow-reference-match.bambu-flow-review{--flow-edge:clamp(24px,5.7vw,82px);--premium-slate:#34464A;--premium-paper:#F4F3EE}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>header>.masthead.wrap{padding-block:10px!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-inner{padding:clamp(30px,3.9vw,58px) var(--flow-edge)!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-kicker{
+ font-size:clamp(.72rem,.83vw,.84rem)!important;letter-spacing:.075em!important;
+ font-weight:650!important;margin-bottom:9px!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] h2{font-size:clamp(1.85rem,3.15vw,3.2rem)!important;line-height:1.095!important;font-weight:730!important;letter-spacing:-.031em!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-layout{min-height:clamp(380px,36vw,550px)!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-copy{
+ padding:clamp(34px,4.1vw,62px) 0 clamp(31px,3.7vw,56px) var(--flow-edge)!important;
+ justify-content:center!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] #home-title{
+ font-size:clamp(2.2rem,4vw,4.45rem)!important;font-weight:730!important;
+ letter-spacing:-.036em!important;line-height:1.055!important;margin-bottom:16px!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hairline{width:min(89%,380px)!important;margin-bottom:24px!important;background:#B89B6880!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-lead{font-size:clamp(.96rem,1.42vw,1.24rem)!important;line-height:1.42!important;max-width:83%!important;font-weight:500!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-local{font-size:.8rem!important;margin-bottom:15px!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions{margin-top:9px!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-art::after{
+ content:""!important;display:block!important;position:absolute!important;inset:55% 0 0!important;
+ z-index:5!important;background:linear-gradient(0deg,rgba(21,23,23,.68),transparent 80%)!important;
+ pointer-events:none!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-study-bar.flow-photo-controls{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:0 8px!important;gap:9px!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-photo-controls .flow-range-wrap::before{height:1px!important;background:#F4F3EEB8!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-layout>.flow-study-link:not([hidden]){
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ font-size:.72rem!important;text-decoration:none!important;opacity:.9!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-layout>.flow-study-link:not([hidden]):is(:hover,:focus-visible){opacity:1!important;text-decoration:underline!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-photo-controls .flow-reveal-label{font-weight:550!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions .flow-primary,html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>footer.site-footer.flow-footer .bambu-footer-invite__cta.flow-primary{
+ color:#F4F3EE!important;background:transparent!important;
+ padding:10px 17px 10px 14px!important;gap:13px!important;
+ border:1px solid #B89B68!important;border-right-color:#00B9EB!important;
+ border-bottom-color:#00B9EB!important;border-left:1px dashed #B89B68!important;
+ border-radius:0 999px 999px 0!important;font-weight:650!important;font-size:.83rem!important;
+ letter-spacing:.035em!important;min-height:44px!important;box-shadow:none!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions .flow-primary::before,html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>footer.site-footer.flow-footer .bambu-footer-invite__cta.flow-primary::before{
+ width:35%!important;background:repeating-linear-gradient(90deg,#B89B68 0 4px,#202123 4px 8px)!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions .flow-primary:hover::before,html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>footer.site-footer.flow-footer .bambu-footer-invite__cta.flow-primary:hover::before,
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions .flow-primary:focus-visible::before,html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>footer.site-footer.flow-footer .bambu-footer-invite__cta.flow-primary:focus-visible::before{background:#00B9EB!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions .flow-primary:hover,html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>footer.site-footer.flow-footer .bambu-footer-invite__cta.flow-primary:hover{background:#2A3437!important}
+/* Why: one photograph with the real project credit and direct link.
+   All other project stories live on the dedicated experience page. */
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:12px clamp(18px,4vw,62px)!important;align-items:end!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-heading{align-self:center!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-heading h2{letter-spacing:-.027em!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-why-visual{display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;min-height:0!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-work{
+ display:block!important;position:relative!important;width:min(100%,420px)!important;
+ min-width:0!important;max-width:100%!important;text-decoration:none!important;color:#202123!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-photo{
+ position:relative!important;display:block!important;overflow:hidden!important;
+ width:100%!important;aspect-ratio:2.15!important;margin:0!important;
+ border-top-right-radius:clamp(32px,5.8vw,86px)!important;
+ background:#D7D5CD!important;isolation:isolate;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-photo img{
+ display:block!important;position:static!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:50% 43%!important;max-width:none!important;max-height:none!important;
+ transform:none!important;filter:none!important;opacity:1!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-caption{
+ display:flex!important;align-items:baseline!important;justify-content:space-between!important;
+ gap:4px 10px!important;padding:7px 0 2px!important;flex-wrap:wrap!important;
+ font:500 .8rem/1.35 "BAMBU Manrope",Manrope,Arial,sans-serif!important;color:#475558!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-caption strong{font-size:.87rem!important;font-weight:700!important;color:#202123!important;letter-spacing:0!important;text-transform:none!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-work:is(:hover,:focus-visible) .premium-featured-caption strong{text-decoration:underline;text-underline-offset:3px}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-credential{align-self:end!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-stat strong{font-weight:750!important;font-size:clamp(2.85rem,4.7vw,4.85rem)!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-stat>span{font-size:clamp(.72rem,.95vw,.87rem)!important;font-weight:550!important;letter-spacing:.01em!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link{align-self:end!important;justify-self:end!important}
+/* One integrated metal-detail button, not two disconnected blocks. */
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link{
+ display:inline-flex!important;align-items:stretch!important;gap:0!important;padding:0!important;
+ min-height:44px!important;max-width:100%!important;
+ background:#34464A!important;color:#F4F3EE!important;border:1px solid #34464A!important;
+ border-radius:2px 24px 24px 2px!important;box-shadow:none!important;overflow:hidden!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link>span:first-child{
+ border:0!important;background:transparent!important;color:#F4F3EE!important;
+ padding:10px 15px!important;min-width:0!important;font-size:.83rem!important;
+ font-weight:650!important;letter-spacing:.018em!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link>.flow-arrow{
+ flex:0 0 40px!important;width:40px!important;height:auto!important;min-height:44px!important;
+ padding:12px!important;background:transparent!important;border:0!important;
+ border-left:1px solid #B89B6880!important;border-radius:0!important;color:#F4F3EE!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link:hover{background:#25383D!important;border-color:#25383D!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link:hover>span:first-child{background:transparent!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience-links{
+ margin:18px 0 0!important;border-color:#B89B6880!important;border-radius:3px!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience-links>a{
+ min-height:70px!important;padding:10px 3px!important;gap:6px!important;
+ color:#F4F3EE!important;border-right-color:#B89B6860!important;
+ letter-spacing:.025em!important;font-weight:550!important;
+ background:transparent!important;
+}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience-links>a:is(:hover,:focus-visible){background:#F4F3EE!important;color:#202123!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-aud-icon{width:27px!important;height:27px!important;stroke-width:1.35!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-process .flow-section-lead{max-width:52ch!important;color:#344143!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links{margin:20px 0 0!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-icon{background:#D8DDDB!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links>a{font-weight:600!important;letter-spacing:.005em!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links>a[aria-expanded="true"] .reference-stage-icon{background:#34464A!important;color:#F4F3EE!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer>.footer-top.wrap{background:#202123!important;background-image:none!important;border-top:1px solid #B89B6840!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer .bambu-footer-invite__headline h2{letter-spacing:-.026em!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer .bambu-footer-invite__description{color:#DDDCD4!important}
+html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer .bambu-footer-invite__headline{border-left:1px solid #B89B68!important}
+@media(max-width:700px){
+ html.flow-premium-review.flow-reference-match.bambu-flow-review{--flow-edge:clamp(17px,5.65vw,25px)}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>header>.masthead.wrap{padding:3px var(--flow-edge)!important;min-height:50px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>header .masthead img.unified-wordmark{width:clamp(132px,38vw,170px)!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-inner{padding:17px var(--flow-edge) 18px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-kicker{font-size:.67rem!important;letter-spacing:.065em!important;margin-bottom:7px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] h2{font-size:clamp(1.18rem,5.35vw,1.7rem)!important;line-height:1.12!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-layout{min-height:0!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-copy{width:61%!important;padding:14px 0 16px var(--flow-edge)!important;justify-content:flex-start!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hairline{margin:0 0 11px!important;width:94%!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] #home-title{font-size:clamp(1.05rem,5.17vw,1.85rem)!important;line-height:1.09!important;letter-spacing:-.032em!important;margin-bottom:10px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-lead{font-size:clamp(.76rem,3.18vw,.96rem)!important;line-height:1.38!important;max-width:87%!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions{margin-top:10px!important;max-width:84%!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-actions .flow-primary{font-size:.74rem!important;padding:8px 11px!important;gap:9px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-study-bar.flow-photo-controls{
+  inset:auto 5px 3px calc(47% + 4px)!important;background:transparent!important;padding:0 3px!important;gap:5px!important
+ }
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-layout>.flow-study-link:not([hidden]){
+  bottom:47px!important;right:6px!important;font-size:.66rem!important;
+ }
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important;gap:10px 10px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-heading h2{font-size:clamp(1.12rem,5.33vw,1.73rem)!important;line-height:1.1!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-photo{aspect-ratio:1.7!important;border-top-right-radius:34px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-caption{padding:4px 0 0!important;gap:1px 5px!important;font-size:.65rem!important;line-height:1.22!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .premium-featured-caption strong{font-size:.72rem!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-stat strong{font-size:clamp(2rem,9vw,2.9rem)!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-stat>span{font-size:clamp(.63rem,2.68vw,.74rem)!important;line-height:1.3!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link>span:first-child{font-size:.74rem!important;padding:8px 9px!important;letter-spacing:0!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link>.flow-arrow{width:31px!important;flex:0 0 31px!important;padding:8px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience h2{font-size:clamp(1.09rem,4.9vw,1.58rem)!important;line-height:1.14!important;max-width:29ch!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience-links{margin-top:11px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience-links>a{min-height:56px!important;gap:4px!important;padding:5px 2px!important;font-size:clamp(.62rem,2.58vw,.76rem)!important;letter-spacing:0!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-aud-icon{width:23px!important;height:23px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-process .flow-section-lead{font-size:.82rem!important;line-height:1.4!important;margin:5px 0 0!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links{margin-top:13px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links>a{font-size:clamp(.61rem,2.53vw,.73rem)!important;min-height:59px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-icon{width:40px;height:40px}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links::before{top:20px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer .bambu-footer-invite__inner.wrap{padding:15px var(--flow-edge)!important;gap:10px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer .bambu-footer-invite__headline h2{font-size:clamp(1.02rem,4.55vw,1.48rem)!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer .bambu-footer-invite__description{font-size:.77rem!important;line-height:1.4!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>footer.site-footer.flow-footer .bambu-footer-invite__cta.flow-primary{font-size:.71rem!important;padding:8px 11px!important;gap:8px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>footer.site-footer.flow-footer>.footer-top.wrap{padding-block:16px 12px!important}
+}
+@media(max-width:350px){
+ html.flow-premium-review.flow-reference-match.bambu-flow-review{--flow-edge:15px}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-copy{width:61%!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] #home-title{font-size:clamp(1.01rem,5.14vw,1.13rem)!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-hero-lead{max-width:90%!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)!important;gap:8px 7px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link>span:first-child{font-size:.66rem!important;padding:7px 6px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review[data-flow-buttons="selected"] body>main#main.flow-home[data-homepage-review="bespoke-swish"] .flow-why-layout>.flow-experience-link>.flow-arrow{width:28px!important;flex-basis:28px!important;padding:7px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-audience-links>a{font-size:.57rem!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links>a{font-size:.56rem!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-icon{width:35px;height:35px}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-links::before{top:17.5px!important}
+ html.flow-premium-review.flow-reference-match.bambu-flow-review body>main#main.flow-home[data-homepage-review="bespoke-swish"] .reference-stage-glyph{width:21px!important;height:21px!important}
+}
