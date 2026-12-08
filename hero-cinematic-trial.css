@@ -73,3 +73,12 @@ html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.pa
  html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome{padding-top:23px!important;gap:12px!important}
 }
 @media(prefers-reduced-motion:reduce){html.bambu-cinematic-trial.bambu-cine-arrival body>.bambu-cine-intro{display:none!important}html.bambu-cinematic-trial [data-cine-word]{transition:none!important}}
+
+/* A single accessible heading and an unconstrained drag track. */
+html:not(.bambu-cinematic-trial) .cine-title-a11y{display:none!important}
+html.bambu-cinematic-trial .cine-title-a11y{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-study-controls #design-reveal{
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:44px!important;gap:0!important
+}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome #design-reveal .bambu-hero-range-wrap{grid-area:1/1!important;min-width:0!important;width:100%!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome [data-cine-word]{white-space:nowrap}

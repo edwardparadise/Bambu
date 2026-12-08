@@ -260,3 +260,7 @@ Retain paper-led site; practical process, consistent footer, Team/Cult discovery
 
 ## 9 December 2026 (Bangkok) — Editorial 04 screenshot corrections
 Implement founder's screenshot review. Dedicated audience page, explicit Team/Cult links, original photographic footer, footer-aware sticky masthead, full-frame galleries and SAGA naming, image-led Services, One team first on Approach and blended workshop introduction, Why BAMBU paper composition across sketch openings. See [Natural editorial direction](NATURAL-EDITORIAL-20261208.md). Exact pre-change rollback `a525e8f230c5661150a14909457941ed16137d91`. Review branch only; pending new browser acceptance and visual review. No live deployment or access changes.
+
+
+## 9 December 2026 — Editorial 05
+Founder asked for isolated cinematic hero trial, coloured word and arrival logo, concise About and principles, image-led services red/yellow/green/blue, five phases first, removal of repetitive links and separate delivery-network archive. Hero comparison preserved via query switch; all other changes separate. Baseline `f5a43a735c71d95b428c836c0b8e5016d0e70de1`; isolated hero `67b47c9cd17e9e96cc1c25f8d562594c363e3aa8`. Original Cult source recovered as text, actual embedded media retrieval blocked; exact page restoration not complete. See natural editorial register. No live deployment or access changes.

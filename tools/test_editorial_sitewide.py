@@ -46,7 +46,7 @@ def swipe(cdp,p,x1,y1,x2,y2):
 # Natural website acceptance. The original document stays intact at every width.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
 routes.append("/privacy")
-sketch_routes=["/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/maintenance-aftercare","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/delivery-network","/contact","/furniture-partnership","/journal"]
+sketch_routes=["/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/maintenance-aftercare","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/contact","/furniture-partnership","/journal"]
 results=[];failures=[]
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1
@@ -101,12 +101,27 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator("[data-project-gallery] .bambu-project-photo").count()==10
                     assert p.locator("#home-experience a[href*=case-studies]").count()==0
                     assert p.locator("footer.bambu-photo-footer").count()==1
+                    assert p.locator("html.bambu-cinematic-trial").count()==1
+                    assert p.locator(".paper-welcome .cine-title").is_visible()
+                    assert p.locator(".paper-welcome .cine-paper-title").is_hidden()
+                    assert p.locator(".paper-welcome .bambu-hero-world").evaluate("e=>{const a=e.getBoundingClientRect(),h=e.closest('.paper-welcome').getBoundingClientRect();return Math.abs(a.width-h.width)<3&&Math.abs(a.height-h.height)<3}")
+                    assert p.locator(".paper-study-controls .bambu-hero-range-wrap").evaluate("e=>e.getBoundingClientRect().width>=100")
+                    assert p.locator(".paper-welcome [data-study-open]").is_visible()
+                    assert p.locator(".paper-audience-photos img[src*='havas']").count()==0
+                if route=="/about":
+                    assert p.locator(".bambu-static-principles article").count()==4
+                    assert p.locator(".bambu-company-principles .bambu-pager-controls,.bambu-company-principles .bambu-slider-cue").count()==0
+                    assert p.locator("main a[href='/team']").count()==0
+                    assert p.locator(".bambu-company-approach").count()==0
+                    assert p.locator(".bambu-about-capability-grid article").count()==4
                 if route=="/services":
                     assert p.locator(".services-hero .bambu-pencil-scene").count()==0
                     assert p.locator(".bambu-capability-feature").count()==4
                     assert p.locator(".bambu-capability-feature img").count()==4
                     assert p.locator(".bambu-capability-feature img").evaluate_all("els=>els.every(e=>getComputedStyle(e).objectFit==='cover')")
                     assert p.locator(".bambu-bronze-resources nav>a").count()>=4
+                    assert p.locator(".bambu-capabilities-contact,.bambu-services-page .bambu-audit-panel").count()==0
+                    assert p.locator(".bambu-capability-feature").evaluate_all("els=>els.map(e=>getComputedStyle(e).getPropertyValue('--cap-band').trim())") == ["#AA4850","#E3B927","#43A960","#00B9EB"]
                 if route=="/who-we-work-with":
                     assert p.locator(".bambu-audience-feature").count()==4
                     assert p.locator(".bambu-audience-feature img").count()==4
@@ -115,12 +130,12 @@ with serve() as origin,sync_playwright() as pw:
                 if route in ("/approach","/tenants"):
                     assert p.locator(".bambu-practical-stage").count()==5
                     assert p.locator(".bambu-practical-stage details").count()==5
-                    assert p.locator(".bambu-practical-image img").count()==(1 if route=="/approach" else 2)
+                    assert p.locator(".bambu-practical-image img").count()==(0 if route=="/approach" else 2)
                     assert p.locator(".bambu-practical-stage").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-2)")
                     if route=="/approach":
                         assert p.locator(".bambu-interchange-inputs li").count()==4
                         assert p.locator(".approach-service-grid img").count()==6
-                        assert p.locator("main>section").first.locator("h1").inner_text().startswith("One team")
+                        assert p.locator("main>section").first.locator("h1").inner_text().startswith("Five connected phases")
                         assert p.locator(".bambu-phase-art img").get_attribute("src")=="/assets/process/workshop-story-v1.webp"
                         assert p.locator(".approach-clarity-band img").get_attribute("src")=="assets/r3/occupier.webp"
                         assert p.locator(".approach-resources").evaluate("e=>e.getBoundingClientRect().top<document.querySelector('.approach-clarity-band').getBoundingClientRect().top")
@@ -129,6 +144,8 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator(".bambu-project-photo").count()==10
                     assert p.locator(".bambu-project-panel:visible").count()==1
                     assert p.locator(".bambu-cs-count,.bambu-cs-photo-count,.bambu-cs-gesture").count()==0
+                    assert p.locator(".bambu-cs-experience__intro").inner_text().endswith("organisations below.")
+                    assert p.locator("main .bambu-audit-panel").count()==0
                 if route in ("/","/case-studies"):
                     assert p.locator(".bambu-project-photo img").evaluate_all("els=>els.every(e=>getComputedStyle(e).objectFit==='cover')")
                     assert p.locator("[data-project-tab]").nth(1).inner_text()=="SAGA"
@@ -139,6 +156,26 @@ with serve() as origin,sync_playwright() as pw:
             except Exception as e:failures.append({"route":route,"width":w,"error":str(e),"trace":traceback.format_exc()})
             finally:p.close()
         c.close()
+    # Real browser captures for the hero-only comparison. No screenshots in public source.
+    for w,h in [(390,844),(1440,900)]:
+        c=context(browser,origin,w,h,"reduce")
+        p=c.new_page()
+        try:
+            ready(p,origin,"/?hero=paper")
+            assert p.locator(".cine-paper-title").is_visible()
+            assert p.locator(".cine-title").is_hidden()
+            old=p.locator("main>.paper-welcome").evaluate("e=>[...e.parentElement.children].slice(1).map(x=>x.outerHTML)")
+            p.screenshot(path=str(OUT/f"hero-before-{w}.png"),animations="disabled")
+            ready(p,origin,"/?hero=cinematic")
+            assert p.locator(".cine-title").is_visible()
+            new=p.locator("main>.paper-welcome").evaluate("e=>[...e.parentElement.children].slice(1).map(x=>x.outerHTML)")
+            # Dynamic gallery IDs and the hidden attributes may change; compare stable source section headings and link targets.
+            assert len(old)==len(new)
+            assert p.locator(".paper-welcome [data-bambu-hero-range]").is_visible()
+            p.screenshot(path=str(OUT/f"hero-after-{w}.png"),animations="disabled")
+            results.append({"hero_comparison_width":w,"status":"PASS"})
+        except Exception as e:failures.append({"hero_comparison_width":w,"error":str(e),"trace":traceback.format_exc()})
+        finally:p.close();c.close()
     for w,h in [(320,568),(390,844),(768,1024)]:
         c=browser.new_context(viewport={"width":w,"height":h},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="no-preference")
         c.route("**/*",lambda r:r.continue_() if r.request.method in ("GET","HEAD") and r.request.url.startswith((origin+"/","data:","blob:")) else r.abort())

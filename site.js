@@ -271,7 +271,7 @@ document.querySelectorAll('header nav a[href]').forEach(link => {
 const routeGroups={
   clients:['who-we-work-with','tenants','landlords','agents','operators','flexible-workspace','office-relocation'],
   services:['services','furniture-partnership','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology','maintenance-aftercare'],
-  approach:['approach','material-innovation','delivery-network','feasibility','licence-to-alter','project-budgeting','project-programme','space-brief','fit-out-guide'],
+  approach:['approach','material-innovation','feasibility','licence-to-alter','project-budgeting','project-programme','space-brief','fit-out-guide'],
   about:['about','team']
 };
 Object.entries(routeGroups).forEach(([group,pages])=>{
