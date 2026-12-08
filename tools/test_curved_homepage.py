@@ -72,6 +72,43 @@ def verify(p,origin,w,h):
     footer_gap=p.locator("footer.flow-footer").evaluate("""f=>{const b=f.querySelector('.footer-bottom');return Math.round(f.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom)}""")
     assert 0<=footer_gap<=35,f"Footer extends beyond legal row: {footer_gap}px"
     assert p.locator(".flow-action:visible").evaluate_all("a=>a.every(e=>e.scrollWidth<=e.clientWidth+3&&e.getBoundingClientRect().height>=43)"),"action overflow/height"
+    # No separate reveal/study strip. Both controls must be inside the photo's
+    # layout rectangle, accessible at narrow widths and clear of the CTA.
+    assert p.locator(".flow-hero-layout > #design-reveal").count()==1
+    assert p.locator(".flow-hero-layout > [data-study-open]").count()==1
+    geometry=p.locator(".flow-hero").evaluate("""e=>{
+      const a=e.querySelector('.flow-hero-art').getBoundingClientRect(),
+      b=e.querySelector('#design-reveal').getBoundingClientRect(),
+      s=e.querySelector('[data-study-open]').getBoundingClientRect(),
+      l=e.querySelector('.flow-hero-layout').getBoundingClientRect(),
+      c=e.querySelector('.flow-primary').getBoundingClientRect(),
+      h=e.querySelector('[data-bambu-hero-hit]').getBoundingClientRect();
+      const inside=(r,p)=>r.left>=p.left-1&&r.right<=p.right+1&&r.top>=p.top-1&&r.bottom<=p.bottom+1;
+      const overlap=(x,y)=>x.left<y.right&&x.right>y.left&&x.top<y.bottom&&x.bottom>y.top;
+      return {overlay:inside(b,a)&&inside(s,a),heroGap:e.getBoundingClientRect().bottom-l.bottom,
+        sliderWidth:h.width,sliderHeight:h.height,overlap:overlap(c,b)||overlap(c,s)||overlap(s,b),
+        position:getComputedStyle(e.querySelector('#design-reveal')).position};
+    }""")
+    assert geometry["overlay"] and geometry["position"]=="absolute" and not geometry["overlap"],geometry
+    assert geometry["heroGap"]<=2,geometry
+    assert geometry["sliderWidth"]>=48 and geometry["sliderHeight"]>=43,geometry
+    assert p.locator(".flow-why-visual .flow-experience-link").is_visible()
+    assert p.locator(".flow-why-visual").evaluate("""e=>{const f=e.querySelector('figure').getBoundingClientRect(),a=e.querySelector('a').getBoundingClientRect();return a.top>=f.bottom-1&&a.right<=e.getBoundingClientRect().right+1}"""),"Experience placement"
+    # Real touch taps or mouse clicks at the overlay ends, followed by
+    # keyboard and study-modal interaction. No synthetic style-only pass.
+    hit=p.locator("[data-bambu-hero-hit]")
+    hit.scroll_into_view_if_needed()
+    size=hit.bounding_box()
+    if w<=700:
+        hit.tap(position={"x":3,"y":size["height"]/2})
+    else:
+        hit.click(position={"x":3,"y":size["height"]/2})
+    assert p.locator("[data-bambu-hero-interactive]").get_attribute("data-current-visual")=="sketch"
+    if w<=700:
+        hit.tap(position={"x":size["width"]-3,"y":size["height"]/2})
+    else:
+        hit.click(position={"x":size["width"]-3,"y":size["height"]/2})
+    assert p.locator("[data-bambu-hero-interactive]").get_attribute("data-current-visual")=="cgi"
     # Original comparison remains fully selectable and study launcher uses same stage.
     slider=p.locator("[data-bambu-hero-range]");slider.focus();p.keyboard.press("Home")
     assert slider.input_value()=="0"
@@ -98,7 +135,8 @@ def verify(p,origin,w,h):
     p.locator(".flow-stage-tabs a").last.click();assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
     # Contact destination, menu availability, no actual message.
     assert p.locator(".flow-hero-copy a.flow-primary").get_attribute("href")=="/contact"
-    assert p.locator(".flow-hero-copy a.flow-secondary").get_attribute("href")=="/services"
+    assert p.locator(".flow-hero-copy a[href=\"/services\"]").count()==0,"Duplicate hero Services button remains"
+    assert p.locator(".flow-why-visual .flow-experience-link").get_attribute("href")=="/case-studies"
     if w<=700:
         p.evaluate("window.scrollTo(0,0)");p.wait_for_timeout(180)
         p.locator("header details.mobile-nav>summary").click()
@@ -112,7 +150,7 @@ def verify(p,origin,w,h):
         assert 20<p.evaluate("scrollY")<300,"unexpected forced chapter movement"
         p.mouse.wheel(0,-120);p.wait_for_timeout(450)
         assert p.evaluate("scrollY")<45,"reverse scroll"
-    return {"width":w,"height":h,"scrollHeight":p.evaluate("document.documentElement.scrollHeight"),"footer_gap":footer_gap,"status":"PASS"}
+    return {"width":w,"height":h,"scrollHeight":p.evaluate("document.documentElement.scrollHeight"),"footer_gap":footer_gap,"hero_height":hero_metrics["height"],"slider_width":geometry["sliderWidth"],"hero_gap":geometry["heroGap"],"status":"PASS"}
 results=[];fails=[]
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
