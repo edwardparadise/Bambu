@@ -1,7 +1,7 @@
 name: Curved homepage private review
 on:
   push:
-    branches: [review/curved-homepage-20261208]
+    branches: [review/curved-homepage-20261208, review/homepage-bespoke-swish-20261208]
   workflow_dispatch:
 permissions:
   contents: read

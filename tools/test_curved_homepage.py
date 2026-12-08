@@ -43,7 +43,16 @@ def verify(p,origin,w,h):
     assert p.locator("#home-title").inner_text().strip().endswith("purposeful.")
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"page overflow"
     assert p.evaluate("getComputedStyle(document.documentElement).scrollSnapType==='none'"),"page snapping"
-    assert p.locator(".flow-hero-art").evaluate("e=>getComputedStyle(e).borderTopLeftRadius") not in ("0px","0%"),"curve missing"
+    assert p.locator("#bambu-hero-swish").count()==1,"Bespoke curve definition missing"
+    assert p.locator(".flow-hero-art").evaluate("e=>getComputedStyle(e).clipPath.includes('bambu-hero-swish')"),"Bespoke image mask missing"
+    assert p.locator(".flow-swish-edge").count()==1
+    hero_metrics=p.locator(".flow-hero-layout").evaluate("""e=>{const a=e.querySelector('.flow-hero-art').getBoundingClientRect(),b=e.getBoundingClientRect(),t=e.querySelector('#home-title');return {image_ratio:a.width/b.width,height:b.height,title_overflow:t.scrollWidth-t.clientWidth}}""")
+    assert .54<=hero_metrics["image_ratio"]<=.58,hero_metrics
+    assert hero_metrics["title_overflow"]<=2,hero_metrics
+    assert p.locator("#home-title .flow-title-line").count()==3
+    if w<=700:
+        assert hero_metrics["height"]<=365,f"Mobile opening unnecessarily tall: {hero_metrics}"
+        assert p.locator("#home-title .flow-title-line").evaluate_all("a=>a.every(e=>{const r=document.createRange();r.selectNodeContents(e);const lines=[...r.getClientRects()].filter(b=>b.width>1&&b.height>1);return new Set(lines.map(b=>Math.round(b.top))).size<=1})"),"Intended three-line headline wrapped"
     assert p.locator(".flow-aud-tabs a").all_inner_texts()==["Occupiers","Landlords","Operators","Agents"]
     assert p.locator(".flow-aud-tabs a").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2)")
     assert p.locator(".flow-project").count()==3
