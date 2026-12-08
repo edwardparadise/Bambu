@@ -46,6 +46,7 @@ def swipe(cdp,p,x1,y1,x2,y2):
 # Natural website acceptance. The original document stays intact at every width.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
 routes.append("/privacy")
+sketch_routes=["/services","/approach","/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/maintenance-aftercare","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/delivery-network","/contact"]
 results=[];failures=[]
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1
@@ -65,8 +66,20 @@ with serve() as origin,sync_playwright() as pw:
             try:
                 ready(p,origin,route or "/")
                 check_natural(p)
+                if route in sketch_routes:
+                    opening=p.locator(".bambu-paper-opening")
+                    assert opening.count()==1,route
+                    assert opening.locator(".bambu-paper-copy h1").count()==1
+                    assert opening.locator(".bambu-paper-art img").count()==1
+                    assert opening.evaluate("e=>getComputedStyle(e).backgroundColor==='rgb(244, 243, 238)'")
+                    assert opening.locator(".bambu-paper-art img").evaluate("e=>Number(getComputedStyle(e).opacity)===1")
+                    if w==390:
+                        assert opening.evaluate("e=>e.querySelector('.bambu-paper-art').getBoundingClientRect().top>=e.querySelector('.bambu-paper-copy').getBoundingClientRect().bottom-3")
                 if route=="/":
                     assert p.locator("[data-bambu-hero-range]").count()==1
+                    assert p.locator(".paper-welcome").count()==1
+                    assert p.locator(".paper-process-step").count()==5
+                    assert p.locator(".paper-welcome-media .bambu-hero-world").is_visible()
                     assert p.locator(".why-drawing").count()==1
                     assert p.locator("footer.site-footer.cinematic-home-footer").count()==1
                 if route=="/services":
@@ -76,7 +89,7 @@ with serve() as origin,sync_playwright() as pw:
                         assert p.locator(".service-tile").evaluate_all("els=>els.every(e=>e.offsetHeight<innerHeight*.9)")
                 if route in ("/approach","/tenants") and w==390:
                     assert p.locator(".bambu-reading-route .tube-stations>li").count()==5
-                    assert p.locator(".bambu-reading-route .tube-stations>li").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>els[i-1].getBoundingClientRect().top)")
+                    assert p.locator(".bambu-reading-route .tube-stations>li").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-2)"), p.locator(".bambu-reading-route .tube-stations>li").evaluate_all("els=>els.map(e=>[e.getBoundingClientRect().top,e.getBoundingClientRect().height,getComputedStyle(e).position])")
                 if route=="/case-studies":
                     assert p.locator(".bambu-cs-card").count()==3
                 if route in ("/","/services","/approach","/landlords","/case-studies") and A.engine=="chromium":
@@ -94,9 +107,9 @@ with serve() as origin,sync_playwright() as pw:
             for route in ["/","/services","/approach","/tenants"]:
                 ready(p,origin,route)
                 check_natural(p)
-                p.evaluate("scrollTo({top:Math.min(250,document.documentElement.scrollHeight-innerHeight),behavior:'instant'})")
+                p.evaluate("window.dispatchEvent(new Event('pointerdown'));scrollTo({top:Math.min(250,document.documentElement.scrollHeight-innerHeight),behavior:'instant'})")
                 p.wait_for_timeout(400)
-                assert p.evaluate("Math.abs(scrollY-Math.min(250,document.documentElement.scrollHeight-innerHeight))<5"),"Unexpected vertical scroll settling"
+                assert p.evaluate("Math.abs(scrollY-Math.min(250,document.documentElement.scrollHeight-innerHeight))<5"),(route,p.evaluate("scrollY"))
             ready(p,origin,"/")
             range=p.locator("[data-bambu-hero-range]")
             range.evaluate("(e)=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}))}")

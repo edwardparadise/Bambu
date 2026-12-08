@@ -90,28 +90,8 @@
  const resize=()=>{measureIcon();draw(value);};
  if(logo&&typeof ResizeObserver==='function'){const ro=new ResizeObserver(resize);ro.observe(logo);}
  window.addEventListener('resize',resize,{passive:true});
- // Show one short, interruptible demonstration after the brand-opening overlay is gone.
- function startDemo(){
-  if(matchMedia("(max-width:950px), (pointer:coarse)").matches){settleReveal();return;}
-  if(interrupted||reduced.matches||document.hidden||!hit.getClientRects().length){settleReveal();return;}
-  if(document.documentElement.classList.contains('intro-running')){demoTimer=setTimeout(startDemo,100);return;}
-  let seen=false;try{seen=sessionStorage.getItem('bambu-slider-demo-v3')==='1';}catch{}
-  if(seen){settleReveal();return;}
-  try{sessionStorage.setItem('bambu-slider-demo-v3','1');}catch{}
-  const begin=performance.now(), ease=t=>t*t*(3-2*t);
-  function frame(now){
-   if(interrupted||document.hidden||reduced.matches){pauseIntro();return;}
-   const elapsed=now-begin;
-   if(elapsed<1100)draw(100*(1-ease(elapsed/1100)));
-   else if(elapsed<1550)draw(0);
-   else if(elapsed<3200)draw(100*ease((elapsed-1550)/1650));
-   else {draw(100);demoFrame=0;settleReveal();return;}
-   demoFrame=requestAnimationFrame(frame);
-  }
-  demoFrame=requestAnimationFrame(frame);
- }
- function schedule(){demoTimer=setTimeout(startDemo,400);}
- if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
+ // The design study is now intentionally manual at every viewport.
+ settleReveal();
  function pauseIntro(){
   const autoRunning=demoFrame!==0&&!interrupted;
   stop();release();

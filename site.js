@@ -719,6 +719,27 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
    const range=home.querySelector('[data-bambu-hero-range]');
    range?.addEventListener('pointerdown',()=>root.classList.add('bambu-reveal-touched'),{passive:true});
   }
+  // The original image and original copy are re-composed, never cloned.
+  // Apply to actual sketch-bearing openings only; Cult remains excluded.
+  const main=document.querySelector('main#main:not(.bambu-home)');
+  if(main&&!/\/furniture-partnership(?:\.html)?\/?$/.test(location.pathname)){
+   const opening=main.querySelector(':scope>section:first-of-type');
+   const oldArt=opening?.querySelector(':scope > .bambu-pencil-scene,:scope > .strategy-sketch,:scope > .team-opening-study,:scope > .pa-art');
+   const originalImage=oldArt?.matches('img')?oldArt:oldArt?.querySelector('img');
+   if(opening&&oldArt&&originalImage&&/(pencil-heroes|strategy-design-sketch|meeting-room-graphite|brand-colour-sketch)/.test(originalImage.getAttribute('src')||'')){
+    const copy=document.createElement('div');copy.className='bambu-paper-copy';
+    const art=oldArt.matches('img')?document.createElement('div'):oldArt;
+    if(oldArt.matches('img')){oldArt.before(art);art.append(oldArt)}
+    art.classList.add('bambu-paper-art');
+    // Keep the old image/figure and meaningful IDs. Move original top-level
+    // text nodes into one readable measure. Navigation stays after the art.
+    [...opening.children].filter(e=>e!==art&&!e.matches('.bambu-wayfinding,a.pa-next')).forEach(e=>copy.append(e));
+    opening.prepend(copy);
+    opening.classList.add('bambu-paper-opening');
+    const w=Number(originalImage.getAttribute('width'))||0,h=Number(originalImage.getAttribute('height'))||1;
+    opening.dataset.paperArt=w/h>1.75?'panorama':'vignette';
+   }
+  }
   // Straightforward mobile reading of the actual five-stage route, without
   // disclosing hidden copies or generating new page-height cards.
   const reading=matchMedia('(max-width:700px)');
