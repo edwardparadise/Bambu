@@ -211,3 +211,15 @@ Run 47769440766 passed mobile viewport resize/arrow/native destination checks an
 
 ### Rev09e — final chapter reachability
 Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.
+
+
+# Curved, flowing homepage — 8 December 2026
+## Scope and approval
+Founder supplied a mobile visual reference showing a curved image opening, contrasting dark/light sections, compact credentials, audience selector and process path. Explicitly approved this direction with correct audience names and a different button shape. Preview only. No production merge/deploy or access changes. No other page is in scope.
+- Exact original blue release c3da6abf3dbef642cdfa9553bc38f51589ff85b6; isolated base df3857fd9eaeb9ae8508c0f8fbf39d021f352582 (restored source + preview packaging).
+- Branch review/curved-homepage-20261208. Preserve original restored preview and prior red checkpoints. Only change index.html, new page-scoped CSS/JS, tests and documentation.
+- Retain original blue/bronze wordmark, Manrope, charcoal/limestone palette, existing CGI/sketch/CAD and study modal. Reference image is direction only, not published imagery. Original heading and copy, approved audience destinations, three project records and their existing credit text, five process stages, workbook and contact. The 30+ years credential is present verbatim in the original Rev09 homepage; no additional claim is introduced, independent credential validation not performed.
+- Flow uses compact hero and curved mask, Why sketch/credential, actual Occupiers/Landlords/Operators/Agents, project photography as accessible direct links, numbered stages, compact contact invitation. Preserve shared menu/footer scripts and destinations. Replace forced chapter behaviour with document flow on this page only; no automatic reveal demo. Existing rotating character words remain with reduced-motion preference.
+- Provisional buttons: line (default), block (square solid cyan), split (separate bronze arrow segment), frame (square thin outline/bronze leading edge). Query parameter ?buttons=line|block|split|frame chooses visual treatment in preview only. Do not roll out across site until founder approval.
+## Verification
+Run isolated browser acceptance and matched desktop/mobile browser captures; compare full source against exact base. No physical iPhone test. Existing Access-protected Worker branch preview only, no private capture files exposed in public GitHub artefacts; encrypted to review recipient certificate. Actual builds/tests must be verified before making claims. Stop for founder approval.

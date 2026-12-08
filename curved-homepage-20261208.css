@@ -1,0 +1,304 @@
+/* BAMBU curved homepage — Rev09-based private design study.
+   Scoped to this page; no shared styles or assets changed. */
+html.bambu-flow-review{
+ --flow-dark:#202123;--flow-paper:#F4F3EE;--flow-ink:#1F1F21;--flow-steel:#243236;
+ --flow-blue:#00B9EB;--flow-bronze:#B89B68;--flow-line:#B89B684F;
+ --flow-edge:clamp(24px,5vw,82px);--flow-head:76px;--flow-max:1560px;
+ scroll-snap-type:none!important;scroll-padding-top:calc(var(--flow-head) + 12px);
+}
+html.bambu-flow-review body{margin:0!important;background:var(--flow-paper)!important}
+html.bambu-flow-review body>header{
+ background:var(--flow-dark)!important;position:sticky!important;top:0!important;z-index:1300!important;
+}
+html.bambu-flow-review body>a.page-position,html.bambu-flow-review body>a.bambu-review-sticky-contact{display:none!important}
+html.bambu-flow-review body>main#main.flow-home{
+ box-sizing:border-box!important;display:block!important;width:100%!important;max-width:none!important;
+ padding:0!important;margin:0!important;overflow:visible!important;
+ font-family:"BAMBU Manrope",Manrope,Arial,sans-serif!important;color:var(--flow-ink)!important;background:var(--flow-paper)!important;
+}
+html.bambu-flow-review #main.flow-home *,html.bambu-flow-review #main.flow-home *::before,html.bambu-flow-review #main.flow-home *::after{box-sizing:border-box}
+html.bambu-flow-review #main.flow-home [hidden]{display:none!important}
+html.bambu-flow-review #main.flow-home>section{
+ position:relative!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;
+ min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+ overflow:visible!important;transform:none!important;scroll-snap-align:none!important;
+}
+html.bambu-flow-review #main.flow-home>section::before,html.bambu-flow-review #main.flow-home>section::after{content:none!important;display:none!important}
+html.bambu-flow-review #main.flow-home :is(h1,h2,h3,p,figure){margin:0;min-width:0}
+html.bambu-flow-review #main.flow-home :is(h1,h2,h3){
+ color:inherit!important;font-family:"BAMBU Manrope",Manrope,Arial,sans-serif!important;font-weight:650!important;
+ line-height:1.1!important;letter-spacing:-.04em!important;text-transform:none!important;max-width:100%!important;overflow-wrap:break-word;
+}
+html.bambu-flow-review #main.flow-home p{font:400 1rem/1.55 "BAMBU Manrope",Manrope,Arial,sans-serif!important;color:inherit!important;overflow-wrap:break-word}
+html.bambu-flow-review #main.flow-home .flow-dark{background:var(--flow-dark)!important;color:var(--flow-paper)!important;--flow-action-text:var(--flow-paper);--flow-action-line:#B89B68;--flow-arrow-color:var(--flow-blue)}
+html.bambu-flow-review #main.flow-home .flow-light,
+html.bambu-flow-review #main.flow-home .flow-process{background:var(--flow-paper)!important;color:var(--flow-ink)!important;--flow-action-text:var(--flow-ink);--flow-action-line:#6E7776;--flow-arrow-color:#243236}
+html.bambu-flow-review #main.flow-home .flow-inner{
+ box-sizing:border-box;width:100%;max-width:var(--flow-max);margin-inline:auto;
+ padding:clamp(30px,4.4vw,72px) var(--flow-edge);
+}
+html.bambu-flow-review #main.flow-home .flow-kicker{
+ font:700 .72rem/1.35 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:.09em!important;
+ margin-bottom:12px!important;color:#665334!important;text-transform:uppercase!important;
+}
+html.bambu-flow-review #main.flow-home .flow-dark .flow-kicker{color:#B89B68!important}
+html.bambu-flow-review #main.flow-home h2{font-size:clamp(1.95rem,3.5vw,3.4rem)!important}
+html.bambu-flow-review #main.flow-home h3{font-size:clamp(1.05rem,1.65vw,1.4rem)!important;letter-spacing:-.02em!important}
+html.bambu-flow-review #main.flow-home .flow-section-lead{max-width:65ch;margin-top:10px!important;opacity:.87}
+html.bambu-flow-review #main.flow-home :is(a,button,input):focus-visible{outline:2px solid currentColor!important;outline-offset:3px!important;box-shadow:none!important}
+/* Opening: the curved photograph is part of the composition, never a panel behind the copy. */
+html.bambu-flow-review #main.flow-home .flow-hero-layout{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);
+ max-width:var(--flow-max);margin-inline:auto;align-items:stretch;
+}
+html.bambu-flow-review #main.flow-home .flow-hero-copy{
+ padding:clamp(30px,5vw,82px) clamp(15px,3vw,48px) clamp(28px,4vw,58px) var(--flow-edge);
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;
+}
+html.bambu-flow-review #main.flow-home .flow-hairline{
+ width:min(100%,22rem);height:1px;background:#B89B68A0;margin:0 0 clamp(17px,2.7vw,36px);
+}
+html.bambu-flow-review #main.flow-home #home-title{
+ font-size:clamp(2.6rem,4.7vw,5.2rem)!important;line-height:1.045!important;letter-spacing:-.049em!important;
+ margin:0 0 18px!important;
+}
+html.bambu-flow-review #main.flow-home #home-title .flow-word{color:#00B9EB;display:inline;transition:opacity .2s ease}
+html.bambu-flow-review #main.flow-home #home-title .flow-word.is-fading{opacity:.3}
+html.bambu-flow-review #main.flow-home .flow-hero-lead{font-size:clamp(.95rem,1.4vw,1.18rem)!important;max-width:38ch;margin-bottom:9px!important}
+html.bambu-flow-review #main.flow-home .flow-local{font-size:.79rem!important;opacity:.8;margin-bottom:22px!important}
+html.bambu-flow-review #main.flow-home .flow-hero-art{
+ position:relative;min-width:0;overflow:hidden;isolation:isolate;
+ margin:0!important;min-height:clamp(350px,42vw,620px);width:100%;
+ border-top-left-radius:58% 87%;border-left:1px solid #B89B6890;border-top:1px solid #B89B6890;
+ background:var(--flow-steel);align-self:stretch;
+}
+html.bambu-flow-review #main.flow-home .flow-hero-art img{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ max-width:none!important;object-fit:cover!important;object-position:52% 50%!important;margin:0!important;filter:none!important;transform:none!important;
+}
+html.bambu-flow-review #main.flow-home .flow-hero-art .flow-hero-cgi{z-index:1}
+html.bambu-flow-review #main.flow-home .flow-hero-art .flow-hero-cad{z-index:2;opacity:var(--hero-cad)}
+html.bambu-flow-review #main.flow-home .flow-hero-art .flow-hero-sketch{z-index:3;opacity:var(--hero-sketch);background:var(--flow-paper)}
+/* The original B and comparison are available in normal document flow. */
+html.bambu-flow-review #main.flow-home .flow-study-bar{
+ box-sizing:border-box;display:grid!important;grid-template-columns:auto minmax(90px,1fr) auto auto;
+ align-items:center;gap:clamp(8px,2vw,20px);max-width:var(--flow-max);margin-inline:auto;
+ border-top:1px solid #B89B6840;padding:7px var(--flow-edge) 12px;
+}
+html.bambu-flow-review #main.flow-home .flow-reveal-label{font-size:.73rem;font-weight:650;color:var(--flow-paper);white-space:nowrap}
+html.bambu-flow-review #main.flow-home .flow-range-wrap{
+ position:relative!important;min-width:0!important;width:100%!important;height:48px!important;
+ display:block!important;margin:0!important;padding:0!important;touch-action:pan-y pinch-zoom;
+ background:none!important;isolation:isolate;
+}
+html.bambu-flow-review #main.flow-home .flow-range-wrap::before{
+ content:""!important;display:block!important;height:1px!important;position:absolute!important;inset:auto 0 50% 0!important;background:#B89B68!important;z-index:0!important
+}
+html.bambu-flow-review #main.flow-home .flow-range{
+ position:absolute!important;inset:0!important;width:100%!important;height:48px!important;margin:0!important;
+ opacity:0;cursor:ew-resize;z-index:1;appearance:none;-webkit-appearance:none;
+}
+html.bambu-flow-review #main.flow-home .flow-range-hit{display:block;position:absolute;inset:0;z-index:3;touch-action:pan-y pinch-zoom;cursor:ew-resize}
+html.bambu-flow-review #main.flow-home .flow-range-thumb{
+ display:grid!important;place-items:center;width:var(--bambu-b-size,32px)!important;height:var(--bambu-b-size,32px)!important;
+ position:absolute!important;top:50%!important;left:var(--bambu-b-center,calc(100% - 16px));z-index:2!important;
+ transform:translate(-50%,-50%) rotate(var(--bambu-b-rotation,0deg)) scale(var(--bambu-b-scale,1))!important;
+ background:var(--flow-dark);pointer-events:none;border:0!important;
+}
+html.bambu-flow-review #main.flow-home .flow-range-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+html.bambu-flow-review #main.flow-home .flow-range-wrap:focus-within{outline:2px solid var(--flow-blue);outline-offset:2px}
+html.bambu-flow-review #main.flow-home .flow-study-link{
+ display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-height:44px;border:0!important;background:transparent!important;
+ color:var(--flow-paper)!important;font:650 .78rem/1.3 "BAMBU Manrope",Manrope,Arial,sans-serif;white-space:normal;text-decoration:underline;text-underline-offset:4px;padding:0;
+}
+html.bambu-flow-review #main.flow-home .flow-study-link .flow-arrow{width:17px;color:var(--flow-blue);flex:none}
+/* Provisional, selectable button designs. No rounded capsule or oversized icon. */
+html.bambu-flow-review #main.flow-home .flow-action,
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__cta.flow-action{
+ box-sizing:border-box!important;display:inline-flex!important;justify-content:space-between!important;align-items:center!important;
+ gap:16px!important;min-height:44px!important;min-width:0!important;max-width:100%!important;
+ width:max-content!important;height:auto!important;padding:10px 0 9px!important;
+ border:0!important;border-bottom:1px solid var(--flow-action-line,#B89B68)!important;border-radius:0!important;
+ background:transparent!important;color:var(--flow-action-text,var(--flow-paper))!important;
+ font:700 .82rem/1.35 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:.045em!important;text-transform:uppercase!important;
+ white-space:normal!important;text-decoration:none!important;box-shadow:none!important;position:relative!important;
+ overflow-wrap:anywhere;transition:background-color .18s ease,border-color .18s ease;
+}
+html.bambu-flow-review .flow-action>span:first-child{min-width:0;max-width:100%;white-space:normal!important}
+html.bambu-flow-review .flow-action .flow-arrow{color:var(--flow-arrow-color,var(--flow-blue));width:19px!important;height:19px!important;flex:0 0 19px!important}
+html.bambu-flow-review .flow-action::before,html.bambu-flow-review .flow-action::after{display:none!important;content:none!important}
+html.bambu-flow-review[data-flow-buttons="block"] #main.flow-home .flow-action,
+html.bambu-flow-review[data-flow-buttons="block"] body>footer.flow-footer .flow-action{
+ background:var(--flow-blue)!important;color:#142126!important;border:1px solid var(--flow-blue)!important;padding:12px 16px!important;
+}
+html.bambu-flow-review[data-flow-buttons="block"] .flow-action .flow-arrow{color:#142126!important}
+html.bambu-flow-review[data-flow-buttons="split"] #main.flow-home .flow-action,
+html.bambu-flow-review[data-flow-buttons="split"] body>footer.flow-footer .flow-action{
+ padding:0!important;gap:0!important;border:1px solid var(--flow-action-line,#B89B68)!important;
+}
+html.bambu-flow-review[data-flow-buttons="split"] .flow-action>span:first-child{padding:10px 14px}
+html.bambu-flow-review[data-flow-buttons="split"] .flow-action .flow-arrow{
+ flex:0 0 42px!important;width:42px!important;height:44px!important;padding:12px!important;
+ background:var(--flow-bronze)!important;color:#202123!important;
+}
+html.bambu-flow-review[data-flow-buttons="frame"] #main.flow-home .flow-action,
+html.bambu-flow-review[data-flow-buttons="frame"] body>footer.flow-footer .flow-action{
+ padding:10px 13px!important;border:1px solid var(--flow-action-line,#B89B68)!important;
+ border-left:3px solid var(--flow-bronze)!important;
+}
+@media(hover:hover) and (pointer:fine){
+ html.bambu-flow-review #main.flow-home .flow-action:hover{border-color:var(--flow-blue)!important}
+ html.bambu-flow-review .flow-action:hover .flow-arrow{transform:translateX(2px)}
+}
+/* Why: retain the approved sketch and credential, with the typography leading. */
+html.bambu-flow-review #main.flow-home .flow-why-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:24px;align-items:center}
+html.bambu-flow-review #main.flow-home .flow-why-heading{position:relative;z-index:1}
+html.bambu-flow-review #main.flow-home .flow-stat{display:flex;flex-direction:column;margin-top:16px}
+html.bambu-flow-review #main.flow-home .flow-stat strong{font:650 clamp(2.6rem,4.6vw,4.6rem)/1.02 "BAMBU Manrope",Manrope,Arial,sans-serif;letter-spacing:-.06em}
+html.bambu-flow-review #main.flow-home .flow-stat strong span{color:#665334}
+html.bambu-flow-review #main.flow-home .flow-stat>span{font:650 .79rem/1.4 "BAMBU Manrope",Manrope,Arial,sans-serif;text-transform:uppercase;letter-spacing:.035em}
+html.bambu-flow-review #main.flow-home .flow-why-sketch{
+ min-width:0;position:relative;overflow:hidden;align-self:stretch;display:flex;align-items:center;
+ border-top:1px solid #B89B6890;border-top-right-radius:32% 48%;
+}
+html.bambu-flow-review #main.flow-home .flow-why-sketch img{width:100%!important;height:auto!important;max-height:270px!important;object-fit:contain;mix-blend-mode:multiply;display:block;opacity:.9}
+html.bambu-flow-review #main.flow-home .flow-why-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:end;margin-top:26px}
+html.bambu-flow-review #main.flow-home .flow-proof{border-top:1px solid #B89B6870;padding-top:12px;min-width:0}
+html.bambu-flow-review #main.flow-home .flow-proof p{font-size:.86rem!important;margin-top:7px!important;color:#344143!important}
+/* Who: a single direct choice, all four names visible, existing destinations. */
+html.bambu-flow-review #main.flow-home .flow-aud-tabs{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 14px;min-width:0;border:1px solid #B89B6880;
+}
+html.bambu-flow-review #main.flow-home .flow-aud-tabs>a{
+ min-width:0;min-height:48px;display:grid;place-items:center;padding:8px 4px;text-align:center;
+ color:var(--flow-paper);text-decoration:none;font:700 clamp(.76rem,1.2vw,1rem)/1.15 "BAMBU Manrope",Manrope,Arial,sans-serif;border-right:1px solid #B89B6850;
+}
+html.bambu-flow-review #main.flow-home .flow-aud-tabs>a:last-child{border-right:0}
+html.bambu-flow-review #main.flow-home .flow-aud-tabs>a[aria-selected="true"]{background:var(--flow-paper);color:var(--flow-ink);box-shadow:inset 0 -3px #B89B68}
+html.bambu-flow-review #main.flow-home .flow-aud-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);min-width:0;gap:24px;align-items:center}
+html.bambu-flow-review #main.flow-home .flow-aud-copy{min-width:0}
+html.bambu-flow-review #main.flow-home .flow-aud-copy h3{font-size:clamp(1.3rem,2.1vw,2rem)!important;margin-bottom:5px!important}
+html.bambu-flow-review #main.flow-home .flow-aud-copy .kicker{color:#B89B68!important;font-size:.78rem!important;font-weight:650!important;margin-bottom:7px!important}
+html.bambu-flow-review #main.flow-home .flow-aud-copy>p:not(.kicker){font-size:.94rem!important;max-width:60ch}
+html.bambu-flow-review #main.flow-home .flow-aud-actions{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;margin-top:10px}
+html.bambu-flow-review #main.flow-home .flow-minor{display:inline-flex;align-items:center;min-height:44px;color:var(--flow-paper);font-size:.8rem;text-decoration:underline;text-underline-offset:4px}
+html.bambu-flow-review #main.flow-home .flow-aud-photo{min-width:0;overflow:hidden;height:clamp(125px,15vw,215px);border-top-left-radius:30% 52%;border:1px solid #B89B6850}
+html.bambu-flow-review #main.flow-home .flow-aud-photo img{width:100%!important;height:100%!important;display:block;object-fit:cover;object-position:center}
+/* Photography has its own quiet section; nothing hides behind an outer slider. */
+html.bambu-flow-review #main.flow-home .flow-section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+html.bambu-flow-review #main.flow-home .flow-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,32px)}
+html.bambu-flow-review #main.flow-home .flow-project{min-width:0;display:flex;flex-direction:column;border-bottom:1px solid #B89B6870}
+html.bambu-flow-review #main.flow-home .flow-project-image{display:block;overflow:hidden;width:100%;background:#D7D5CD;aspect-ratio:1.65}
+html.bambu-flow-review #main.flow-home .flow-project-image img{display:block;width:100%!important;height:100%!important;object-fit:cover}
+html.bambu-flow-review #main.flow-home .flow-project-copy{padding:14px 0 12px;min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+html.bambu-flow-review #main.flow-home .flow-project-copy .kicker{font-size:.7rem!important;font-weight:700!important;color:#665334!important;line-height:1.4!important}
+html.bambu-flow-review #main.flow-home .flow-project-copy h3{font-size:clamp(1.35rem,2vw,1.85rem)!important;margin:5px 0!important}
+html.bambu-flow-review #main.flow-home .flow-project-copy p{font-size:.82rem!important;margin-bottom:5px!important}
+html.bambu-flow-review #main.flow-home .flow-project-copy .credit{font-size:.7rem!important;color:#485252!important}
+html.bambu-flow-review #main.flow-home .flow-project-copy .flow-small{margin-top:auto!important;font-size:.73rem!important}
+/* Connected, non-animated process. Five directly selectable stages. */
+html.bambu-flow-review #main.flow-home>.flow-process{background:#E7E5DE!important;border-top:1px solid #B89B6860}
+html.bambu-flow-review #main.flow-home .flow-stage-tabs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:24px 0 18px}
+html.bambu-flow-review #main.flow-home .flow-stage-tabs::before{content:"";position:absolute;top:23px;left:10%;right:10%;height:1px;background:#6D7A7B;z-index:0}
+html.bambu-flow-review #main.flow-home .flow-stage-tabs>a{display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0;min-height:70px;color:var(--flow-ink);font:650 .83rem/1.15 "BAMBU Manrope",Manrope,Arial,sans-serif;text-decoration:none;text-align:center;position:relative;z-index:1}
+html.bambu-flow-review #main.flow-home .flow-stage-node{display:grid;place-items:center;width:46px;height:46px;background:#F4F3EE;border:1px solid #6D7A7B;border-radius:50%;font-size:.88rem;font-weight:650;color:var(--flow-steel)}
+html.bambu-flow-review #main.flow-home .flow-stage-tabs>a[aria-selected="true"] .flow-stage-node{background:var(--flow-steel);border-color:var(--flow-steel);color:var(--flow-paper);box-shadow:0 0 0 2px #B89B68}
+html.bambu-flow-review #main.flow-home .flow-stage-reading{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #6D7A7B50;padding-top:15px}
+html.bambu-flow-review #main.flow-home .flow-stage-panels{flex:1;min-width:0}
+html.bambu-flow-review #main.flow-home .flow-stage-panel .kicker{font-size:.74rem!important;font-weight:700!important;color:#665334!important;margin-bottom:6px!important}
+html.bambu-flow-review #main.flow-home .flow-stage-panel h3{margin:0 0 6px!important}
+html.bambu-flow-review #main.flow-home .flow-stage-panel>p:not(.kicker){font-size:.88rem!important;max-width:66ch}
+html.bambu-flow-review #main.flow-home .flow-close .flow-inner{display:grid;gap:10px}
+/* Keep the original shared footer links, compact contact invitation and original logo. */
+html.bambu-flow-review body>footer.flow-footer{background:var(--flow-dark)!important;background-image:none!important;color:var(--flow-paper)!important;min-height:0!important;height:auto!important;max-height:none!important;--flow-action-text:var(--flow-paper);--flow-action-line:var(--flow-bronze);--flow-arrow-color:var(--flow-blue)}
+html.bambu-flow-review body>footer.flow-footer::before,html.bambu-flow-review body>footer.flow-footer::after{content:none!important;display:none!important}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite{
+ background:transparent!important;background-image:none!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;border-bottom:1px solid #B89B6860!important;
+}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite::before,
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite::after{content:none!important;display:none!important}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__inner.wrap{
+ box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;
+ width:100%!important;max-width:var(--flow-max)!important;gap:16px 38px!important;margin:0 auto!important;
+ min-height:0!important;height:auto!important;padding:clamp(28px,4.2vw,62px) var(--flow-edge)!important;
+}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__headline{
+ position:relative!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0 0 0 18px!important;border-left:2px solid var(--flow-bronze);
+}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__headline h2{
+ font:650 clamp(1.75rem,3.1vw,3rem)/1.1 "BAMBU Manrope",Manrope,Arial,sans-serif!important;
+ letter-spacing:-.035em!important;max-width:none!important;color:var(--flow-paper)!important;margin:0 0 8px!important;
+}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__headline h2 span{display:inline!important;color:inherit!important}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__kicker{color:var(--flow-bronze)!important;margin:0 0 7px!important;font-size:.7rem!important}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__description{font:400 .9rem/1.5 "BAMBU Manrope",Manrope,Arial,sans-serif!important;color:var(--flow-paper)!important;max-width:60ch!important;margin:0!important}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__actions{position:static!important;inset:auto!important;min-width:0!important;margin:0!important;padding:0!important}
+html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__cta.flow-action .flow-arrow{position:static!important;transform:none!important;display:block!important;animation:none!important}
+html.bambu-flow-review body>footer.flow-footer .flow-workbook{display:block;margin:10px 0 8px!important;min-height:44px;color:var(--flow-paper);text-decoration:underline;text-underline-offset:4px;font-size:.82rem}
+@media(max-width:700px){
+ html.bambu-flow-review{--flow-edge:19px}
+ html.bambu-flow-review #main.flow-home .flow-inner{padding:25px var(--flow-edge) 29px}
+ html.bambu-flow-review #main.flow-home h2{font-size:clamp(1.65rem,6.7vw,2.1rem)!important}
+ html.bambu-flow-review #main.flow-home .flow-kicker{font-size:.65rem!important;margin-bottom:8px!important}
+ html.bambu-flow-review #main.flow-home .flow-hero-layout{grid-template-columns:minmax(0,1.34fr) minmax(0,1fr)}
+ html.bambu-flow-review #main.flow-home .flow-hero-copy{padding:18px 4px 20px var(--flow-edge)}
+ html.bambu-flow-review #main.flow-home .flow-hairline{margin-bottom:13px;width:100%}
+ html.bambu-flow-review #main.flow-home #home-title{font-size:clamp(1.55rem,6.35vw,2.65rem)!important;line-height:1.08!important;margin-bottom:12px!important}
+ html.bambu-flow-review #main.flow-home .flow-hero-lead{font-size:.83rem!important;line-height:1.42!important;margin-bottom:6px!important}
+ html.bambu-flow-review #main.flow-home .flow-local{font-size:.66rem!important;margin-bottom:12px!important}
+ html.bambu-flow-review #main.flow-home .flow-hero-art{min-height:255px;border-top-left-radius:73% 82%;border-top:1px solid #B89B6880}
+ html.bambu-flow-review #main.flow-home .flow-hero-art img{object-position:59% center!important}
+ html.bambu-flow-review #main.flow-home .flow-study-bar{grid-template-columns:auto minmax(60px,1fr) auto;gap:3px 9px;padding:4px var(--flow-edge) 6px}
+ html.bambu-flow-review #main.flow-home .flow-study-link{grid-column:1/-1;justify-self:end;min-height:44px;margin-top:-6px}
+ html.bambu-flow-review #main.flow-home .flow-range-wrap{height:44px!important}
+ html.bambu-flow-review #main.flow-home .flow-action{font-size:.75rem!important;gap:12px!important}
+ html.bambu-flow-review #main.flow-home .flow-why-layout{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:8px;align-items:center}
+ html.bambu-flow-review #main.flow-home .flow-stat{margin-top:10px}
+ html.bambu-flow-review #main.flow-home .flow-stat strong{font-size:2.75rem}
+ html.bambu-flow-review #main.flow-home .flow-stat>span{font-size:.67rem}
+ html.bambu-flow-review #main.flow-home .flow-why-sketch{border-top-right-radius:42% 35%;align-self:center}
+ html.bambu-flow-review #main.flow-home .flow-why-sketch img{max-height:160px!important}
+ html.bambu-flow-review #main.flow-home .flow-why-lower{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px;align-items:start}
+ html.bambu-flow-review #main.flow-home .flow-proof{padding-top:10px}
+ html.bambu-flow-review #main.flow-home .flow-proof h3{font-size:1rem!important}
+ html.bambu-flow-review #main.flow-home .flow-proof p{font-size:.82rem!important}
+ html.bambu-flow-review #main.flow-home .flow-section-lead{font-size:.86rem!important}
+ html.bambu-flow-review #main.flow-home .flow-aud-tabs{margin-top:16px;margin-bottom:16px}
+ html.bambu-flow-review #main.flow-home .flow-aud-tabs>a{font-size:clamp(.64rem,2.7vw,.83rem)!important;min-height:46px;padding:5px 2px}
+ html.bambu-flow-review #main.flow-home .flow-aud-panel{grid-template-columns:minmax(0,1fr) minmax(64px,25%);gap:10px;align-items:start}
+ html.bambu-flow-review #main.flow-home .flow-aud-copy h3{font-size:1.2rem!important}
+ html.bambu-flow-review #main.flow-home .flow-aud-copy>p:not(.kicker){font-size:.83rem!important;line-height:1.47!important}
+ html.bambu-flow-review #main.flow-home .flow-aud-photo{height:116px;border-top-left-radius:36% 38%}
+ html.bambu-flow-review #main.flow-home .flow-aud-actions{gap:0;margin-top:8px}
+ html.bambu-flow-review #main.flow-home .flow-aud-actions .flow-action{font-size:.69rem!important}
+ html.bambu-flow-review #main.flow-home .flow-minor{font-size:.76rem}
+ html.bambu-flow-review #main.flow-home .flow-section-heading{margin-bottom:14px;gap:6px}
+ html.bambu-flow-review #main.flow-home .flow-project-grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ html.bambu-flow-review #main.flow-home .flow-project{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:13px;padding-bottom:12px;align-items:start}
+ html.bambu-flow-review #main.flow-home .flow-project-image{aspect-ratio:1.05;align-self:start}
+ html.bambu-flow-review #main.flow-home .flow-project-copy{padding:0!important}
+ html.bambu-flow-review #main.flow-home .flow-project-copy h3{font-size:1.22rem!important}
+ html.bambu-flow-review #main.flow-home .flow-project-copy p{font-size:.76rem!important}
+ html.bambu-flow-review #main.flow-home .flow-project-copy .kicker{font-size:.63rem!important}
+ html.bambu-flow-review #main.flow-home .flow-project-copy .flow-small{font-size:.68rem!important;padding:5px 0!important}
+ html.bambu-flow-review #main.flow-home .flow-stage-tabs{gap:3px;margin:19px 0 12px}
+ html.bambu-flow-review #main.flow-home .flow-stage-tabs::before{top:19px}
+ html.bambu-flow-review #main.flow-home .flow-stage-tabs>a{font-size:clamp(.6rem,2.58vw,.77rem);min-height:64px;gap:7px}
+ html.bambu-flow-review #main.flow-home .flow-stage-node{width:38px;height:38px;font-size:.76rem}
+ html.bambu-flow-review #main.flow-home .flow-stage-reading{display:block;padding-top:12px}
+ html.bambu-flow-review #main.flow-home .flow-stage-reading>.flow-action{margin-top:8px}
+ html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__inner.wrap{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:25px var(--flow-edge)!important}
+ html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__headline{padding-left:13px!important}
+ html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__headline h2{font-size:1.75rem!important}
+ html.bambu-flow-review body>footer.flow-footer .bambu-footer-invite__actions{margin-left:15px!important}
+}
+@media(max-width:350px){
+ html.bambu-flow-review{--flow-edge:15px}
+ html.bambu-flow-review #main.flow-home .flow-hero-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+ html.bambu-flow-review #main.flow-home .flow-aud-panel{grid-template-columns:minmax(0,1fr)}
+ html.bambu-flow-review #main.flow-home .flow-aud-photo{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html.bambu-flow-review{scroll-behavior:auto!important}
+ html.bambu-flow-review #main.flow-home *,html.bambu-flow-review body>footer.flow-footer *{animation:none!important;transition:none!important}
+}
