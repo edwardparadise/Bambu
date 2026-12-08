@@ -256,3 +256,7 @@ Founder rejected sitewide decks and titled next-card previews. See [Natural edit
 
 ## 8 December 2026 — Editorial 03
 Retain paper-led site; practical process, consistent footer, Team/Cult discovery, original gallery assets and sketch-led openings. See [Natural editorial direction](NATURAL-EDITORIAL-20261208.md). Rollback `586dee17c388ac0803aebe70168c526be9d9bdda`; latest candidate on editorial review branch only. Await confirmed project facts and visual/device acceptance. No production approval.
+
+
+## 9 December 2026 (Bangkok) — Editorial 04 screenshot corrections
+Implement founder's screenshot review. Dedicated audience page, explicit Team/Cult links, original photographic footer, footer-aware sticky masthead, full-frame galleries and SAGA naming, image-led Services, One team first on Approach and blended workshop introduction, Why BAMBU paper composition across sketch openings. See [Natural editorial direction](NATURAL-EDITORIAL-20261208.md). Exact pre-change rollback `a525e8f230c5661150a14909457941ed16137d91`. Review branch only; pending new browser acceptance and visual review. No live deployment or access changes.
