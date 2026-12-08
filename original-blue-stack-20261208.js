@@ -16,7 +16,7 @@
   root.classList.toggle('bambu-chapter-zoomed',zoomed);
   if(zoomed)return;
   const h=Math.round(vv?.height||window.innerHeight);
-  const offset=Math.max(0,main.getBoundingClientRect().top+scrollY+chapters[0].offsetTop);
+  const offset=Math.max(0,main.getBoundingClientRect().top+scrollY);
   if(h>0){root.style.setProperty('--stack-vh',h+'px');root.style.setProperty('--chapter-vh',h+'px')}
   root.style.setProperty('--chapter-opening-offset',offset+'px');
   chapters.forEach((s,i)=>s.toggleAttribute('data-stack-tall',s.getBoundingClientRect().height>(i===0?Math.max(0,h-offset):h)+4));
@@ -51,8 +51,12 @@
  }
  // The original opening arrow still links to the next section. Use its
  // flow position, rather than a sticky card's current screen coordinates.
+ function flowTop(s){
+  const prior=chapters.slice(0,chapters.indexOf(s));
+  return Math.max(0,main.getBoundingClientRect().top+scrollY+prior.reduce((height,node)=>height+node.getBoundingClientRect().height,0));
+ }
  function go(s,focus=false){
-  const pos=Math.max(0,main.getBoundingClientRect().top+scrollY+s.offsetTop);
+  const pos=flowTop(s);
   window.scrollTo({top:pos,behavior:reduce.matches?'instant':'smooth'});
   if(focus){s.setAttribute('tabindex','-1');s.focus({preventScroll:true})}
  }
@@ -64,7 +68,7 @@
   if(!s||reduce.matches)return;
   const r=e.target.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(1,Math.min(innerHeight-1,r.top+r.height/2));
   if(r.top<0||r.bottom>innerHeight||!s.contains(document.elementFromPoint(x,y))){
-   window.scrollTo({top:Math.max(0,main.getBoundingClientRect().top+scrollY+s.offsetTop),behavior:'instant'});
+   window.scrollTo({top:flowTop(s),behavior:'instant'});
   }
  });
  schedule();

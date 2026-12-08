@@ -37,3 +37,7 @@ html.bambu-original-stack body main#main.bambu-home [data-home-scene] :is(button
  html.bambu-original-stack body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-actions{right:var(--edge)!important}
  html.bambu-original-stack body main#main.bambu-home>section.why-drawing .why-drawing-reason:last-child{padding-right:0!important}
 }
+
+html.bambu-original-stack body main#main.bambu-home>section.relaunch-hero.home-scene.bambu-immersive:first-of-type[data-original-stack]{position:sticky!important;top:0!important}
+html.bambu-original-stack body main#main.bambu-home>section.relaunch-hero.home-scene.bambu-immersive:first-of-type[data-stack-tall]{position:relative!important;top:auto!important}
+@media(prefers-reduced-motion:reduce){html.bambu-original-stack body main#main.bambu-home>section.relaunch-hero.home-scene.bambu-immersive:first-of-type[data-original-stack]{position:relative!important;top:auto!important}}
