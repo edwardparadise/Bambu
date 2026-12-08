@@ -374,22 +374,36 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
   });
 })();
 
-// BAMBU analytics: explicit UK visitor consent before loading Google Analytics 4.
-// GA4 is never requested until the visitor actively accepts optional analytics.
+// BAMBU analytics: explicit optional consent on the Privacy & cookies page.
+// No automatic prompt; no Google request before a stored, affirmative choice.
 (() => {
   const key = 'bambu-analytics-consent-v1';
   const measurementId = 'G-KR7H49KVEQ';
-  let banner = null;
+  const disableKey = 'ga-disable-' + measurementId;
   let loaded = false;
-
   function preference() {
     try { return window.localStorage.getItem(key); } catch (_) { return null; }
   }
   function remember(value) {
     try { window.localStorage.setItem(key, value); } catch (_) {}
   }
+  function clearAnalyticsCookies() {
+    const names = document.cookie.split(';').map(s => s.trim().split('=')[0])
+      .filter(name => /^_ga(?:_[A-Za-z0-9]+)?$|^_gid$|^_gat(?:_[A-Za-z0-9_-]+)?$/.test(name));
+    const host = location.hostname.split('.');
+    const domains = ['', ...host.slice(0, -1).map((_, i) => host.slice(i).join('.'))];
+    for (const name of names) for (const domain of domains) {
+      try { document.cookie = name + '=; Max-Age=0; Path=/' + (domain ? '; Domain=' + domain : '') + (location.protocol === 'https:' ? '; Secure' : ''); } catch (_) {}
+    }
+  }
+  function updateControls() {
+    const status = document.querySelector('[data-analytics-status]');
+    if (status) status.textContent = preference() === 'accepted'
+      ? 'Optional analytics are enabled.' : 'Optional analytics are off.';
+  }
   function enableAnalytics() {
-    if (loaded || document.querySelector('script[data-bambu-analytics]')) return;
+    if (preference() !== 'accepted' || loaded || document.querySelector('script[data-bambu-analytics]')) return;
+    window[disableKey] = false;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -401,77 +415,49 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(script);
   }
-  function closeBanner() {
-    if (banner) banner.remove();
-    banner = null;
+  function disableAnalytics(reload = true) {
+    window[disableKey] = true;
+    clearAnalyticsCookies();
+    const script = document.querySelector('script[data-bambu-analytics]');
+    if (script) script.remove();
+    // Unload an already-executed library rather than merely removing its tag.
+    if (reload && (loaded || script)) window.location.reload();
   }
   function choose(value) {
-    const previous = preference();
+    if (value !== 'accepted' && value !== 'rejected') return;
+    if (value === 'rejected') window[disableKey] = true;
     remember(value);
-    closeBanner();
+    updateControls();
     if (value === 'accepted') enableAnalytics();
-    // Reload to stop the previously loaded tracking library on withdrawal.
-    if (value === 'rejected' && (previous === 'accepted' || loaded)) window.location.reload();
+    else disableAnalytics();
   }
-  function showChoices() {
-    if (banner) return;
-    banner = document.createElement('section');
-    banner.className = 'bambu-analytics-consent';
-    banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'Optional analytics cookies');
-    banner.innerHTML = '<div class="bambu-consent-copy"><strong>Cookie choices</strong>' +
-      '<p>Optional analytics help us improve the website. ' +
-      '<a href="privacy">Privacy &amp; cookies</a>.</p></div>' +
-      '<div class="bambu-consent-actions"><button type="button" data-consent="rejected">Reject optional</button>' +
-      '<button type="button" data-consent="accepted">Accept analytics</button></div>';
-    banner.addEventListener('click', event => {
-      const button = event.target.closest('[data-consent]');
-      if (button) choose(button.dataset.consent);
-    });
-    if (matchMedia('(max-width:600px)').matches) { const main=document.querySelector('main'); if(main) main.before(banner); else document.body.prepend(banner); } else document.body.appendChild(banner);
-  }
-  function addFooterControl() {
-    const foot = document.querySelector('.site-footer .footer-bottom');
-    if (!foot || foot.querySelector('.bambu-cookie-settings')) return;
+  function addPrivacyLink(container) {
+    if (!container || container.querySelector('a[href="privacy"],a[href="/privacy"],a[href="/privacy#cookie-choices"],.bambu-cookie-settings')) return;
     const link = document.createElement('a');
-    link.href = '#cookie-choices';
+    link.href = '/privacy#cookie-choices';
     link.className = 'bambu-cookie-settings';
-    link.textContent = 'Cookie choices';
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      showChoices();
-    });
-    const legal = foot.querySelector('.bambu-company-registration');
-    if (legal) legal.appendChild(link);
-    else foot.appendChild(link);
+    link.textContent = 'Privacy & cookies';
+    container.appendChild(link);
   }
-  function addStyle() {
-    if (document.getElementById('bambu-consent-style')) return;
-    const style = document.createElement('style');
-    style.id = 'bambu-consent-style';
-    style.textContent = [
-      '.bambu-analytics-consent{position:fixed;z-index:2147483640;bottom:14px;left:auto;right:14px;width:min(560px,calc(100% - 28px));max-width:none;margin:0;background:#f5f3ee;color:#212124;border:1px solid #b9b2a7;border-radius:8px;box-shadow:0 5px 22px #0003;padding:12px 14px;display:flex;gap:14px;align-items:center;justify-content:space-between;box-sizing:border-box;font:12px/1.4 system-ui,-apple-system,sans-serif}',
-      '.bambu-analytics-consent strong{font-weight:700;letter-spacing:.01em}',
-      '.bambu-analytics-consent p{margin:3px 0 0;max-width:290px}',
-      '.bambu-analytics-consent a{color:#194d81;text-decoration:underline}',
-      '.bambu-consent-actions{display:flex;gap:6px;flex-direction:row;flex-shrink:0}',
-      '.bambu-consent-actions button{cursor:pointer;border:1px solid #545254;border-radius:99px;background:transparent;color:#212124;min-height:44px;padding:7px 10px;font:600 11px/1.3 system-ui,-apple-system,sans-serif;white-space:nowrap}',
-      '.bambu-consent-actions button[data-consent="accepted"]{background:transparent;color:#212124;border-color:#545254}',
-      '.bambu-consent-actions button:focus-visible,.bambu-analytics-consent a:focus-visible{outline:3px solid #ec9d54;outline-offset:2px}',
-      '.site-footer .footer-bottom .bambu-cookie-settings{margin-left:12px}',
-      '@media(max-width:600px){.bambu-analytics-consent{position:relative;bottom:auto;left:auto;right:auto;width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:6px 12px;border-radius:0;border:0;border-bottom:1px solid #b9b2a7;box-shadow:none;font-size:11px}.bambu-consent-copy{flex:1 1 100%}.bambu-consent-copy strong{display:inline}.bambu-consent-copy p{display:inline;margin-left:5px;max-width:none}.bambu-consent-actions{flex:1 1 100%;margin-top:0}.bambu-consent-actions button{flex:1;min-height:44px;padding:4px 8px}}'
-    ].join('');
-    document.head.appendChild(style);
+  function syncPreference() {
+    if (preference() === 'accepted') enableAnalytics();
+    else disableAnalytics();
+    updateControls();
   }
   function init() {
-    addStyle();
-    addFooterControl();
-    const choice = preference();
-    if (choice === 'accepted') enableAnalytics();
-    else if (choice !== 'rejected') showChoices();
+    addPrivacyLink(document.querySelector('.site-footer .footer-bottom'));
+    addPrivacyLink(document.querySelector('body>header details.mobile-nav>nav'));
+    document.querySelectorAll('[data-analytics-choice]').forEach(button => {
+      button.addEventListener('click', () => choose(button.dataset.analyticsChoice));
+    });
+    syncPreference();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  // Fail closed before the optional script is created, including storage errors.
+  window[disableKey] = preference() !== 'accepted';
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
+  window.addEventListener('storage', event => { if (event.key === key || event.key === null) syncPreference(); });
+  window.addEventListener('pageshow', event => { if (event.persisted) syncPreference(); });
 })();
 
 
@@ -804,10 +790,10 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
  const root=document.documentElement,main=document.querySelector('main#main');
  if(!main)return;
  const slug=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop()||'index';
- const routes=new Set(['index','tenants','landlords','agents','operators','approach','services','contact','feasibility','licence-to-alter','fit-out-guide','office-refurbishment','office-relocation','workplace-design','commercial-fit-out','construction-management','furniture-ff-e','furniture-partnership','av-technology','maintenance-aftercare','landlord-refurbishment','flexible-workspace','project-budgeting','project-programme','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','working-with-bambu','material-innovation','about','team','delivery-network','journal','case-studies','journal-higher-risk-buildings','journal-introducing-bambu']);
+ const routes=new Set(['index','tenants','landlords','agents','operators','approach','services','contact','feasibility','licence-to-alter','fit-out-guide','office-refurbishment','office-relocation','workplace-design','commercial-fit-out','construction-management','furniture-ff-e','furniture-partnership','av-technology','maintenance-aftercare','landlord-refurbishment','flexible-workspace','project-budgeting','project-programme','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','working-with-bambu','material-innovation','about','team','delivery-network','journal','case-studies','journal-higher-risk-buildings','journal-introducing-bambu','privacy']);
  if(!routes.has(slug))return;
  root.classList.add('bambu-editorial-review');
- const utility=new Set(['contact','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','journal-higher-risk-buildings','journal-introducing-bambu']);
+ const utility=new Set(['agents','contact','feasibility','licence-to-alter','fit-out-guide','office-refurbishment','office-relocation','furniture-partnership','maintenance-aftercare','flexible-workspace','project-budgeting','project-programme','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','about','team','journal','journal-higher-risk-buildings','journal-introducing-bambu','privacy']);
  const small=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
  let mode='cards';try{mode=localStorage.getItem('bambu-mobile-view-v1')||mode}catch{}
  const request=new URLSearchParams(location.search).get('view');
@@ -878,7 +864,12 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
   // A page's existing hero, explanation, gallery or next-step section is
   // a card. Group wrappers keep their headings with the following sequence.
   // Do not create empty cards or split unrelated small proof points.
-  const direct=[...main.children].filter(e=>e.matches('section,article,aside')&&!e.hidden&&!e.matches('.relaunch-final')&&e.querySelector('h1,h2,h3'));
+  // Case studies have a real opening wrapper around the introductory
+  // section and horizontal gallery. Keep the gallery intact as one chapter.
+  const opening=slug==='case-studies'?main.querySelector(':scope>.bambu-cs-opening'):null;
+  if(opening){opening.classList.add('editorial-story-container');containers.add(opening)}
+  const direct=[...main.children].flatMap(e=>e===opening?[...e.children]:[e])
+   .filter(e=>e.matches('section,article,aside')&&!e.hidden&&!e.matches('.relaunch-final')&&e.querySelector('h1,h2,h3'));
   const cards=new Set(nested);
   direct.forEach(e=>{
    if(![...nested].some(n=>e.contains(n))&&!e.closest('form'))cards.add(e);

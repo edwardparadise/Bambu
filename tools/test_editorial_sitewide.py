@@ -30,8 +30,7 @@ def context(browser,origin,w,h,motion="reduce"):
 def ready(p,origin,path="/"):
     res=p.goto(origin+path,wait_until="load",timeout=25000);assert res and res.ok
     p.evaluate("document.fonts.ready");p.wait_for_timeout(180)
-    reject=p.get_by_role("button",name="Reject optional",exact=True)
-    if reject.count() and reject.first.is_visible():reject.first.click(timeout=4000)
+    assert p.locator(".bambu-analytics-consent").count()==0,"Automatic consent prompt must not appear"
     p.wait_for_function("document.documentElement.dataset.editorialMounted==='true'",timeout=5000)
 def swipe(cdp,p,x1,y1,x2,y2):
     cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x1,"y":y1}]})
@@ -48,7 +47,8 @@ def swipe(cdp,p,x1,y1,x2,y2):
 # traditional reading/forms, not fake slides. Verify every route at a
 # narrow phone viewport and a normal desktop.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
-utility={"contact","space-brief","lease-decision","landlord-readiness","fitout-readiness","project-glossary","journal-higher-risk-buildings","journal-introducing-bambu"}
+routes.append("/privacy")
+utility={"agents","contact","feasibility","licence-to-alter","fit-out-guide","office-refurbishment","office-relocation","furniture-partnership","maintenance-aftercare","flexible-workspace","project-budgeting","project-programme","space-brief","lease-decision","landlord-readiness","fitout-readiness","project-glossary","about","team","journal","journal-higher-risk-buildings","journal-introducing-bambu","privacy"}
 expected={"/services":(".service-tile",4),"/approach":(".tube-stations>li",5),"/workplace-design":(".strategy-stage",4),"/commercial-fit-out":(".strategy-stage",8),"/construction-management":(".strategy-stage",4),"/furniture-ff-e":(".strategy-stage",4),"/av-technology":(".strategy-stage",4),"/landlord-refurbishment":(".strategy-stage",4),"/operators":(".operator-roadmap>li",5),"/feasibility":(".guide-step",4)}
 results=[];failures=[]
 with serve() as origin,sync_playwright() as pw:
@@ -108,6 +108,46 @@ with serve() as origin,sync_playwright() as pw:
             results.append({"phone_width":w,"overlap":g,"classic":True,"status":"PASS"})
         except Exception as e:failures.append({"phone_width":w,"error":str(e),"trace":traceback.format_exc()})
         finally:c.close()
+    # Consent acceptance uses an intercepted, non-tracking Google script.
+    # Observe attempted external requests, not just completed connections.
+    c=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")
+    requests=[]
+    def consent_route(route):
+        url=route.request.url
+        if url.startswith(origin+"/"):
+            route.continue_()
+        elif "googletagmanager.com/gtag/js" in url:
+            requests.append(url)
+            route.fulfill(status=200,content_type="application/javascript",body="document.cookie='_ga=BAMBU_TEST; Path=/';")
+        else:
+            if "google-analytics.com" in url or "googletagmanager.com" in url:requests.append(url)
+            route.abort()
+    c.route("**/*",consent_route)
+    p=c.new_page()
+    try:
+        ready(p,origin,"/")
+        assert not requests and not any(x["name"].startswith("_ga") for x in c.cookies()),"Analytics before consent"
+        ready(p,origin,"/privacy#cookie-choices")
+        assert p.locator("[data-analytics-choice=accepted]").is_visible()
+        assert p.locator("[data-analytics-choice=rejected]").is_visible()
+        assert not requests,"Analytics before consent on privacy page"
+        p.get_by_role("button",name="Accept analytics",exact=True).click()
+        p.wait_for_function("document.cookie.includes('_ga=BAMBU_TEST')")
+        assert len(requests)==1,"Opt-in did not load the test analytics script"
+        with p.expect_navigation(wait_until="load"):
+            p.get_by_role("button",name="Reject optional",exact=True).click()
+        p.wait_for_function("localStorage.getItem('bambu-analytics-consent-v1')==='rejected'")
+        before=len(requests)
+        assert not any(x["name"].startswith("_ga") for x in c.cookies()),"Analytics cookie survives withdrawal"
+        ready(p,origin,"/services")
+        p.close()
+        p=c.new_page()
+        ready(p,origin,"/")
+        assert len(requests)==before,"Analytics reloaded after withdrawal/return"
+        assert not any(x["name"].startswith("_ga") for x in c.cookies())
+        results.append({"privacy_consent":"PASS","google_script":"intercepted synthetic test; no real analytics sent"})
+    except Exception as e:failures.append({"privacy_consent":"FAIL","error":str(e),"trace":traceback.format_exc()})
+    finally:c.close()
     browser.close()
 report={"engine":A.engine,"head":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),"results":results,"failures":failures,"physical_devices":False}
 (OUT/"review-results.json").write_text(json.dumps(report,indent=2));print(json.dumps(report),flush=True)
