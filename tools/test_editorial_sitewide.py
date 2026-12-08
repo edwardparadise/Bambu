@@ -46,7 +46,7 @@ def swipe(cdp,p,x1,y1,x2,y2):
 # Natural website acceptance. The original document stays intact at every width.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
 routes.append("/privacy")
-sketch_routes=["/services","/approach","/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/maintenance-aftercare","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/delivery-network","/contact"]
+sketch_routes=["/services","/approach","/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/maintenance-aftercare","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/delivery-network","/contact","/furniture-partnership"]
 results=[];failures=[]
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1
@@ -57,6 +57,12 @@ def check_natural(p):
     assert p.locator(".desktop-nav > a[data-bambu-primary-nav]").count()==7
     assert p.locator(".mobile-nav nav > a[data-bambu-primary-nav]").count()==7
     assert p.locator(".mobile-nav nav > .mobile-expertise").count()==0
+    assert p.locator(".bambu-organic-mark,.bambu-organic-card-detail").count()==0
+    assert p.locator("footer.bambu-consistent-footer").count()==1
+    assert p.locator("footer a[href='/team']").count()==1
+    assert p.locator("footer a[href='/furniture-partnership']").count()==1
+    assert p.locator("footer a[href='/privacy#cookie-choices']").count()==1
+    assert p.locator("header nav a.bambu-cookie-settings").count()==0
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
     for w,h in [(390,844),(1440,900)]:
@@ -81,17 +87,28 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator(".paper-process-step").count()==5
                     assert p.locator(".paper-welcome-media .bambu-hero-world").is_visible()
                     assert p.locator(".why-drawing").count()==1
-                    assert p.locator("footer.site-footer.cinematic-home-footer").count()==1
+                    assert p.locator("[data-project-gallery] [data-project-panel]").count()==3
+                    assert p.locator("[data-project-gallery] .bambu-project-photo").count()==10
+                    assert p.locator("#home-experience a[href*=case-studies]").count()==0
+                    assert p.locator("footer.bambu-consistent-footer").count()==1
                 if route=="/services":
                     assert p.locator(".service-tile").count()==4
                     assert p.locator(".service-tile").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>40)")
                     if w==390:
                         assert p.locator(".service-tile").evaluate_all("els=>els.every(e=>e.offsetHeight<innerHeight*.9)")
-                if route in ("/approach","/tenants") and w==390:
-                    assert p.locator(".bambu-reading-route .tube-stations>li").count()==5
-                    assert p.locator(".bambu-reading-route .tube-stations>li").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-2)"), p.locator(".bambu-reading-route .tube-stations>li").evaluate_all("els=>els.map(e=>[e.getBoundingClientRect().top,e.getBoundingClientRect().height,getComputedStyle(e).position])")
+                if route in ("/approach","/tenants"):
+                    assert p.locator(".bambu-practical-stage").count()==5
+                    assert p.locator(".bambu-practical-stage details").count()==5
+                    assert p.locator(".bambu-practical-image img").count()==2
+                    assert p.locator(".bambu-practical-stage").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-2)")
+                    if route=="/approach":
+                        assert p.locator(".bambu-interchange-inputs li").count()==4
+                        assert p.locator(".approach-service-grid img").count()==6
                 if route=="/case-studies":
                     assert p.locator(".bambu-cs-card").count()==3
+                    assert p.locator(".bambu-project-photo").count()==10
+                    assert p.locator(".bambu-project-panel:visible").count()==1
+                    assert p.locator(".bambu-cs-count,.bambu-cs-photo-count,.bambu-cs-gesture").count()==0
                 if route in ("/","/services","/approach","/landlords","/case-studies") and A.engine=="chromium":
                     p.screenshot(path=str(OUT/f"{route.strip('/') or 'home'}-{w}.png"),animations="disabled",full_page=True)
                 assert not errors,errors
@@ -110,18 +127,27 @@ with serve() as origin,sync_playwright() as pw:
                 p.evaluate("window.dispatchEvent(new Event('pointerdown'));scrollTo({top:Math.min(250,document.documentElement.scrollHeight-innerHeight),behavior:'instant'})")
                 p.wait_for_timeout(400)
                 assert p.evaluate("Math.abs(scrollY-Math.min(250,document.documentElement.scrollHeight-innerHeight))<5"),(route,p.evaluate("scrollY"))
+                assert p.locator("body>header").evaluate("e=>Math.abs(e.getBoundingClientRect().top)<3"),"Sticky header not retained"
             ready(p,origin,"/")
             range=p.locator("[data-bambu-hero-range]")
             range.evaluate("(e)=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}))}")
             assert p.locator("[data-bambu-hero-interactive]").get_attribute("data-current-visual")=="sketch"
             range.evaluate("(e)=>{e.value='100';e.dispatchEvent(new Event('input',{bubbles:true}))}")
             assert p.locator("[data-bambu-hero-interactive]").get_attribute("data-current-visual")=="cgi"
+            ready(p,origin,"/case-studies")
+            p.locator("[data-project-tab]").nth(1).click()
+            assert p.locator("[data-project-panel=saga]").is_visible()
+            assert p.locator("[data-project-panel=havas]").is_hidden()
+            p.locator("[data-project-panel=saga] [data-project-photo]").nth(2).click()
+            p.wait_for_timeout(500)
+            assert p.locator("[data-project-panel=saga] [data-project-photo]").nth(2).get_attribute("aria-current")=="true"
             ready(p,origin,"/services")
             menu=p.locator("header details.mobile-nav");menu.locator("summary").first.click()
             assert menu.evaluate("e=>e.open")
             assert menu.locator("nav > a[data-bambu-primary-nav]").count()==7
             assert menu.locator("nav > a[data-bambu-primary-nav='services']").get_attribute("href")=="/services"
-            assert menu.locator("nav a.bambu-cookie-settings").count()==1
+            assert menu.locator("nav a.bambu-cookie-settings").count()==0
+            assert p.locator("footer a[href='/privacy#cookie-choices']").count()==1
             if A.engine=="chromium":p.screenshot(path=str(OUT/f"menu-{w}.png"),animations="disabled")
             results.append({"phone_width":w,"natural_scroll":True,"reveal":True,"menu":True,"status":"PASS"})
         except Exception as e:failures.append({"phone_width":w,"error":str(e),"trace":traceback.format_exc()})

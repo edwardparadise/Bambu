@@ -252,3 +252,7 @@ Shared site.js additive adapter, style.css additive editorial rules, targeted gu
 
 ## 8 December 2026 — Return to natural editorial presentation
 Founder rejected sitewide decks and titled next-card previews. See [Natural editorial direction](NATURAL-EDITORIAL-20261208.md). Exact rollback: a8c7a55f72548de7994e93ecaae6c85fe97b4872. Original Rev09 main remains unchanged. New review candidate requires acceptance; no production approval.
+
+
+## 8 December 2026 — Editorial 03
+Retain paper-led site; practical process, consistent footer, Team/Cult discovery, original gallery assets and sketch-led openings. See [Natural editorial direction](NATURAL-EDITORIAL-20261208.md). Rollback `586dee17c388ac0803aebe70168c526be9d9bdda`; latest candidate on editorial review branch only. Await confirmed project facts and visual/device acceptance. No production approval.
