@@ -158,3 +158,22 @@
  const header=document.querySelector('body>header');const measure=()=>{const h=header?.getBoundingClientRect().height;if(h>0)root.style.setProperty('--card-header',Math.ceil(h)+'px')};
  measure();if(header&&'ResizeObserver'in window)new ResizeObserver(measure).observe(header);
 })();
+
+
+/* Allow tall content to scroll naturally. No custom wheel or touch handlers. */
+(()=>{
+ const root=document.documentElement;
+ if(!root.classList.contains('bambu-stacked-review'))return;
+ const chapters=[...document.querySelectorAll('main.card-home>.stack-chapter')];
+ const header=document.querySelector('body>header');
+ let frame=0;
+ function measure(){
+  frame=0;
+  const height=(window.innerHeight||document.documentElement.clientHeight)-(header?.getBoundingClientRect().height||0);
+  chapters.forEach(c=>c.toggleAttribute('data-tall',c.firstElementChild.getBoundingClientRect().height>height+4));
+  root.classList.add('stack-ready');
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
+ if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);chapters.forEach(c=>observer.observe(c.firstElementChild));if(header)observer.observe(header)}
+ window.addEventListener('resize',schedule,{passive:true});document.fonts?.ready.then(schedule);schedule();
+})();

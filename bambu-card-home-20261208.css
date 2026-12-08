@@ -275,3 +275,85 @@ html.bambu-card-review body>footer.site-footer.card-footer .page-position.is-in-
 
 /* Retain the ordinary masthead rather than the old floating chapter menu. */
 html.bambu-card-review.bambu-menu-docked.bambu-navigation-ready body>header{position:sticky!important;top:0!important;z-index:1300!important}
+
+
+/* Full-screen editorial stack. Native page scrolling drives the overlap. */
+html.bambu-card-review.bambu-stacked-review{--scene-height:calc(100vh - var(--card-header));--card-gap:0px;--card-edge:clamp(22px,5vw,76px);scroll-padding-top:var(--card-header)!important}
+@supports(height:100dvh){html.bambu-card-review.bambu-stacked-review{--scene-height:calc(100dvh - var(--card-header))}}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home{display:block!important;max-width:none!important;padding:0!important;background:#202123!important;overflow:visible!important;isolation:auto!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home>.stack-chapter{
+ position:relative;display:flow-root;z-index:var(--stack-order);
+ padding-bottom:var(--scene-height);margin-bottom:calc(-1 * var(--scene-height));
+ pointer-events:none;scroll-snap-align:start;scroll-snap-stop:always;
+}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .stack-chapter>.editorial-card{
+ position:sticky!important;top:var(--card-header)!important;
+ display:flex!important;flex-direction:column!important;box-sizing:border-box;
+ width:100%!important;max-width:none!important;min-height:var(--scene-height)!important;height:auto!important;max-height:none!important;
+ border:0!important;border-radius:0!important;padding:0!important;margin:0!important;overflow:hidden!important;
+ background:#F4F3EE!important;color:#202123!important;isolation:isolate;pointer-events:auto;
+}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .stack-chapter>.editorial-card:is(.card-dark,.card-hero){background:#202123!important;color:#F4F3EE!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .stack-chapter>.editorial-card::before,html.bambu-card-review.bambu-stacked-review body>main#main.card-home .stack-chapter>.editorial-card::after{content:none!important;display:none!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home>.stack-chapter[data-tall]{padding-bottom:0;margin-bottom:0}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home>.stack-chapter[data-tall]>.editorial-card{position:relative!important;top:auto!important}
+@media(prefers-reduced-motion:no-preference){html.bambu-card-review.bambu-stacked-review.stack-ready{scroll-snap-type:y mandatory!important}}
+@media(prefers-reduced-motion:reduce){
+ html.bambu-card-review.bambu-stacked-review{scroll-snap-type:none!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home>.stack-chapter{padding-bottom:0!important;margin-bottom:0!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home>.stack-chapter>.editorial-card{position:relative!important;top:auto!important}
+}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-hero-content{flex:1 0 auto;min-height:var(--scene-height)!important;max-width:min(100%,900px)!important;justify-content:center!important;padding-bottom:90px!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-reveal-area{bottom:18px!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .stack-chapter>.card-why{padding:var(--card-edge)!important;justify-content:center!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-why-art img{max-height:clamp(180px,42vh,480px)!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-section-head{flex:none;padding:clamp(18px,3vh,42px) var(--card-edge) 0!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-rail-group{flex:1 0 auto;display:flex;flex-direction:column;min-width:0;min-height:0}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-selectors{margin:12px var(--card-edge) 8px!important;flex:none}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-rail{flex:1 0 auto!important;gap:0!important;padding:0!important;scroll-padding:0!important;scroll-snap-type:x mandatory!important;scrollbar-width:none;scrollbar-color:transparent transparent}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-rail::-webkit-scrollbar{display:none}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-rail>[data-card-item],html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-process .card-rail>[data-card-item]{
+ flex:0 0 100%!important;width:100%!important;max-width:100%!important;margin:0!important;
+ border:0!important;border-radius:0!important;scroll-snap-align:start!important;scroll-snap-stop:always
+}
+/* The audience and experience cards use a full image with readable overlay,
+   rather than an image thumbnail above an unrelated content card. */
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;min-height:clamp(300px,56vh,680px)!important;background:#202123!important;isolation:isolate}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-photo,html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-project .card-story-photo{
+ grid-area:1/1;position:relative!important;aspect-ratio:auto!important;height:100%!important;min-height:0!important;overflow:hidden!important
+}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-photo img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-copy{
+ grid-area:1/1;position:relative!important;align-self:end!important;z-index:1;
+ justify-content:flex-end!important;padding:clamp(25px,5vw,72px) var(--card-edge)!important;
+ padding-top:clamp(75px,13vh,160px)!important;
+ background:linear-gradient(0deg,rgba(24,27,28,.97) 0%,rgba(24,27,28,.79) 64%,transparent 100%)!important;
+ pointer-events:none;
+}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-copy a{pointer-events:auto}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-copy h3{font-size:clamp(1.85rem,3.8vw,3.6rem)!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-actions{margin-top:7px!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-stage{justify-content:center!important;padding:clamp(24px,5vw,64px) var(--card-edge)!important;background:#F4F3EE!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-stage-symbol{width:clamp(65px,8vw,110px)!important;height:clamp(65px,8vw,110px)!important}
+html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-process-end{padding:12px var(--card-edge) 22px!important}
+html.bambu-card-review.bambu-stacked-review body>footer.site-footer.card-footer{position:relative!important;z-index:10!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;scroll-snap-align:start}
+html.bambu-card-review.bambu-stacked-review body>footer.site-footer.card-footer>.bambu-footer-invite{min-height:var(--scene-height)!important;display:flex!important;align-items:center!important}
+html.bambu-card-review.bambu-stacked-review body>footer.site-footer.card-footer>.footer-top.wrap{scroll-snap-align:start}
+html.bambu-card-review.bambu-stacked-review body>footer.site-footer.card-footer>.footer-bottom.wrap{scroll-snap-align:end}
+@media(max-width:700px){
+ html.bambu-card-review.bambu-stacked-review{--card-edge:clamp(17px,5.2vw,24px)}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-hero-content{justify-content:flex-start!important;padding-top:28px!important;padding-bottom:76px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-why-upper{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-why-upper h2{font-size:clamp(1.8rem,7.6vw,2.8rem)!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-why-art img{max-height:clamp(100px,26vh,240px)!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-stat{margin-top:13px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-why-actions{margin-top:12px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-proof{margin-top:12px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-copy{padding:65px var(--card-edge) 20px!important;gap:6px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story{min-height:clamp(290px,54vh,540px)!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-copy h3{font-size:clamp(1.7rem,6vw,2.3rem)!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-story-actions{gap:5px!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-stage{padding:22px var(--card-edge)!important}
+ html.bambu-card-review.bambu-stacked-review body>main#main.card-home .card-stage-symbol{width:65px!important;height:65px!important}
+ html.bambu-card-review.bambu-stacked-review body>footer.site-footer.card-footer .bambu-footer-invite__inner.wrap{padding:28px var(--card-edge)!important}
+}
