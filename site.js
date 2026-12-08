@@ -465,6 +465,21 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
  const back=bottom.querySelector('a[href="#main"]');if(back){back.className='bambu-photo-back';back.setAttribute('aria-label','Back to top');back.href='#bambu-page-top';back.innerHTML='<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 25V7m-9 9 9-9 9 9"/></svg>';back.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})}
  const consent=bottom.querySelector('.bambu-cookie-settings');if(consent)consent.textContent='Privacy & cookies';
  document.querySelectorAll('main .relaunch-final,main .about-outro,main .exp-next,main .approach-outro,main .operator-last-word,main .about-end,main .end-cta').forEach(e=>{e.hidden=true;e.classList.add('bambu-redundant-invite')});
+ // Audited repetitive marketing invitations: the photographic footer is
+ // the single generic contact invitation. Preserve contextual links, forms,
+ // tools and technical panels with their substantive information.
+ const redundantTitles=new Set(["discuss your brief","let's review your workplace","put your workbook to work"]);
+ for(const panel of document.querySelectorAll('main section.editorial-panel,main section.bambu-audit-panel')){
+  const title=panel.querySelector('h2')?.textContent.trim().toLowerCase().replace(/[.!?]+$/,'').replace(/’/g,"'");
+  const directContact=[...panel.querySelectorAll(':scope>a[href]')].filter(a=>{const u=new URL(a.href,location.href);return u.origin===location.origin&&/^\/contact(?:\.html)?\/?$/.test(u.pathname)});
+  if(redundantTitles.has(title)&&directContact.length===1&&!panel.querySelector('form,input,textarea,select,table,dl,article,details,figure')){
+   panel.remove();continue;
+  }
+  if(panel.classList.contains('bambu-audit-panel'))for(const link of directContact){
+   const label=link.textContent.trim().toLowerCase().replace(/[↗→›]/g,'').trim();
+   if(label==='get in touch'||label==='discuss your programme')link.remove();
+  }
+ }
 })();
  
 // Keep the tab's interface colour aligned with BAMBU warm graphite.

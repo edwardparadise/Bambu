@@ -70,6 +70,11 @@ def check_natural(p):
     assert p.locator("footer .footer-brand img").count()==0
     assert p.locator("footer .bambu-photo-invitation").evaluate("e=>getComputedStyle(e).backgroundImage.includes('landlord-lounge.webp')")
     assert p.locator(".bambu-review-sticky-contact:visible,.page-position:visible").count()==0
+    assert p.locator("main a[href='delivery-network'],main a[href='/delivery-network']").count()==0
+    for panel in p.locator("main section.editorial-panel,main section.bambu-audit-panel").all():
+        assert not panel.locator("h2").first.inner_text().strip().lower().rstrip(".!?").replace("’","'") in ("discuss your brief","let's review your workplace","put your workbook to work") if panel.locator("h2").count() else True
+        if "bambu-audit-panel" in (panel.get_attribute("class") or ""):
+            assert all(a.inner_text().strip().lower().replace("↗","").strip() not in ("get in touch","discuss your programme") for a in panel.locator(":scope>a[href='contact'],:scope>a[href='/contact']").all())
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
     for w,h in [(390,844),(768,1024),(1440,900)]:
