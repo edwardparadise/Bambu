@@ -53,7 +53,7 @@
     nativeMenu.querySelectorAll('.mobile-nav-kicker,.mobile-nav-footer').forEach(label => label.remove());
     const summary=nativeMenu.querySelector('summary');
     if(summary){
-      summary.innerHTML = '<svg class="bambu-utility-icon bambu-menu-glyph" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="#00B9EB" stroke-width="2" stroke-linecap="round"><path d="M6 9H26"/><path d="M6 16H26"/><path d="M6 23H26"/></svg>';
+      summary.innerHTML = '<svg class="bambu-utility-icon bambu-menu-glyph" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="#B89B68" stroke-width="2" stroke-linecap="round"><path d="M6 9H26"/><path d="M6 16H26"/><path d="M6 23H26"/></svg>';
       const renderIcon = () => {
         summary.setAttribute('aria-label',nativeMenu.open?'Close menu':'Open menu');
       };
@@ -228,7 +228,7 @@ html.bambu-navigation-ready:not(.bambu-menu-docked) body > header .masthead deta
 html body > header,html body > header::before{background-color:#222729!important;background-image:none!important}
 html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph{width:30px!important;height:30px!important;overflow:visible!important;pointer-events:none!important}
 html body > header .masthead details.mobile-nav > summary svg.bambu-menu-glyph path{
-  stroke:#00B9EB!important;stroke-width:var(--bambu-menu-stroke,4px)!important;vector-effect:non-scaling-stroke;transform-origin:16px 16px;
+  stroke:#B89B68!important;stroke-width:1.8px!important;vector-effect:non-scaling-stroke;transform-origin:16px 16px;
   transition:transform .23s cubic-bezier(.2,.7,.25,1),opacity .15s ease;
 }
 html body > header .masthead details.mobile-nav[open] > summary svg.bambu-menu-glyph path:nth-child(1){transform:rotate(45deg) translateY(7px)}

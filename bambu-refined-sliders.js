@@ -1,7 +1,6 @@
 'use strict';
 /* BAMBU: accessible, single-card horizontal stories and precise mobile stations. */
 (() => {
-  if(document.documentElement.classList.contains('bambu-editorial-deck'))return;
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const stories=[
     {selector:'.bambu-company-principles__grid',name:'How we work'},

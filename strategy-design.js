@@ -1,5 +1,5 @@
 const strategyProcess = document.querySelector('[data-strategy-process]');
-if (strategyProcess && !document.documentElement.classList.contains('bambu-editorial-deck')) {
+if (strategyProcess) {
   const rail = strategyProcess.querySelector('.strategy-rail');
   const tabs = [...rail.querySelectorAll('button')];
   const panels = tabs.map(tab => document.getElementById(`strategy-stage-${tab.dataset.stage}`));

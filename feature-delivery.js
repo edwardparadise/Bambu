@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const sequence = document.querySelector('[data-delivery-sequence]');
-  if (sequence && !document.documentElement.classList.contains('bambu-editorial-deck')) {
+  if (sequence) {
     const tabs = [...sequence.querySelectorAll('[data-phase-tab]')];
     const panels = [...sequence.querySelectorAll('[data-phase-panel]')];
     function select(i,focus=false) {

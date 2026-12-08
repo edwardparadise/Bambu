@@ -71,7 +71,6 @@
     select(0);
   }
   function mountApproach() {
-    if(document.documentElement.classList.contains('bambu-editorial-deck'))return;
     const section=document.querySelector('main.approach-redesign #approach-process');
     if (!section||section.dataset.phaseSupplement==='ready')return;
     const group=section.querySelector('.bambu-phase-tabs');
@@ -104,6 +103,7 @@
       // Let layout and native fragment handling settle before aligning the existing rail.
       requestAnimationFrame(()=>{
         if(location.hash!=='#'+stages[index].id)return;
+        if(matchMedia('(max-width:700px)').matches){stations[index].scrollIntoView({block:'start',behavior:'instant'});return;}
         tabs[index].click();
         rail.scrollTo({left:rail.clientWidth*index,behavior:'instant'});
         section.scrollIntoView({block:'start',behavior:'instant'});

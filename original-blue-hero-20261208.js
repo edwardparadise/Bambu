@@ -92,7 +92,7 @@
  window.addEventListener('resize',resize,{passive:true});
  // Show one short, interruptible demonstration after the brand-opening overlay is gone.
  function startDemo(){
-  if(document.documentElement.classList.contains("mobile-deck")){settleReveal();return;}
+  if(matchMedia("(max-width:950px), (pointer:coarse)").matches){settleReveal();return;}
   if(interrupted||reduced.matches||document.hidden||!hit.getClientRects().length){settleReveal();return;}
   if(document.documentElement.classList.contains('intro-running')){demoTimer=setTimeout(startDemo,100);return;}
   let seen=false;try{seen=sessionStorage.getItem('bambu-slider-demo-v3')==='1';}catch{}

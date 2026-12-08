@@ -11,7 +11,6 @@
     return b;
   };
   function enhanceStages(sectionSelector,listSelector,label){
-    if(document.documentElement.classList.contains('bambu-editorial-deck'))return;
     const section=document.querySelector(sectionSelector);
     const list=section?.querySelector(listSelector);
     if(!list)return;
