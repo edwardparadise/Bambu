@@ -2,6 +2,7 @@
 /* Five-stage route: one station at a time, with a short introductory tour.
    Any user interaction permanently hands control to the visitor. */
 (() => {
+  if(document.documentElement.classList.contains('bambu-editorial-deck'))return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   for (const controls of document.querySelectorAll('[data-process-controls]')) {
     const rail=document.getElementById(controls.dataset.processControls);

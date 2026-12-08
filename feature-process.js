@@ -71,6 +71,7 @@
     select(0);
   }
   function mountApproach() {
+    if(document.documentElement.classList.contains('bambu-editorial-deck'))return;
     const section=document.querySelector('main.approach-redesign #approach-process');
     if (!section||section.dataset.phaseSupplement==='ready')return;
     const group=section.querySelector('.bambu-phase-tabs');

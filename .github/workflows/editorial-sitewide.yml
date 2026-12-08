@@ -1,0 +1,43 @@
+name: Editorial sitewide private review
+on:
+  push:
+    branches: [review/editorial-sitewide-20261208]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: editorial-sitewide-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check site.js && node --check strategy-design.js && node --check process-horizontal.js && node --check feature-process.js && node --check bambu-refined-sliders.js && node --check feature-delivery.js && node --check bambu-rhythm.js
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Site-wide route and card verification
+        run: python tools/test_editorial_sitewide.py --engine ${{ matrix.engine }} --output "$RUNNER_TEMP/curved-evidence"
+      - name: Encrypt private browser evidence
+        if: always()
+        run: |
+          test -d "$RUNNER_TEMP/curved-evidence"
+          tar -czf "$RUNNER_TEMP/curved-evidence.tar.gz" -C "$RUNNER_TEMP/curved-evidence" .
+          openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/curved-evidence.tar.gz" -outform DER -out "$RUNNER_TEMP/curved-evidence.cms" tools/curved-homepage-recipient.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: encrypted-editorial-sitewide-${{ matrix.engine }}
+          path: ${{ runner.temp }}/curved-evidence.cms
+          if-no-files-found: ignore
+          retention-days: 3

@@ -795,3 +795,228 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(mount),{once:true});else requestAnimationFrame(mount);
  window.addEventListener('pageshow',mount);
 })();
+
+
+/* BAMBU — editorial site-wide review. 8 December 2026.
+   The website remains ordinary, addressable HTML. Only source-verified
+   storytelling groups become vertical cards on touch-size displays. */
+(()=>{
+ const root=document.documentElement,main=document.querySelector('main#main');
+ if(!main)return;
+ const slug=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop()||'index';
+ const routes=new Set(['index','tenants','landlords','agents','operators','approach','services','contact','feasibility','licence-to-alter','fit-out-guide','office-refurbishment','office-relocation','workplace-design','commercial-fit-out','construction-management','furniture-ff-e','furniture-partnership','av-technology','maintenance-aftercare','landlord-refurbishment','flexible-workspace','project-budgeting','project-programme','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','working-with-bambu','material-innovation','about','team','delivery-network','journal','case-studies','journal-higher-risk-buildings','journal-introducing-bambu']);
+ if(!routes.has(slug))return;
+ root.classList.add('bambu-editorial-review');
+ const utility=new Set(['contact','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','journal-higher-risk-buildings','journal-introducing-bambu']);
+ const small=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
+ let mode='cards';try{mode=localStorage.getItem('bambu-mobile-view-v1')||mode}catch{}
+ const request=new URLSearchParams(location.search).get('view');
+ if(request==='cards'||request==='classic')mode=request;
+ const deck=small.matches&&mode!=='classic'&&slug!=='index'&&!utility.has(slug);
+ if(deck)root.classList.add('bambu-editorial-deck');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const selectors=[
+  '.services-grid.bambu-four-capability-grid > a.service-tile',
+  '.tube-stations > li',
+  '.strategy-panels > article.strategy-stage',
+  '.asset-roadmap > li',
+  '.operator-roadmap > li',
+  '.bambu-journey-steps > li',
+  'article.guide-step',
+  '[data-delivery-sequence] [data-phase-panel]',
+  '.bambu-company-principles__grid > article',
+  'main[data-study="delivery-network"] .about-articles > article'
+ ];
+ const routeLabels={
+  services:'Discuss your workplace project',
+  approach:'Start with a conversation',
+  'workplace-design':'Explore your space',
+  'case-studies':'Put that experience to work',
+  tenants:'Discuss your next workplace',
+  landlords:'Discuss your building',
+  operators:'Discuss your workspace',
+  agents:'Discuss a property or brief'
+ };
+ function enhance(){
+  if(root.dataset.editorialMounted)return;root.dataset.editorialMounted='true';
+  // Only decorative arrow glyphs are replaced; link text, attributes,
+  // interactive controls, form actions and media remain the originals.
+  for(const a of main.querySelectorAll('a.cta,a.underlink,a.text-link,a.bambu-visit-link')){
+   if(a.closest('form,[role=tablist],nav,.bambu-cs-photo-track')||a.hasAttribute('download')||a.querySelector('img,video,input,button'))continue;
+   const href=a.getAttribute('href');if(!href||/^(mailto:|tel:|javascript:)/i.test(href))continue;
+   let url;try{url=new URL(href,location.href)}catch{continue}if(url.origin!==location.origin)continue;
+   a.classList.add('editorial-action');
+   if(a.classList.contains('cta'))a.classList.add('editorial-primary');
+   for(const glyph of a.querySelectorAll('[aria-hidden=true]')){
+    if(/^[↗→]$/.test(glyph.textContent.trim()))glyph.textContent='→';
+   }
+  }
+  if(!deck)return;
+  const header=document.querySelector('body>header');
+  const groupItems=new Map();
+  for(const selector of selectors){
+   for(const node of main.querySelectorAll(selector)){
+    if(node.closest('form,.faq-section,.bambu-cs-photo-track,[data-delivery-checklist]'))continue;
+    const parent=node.parentElement;
+    if(!groupItems.has(parent))groupItems.set(parent,new Set());
+    groupItems.get(parent).add(node);
+   }
+  }
+  const nested=new Set(),containers=new Set();
+  for(const [parent,set] of groupItems){
+   if(set.size<2)continue;
+   parent.classList.add('editorial-sequence');
+   for(let e=parent;e&&e!==main;e=e.parentElement){e.classList.add('editorial-story-container');containers.add(e)}
+   const items=[...set];
+   for(const item of items){
+    item.hidden=false;item.inert=false;item.removeAttribute('data-inactive');item.removeAttribute('aria-hidden');
+    if(item.getAttribute('role')==='tabpanel'){item.removeAttribute('role');item.removeAttribute('aria-labelledby')}
+    if(item.getAttribute('tabindex')==='0')item.removeAttribute('tabindex');
+    nested.add(item);
+   }
+  }
+  // A page's existing hero, explanation, gallery or next-step section is
+  // a card. Group wrappers keep their headings with the following sequence.
+  // Do not create empty cards or split unrelated small proof points.
+  const direct=[...main.children].filter(e=>e.matches('section,article,aside')&&!e.hidden&&!e.matches('.relaunch-final')&&e.querySelector('h1,h2,h3'));
+  const cards=new Set(nested);
+  direct.forEach(e=>{
+   if(![...nested].some(n=>e.contains(n))&&!e.closest('form'))cards.add(e);
+  });
+  // Existing page CTA(s) and the original legal footer are retained. A
+  // single final invitation is enough: use the existing last CTA if
+  // present, otherwise give the original footer invitation card treatment.
+  const footer=document.querySelector('body>footer.site-footer');
+  const last=direct[direct.length-1];
+  const isContact=a=>{try{return /\/contact(?:\.html)?\/?$/.test(new URL(a.href).pathname)}catch{return false}};
+  const close=last&&[...last.querySelectorAll('a[href]')].some(isContact)&&!containers.has(last)?last:null;
+  if(close)close.classList.add('editorial-closing');
+  if(footer){
+   footer.classList.add('editorial-route-footer');
+   const invite=footer.querySelector('.bambu-footer-invite');
+   const top=footer.querySelector('.footer-top'),bottom=footer.querySelector('.footer-bottom');
+   if(close&&invite)invite.hidden=true;
+   else if(invite){
+    invite.classList.add('editorial-footer-invitation');
+    const head=invite.querySelector('h2');
+    // Use a contextual heading only where an existing generic invite is
+    // serving as the last card; retain original description and link.
+    if(head&&routeLabels[slug])head.textContent=routeLabels[slug]+'.';
+   }
+   if(top&&bottom){
+    const info=document.createElement('details');info.className='editorial-footer-info';
+    const summary=document.createElement('summary');summary.textContent='Company information, offices and privacy';
+    info.append(summary);footer.append(info);info.append(top,bottom);
+   }
+  }
+  const ordered=[...main.querySelectorAll('section,article,aside,li,a.service-tile,div[data-phase-panel]')].filter(e=>cards.has(e));
+  let counter=0;
+  for(const card of ordered){
+   if(!card.id){let id='story-'+slug+'-'+(++counter);while(document.getElementById(id))id+='-card';card.id=id}
+   card.classList.add('editorial-story-card');card.setAttribute('data-editorial-card','');
+   // Service tiles and technical chapters use paper; existing photographic
+   // compositions and original opening treatments are preserved.
+   if(nested.has(card))card.classList.add('editorial-step-card');
+  }
+  // Keep independent native flow anchors for real deep links, return
+  // restoration and snap positions. No duplicate IDs or DOM cloning.
+  const anchors=ordered.map((card,i)=>{
+   const a=document.createElement('span');a.className='editorial-flow-anchor';a.setAttribute('aria-hidden','true');card.before(a);
+   card.style.setProperty('--editorial-layer',String(i+2));
+   return a;
+  });
+  const allTop=[...main.children].filter(e=>!e.classList.contains('editorial-flow-anchor'));
+  allTop.forEach((e,i)=>{if(e.classList.contains('editorial-story-container')||e.classList.contains('editorial-story-card'))e.style.setProperty('--editorial-chapter-layer',String(i+2))});
+  // Existing phase labels remain explicit navigation, now to the actual
+  // vertical stages. No autoplay or competing horizontal controller.
+  for(const rail of main.querySelectorAll('.tube-stations')){
+   const list=[...rail.children].filter(e=>e.classList.contains('editorial-story-card'));
+   if(!list.length)continue;
+   const section=rail.closest('section');
+   const tabs=[...section.querySelectorAll('[data-phase-index]')];
+   tabs.forEach((b,i)=>{
+    if(!list[i])return;
+    b.removeAttribute('aria-pressed');b.setAttribute('aria-controls',list[i].id);
+    b.addEventListener('click',()=>go(list[i],true));
+   });
+  }
+  let frame=0,headerHeight=0,viewport=0;
+  function measure(){
+   frame=0;headerHeight=Math.round(header?.getBoundingClientRect().height||0);viewport=Math.round(innerHeight);
+   const available=Math.max(1,viewport-headerHeight);
+   root.style.setProperty('--editorial-header',headerHeight+'px');root.style.setProperty('--editorial-viewport',viewport+'px');
+   ordered.forEach(card=>card.style.setProperty('--editorial-excess',Math.max(0,card.offsetHeight-available)+'px'));
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
+  function go(card,focus=false,offset=0){
+   const i=ordered.indexOf(card);if(i<0)return;
+   const y=anchors[i].getBoundingClientRect().top+scrollY-(header?.getBoundingClientRect().height||0)+offset;
+   window.scrollTo({top:Math.max(0,y),behavior:reduce.matches?'instant':'smooth'});
+   if(focus&&!card.matches('a[href]')){card.tabIndex=-1;card.focus({preventScroll:true})}
+  }
+  function active(){
+   const h=header?.getBoundingClientRect().bottom||0;
+   let i=0;for(let j=1;j<anchors.length;j++)if(anchors[j].getBoundingClientRect().top<=h+8)i=j;
+   return i;
+  }
+  // Each page has a small selector in the existing menu, not extra
+  // persistent chrome. Use the original section titles.
+  const menu=header?.querySelector('details.mobile-nav'),panel=menu?.querySelector('nav');
+  if(panel&&ordered.length>1){
+   const index=document.createElement('details');index.className='editorial-page-index';
+   const title=document.createElement('summary');title.textContent='Explore this page';index.append(title);
+   const select=document.createElement('select');select.setAttribute('aria-label','Jump to a section');
+   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose a section';select.append(placeholder);
+   ordered.forEach(card=>{
+    const name=card.querySelector('h1,h2,h3,.bambu-route-summary strong,.bambu-route-kicker')?.textContent.trim()||card.getAttribute('aria-label')||card.id;
+    const o=document.createElement('option');o.value=card.id;o.textContent=name.slice(0,110);select.append(o);
+   });
+   index.append(select);select.addEventListener('change',()=>{
+    const card=ordered.find(c=>c.id===select.value);if(!card)return;
+    menu.open=false;index.open=false;select.value='';requestAnimationFrame(()=>go(card,true));
+   });
+   panel.insertBefore(index,panel.querySelector('.bambu-view-tools,.paired-menu-offices')||null);
+  }
+  // Preserve exact case/project gallery position and vertical card on Back.
+  const rails=[...main.querySelectorAll('.bambu-cs-rail,.bambu-cs-photo-track,.bambu-pager-rail,.bambu-rhythm-rail,#occupier-tech-rail')].filter(r=>!r.classList.contains('editorial-sequence'));
+  function save(){
+   if(!ordered.length)return;
+   const i=active(),h=header?.getBoundingClientRect().bottom||0;
+   const state={id:ordered[i].id,offset:Math.max(0,Math.round(h-anchors[i].getBoundingClientRect().top)),rails:rails.map(r=>Math.round(r.scrollLeft))};
+   try{history.replaceState({...history.state,bambuEditorialState:state},'')}catch{}
+  }
+  main.addEventListener('click',e=>{if(e.target.closest('a[href]'))save()},true);
+  window.addEventListener('pagehide',save);
+  if('ResizeObserver'in window){const observer=new ResizeObserver(schedule);ordered.forEach(c=>observer.observe(c));if(header)observer.observe(header)}
+  window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+  document.fonts?.ready.then(schedule);
+  main.addEventListener('focusin',e=>{
+   const card=e.target.closest('.editorial-story-card');if(!card||e.target===card||reduce.matches)return;
+   const r=e.target.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(headerHeight+1,Math.min(innerHeight-1,r.top+r.height/2));
+   if(r.top<headerHeight-2||r.bottom>innerHeight+2||!card.contains(document.elementFromPoint(x,y))){
+    const i=ordered.indexOf(card);if(i>=0)window.scrollTo({top:Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-headerHeight+Math.max(0,r.top-card.getBoundingClientRect().top-(viewport-headerHeight)+r.height+12)),behavior:'instant'});
+   }
+  });
+  root.classList.add('editorial-deck-ready');measure();
+  const nav=performance.getEntriesByType?.('navigation')[0],state=history.state?.bambuEditorialState;
+  if(nav?.type==='back_forward'&&state){
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    rails.forEach((r,i)=>{if(Number.isFinite(state.rails?.[i]))r.scrollLeft=state.rails[i]});
+    const card=ordered.find(c=>c.id===state.id);
+    if(card){const i=ordered.indexOf(card);window.scrollTo({top:Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-headerHeight+Math.max(0,Math.min(card.offsetHeight-1,Number(state.offset)||0))),behavior:'instant'})}
+   }));
+  }else if(location.hash){
+   const id=decodeURIComponent(location.hash.slice(1)),target=document.getElementById(id),card=target?.closest('.editorial-story-card');
+   if(card&&target===card)requestAnimationFrame(()=>go(card));
+  }
+  // The card layout is designed for the initial viewport. Changing
+  // across the touch/desktop breakpoint is a clean mode reload with
+  // the current content anchor, not a partially transformed layout.
+  // Do not reload during small visual-viewport or browser toolbar changes.
+  small.addEventListener('change',e=>{
+   if(e.matches||!ordered.length)return;
+   save();const u=new URL(location.href);u.hash=ordered[active()]?.id||'';location.replace(u.href);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(enhance),{once:true});else requestAnimationFrame(enhance);
+})();
