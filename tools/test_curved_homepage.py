@@ -72,7 +72,8 @@ def verify(p,origin,w,h):
     p.locator("[data-study-open]").click();assert p.locator("#design-study-modal[open]").count()==1
     assert p.locator("#design-study-modal").get_attribute("data-stage")=="cad"
     p.locator("[data-study-close]").click();assert p.locator("#design-study-modal[open]").count()==0
-    slider.focus();p.keyboard.press("End");assert slider.input_value()=="100"
+    p.wait_for_function("document.activeElement===document.querySelector(\"[data-study-open]\")")
+    slider.press("End");assert slider.input_value()=="100"
     for i,dest in enumerate(["/tenants","/landlords","/operators","/agents"]):
         tab=p.locator(".flow-aud-tabs a").nth(i);tab.click()
         assert tab.get_attribute("aria-selected")=="true"
@@ -83,7 +84,7 @@ def verify(p,origin,w,h):
     descriptions=["Discovery · Understanding · Strategy","Measurement · Planning · Commercial clarity","Creativity · Materials · Visualisation","Construction · Coordination · Delivery","Support · Maintenance · Evolution"]
     for i,description in enumerate(descriptions):
         p.locator(".flow-stage-tabs a").nth(i).click()
-        assert description in p.locator(".flow-stage-panel:visible .kicker").inner_text()
+        assert description in p.locator(".flow-stage-panel:visible .kicker").text_content()
         assert p.locator(".flow-stage-panel:visible .flow-stage-symbol").count()==1
     p.locator(".flow-stage-tabs a").last.click();assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
     # Contact destination, menu availability, no actual message.
