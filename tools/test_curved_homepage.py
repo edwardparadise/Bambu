@@ -94,8 +94,13 @@ def verify(p,origin,w,h):
     assert geometry["overlay"] and geometry["position"]=="absolute" and not geometry["overlap"],geometry
     assert geometry["heroGap"]<=2,geometry
     assert geometry["sliderWidth"]>=48 and geometry["sliderHeight"]>=43,geometry
-    assert p.locator(".flow-why-visual .flow-experience-link").is_visible()
-    assert p.locator(".flow-why-visual").evaluate("""e=>{const f=e.querySelector('figure').getBoundingClientRect(),a=e.querySelector('a').getBoundingClientRect();return a.top>=f.bottom-1&&a.right<=e.getBoundingClientRect().right+1}"""),"Experience placement"
+    assert p.locator(".flow-why-layout > .flow-experience-link").is_visible()
+    assert p.locator(".flow-why-layout").evaluate("""e=>{const s=e.querySelector('.flow-why-credential').getBoundingClientRect(),a=e.querySelector('.flow-experience-link').getBoundingClientRect();return Math.abs((s.top+s.bottom)/2-(a.top+a.bottom)/2)<=6&&a.left>=s.right-1&&a.right<=e.getBoundingClientRect().right+1}"""),"Experience must align beside credential"
+    assert p.locator(".reference-process .flow-section-lead").is_visible()
+    assert p.locator("footer .bambu-footer-invite__description").is_visible()
+    assert p.locator("footer .bambu-footer-invite__cta .flow-detail-marker:visible").count()==0
+    assert p.locator("html").get_attribute("data-flow-buttons")=="selected"
+    assert p.locator(".flow-why-layout > .flow-experience-link").evaluate("""e=>{const c=getComputedStyle(e.querySelector('.flow-arrow'));return c.backgroundColor==='rgb(184, 155, 104)'&&parseFloat(c.borderTopRightRadius)>0}"""),"Chosen split material button missing"
     # Real touch taps or mouse clicks at the overlay ends, followed by
     # keyboard and study-modal interaction. No synthetic style-only pass.
     hit=p.locator("[data-bambu-hero-hit]")
@@ -150,7 +155,7 @@ def verify(p,origin,w,h):
     # Contact destination, menu availability, no actual message.
     assert p.locator(".flow-hero-copy a.flow-primary").get_attribute("href")=="/contact"
     assert p.locator(".flow-hero-copy a[href=\"/services\"]").count()==0,"Duplicate hero Services button remains"
-    assert p.locator(".flow-why-visual .flow-experience-link").get_attribute("href")=="/case-studies"
+    assert p.locator(".flow-why-layout > .flow-experience-link").get_attribute("href")=="/case-studies"
     if w<=700:
         p.evaluate("window.scrollTo(0,0)");p.wait_for_timeout(180)
         p.locator("header details.mobile-nav>summary").click()
@@ -182,23 +187,23 @@ with serve() as origin,sync_playwright() as pw:
         finally:c.close()
     if A.engine=="chromium":
         c=context(browser,origin,390,844);p=c.new_page()
-        for variant in ("curve","dimension","junction","grid","material","marker"):
+        for variant in ("selected","curve","dimension","junction","grid","material","marker"):
             try:
                 ready(p,origin,"/?buttons="+variant)
                 assert p.locator("html").get_attribute("data-flow-buttons")==variant
                 assert p.locator(".flow-hero-copy .flow-primary").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2"),"Hero button overflow or height"
-                assert p.locator(".flow-why-visual .flow-experience-link").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+3"),"Experience button overflow in "+variant
+                assert p.locator(".flow-why-layout > .flow-experience-link").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+3"),"Experience button overflow in "+variant
                 # Genuine homepage viewport, with the button variant applied.
                 p.screenshot(path=str(OUT/f"button-{variant}.png"),animations="disabled")
                 p.locator(".flow-hero-copy .flow-primary").screenshot(path=str(OUT/f"button-detail-{variant}.png"),animations="disabled")
             except Exception as e:fails.append({"button":variant,"error":str(e)})
         c.close()
-        paths=[OUT/f"button-{v}.png" for v in ("curve","dimension","junction","grid","material","marker")]
+        paths=[OUT/f"button-{v}.png" for v in ("selected","curve","dimension","junction","grid","material","marker")]
         if all(x.is_file() for x in paths):
             pics=[Image.open(x).convert("RGB") for x in paths]
             gap=15;top=42;canvas=Image.new("RGB",(sum(i.width for i in pics)+gap*(len(pics)+1),max(i.height for i in pics)+top+gap),"#E6E3DC")
             draw=ImageDraw.Draw(canvas);font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",16);x=gap
-            for label,img in zip(("A / Concept to reality","B / Dimension","C / Junction","D / Grid","E / Material detail","F / Section marker"),pics):
+            for label,img in zip(("Selected / Homepage","A / Concept to reality","B / Dimension","C / Junction","D / Grid","E / Material detail","F / Section marker"),pics):
                 draw.text((x,13),label,fill="#202123",font=font);canvas.paste(img,(x,top));x+=img.width+gap
             canvas.save(OUT/"button-options.png")
     browser.close()

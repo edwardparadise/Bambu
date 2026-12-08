@@ -176,7 +176,7 @@
    and accessible name, including in the footer. */
 (()=>{
  const root=document.documentElement;
- if(!root.classList.contains('bambu-flow-review'))return;
+ if(!root.classList.contains('bambu-flow-review')||root.dataset.flowButtons!=='marker')return;
  document.querySelectorAll('main.flow-home .flow-action,footer.flow-footer .flow-action').forEach(a=>{
   if(a.querySelector('.flow-detail-marker'))return;
   const mark=document.createElement('span');mark.className='flow-detail-marker';mark.setAttribute('aria-hidden','true');
