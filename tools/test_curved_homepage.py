@@ -48,6 +48,12 @@ def verify(p,origin,w,h):
     assert p.locator(".flow-aud-tabs a").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2)")
     assert p.locator(".flow-project").count()==3
     assert p.locator(".flow-project .credit").inner_text()=="Building reference photograph"
+    services=p.locator(".flow-capability-links a")
+    assert services.count()==4,"Four distinct service destinations required"
+    assert services.evaluate_all("a=>a.map(x=>x.getAttribute('href'))")==["/workplace-design","/commercial-fit-out","/landlord-refurbishment","/furniture-ff-e"]
+    assert services.evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=44&&x.scrollWidth<=x.clientWidth+2)"),"Service action overflow"
+    assert p.locator("#home-services-heading").inner_text()=="Design and build expertise for ambitious spaces."
+    assert p.locator("#home-process-heading").inner_text()=="A cradle-to-grave journey."
     assert p.locator(".flow-stage-tabs a").count()==5
     assert p.locator(".flow-journey-line").count()==1
     assert p.locator(".flow-stage-symbol").count()==5
@@ -74,6 +80,11 @@ def verify(p,origin,w,h):
         assert panel.locator("a.flow-action").get_attribute("href")==dest
     p.locator(".flow-aud-tabs a").first.click();p.keyboard.press("ArrowRight")
     assert p.locator(".flow-aud-tabs a").nth(1).get_attribute("aria-selected")=="true"
+    descriptions=["Discovery · Understanding · Strategy","Measurement · Planning · Commercial clarity","Creativity · Materials · Visualisation","Construction · Coordination · Delivery","Support · Maintenance · Evolution"]
+    for i,description in enumerate(descriptions):
+        p.locator(".flow-stage-tabs a").nth(i).click()
+        assert description in p.locator(".flow-stage-panel:visible .kicker").inner_text()
+        assert p.locator(".flow-stage-panel:visible .flow-stage-symbol").count()==1
     p.locator(".flow-stage-tabs a").last.click();assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
     # Contact destination, menu availability, no actual message.
     assert p.locator(".flow-hero-copy a.flow-primary").get_attribute("href")=="/contact"
@@ -113,7 +124,8 @@ with serve() as origin,sync_playwright() as pw:
             try:
                 ready(p,origin,"/?buttons="+variant)
                 assert p.locator("html").get_attribute("data-flow-buttons")==variant
-                assert p.locator(".flow-hero-copy .flow-primary").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2")
+                assert p.locator(".flow-hero-copy .flow-primary").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2"),"Hero button overflow or height"
+                assert p.locator(".flow-capability-links a").evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=44&&x.scrollWidth<=x.clientWidth+2)"),"Capability button overflow in "+variant
                 # Genuine homepage viewport, with the button variant applied.
                 p.screenshot(path=str(OUT/f"button-{variant}.png"),animations="disabled")
                 p.locator(".flow-hero-copy .flow-primary").screenshot(path=str(OUT/f"button-detail-{variant}.png"),animations="disabled")
