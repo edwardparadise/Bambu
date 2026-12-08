@@ -269,8 +269,8 @@ document.querySelectorAll('header nav a[href]').forEach(link => {
 
 // Highlight the relevant navigation family, without making the parent a false link.
 const routeGroups={
-  clients:['tenants','landlords','agents','operators','flexible-workspace','office-relocation'],
-  services:['services','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology','maintenance-aftercare'],
+  clients:['who-we-work-with','tenants','landlords','agents','operators','flexible-workspace','office-relocation'],
+  services:['services','furniture-partnership','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology','maintenance-aftercare'],
   approach:['approach','material-innovation','delivery-network','feasibility','licence-to-alter','project-budgeting','project-programme','space-brief','fit-out-guide'],
   about:['about','team']
 };
@@ -646,7 +646,7 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
    const opening=main.querySelector(':scope>section:first-of-type');
    const oldArt=opening?.querySelector(':scope > .bambu-pencil-scene,:scope > .strategy-sketch,:scope > .team-opening-study,:scope > .pa-art,:scope > .journal-opening-art');
    const originalImage=oldArt?.matches('img')?oldArt:oldArt?.querySelector('img');
-   if(opening&&oldArt&&originalImage&&/(pencil-heroes|strategy-design-sketch|meeting-room-graphite|brand-colour-sketch|process\/bambu\/|process\/outline-|process\/rough-)/.test(originalImage.getAttribute('src')||'')){
+   if(opening&&oldArt&&originalImage&&/(pencil-heroes|strategy-design-sketch|meeting-room-graphite|brand-colour-sketch|process\/bambu\/|process\/outline-|process\/rough-|process\/site-walk-story)/.test(originalImage.getAttribute('src')||'')){
     const copy=document.createElement('div');copy.className='bambu-paper-copy';
     const art=oldArt.matches('img')?document.createElement('div'):oldArt;
     if(oldArt.matches('img')){oldArt.before(art);art.append(oldArt)}
