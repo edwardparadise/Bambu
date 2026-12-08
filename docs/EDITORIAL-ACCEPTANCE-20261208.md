@@ -1,6 +1,6 @@
 # Editorial acceptance checkpoint — 8 December 2026
 
-Status: source candidate only. Not browser accepted and not deployed by this checkpoint.
+Status: automated source-browser checks passed for `ee7086511a9659f0361cc983d40451f39541c9d5`. Final visual/device acceptance and hosted-preview update remain outstanding.
 
 ## Verified starting point
 
@@ -23,56 +23,60 @@ Status: source candidate only. Not browser accepted and not deployed by this che
 
 ## Route checklist
 
-Source reviewed for the 38 active sitemap routes plus the existing privacy route. Target mode below applies to touch/card preference; classic remains available. Prior CI is evidence for the prior SHA only. Every row requires new acceptance on this candidate.
+Source reviewed for the 38 active sitemap routes plus the existing privacy route. Target mode below applies to touch/card preference; classic remains available. Each row passed the local-source route checks at 390 and 1440 CSS px on both Chromium and WebKit for the tested SHA. This is not a visual sign-off or proof of every interaction.
 
 | Route | Target | Candidate acceptance |
 |---|---|---|
-| `/services` | Deck | Pending |
-| `/approach` | Deck | Pending |
-| `/workplace-design` | Deck | Pending |
-| `/commercial-fit-out` | Deck | Pending |
-| `/construction-management` | Deck | Pending |
-| `/furniture-ff-e` | Deck | Pending |
-| `/av-technology` | Deck | Pending |
-| `/landlord-refurbishment` | Deck | Pending |
-| `/working-with-bambu` | Deck | Pending |
-| `/delivery-network` | Deck | Pending |
-| `/material-innovation` | Deck | Pending |
-| `/` | Hybrid | Pending |
-| `/tenants` | Hybrid | Pending |
-| `/landlords` | Hybrid | Pending |
-| `/operators` | Hybrid | Pending |
-| `/case-studies` | Hybrid | Pending |
-| `/agents` | Classic | Pending |
-| `/contact` | Classic | Pending |
-| `/feasibility` | Classic | Pending |
-| `/licence-to-alter` | Classic | Pending |
-| `/fit-out-guide` | Classic | Pending |
-| `/office-refurbishment` | Classic | Pending |
-| `/office-relocation` | Classic | Pending |
-| `/furniture-partnership` | Classic | Pending |
-| `/maintenance-aftercare` | Classic | Pending |
-| `/flexible-workspace` | Classic | Pending |
-| `/project-budgeting` | Classic | Pending |
-| `/project-programme` | Classic | Pending |
-| `/space-brief` | Classic | Pending |
-| `/lease-decision` | Classic | Pending |
-| `/landlord-readiness` | Classic | Pending |
-| `/fitout-readiness` | Classic | Pending |
-| `/project-glossary` | Classic | Pending |
-| `/about` | Classic | Pending |
-| `/team` | Classic | Pending |
-| `/journal` | Classic | Pending |
-| `/journal-higher-risk-buildings` | Classic | Pending |
-| `/journal-introducing-bambu` | Classic | Pending |
-| `/privacy` | Classic | Pending |
+| `/services` | Deck | Automated pass; visual QA pending |
+| `/approach` | Deck | Automated pass; visual QA pending |
+| `/workplace-design` | Deck | Automated pass; visual QA pending |
+| `/commercial-fit-out` | Deck | Automated pass; visual QA pending |
+| `/construction-management` | Deck | Automated pass; visual QA pending |
+| `/furniture-ff-e` | Deck | Automated pass; visual QA pending |
+| `/av-technology` | Deck | Automated pass; visual QA pending |
+| `/landlord-refurbishment` | Deck | Automated pass; visual QA pending |
+| `/working-with-bambu` | Deck | Automated pass; visual QA pending |
+| `/delivery-network` | Deck | Automated pass; visual QA pending |
+| `/material-innovation` | Deck | Automated pass; visual QA pending |
+| `/` | Hybrid | Automated pass; visual QA pending |
+| `/tenants` | Hybrid | Automated pass; visual QA pending |
+| `/landlords` | Hybrid | Automated pass; visual QA pending |
+| `/operators` | Hybrid | Automated pass; visual QA pending |
+| `/case-studies` | Hybrid | Automated pass; visual QA pending |
+| `/agents` | Classic | Automated pass; visual QA pending |
+| `/contact` | Classic | Automated pass; visual QA pending |
+| `/feasibility` | Classic | Automated pass; visual QA pending |
+| `/licence-to-alter` | Classic | Automated pass; visual QA pending |
+| `/fit-out-guide` | Classic | Automated pass; visual QA pending |
+| `/office-refurbishment` | Classic | Automated pass; visual QA pending |
+| `/office-relocation` | Classic | Automated pass; visual QA pending |
+| `/furniture-partnership` | Classic | Automated pass; visual QA pending |
+| `/maintenance-aftercare` | Classic | Automated pass; visual QA pending |
+| `/flexible-workspace` | Classic | Automated pass; visual QA pending |
+| `/project-budgeting` | Classic | Automated pass; visual QA pending |
+| `/project-programme` | Classic | Automated pass; visual QA pending |
+| `/space-brief` | Classic | Automated pass; visual QA pending |
+| `/lease-decision` | Classic | Automated pass; visual QA pending |
+| `/landlord-readiness` | Classic | Automated pass; visual QA pending |
+| `/fitout-readiness` | Classic | Automated pass; visual QA pending |
+| `/project-glossary` | Classic | Automated pass; visual QA pending |
+| `/about` | Classic | Automated pass; visual QA pending |
+| `/team` | Classic | Automated pass; visual QA pending |
+| `/journal` | Classic | Automated pass; visual QA pending |
+| `/journal-higher-risk-buildings` | Classic | Automated pass; visual QA pending |
+| `/journal-introducing-bambu` | Classic | Automated pass; visual QA pending |
+| `/privacy` | Classic | Automated pass; visual QA pending |
 
 Other source routes outside the active sitemap (including redirects, brand-review, concept, materials-lab and journal-materials-in-use) have not been republished or reclassified. Audit reachable utility/deep-link routes before final approval.
 
 ## Acceptance and next action
 
-Run `tools/test_editorial_sitewide.py` in both Chromium and WebKit on the candidate. Inspect any failures, especially gallery chapter geometry, classic route assertions, menu contrast, 320 px action layout and the consent request/withdrawal check. Existing workflow is branch-scoped and performs no production deployment.
+The branch-scoped workflow [48086901801](https://github.com/edwardparadise/Bambu/actions/runs/48086901801) completed successfully in both Chromium and WebKit on source commit `ee7086511a9659f0361cc983d40451f39541c9d5`. Both reports contain 39 routes at 390 and 1440 CSS px (156 route/engine/viewport checks combined), with zero failures. Services overlap and Classic view passed at 320, 390 and 768 px in each engine. The case-study route now passes at 390 px. JavaScript syntax checks passed. The intercepted synthetic analytics test passed opt-in, withdrawal, cookie clearance and subsequent navigation/return checks; no real analytics was sent. Browser evidence was encrypted and uploaded by the workflow; artifacts were not independently decrypted or visually inspected during this session.
 
 Still open: actual card peek with title and a one-time non-flashing lift, reliable fold/rotation and resize preservation, homepage intro and first-swipe latency, real Back/deep-link/gallery restoration, accessible focus and reduced-motion checks beyond existing tests, menu and enquiry interactions, complete copy/contact/rights review, actual preview browser acceptance, physical iPhone/Android/foldable checks, verification that access protection covers the preview hostname. The added consent test is a controlled network interception, not an end-to-end Google test. No physical hardware has been tested.
 
-If execution is interrupted, resume from the head of this branch after checking for concurrent changes. The review source rollback is the exact prior SHA above. Update preview only after checks and existing access protection are verified; no live deployment without explicit DEPLOY approval.
+## Preview and resume checkpoint
+
+The existing Cloudflare editorial preview deployment `a7987dbe-e50a-48e2-93d1-4f63785de91c` is tagged `586e942`; it has not been updated to the tested candidate. Cloudflare preview configuration was read without mutation. The exact hostname's access protection could not be independently established; no access settings were changed. Local checkout/browser execution was unavailable in this session, so the preview itself could not be authenticated, rendered or accepted. Production source remains the original Rev09 commit. Historic hero comparison, Services swipe-versus-stack reference, desktop/mobile captures and a button-option study were recovered and visually inspected; their individual approval status is not presumed. Full private chat/image recovery remains incomplete and no private material is committed here.
+
+Resume by checking for concurrent changes, using the tested source SHA (subsequent documentation-only changes do not change the tested website), verifying existing preview access, completing the outstanding interaction and content checks, and publishing only the completed candidate to the existing review environment. Preserve the previous review SHA and existing deployment ID as rollback points. No live deployment without explicit DEPLOY approval.
