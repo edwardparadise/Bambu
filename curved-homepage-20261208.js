@@ -171,3 +171,16 @@
  const measure=()=>{const h=header?.getBoundingClientRect().height;if(h>0)root.style.setProperty('--flow-head',Math.ceil(h)+'px')};
  measure();if(header&&'ResizeObserver'in window)new ResizeObserver(measure).observe(header);
 })();
+
+/* Section-marker alternative is decorative. Keep the original action text
+   and accessible name, including in the footer. */
+(()=>{
+ const root=document.documentElement;
+ if(!root.classList.contains('bambu-flow-review'))return;
+ document.querySelectorAll('main.flow-home .flow-action,footer.flow-footer .flow-action').forEach(a=>{
+  if(a.querySelector('.flow-detail-marker'))return;
+  const mark=document.createElement('span');mark.className='flow-detail-marker';mark.setAttribute('aria-hidden','true');
+  mark.append(document.createTextNode('B'));
+  const index=document.createElement('i');index.textContent=a.classList.contains('flow-primary')?'02':'01';mark.append(index);a.append(mark);
+ });
+})();

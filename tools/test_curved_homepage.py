@@ -49,8 +49,13 @@ def verify(p,origin,w,h):
     assert p.locator(".flow-project").count()==3
     assert p.locator(".flow-project .credit").inner_text()=="Building reference photograph"
     assert p.locator(".flow-stage-tabs a").count()==5
+    assert p.locator(".flow-journey-line").count()==1
+    assert p.locator(".flow-stage-symbol").count()==5
+    assert p.locator(".flow-stage-tabs a").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2)"),"Stage labels overflow"
     assert p.locator(".flow-hero-art img").evaluate_all("a=>a.every(e=>e.complete&&e.naturalWidth>0)")
     assert p.locator("footer .flow-workbook").count()==1
+    footer_gap=p.locator("footer.flow-footer").evaluate("""f=>{const b=f.querySelector('.footer-bottom');return Math.round(f.getBoundingClientRect().bottom-b.getBoundingClientRect().bottom)}""")
+    assert 0<=footer_gap<=35,f"Footer extends beyond legal row: {footer_gap}px"
     assert p.locator(".flow-action:visible").evaluate_all("a=>a.every(e=>e.scrollWidth<=e.clientWidth+3&&e.getBoundingClientRect().height>=43)"),"action overflow/height"
     # Original comparison remains fully selectable and study launcher uses same stage.
     slider=p.locator("[data-bambu-hero-range]");slider.focus();p.keyboard.press("Home")
@@ -71,7 +76,8 @@ def verify(p,origin,w,h):
     assert p.locator(".flow-aud-tabs a").nth(1).get_attribute("aria-selected")=="true"
     p.locator(".flow-stage-tabs a").last.click();assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
     # Contact destination, menu availability, no actual message.
-    assert p.locator(".flow-hero-copy a.flow-action").get_attribute("href")=="/contact"
+    assert p.locator(".flow-hero-copy a.flow-primary").get_attribute("href")=="/contact"
+    assert p.locator(".flow-hero-copy a.flow-secondary").get_attribute("href")=="/services"
     if w<=700:
         p.evaluate("window.scrollTo(0,0)");p.wait_for_timeout(180)
         p.locator("header details.mobile-nav>summary").click()
@@ -85,7 +91,7 @@ def verify(p,origin,w,h):
         assert 20<p.evaluate("scrollY")<300,"unexpected forced chapter movement"
         p.mouse.wheel(0,-120);p.wait_for_timeout(450)
         assert p.evaluate("scrollY")<45,"reverse scroll"
-    return {"width":w,"height":h,"scrollHeight":p.evaluate("document.documentElement.scrollHeight"),"status":"PASS"}
+    return {"width":w,"height":h,"scrollHeight":p.evaluate("document.documentElement.scrollHeight"),"footer_gap":footer_gap,"status":"PASS"}
 results=[];fails=[]
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
@@ -103,22 +109,22 @@ with serve() as origin,sync_playwright() as pw:
         finally:c.close()
     if A.engine=="chromium":
         c=context(browser,origin,390,844);p=c.new_page()
-        for variant in ("line","block","split","frame"):
+        for variant in ("curve","dimension","junction","grid","material","marker"):
             try:
                 ready(p,origin,"/?buttons="+variant)
                 assert p.locator("html").get_attribute("data-flow-buttons")==variant
-                assert p.locator(".flow-hero-copy .flow-action").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2")
+                assert p.locator(".flow-hero-copy .flow-primary").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2")
                 # Genuine homepage viewport, with the button variant applied.
                 p.screenshot(path=str(OUT/f"button-{variant}.png"),animations="disabled")
-                p.locator(".flow-hero-copy .flow-action").screenshot(path=str(OUT/f"button-detail-{variant}.png"),animations="disabled")
+                p.locator(".flow-hero-copy .flow-primary").screenshot(path=str(OUT/f"button-detail-{variant}.png"),animations="disabled")
             except Exception as e:fails.append({"button":variant,"error":str(e)})
         c.close()
-        paths=[OUT/f"button-{v}.png" for v in ("line","block","split","frame")]
+        paths=[OUT/f"button-{v}.png" for v in ("curve","dimension","junction","grid","material","marker")]
         if all(x.is_file() for x in paths):
             pics=[Image.open(x).convert("RGB") for x in paths]
-            gap=15;top=42;canvas=Image.new("RGB",(sum(i.width for i in pics)+gap*5,max(i.height for i in pics)+top+gap),"#E6E3DC")
+            gap=15;top=42;canvas=Image.new("RGB",(sum(i.width for i in pics)+gap*(len(pics)+1),max(i.height for i in pics)+top+gap),"#E6E3DC")
             draw=ImageDraw.Draw(canvas);font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",16);x=gap
-            for label,img in zip(("A / Line","B / Solid","C / Split","D / Frame"),pics):
+            for label,img in zip(("A / Concept to reality","B / Dimension","C / Junction","D / Grid","E / Material detail","F / Section marker"),pics):
                 draw.text((x,13),label,fill="#202123",font=font);canvas.paste(img,(x,top));x+=img.width+gap
             canvas.save(OUT/"button-options.png")
     browser.close()
