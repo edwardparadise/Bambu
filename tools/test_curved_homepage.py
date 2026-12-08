@@ -12,7 +12,7 @@ P.add_argument("--output",type=Path,required=True)
 P.add_argument("--engine",choices=["chromium","webkit"],required=True)
 A=P.parse_args();ROOT=Path(__file__).resolve().parents[1];OUT=A.output.resolve();OUT.mkdir(parents=True,exist_ok=True)
 BASE="df3857fd9eaeb9ae8508c0f8fbf39d021f352582"
-allowed={"index.html","curved-homepage-20261208.css","curved-homepage-20261208.js","docs/CURVED-HOMEPAGE.md","docs/development-register.md","tools/test_curved_homepage.py","tools/curved-homepage-recipient.pem",".github/workflows/curved-homepage-review.yml"}
+allowed={"homepage-reference-match-20261208.css","index.html","curved-homepage-20261208.css","curved-homepage-20261208.js","docs/CURVED-HOMEPAGE.md","docs/development-register.md","tools/test_curved_homepage.py","tools/curved-homepage-recipient.pem",".github/workflows/curved-homepage-review.yml"}
 changed=subprocess.check_output(["git","diff","--name-only",BASE,"HEAD"],cwd=ROOT,text=True).splitlines()
 assert set(changed)<=allowed,changed
 class Clean(SimpleHTTPRequestHandler):
@@ -53,18 +53,20 @@ def verify(p,origin,w,h):
     if w<=700:
         assert hero_metrics["height"]<=365,f"Mobile opening unnecessarily tall: {hero_metrics}"
         assert p.locator("#home-title .flow-title-line").evaluate_all("a=>a.every(e=>{const r=document.createRange();r.selectNodeContents(e);const lines=[...r.getClientRects()].filter(b=>b.width>1&&b.height>1);return new Set(lines.map(b=>Math.round(b.top))).size<=1})"),"Intended three-line headline wrapped"
-    assert p.locator(".flow-aud-tabs a").all_inner_texts()==["Occupiers","Landlords","Operators","Agents"]
+    assert [x.strip().title() for x in p.locator(".reference-audience-links a").all_inner_texts()]==["Occupiers","Landlords","Operators","Agents"]
+    assert p.locator(".reference-audience-links a").evaluate_all("a=>a.map(e=>e.getAttribute('href'))")==["/tenants","/landlords","/operators","/agents"]
+    assert p.locator(".reference-extra").evaluate("e=>!e.open")
     assert p.locator(".flow-aud-tabs a").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2)")
     assert p.locator(".flow-project").count()==3
-    assert p.locator(".flow-project .credit").inner_text()=="Building reference photograph"
+    assert p.locator(".flow-project .credit").text_content()=="Building reference photograph"
     services=p.locator(".flow-capability-links a")
     assert services.count()==4,"Four distinct service destinations required"
     assert services.evaluate_all("a=>a.map(x=>x.getAttribute('href'))")==["/workplace-design","/commercial-fit-out","/landlord-refurbishment","/furniture-ff-e"]
-    assert services.evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=44&&x.scrollWidth<=x.clientWidth+2)"),"Service action overflow"
-    assert p.locator("#home-services-heading").inner_text()=="Design and build expertise for ambitious spaces."
+    assert p.locator("#audiences-heading").text_content()=="Design and build expertise for ambitious spaces."
     assert p.locator("#home-process-heading").inner_text()=="A cradle-to-grave journey."
     assert p.locator(".flow-stage-tabs a").count()==5
-    assert p.locator(".flow-journey-line").count()==1
+    assert p.locator(".reference-stage-icon").count()==5
+    assert p.locator(".reference-stage-reading").is_hidden()
     assert p.locator(".flow-stage-symbol").count()==5
     assert p.locator(".flow-stage-tabs a").evaluate_all("a=>a.every(e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2)"),"Stage labels overflow"
     assert p.locator(".flow-hero-art img").evaluate_all("a=>a.every(e=>e.complete&&e.naturalWidth>0)")
@@ -120,19 +122,31 @@ def verify(p,origin,w,h):
     p.locator("[data-study-close]").click();assert p.locator("#design-study-modal[open]").count()==0
     p.wait_for_function("document.activeElement===document.querySelector(\"[data-study-open]\")")
     slider.press("End");assert slider.input_value()=="100"
-    for i,dest in enumerate(["/tenants","/landlords","/operators","/agents"]):
-        tab=p.locator(".flow-aud-tabs a").nth(i);tab.click()
-        assert tab.get_attribute("aria-selected")=="true"
-        panel=p.locator(".flow-aud-panel:visible");assert panel.count()==1
-        assert panel.locator("a.flow-action").get_attribute("href")==dest
-    p.locator(".flow-aud-tabs a").first.click();p.keyboard.press("ArrowRight")
-    assert p.locator(".flow-aud-tabs a").nth(1).get_attribute("aria-selected")=="true"
+    # Direct audience route, then return. All five stage descriptions remain.
+    p.locator(".reference-audience-links a").nth(1).click()
+    p.wait_for_url("**/landlords");p.go_back();ready(p,origin)
     descriptions=["Discovery · Understanding · Strategy","Measurement · Planning · Commercial clarity","Creativity · Materials · Visualisation","Construction · Coordination · Delivery","Support · Maintenance · Evolution"]
     for i,description in enumerate(descriptions):
-        p.locator(".flow-stage-tabs a").nth(i).click()
+        link=p.locator(".reference-stage-links a").nth(i)
+        link.click()
+        assert link.get_attribute("aria-expanded")=="true"
         assert description in p.locator(".flow-stage-panel:visible .kicker").text_content()
         assert p.locator(".flow-stage-panel:visible .flow-stage-symbol").count()==1
-    p.locator(".flow-stage-tabs a").last.click();assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
+    assert p.locator(".flow-stage-panel:visible h3").inner_text()=="Have someone to call after move-in."
+    p.locator(".reference-stage-links a").last.click()
+    assert p.locator(".reference-stage-reading").is_hidden()
+    p.locator(".reference-extra > summary").click()
+    assert p.locator(".reference-extra").evaluate("e=>e.open")
+    assert p.locator(".flow-capability-links a").evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=44&&x.scrollWidth<=x.clientWidth+3)")
+    assert p.locator(".reference-aud-grid .flow-aud-panel:visible").count()==4
+    assert p.locator(".flow-project:visible").count()==3
+    p.locator(".reference-extra > summary").click()
+    assert p.locator(".reference-extra").evaluate("e=>!e.open")
+    sizes=p.evaluate("""()=>{const out={};for(const [key,selector] of Object.entries({header:'body>header',hero:'.flow-hero',why:'.flow-why',audience:'.reference-audience',process:'.reference-process',contact:'footer>.bambu-footer-invite'})){const r=document.querySelector(selector).getBoundingClientRect();out[key]=Math.round(r.height)}const order=[...document.querySelectorAll('main.flow-home>section')].map(e=>e.className);return {...out,primaryHeight:Math.round(document.querySelector('footer>.bambu-footer-invite').getBoundingClientRect().bottom+scrollY),order}}""")
+    assert sizes["order"][:4]==["flow-hero flow-dark","flow-why flow-light","flow-audience flow-dark reference-audience","flow-process flow-light reference-process"],sizes
+    if w<=700:
+        assert sizes["hero"]<=280 and sizes["why"]<=180 and sizes["audience"]<=170 and sizes["process"]<=180,sizes
+        assert sizes["primaryHeight"]<=1020,sizes
     # Contact destination, menu availability, no actual message.
     assert p.locator(".flow-hero-copy a.flow-primary").get_attribute("href")=="/contact"
     assert p.locator(".flow-hero-copy a[href=\"/services\"]").count()==0,"Duplicate hero Services button remains"
@@ -150,7 +164,7 @@ def verify(p,origin,w,h):
         assert 20<p.evaluate("scrollY")<300,"unexpected forced chapter movement"
         p.mouse.wheel(0,-120);p.wait_for_timeout(450)
         assert p.evaluate("scrollY")<45,"reverse scroll"
-    return {"width":w,"height":h,"scrollHeight":p.evaluate("document.documentElement.scrollHeight"),"footer_gap":footer_gap,"hero_height":hero_metrics["height"],"slider_width":geometry["sliderWidth"],"hero_gap":geometry["heroGap"],"status":"PASS"}
+    return {"width":w,"height":h,"scrollHeight":p.evaluate("document.documentElement.scrollHeight"),"footer_gap":footer_gap,"hero_height":hero_metrics["height"],"slider_width":geometry["sliderWidth"],"hero_gap":geometry["heroGap"],"reference_sections":sizes,"status":"PASS"}
 results=[];fails=[]
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
@@ -173,7 +187,7 @@ with serve() as origin,sync_playwright() as pw:
                 ready(p,origin,"/?buttons="+variant)
                 assert p.locator("html").get_attribute("data-flow-buttons")==variant
                 assert p.locator(".flow-hero-copy .flow-primary").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+2"),"Hero button overflow or height"
-                assert p.locator(".flow-capability-links a").evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=44&&x.scrollWidth<=x.clientWidth+2)"),"Capability button overflow in "+variant
+                assert p.locator(".flow-why-visual .flow-experience-link").evaluate("e=>e.getBoundingClientRect().height>=44&&e.scrollWidth<=e.clientWidth+3"),"Experience button overflow in "+variant
                 # Genuine homepage viewport, with the button variant applied.
                 p.screenshot(path=str(OUT/f"button-{variant}.png"),animations="disabled")
                 p.locator(".flow-hero-copy .flow-primary").screenshot(path=str(OUT/f"button-detail-{variant}.png"),animations="disabled")

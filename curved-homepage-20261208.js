@@ -184,3 +184,29 @@
   const index=document.createElement('i');index.textContent=a.classList.contains('flow-primary')?'02':'01';mark.append(index);a.append(mark);
  });
 })();
+
+/* The reference's five symbols are direct, optional disclosures.
+   No default open reading panel, no autoplay. With JS disabled, links
+   still lead to the original approach page. */
+(()=>{
+ const main=document.querySelector('html.flow-reference-match main.flow-home');if(!main)return;
+ const nav=main.querySelector('.reference-stage-links'),reading=main.querySelector('.reference-stage-reading');
+ if(!nav||!reading)return;
+ const links=[...nav.querySelectorAll('[data-reference-stage]')],panels=links.map(a=>document.getElementById(a.dataset.referenceStage));
+ if(links.length!==5||panels.some(p=>!p))return;
+ let selected=-1;
+ const select=i=>{
+  selected=i===selected?-1:i;reading.hidden=selected<0;
+  links.forEach((a,j)=>{a.setAttribute('aria-expanded',String(j===selected));panels[j].hidden=j!==selected;panels[j].inert=j!==selected});
+ };
+ links.forEach((a,i)=>{
+  a.setAttribute('role','button');a.setAttribute('aria-expanded','false');a.setAttribute('aria-controls',panels[i].id);
+  a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();select(i)});
+  a.addEventListener('keydown',e=>{
+   if(e.key===' '){e.preventDefault();select(i);return}
+   const k={ArrowLeft:(i+4)%5,ArrowRight:(i+1)%5,Home:0,End:4}[e.key];
+   if(k!==undefined){e.preventDefault();links[k].focus()}
+  });
+ });
+ panels.forEach(p=>{p.hidden=true;p.inert=true});reading.hidden=true;
+})();
