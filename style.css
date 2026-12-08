@@ -2004,3 +2004,67 @@ html.bambu-review-four body main#main.bambu-audience-page>.bambu-audience-direct
 .bambu-audience-feature .kicker{color:#AA4850!important;font-size:.76rem!important}
 .bambu-audience-feature a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#006D87;font-weight:650;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:750px){html.bambu-review-four body main#main.bambu-audience-page>.bambu-audience-directory{grid-template-columns:1fr!important}.bambu-audience-feature figure img{height:clamp(200px,65vw,365px)}}
+
+
+/* REVIEW FOUR — focused page changes. Photography carries the content. */
+html.bambu-review-four.bambu-footer-in-view body>header .masthead{background:transparent!important;box-shadow:none!important;border:0!important;pointer-events:none!important}
+html.bambu-review-four.bambu-footer-in-view body>header .masthead>details.mobile-nav{pointer-events:auto!important}
+/* Full-frame project photography. A deliberate crop is preferable to
+   the letterboxed landscape container that made portraits look undersized. */
+html.bambu-review-four.bambu-natural-editorial body main#main .bambu-project-photo img{object-fit:cover!important;object-position:50% 48%!important;background:transparent!important}
+@media(max-width:950px){html.bambu-review-four.bambu-natural-editorial body main#main .bambu-project-photo-rail{height:clamp(275px,76vw,540px)!important}}
+@media(min-width:951px){html.bambu-review-four.bambu-natural-editorial body main#main .bambu-project-photo-rail{height:clamp(340px,37vw,570px)!important}}
+/* One team is now the opening, with the original image gallery untouched. */
+html.bambu-review-four body main#main>section.bambu-approach-first{padding-top:clamp(36px,6vw,85px)!important}
+html.bambu-review-four body main#main>section.bambu-approach-first h1{font:650 clamp(2.6rem,5.7vw,5.5rem)/1.04 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:-.052em!important;color:#202123!important;margin:0 0 19px!important;text-transform:none!important}
+html.bambu-review-four body main#main>section.bambu-approach-first h1 em{color:#AA4850!important;font-style:normal!important;font-weight:inherit!important}
+html.bambu-review-four body main#main>section.bambu-practical-process>.bambu-phase-heading{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ min-height:clamp(340px,37vw,520px);max-width:none!important;margin:0 0 20px!important;padding:clamp(25px,4vw,54px) 0;background:#F4F3EE
+}
+.bambu-phase-headline,.bambu-phase-lead{position:relative;z-index:2;max-width:52%}
+.bambu-phase-headline .kicker{display:flex;align-items:center;gap:12px;color:#202123!important}
+.bambu-phase-headline .kicker::before{content:"";width:24px;height:2px;background:#00B9EB;flex:none}
+.bambu-phase-headline h2{font-size:clamp(2.4rem,5vw,5rem)!important}
+.bambu-phase-headline h2 em{color:#AA4850!important}
+.bambu-phase-art{position:absolute;inset:0 calc(-1 * clamp(22px,5.5vw,96px)) 0 35%;margin:0;overflow:hidden;z-index:0}
+.bambu-phase-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center;mix-blend-mode:multiply;filter:saturate(1.1)}
+.bambu-phase-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#F4F3EE 0%,#F4F3EEF5 10%,#F4F3EEB3 24%,transparent 54%),linear-gradient(180deg,#F4F3EE 0%,transparent 12%,transparent 82%,#F4F3EE 100%)}
+html.bambu-review-four body main#main .approach-clarity-band>figure img{height:100%!important;object-fit:cover!important;object-position:center!important}
+html.bambu-review-four body main#main .approach-clarity-band>figure figcaption{font-size:.7rem;color:#D5D2CB;margin-top:6px}
+@media(max-width:950px){
+ html.bambu-review-four body main#main>section.bambu-practical-process>.bambu-phase-heading{display:block;min-height:0!important;padding-top:0;margin-bottom:24px!important}
+ .bambu-phase-headline,.bambu-phase-lead{max-width:100%}
+ .bambu-phase-art{position:relative;inset:auto;width:calc(100% + 2 * clamp(22px,5.5vw,96px));margin:6px calc(-1 * clamp(22px,5.5vw,96px));height:clamp(210px,58vw,410px)}
+ .bambu-phase-art::after{background:linear-gradient(90deg,#F4F3EEFC 0%,#F4F3EEF0 12%,#F4F3EE99 27%,transparent 57%,transparent 94%,#F4F3EE1F),linear-gradient(180deg,#F4F3EE 0%,transparent 14%,transparent 80%,#F4F3EE 100%)}
+}
+/* Services: combine the former sketch opening and four capability tiles.
+   Real visual subjects, concise descriptions and purposeful palette accents. */
+html.bambu-review-four body main#main.bambu-services-page>section.bambu-capabilities-opening{padding:clamp(38px,6vw,84px) clamp(22px,5.5vw,96px)!important;background:#F4F3EE!important;color:#202123!important;min-height:0!important}
+.bambu-capabilities-headline{max-width:900px;margin-bottom:30px}
+.bambu-capabilities-headline .kicker{color:#AA4850!important;font-size:.83rem!important;font-weight:750!important;letter-spacing:.14em!important}
+.bambu-capabilities-headline h1{font:650 clamp(2.7rem,6vw,5.8rem)/1.04 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:-.055em!important;color:#202123!important;margin:0 0 17px!important;text-transform:none!important}
+.bambu-capabilities-headline h1 span{color:#AA4850!important}
+.bambu-capabilities-headline>p:not(.kicker){font-size:clamp(1rem,1.3vw,1.16rem);line-height:1.55;max-width:62ch}
+.bambu-capabilities-contact{display:inline-flex;align-items:center;min-height:44px;color:#006D87!important;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.bambu-capabilities-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.bambu-capability-feature{display:block!important;min-width:0;background:#F4F3EE!important;color:#202123!important;position:relative;overflow:hidden;text-decoration:none!important;border:0!important;border-bottom:1px solid #B89B6870!important}
+.bambu-capability-feature:nth-child(1){--cap-colour:#AA4850}.bambu-capability-feature:nth-child(2){--cap-colour:#34464A}.bambu-capability-feature:nth-child(3){--cap-colour:#80613A}.bambu-capability-feature:nth-child(4){--cap-colour:#52664D}
+.bambu-capability-feature figure{display:block;position:relative;overflow:hidden;margin:0!important;height:clamp(185px,24vw,330px);border-radius:0 25px 0 0;background:#E6E1D7}
+.bambu-capability-feature img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform .35s ease}
+.bambu-capability-feature-copy{border-top:5px solid var(--cap-colour);padding:17px 0 20px}
+.bambu-capability-index{color:var(--cap-colour)!important;font-size:.72rem!important;letter-spacing:.12em;font-weight:750;margin:0 0 10px}
+.bambu-capability-feature h2{font:690 clamp(1.5rem,2.65vw,2.6rem)/1.1 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:-.045em;color:#202123!important;margin:0 0 10px}
+.bambu-capability-feature-copy>p:not(.bambu-capability-index){font-size:.94rem;line-height:1.5;max-width:55ch;margin:0 0 11px}
+.bambu-capability-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--cap-colour);font-weight:700;font-size:.88rem;text-decoration:underline;text-underline-offset:5px}
+.bambu-capability-feature:is(:hover,:focus-visible) h2{color:var(--cap-colour)!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.bambu-capability-feature:hover img{transform:scale(1.035)}}
+.bambu-capabilities-credit{font-size:.72rem;color:#67645C;margin:13px 0 30px}
+html.bambu-review-four body main#main .bambu-bronze-resources{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;gap:clamp(18px,4vw,70px)!important;align-items:start!important;padding:clamp(25px,4vw,52px) 0!important;background:transparent!important;border-top:1px solid #B89B6870!important}
+html.bambu-review-four body main#main .bambu-bronze-resources>nav{display:block!important;margin:0!important;padding:0!important}
+html.bambu-review-four body main#main .bambu-bronze-resources>nav>a{display:flex!important;align-items:center;justify-content:space-between;min-height:54px!important;padding:12px 10px!important;margin:0!important;border:0!important;border-top:1px solid #B89B6870!important;border-radius:0!important;background:transparent!important;color:#202123!important;font-weight:650!important;text-decoration:none!important;box-shadow:none!important;transition:background-color .18s,color .18s}
+html.bambu-review-four body main#main .bambu-bronze-resources>nav>a:is(:hover,:focus-visible,:active){background:#B89B68!important;color:#202123!important}
+html.bambu-review-four body main#main .bambu-bronze-resources>nav>a span{color:#80613A!important}
+@media(max-width:750px){html.bambu-review-four body main#main .bambu-bronze-resources{grid-template-columns:1fr!important}.bambu-capabilities-images{gap:20px}}
+@media(max-width:530px){.bambu-capabilities-images{grid-template-columns:1fr}.bambu-capability-feature figure{height:clamp(190px,58vw,310px)}}
+@media(prefers-reduced-motion:reduce){.bambu-capability-feature img,.bambu-bronze-resources>nav>a{transition:none!important}}
