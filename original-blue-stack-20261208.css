@@ -38,7 +38,12 @@ html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>secti
  position:sticky!important;top:calc(var(--deck-header) - var(--deck-excess,0px))!important;
  min-height:var(--deck-height)!important;height:auto!important;max-height:none!important;transform:none!important;
 }
-html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack][data-deck-entering]{border-radius:14px 14px 0 0!important;box-shadow:0 -5px 18px #15171830!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack][data-deck-entering]{
+ border-radius:16px 16px 0 0!important;
+ outline:1px solid #00B9EB55!important;outline-offset:-1px!important;
+ box-shadow:0 -5px 18px #15171830!important;
+ opacity:var(--deck-reveal,1)!important;will-change:opacity;
+}
 html.bambu-original-stack.mobile-deck.deck-ready.deck-snap{scroll-snap-type:y proximity!important}
 html.bambu-original-stack.mobile-deck.deck-ready:has(dialog[open]),html.bambu-original-stack.mobile-deck.deck-ready:has(details.mobile-nav[open]),html.bambu-original-stack.mobile-deck.deck-ready:has(details.bambu-cross-current[open]),html.bambu-original-stack.mobile-deck.deck-ready.deck-zoomed{scroll-snap-type:none!important}
 html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home [data-home-scene]{touch-action:pan-y pinch-zoom}
@@ -201,3 +206,7 @@ html.bambu-original-stack.mobile-deck body .deck-contact footer.site-footer.cine
  html.bambu-original-stack.mobile-deck body .deck-contact footer.site-footer.cinematic-home-footer .deck-contact-info .bambu-office-address>div{font-size:.72rem}
  html.bambu-original-stack.mobile-deck body .deck-contact footer.site-footer.cinematic-home-footer .deck-contact-details{margin-top:15px}
 }
+
+/* A visitor can always choose ordinary reading. The edge and translucency
+   exist only during actual movement; stationary scenes stay opaque. */
+@media(prefers-reduced-motion:reduce){html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]{opacity:1!important;outline:0!important;will-change:auto!important}}

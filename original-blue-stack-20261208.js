@@ -49,7 +49,7 @@
    if(img){img.loading='eager';img.fetchPriority='low';img.decode?.().catch(()=>{})}
   });
   const background=new Image();background.src='/assets/visuals/cult-audience/landlord-lounge.webp';
-  let starts=[],head=0,available=0,layoutFrame=0,paintFrame=0,lastEntering=-1,zoomed=false;
+  let starts=[],head=0,available=0,layoutFrame=0,paintFrame=0,lastEntering=-1,zoomed=false,restoring=false;
   const menu=header.querySelector('details.mobile-nav'),panel=menu?.querySelector('nav');
   if(panel){
    const shortcuts=document.createElement('details');shortcuts.className='deck-menu-sections';
@@ -68,9 +68,15 @@
     for(let i=1;i<starts.length;i++)if(starts[i]>y+5&&starts[i]<y+available-5){entering=i;break}
    }
    if(entering!==lastEntering){
-    if(lastEntering>=0)chapters[lastEntering].removeAttribute('data-deck-entering');
+    if(lastEntering>=0){chapters[lastEntering].removeAttribute('data-deck-entering');chapters[lastEntering].style.removeProperty('--deck-reveal')}
     if(entering>=0)chapters[entering].setAttribute('data-deck-entering','');
     lastEntering=entering;
+   }
+   // Only paint the incoming layer, never translate or re-measure the deck.
+   // The same continuous progress is used when scrolling backwards.
+   if(entering>=0){
+    const progress=Math.max(0,Math.min(1,(y+available-starts[entering])/Math.max(1,available)));
+    chapters[entering].style.setProperty('--deck-reveal',(0.90+0.10*(progress*progress*(3-2*progress))).toFixed(3));
    }
   }
   function requestPaint(){if(!paintFrame)paintFrame=requestAnimationFrame(paint)}
@@ -137,7 +143,47 @@
   window.addEventListener('scroll',requestPaint,{passive:true});window.addEventListener('resize',requestMeasure,{passive:true});window.visualViewport?.addEventListener('resize',requestMeasure,{passive:true});
   reduce.addEventListener('change',requestMeasure);document.fonts?.ready.then(requestMeasure);
   applyButtons(chapters,footer,true);
-  const target=location.hash.slice(1);if(target){const i=chapters.findIndex(s=>s.id===target||s.querySelector('[id="'+CSS.escape(target)+'"]'));if(i>=0)requestAnimationFrame(()=>go(i))}
+  // History entries retain their actual chapter, selected audience/project/
+  // stage, and reading offset. Standard links and browser Back still work.
+  function snapshot(){
+   const y=scrollY+header.getBoundingClientRect().height;
+   const flow=anchors.map(a=>a.getBoundingClientRect().top+scrollY);
+   let active=0;for(let i=1;i<flow.length;i++)if(flow[i]<=y+5)active=i;
+   return {id:chapters[active].id,offset:Math.max(0,Math.round(y-flow[active])),panels:[...main.querySelectorAll('[data-home-scene]')].map(scene=>({scene:scene.dataset.homeScene,id:scene.querySelector('[role=tab][aria-selected=true]')?.id||''})),slider:main.querySelector('[data-bambu-hero-range]')?.value||'100',details:details.open};
+  }
+  function save(){
+   if(restoring)return;
+   try{history.replaceState({...history.state,bambuCard:snapshot()},'')}catch{}
+  }
+  // Shared navigation records a real previous document, not a synthetic
+  // global swipe history. Expose only the current card's safe in-page id.
+  main.addEventListener('click',e=>{if(e.target.closest('a[href]'))save()},true);
+  window.addEventListener('pagehide',save);
+  function restore(){
+   const nav=performance.getEntriesByType?.('navigation')[0];
+   if(nav?.type!=='back_forward'||!history.state?.bambuCard)return false;
+   const state=history.state.bambuCard,i=chapters.findIndex(s=>s.id===state.id);if(i<0)return false;
+   restoring=true;
+   for(const item of state.panels||[]){
+    const scene=[...main.querySelectorAll('[data-home-scene]')].find(s=>s.dataset.homeScene===item.scene);
+    const tab=scene&&[...scene.querySelectorAll('[role=tab]')].find(t=>t.id===item.id);if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();
+   }
+   const range=main.querySelector('[data-bambu-hero-range]');
+   if(range&&Number.isFinite(Number(state.slider))){range.value=String(Math.max(0,Math.min(100,Number(state.slider))));range.dispatchEvent(new Event('input',{bubbles:true}))}
+   details.open=!!state.details;
+   // Wait for restored tab heights and font metrics before resolving the
+   // original normal-flow anchor; no scrolling animation on Back.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const target=Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-header.getBoundingClientRect().height+Math.max(0,Math.min(chapters[i].offsetHeight-1,Number(state.offset)||0)));
+    root.style.setProperty('scroll-snap-type','none','important');window.scrollTo({top:target,behavior:'instant'});
+    requestAnimationFrame(()=>{root.style.removeProperty('scroll-snap-type');restoring=false;requestMeasure()});
+   }));
+   return true;
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)requestMeasure()});
+  const target=location.hash.slice(1);
+  if(!restore()&&target){const i=chapters.findIndex(s=>s.id===target||s.querySelector('[id="'+CSS.escape(target)+'"]'));if(i>=0)requestAnimationFrame(()=>go(i))}
+
  }
  /* A small, actual button review system. No editing shared route content.
     Default mobile tests only the first card; other cards change only when

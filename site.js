@@ -732,3 +732,66 @@ document.querySelectorAll('.team-detail').forEach(detail => {
 
 // Keep personal addresses out of the rendered site; enquiries use the contact form.
 document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEach(a=>{if(/(?:ed|joe)@bambuinteriors\.co\.uk/i.test(a.getAttribute('href'))){a.href='/contact#project-enquiry';a.textContent='Start an enquiry';}});
+
+
+/* BAMBU mobile navigation pilot — shared preference and contextual return.
+   Existing menus, routes, desktop layouts and consent code are untouched.
+   Real same-tab, same-origin link navigation only; ordinary Back still works. */
+(()=>{
+ const mobile=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
+ if(!mobile.matches)return;
+ const preference='bambu-mobile-view-v1',pending='bambu-navigation-origin-v1';
+ const valid=(u)=>{try{const x=new URL(u,location.href);return x.origin===location.origin&&/^https?:$/.test(x.protocol)?x:null}catch{return null}};
+ const pathKey=u=>u.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'')||'/';
+ const requested=new URLSearchParams(location.search).get('view');
+ let mode='cards';try{if(requested==='cards'||requested==='classic')localStorage.setItem(preference,requested);mode=localStorage.getItem(preference)||mode}catch{if(requested==='classic')mode=requested}
+ let back=null;
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(pending)||'null');
+  const current=valid(location.href),to=valid(saved?.to),from=valid(saved?.from),ref=valid(document.referrer);
+  if(saved&&to&&from&&ref&&current&&Date.now()-saved.time<120000&&pathKey(to)===pathKey(current)&&pathKey(from)===pathKey(ref)&&pathKey(from)!==pathKey(current)){
+   history.replaceState({...history.state,bambuPrevious:{from:from.href,label:String(saved.label||'previous page').slice(0,90)}},'');
+   sessionStorage.removeItem(pending);
+  }
+  const prior=history.state?.bambuPrevious;
+  if(prior&&valid(prior.from)&&pathKey(valid(prior.from))!==pathKey(current))back=prior;
+ }catch{}
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self')||a.closest('.bambu-view-tools'))return;
+  const dest=valid(a.href),current=valid(location.href);if(!dest||!current||pathKey(dest)===pathKey(current)||/\.(pdf|zip|png|webp|jpg|jpeg|svg)$/i.test(dest.pathname))return;
+  let label=document.querySelector('main h1')?.textContent.trim()||'previous page';
+  if(document.documentElement.classList.contains('deck-ready')){
+   const head=document.querySelector('body>header')?.getBoundingClientRect().bottom||0;
+   const chapters=[...document.querySelectorAll('main.bambu-home>section[data-original-stack]')];
+   const anchor=[...document.querySelectorAll('.deck-anchor')];
+   let i=0;for(let j=1;j<anchor.length;j++)if(anchor[j].getBoundingClientRect().top<=head+5)i=j;
+   const scene=chapters[i];if(scene?.id){current.hash=scene.id;label=['Welcome','Who we work with','Why BAMBU','Our experience','How we work','Contact'][i]||label}
+  }
+  try{sessionStorage.setItem(pending,JSON.stringify({from:current.href,to:dest.href,label,time:Date.now()}))}catch{}
+ },{capture:true});
+ function mount(){
+  const menu=document.querySelector('body>header details.mobile-nav'),panel=menu?.querySelector('nav');
+  if(!panel||panel.querySelector('.bambu-view-tools'))return;
+  const group=document.createElement('div');group.className='bambu-view-tools';
+  group.setAttribute('aria-label','Website view and return navigation');
+  Object.assign(group.style,{gridColumn:'1/-1',display:'grid',gap:'4px',padding:'8px 0',borderTop:'1px solid #ffffff24',color:'#F4F3EE'});
+  const link=(label,href)=>{
+   const a=document.createElement('a');a.textContent=label;a.href=href;
+   Object.assign(a.style,{display:'flex',alignItems:'center',minHeight:'44px',padding:'8px 4px',fontSize:'0.85rem',fontWeight:'600',lineHeight:'1.4',color:'#F4F3EE',textDecoration:'none'});
+   return a;
+  };
+  if(back){
+   const a=link('Back to '+back.label,back.from);a.dataset.bambuReturn='';
+   a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(history.length>1){e.preventDefault();history.back()}});
+   group.append(a);
+  }
+  const next=mode==='classic'?'cards':'classic',u=new URL(location.href);u.searchParams.set('view',next);
+  const a=link(next==='classic'?'Use classic website':'Use card view',u.href);a.dataset.bambuViewToggle=next;
+  a.addEventListener('click',()=>{try{localStorage.setItem(preference,next)}catch{}});
+  group.append(a);
+  const offices=panel.querySelector('.paired-menu-offices');panel.insertBefore(group,offices||null);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(mount),{once:true});else requestAnimationFrame(mount);
+ window.addEventListener('pageshow',mount);
+})();
