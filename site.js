@@ -427,7 +427,7 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
   }
   function init() {
     addPrivacyLink(document.querySelector('.site-footer .footer-bottom'));
-    addPrivacyLink(document.querySelector('body>header details.mobile-nav>nav'));
+    // Cookie preferences remain in the common footer, not the menu.
     document.querySelectorAll('[data-analytics-choice]').forEach(button => {
       button.addEventListener('click', () => choose(button.dataset.analyticsChoice));
     });
@@ -442,111 +442,25 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
 })();
 
 
-/* Sitewide compact footer invitation.
-   Preserve educational page content. Consolidate only repeated sales CTAs
-   so that visitors see one consistent next step, in the footer itself. */
-(() => {
-  const footer = document.querySelector('footer.site-footer');
-  if (!footer || footer.querySelector('.bambu-footer-invite')) return;
-
-  const slug = (location.pathname.split('/').filter(Boolean).pop() || 'index').split('.html')[0];
-  const onContact = slug === 'contact';
-  const variations = {"index":["slate","START HERE / BAMBU","Let’s talk about","your workplace.","If you're weighing up a building, a move or a refurbishment, we'd be happy to talk it through.","Start a conversation"],"about":["terracotta","ABOUT BAMBU / WHAT'S NEXT","Built together.","Big on what matters.","From a small refresh to a complete fit-out, tell us what your space could become.","Talk to BAMBU"],"our-work":["steel","EXPERIENCE / YOUR PROJECT","Experience behind the work.","Ambition for what's next.","Tell us about your space, your goals and what good delivery would mean for you.","Discuss your project"],"tenants":["teal","FOR OCCUPIERS / LET'S TALK","Keep business moving.","We'll coordinate the fit-out.","Let's visit your space and discuss refurbishment or relocation.","Plan a workplace visit"],"landlords":["bronze","FOR PROPERTY OWNERS / THE NEXT LETTING","Make the next letting","count.","Explore test fits, targeted Cat A works and considered refurbishment.","Discuss your building"],"operators":["steel","FOR OPERATORS / THE NEXT WORKSPACE","A viable operating model.","A credible delivery plan.","Capacity, character and practical delivery for your next flexible workspace.","Discuss a potential site"],"approach":["terracotta","FROM IDEA TO DELIVERY","A clearer route","from idea to delivery.","From early feasibility to delivery, let's connect the decisions.","Start a conversation"],"contact":["teal","BAMBU / START HERE","Good projects start","with a conversation.","Tell us about your building, scope or programme. A short discussion is enough.","Email BAMBU"],"commercial-fit-out":["terracotta","FIT-OUT / NEXT STEPS","From the first brief","to the final detail.","Discuss Cat A, Cat B, refurbishment or technically demanding interior works.","Discuss your fit-out"],"workplace-design":["teal","DESIGN / BRING THE BRIEF","A considered design.","A workplace that works.","Let's explore the people, floorplate and priorities behind your brief.","Discuss workplace design"],"construction-management":["steel","DELIVERY / ONE TEAM","Many moving parts.","One coordinated plan.","Discuss the site, scope and programme and how specialists can work together.","Discuss the build"],"furniture-ff-e":["sage","FURNITURE / FINISHING TOUCHES","Character in the details.","Confidence in delivery.","Explore furniture, finishes and lead times within the wider fit-out.","Discuss FF&E"],"av-technology":["steel","TECHNOLOGY / WORKING DAY","Technology that works.","From day one.","Bring AV, data and meeting-room requirements into the design conversation.","Discuss technology"],"maintenance-aftercare":["sage","AFTERCARE / LONG TERM","Built for today.","Supported for tomorrow.","Tell us about the ongoing care or changes your space needs.","Discuss aftercare"],"material-innovation":["bronze","MATERIALS / BETTER CHOICES","Thoughtful specification.","Built to last.","Explore appropriate materials and technical products for your project.","Discuss materials"],"delivery-network":["steel","DELIVERY NETWORK / NEXT STEPS","The right specialists.","Working as one team.","Discuss the expertise your building and programme need.","Start a conversation"],"feasibility":["bronze","FEASIBILITY / FIRST CONVERSATION","Before you commit,","explore what's possible.","A quick review of the building and brief can reveal better options.","Discuss feasibility"],"licence-to-alter":["terracotta","APPROVALS / START EARLY","Plan the approvals.","Protect the programme.","Talk through landlord requirements and technical submissions.","Discuss approvals"],"project-budgeting":["bronze","BUDGET / COMMERCIAL CLARITY","Better decisions","start with a clear budget.","Let's discuss scope and the assumptions that affect the costs.","Discuss your budget"],"journal":["terracotta","IDEAS / INTO PRACTICE","An idea worth exploring?","Let's bring it to life.","Share the brief, building or question you're working through.","Start a conversation"]};
-  const closing = document.querySelector('main .relaunch-final, main .about-outro, main .exp-next, main .approach-outro, main .operator-last-word, main .about-end, main .end-cta');
-  const page = variations[slug];
-  footer.dataset.bambuTone = page?.[0] || 'slate';
-  const invitation = document.createElement('div');
-  invitation.className = 'bambu-footer-invite';
-  invitation.setAttribute('aria-labelledby', 'bambu-footer-invite-title');
-  invitation.innerHTML = '<div class="bambu-footer-invite__inner wrap"><div class="bambu-footer-invite__headline"><p class="bambu-footer-invite__kicker"></p><h2 id="bambu-footer-invite-title"><span class="bambu-footer-invite__first"></span> <span class="bambu-footer-invite__accent"></span></h2><p class="bambu-footer-invite__description"></p></div><div class="bambu-footer-invite__actions"><a class="bambu-footer-invite__cta"><span></span><span aria-hidden="true">↗</span></a></div></div>';
-  invitation.querySelector('.bambu-footer-invite__kicker').textContent = page?.[1] || closing?.querySelector('.kicker')?.textContent.trim() || 'BAMBU / START A CONVERSATION';
-  invitation.querySelector('.bambu-footer-invite__first').textContent = page?.[2] || closing?.querySelector('h2')?.textContent.trim() || "Let's make something worth building.";
-  const accent = invitation.querySelector('.bambu-footer-invite__accent');
-  accent.textContent = page?.[3] || '';
-  if (!accent.textContent) accent.hidden = true;
-  invitation.querySelector('.bambu-footer-invite__description').textContent = page?.[4] || closing?.querySelector('p:not(.kicker)')?.textContent.trim() || 'Tell us about your space and what you want to achieve.';
-  const action = invitation.querySelector('.bambu-footer-invite__cta');
-  action.href = onContact ? '#project-enquiry' : (closing?.querySelector('a.cta')?.getAttribute('href') || 'contact');
-  const audienceActions={tenants:['Discuss your workplace','Office refurbishment'],landlords:['Discuss your property','Landlord refurbishment'],operators:['Discuss a potential site','Flexible workspace']};
-  const audience=audienceActions[slug];
-  if(audience){action.href='contact?type='+encodeURIComponent(audience[1]);}
-  action.firstElementChild.textContent = onContact ? 'Email BAMBU' : audience?.[0] || 'Get in touch';
-  footer.insertBefore(invitation, footer.firstChild);
-  // A single strong concluding invitation, not a second sales block after an explicit project invitation.
-  const lastPanel=document.querySelector('main .bambu-audit-panel:last-child');
-  if(lastPanel){const link=lastPanel.querySelector(':scope > a');if(link&&new URL(link.href).pathname === '/contact'){link.remove();if(!lastPanel.querySelector('.bambu-audit-grid,.bambu-audit-programme,details')&&/NEXT STEP|YOUR BRIEF/.test(lastPanel.querySelector('.kicker')?.textContent||''))lastPanel.remove();}}
-  if(onContact){invitation.hidden=true;}
-  // Shared footer: unframed invitation and a three-pulse arrow cue on every page.
-  action.classList.add('bambu-visit-link');
-  const circle=action.lastElementChild;
-  const arrow=document.createElement('i');
-  arrow.className='bambu-visit-arrow';
-  arrow.textContent=circle.textContent;
-  circle.replaceChildren(arrow);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const pulse=()=>action.classList.add('bambu-visit-cue');
-    if('IntersectionObserver' in window){
-      const observer=new IntersectionObserver(entries=>{
-        if(entries.some(entry=>entry.isIntersecting)){pulse();observer.disconnect();}
-      },{threshold:.6});
-      observer.observe(action);
-    }else pulse();
-  }
-
-  // Remove only standalone, recurring contact panels. Leave project notes,
-  // educational diagrams, resources and decision-making frameworks intact.
-  const repeatSelectors = [
-    'main .relaunch-final',
-    'main .about-outro',
-    'main .exp-next',
-    'main .approach-outro',
-    'main .operator-last-word',
-    'main .about-end',
-    'main .end-cta'
-  ];
-  document.querySelectorAll(repeatSelectors.join(',')).forEach(section => section.remove());
-  document.querySelectorAll('main section.editorial-panel').forEach(section => {
-    const title = (section.querySelector('h2,h3')?.textContent || '').trim();
-    if (/^(discuss your brief|start a conversation|have a particular material in mind\?|discuss a project)$/i.test(title)) {
-      section.remove();
-    }
-  });
-
-  // A deliberate two- or three-link footer, tailored to the current page.
-  // The invitation above is the main contact action, not another long menu.
-  const pageLinks = {
-    index: [['Our services','services'],['About us','about'],['Journal','/journal']],
-    about: [['Meet the Team','team'],['How we work','approach'],['Who we work with','/#bambu-approach']],
-    team: [['Our Story','about'],['Our experience','case-studies']],
-    tenants: [['Workplace design','workplace-design'],['Feasibility','feasibility']],
-    landlords: [['Building feasibility','feasibility'],['Licence to Alter','licence-to-alter']],
-    operators: [['Commercial fit-out','commercial-fit-out'],['FF&E','furniture-ff-e']],
-    contact: [['Our services','services'],['How we work','approach']],
-    approach: [['For occupiers','tenants'],['For landlords','landlords']],
-    'material-innovation': [['Workplace design','workplace-design'],['Contact BAMBU','contact']],
-    journal: [['Our services','services'],['About us','about']]
-  };
-  const brandLine=footer.querySelector('.footer-brand p');
-  if (brandLine) brandLine.textContent='Commercial interiors. London and across the UK.';
-  const links = pageLinks[slug] || [['About us','about'],['How we work','approach']];
-  const footerColumns = footer.querySelector('.footer-top');
-  if (footerColumns) {
-    footerColumns.querySelectorAll(':scope > div:not(.footer-brand)').forEach(column => column.remove());
-    const curated = document.createElement('div');
-    curated.className = 'bambu-footer-curated';
-    curated.setAttribute('aria-label','More from BAMBU');
-    links.forEach(([label, href]) => {
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = label;
-      curated.append(link);
-    });
-    footerColumns.append(curated);
-  }
-  footer.querySelector('.footer-bottom > a[href="#main"]')?.remove();
-  if (onContact) invitation.remove();
+/* One shared review footer, retaining approved company details and consent. */
+(()=>{
+ const footer=document.querySelector('footer.site-footer');if(!footer)return;
+ const slug=(location.pathname.split('/').filter(Boolean).pop()||'index').replace(/\.html$/,'');
+ const top=footer.querySelector('.footer-top'),bottom=footer.querySelector('.footer-bottom'),brand=top?.querySelector('.footer-brand');
+ if(!top||!bottom||!brand)return;
+ footer.classList.remove('cinematic-home-footer');footer.classList.add('bambu-consistent-footer');
+ footer.querySelector('.bambu-footer-invite')?.remove();
+ const invite=document.createElement('div');invite.className='bambu-unified-invite';
+ invite.innerHTML='<div><p class="kicker">BAMBU / START A CONVERSATION</p><h2>Let’s talk about your workplace.</h2><p>Tell us about your space, your plans and the decisions you need to make.</p></div><a class="bambu-unified-contact" href="/contact">Get in touch</a>';
+ if(slug==='contact')invite.querySelector('a').href='#project-enquiry';footer.prepend(invite);
+ const line=brand.querySelector('p');if(line)line.textContent='Commercial interiors. London and across the UK.';
+ top.querySelectorAll(':scope>div:not(.footer-brand)').forEach(e=>e.remove());
+ const links=document.createElement('nav');links.className='bambu-unified-links';links.setAttribute('aria-label','More from BAMBU');
+ links.innerHTML='<a href="/services">Our services</a><a href="/about">About us</a><a href="/team">Meet the Team</a><a href="/furniture-partnership">Cult Furniture partnership</a><a href="/journal">Journal</a><a class="bambu-unified-email" href="mailto:hello@bambuinteriors.co.uk">hello@bambuinteriors.co.uk</a>';
+ top.append(links);const back=bottom.querySelector('a[href="#main"]');if(back)back.textContent='Back to top';
+ document.querySelectorAll('main .relaunch-final,main .about-outro,main .exp-next,main .approach-outro,main .operator-last-word,main .about-end,main .end-cta').forEach(e=>{e.hidden=true;e.classList.add('bambu-redundant-invite')});
 })();
-
+ 
 // Keep the tab's interface colour aligned with BAMBU warm graphite.
 (() => {
  const theme=document.querySelector('meta[name="theme-color"]');
@@ -722,7 +636,7 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
   // The original image and original copy are re-composed, never cloned.
   // Apply to actual sketch-bearing openings only; Cult remains excluded.
   const main=document.querySelector('main#main:not(.bambu-home)');
-  if(main&&!/\/furniture-partnership(?:\.html)?\/?$/.test(location.pathname)){
+  if(main){
    const opening=main.querySelector(':scope>section:first-of-type');
    const oldArt=opening?.querySelector(':scope > .bambu-pencil-scene,:scope > .strategy-sketch,:scope > .team-opening-study,:scope > .pa-art');
    const originalImage=oldArt?.matches('img')?oldArt:oldArt?.querySelector('img');
@@ -730,6 +644,8 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
     const copy=document.createElement('div');copy.className='bambu-paper-copy';
     const art=oldArt.matches('img')?document.createElement('div'):oldArt;
     if(oldArt.matches('img')){oldArt.before(art);art.append(oldArt)}
+    art.classList.remove('bambu-pencil-scene','team-opening-study','pa-art');
+    originalImage.classList.remove('strategy-sketch');
     art.classList.add('bambu-paper-art');
     // Keep the old image/figure and meaningful IDs. Move original top-level
     // text nodes into one readable measure. Navigation stays after the art.
@@ -738,6 +654,34 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
     opening.classList.add('bambu-paper-opening');
     const w=Number(originalImage.getAttribute('width'))||0,h=Number(originalImage.getAttribute('height'))||1;
     opening.dataset.paperArt=w/h>1.75?'panorama':'vignette';
+    const slug=(location.pathname.split('/').filter(Boolean).pop()||'index').replace(/\.html$/,'');
+    const accent={
+     about:['Big on what matters.','red'],services:['to handover.','red'],approach:['Build intelligently.','red'],
+     tenants:['how you work.','slate'],landlords:['next occupier.','bronze'],agents:['how the space could work.','slate'],operators:['work commercially.','sage'],
+     'workplace-design':['planning?','red'],feasibility:['the space will take.','bronze'],'licence-to-alter':['part of the plan.','red'],
+     'fit-out-guide':['a better build.','red'],'office-refurbishment':['existing workplace.','red'],'office-relocation':['your move.','slate'],
+     'construction-management':['Many moving parts.','slate'],'maintenance-aftercare':['opening day.','sage'],
+     'landlord-refurbishment':['next occupier will notice.','bronze'],'flexible-workspace':['not a business plan.','sage'],
+     'project-budgeting':['behind the number.','bronze'],'project-programme':['site team arrives.','slate'],
+     'space-brief':['a project brief.','red'],'lease-decision':['the right move?','slate'],'landlord-readiness':['for the market.','bronze'],
+     'fitout-readiness':['before work starts.','slate'],'project-glossary':['language of fit-out.','bronze'],
+     'working-with-bambu':['from day one.','red'],'material-innovation':['A palette shaped around you.','sage'],
+     team:['Team.','red'],'delivery-network':['One coordinated plan.','slate'],contact:['what you’re planning.','red'],
+     'furniture-partnership':['considered together.','red']
+    }[slug];
+    if(accent){
+     opening.dataset.paperAccent=accent[1];
+     const heading=copy.querySelector('h1');
+     if(heading){
+      const fragment=Array.from(heading.querySelectorAll('span,em')).find(x=>x.textContent.trim()===accent[0]);
+      if(fragment)fragment.classList.add('bambu-heading-accent');
+      else if(heading.textContent.trim().endsWith(accent[0])&&!heading.querySelector('a')){
+       const value=heading.textContent.trim(),prefix=value.slice(0,-accent[0].length);
+       const span=document.createElement('span');span.className='bambu-heading-accent';span.textContent=accent[0];
+       heading.replaceChildren(document.createTextNode(prefix),span);
+      }
+     }
+    }
    }
   }
   // Straightforward mobile reading of the actual five-stage route, without

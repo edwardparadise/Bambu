@@ -142,7 +142,7 @@
     let routeVisible = false;
     const update = () => {
       queued = false;
-      root.classList.toggle('bambu-menu-docked', header.getBoundingClientRect().bottom <= -6);
+      root.classList.toggle('bambu-menu-docked', !root.classList.contains('bambu-natural-editorial')&&header.getBoundingClientRect().bottom <= -6);
       // On the connected-route diagrams the back-to-top button obscured the
       // final legend label; leave this space clear while the route is visible.
       position.hidden = scrollY < 260 || nativeMenu.open || routeVisible;
