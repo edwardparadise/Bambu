@@ -211,3 +211,10 @@ Run 47769440766 passed mobile viewport resize/arrow/native destination checks an
 
 ### Rev09e — final chapter reachability
 Run 47769975483 passed both-direction desktop wheel, mobile native/resize checks and all earlier chapter landings. Only 430×800 final chapter was shorter than the viewport (56.98px Chromium / 46px WebKit), so max scroll prevented exact top alignment. Set minimum footer height to the viewport remainder only, preserving restored footer content sizes and all approved spacing; naturally longer content is not compressed. Retest exact final chapter landing and all other checks. No physical iPhone test claimed.
+
+
+# Original blue Rev09 — full-screen card selection review
+
+8 December 2026. Founder approved the full-screen card browsing method, then requested that it be applied to the original website. Start from the exact restored original source df3857fd9eaeb9ae8508c0f8fbf39d021f352582 (deployed original source c3da6abf3dbef642cdfa9553bc38f51589ff85b6). Preserve all original sections, order, copy, imagery, logo, menu, styles, audience/project/process tabs, links, comparison/study and shared runtime. No changes to other routes or production/access. New branch review/original-blue-stack-20261208.
+
+The previous stack prototype at 55bc13a21089267530306bf6a08a12228f8fe256 passed ordinary interaction checks but failed true overlap geometry: the outgoing card moved away rather than staying beneath the next one. Correct with direct sticky siblings in the existing main containing block, progressive layer order, and native snapping. Do not wrap scenes and break original direct-child selectors. Disable old desktop wheel settling and injected oversized chapter arrows by replacing only the homepage controller; retain the original opening arrow and tab navigation. Extend original swipe selection to the entire scene, no duplicate swipe. Tall content and reduced motion remain naturally scrollable. Remove only arrow-reserved mobile spacing. Keep original footer/workbook. No new button family or palette is introduced. Browser acceptance and physical iPhone review pending. No production deployment without DEPLOY.

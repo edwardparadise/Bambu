@@ -1,0 +1,39 @@
+/* Original Rev09, interaction-only review. No replacement layout/assets.
+   Direct sticky siblings share a containing block, so the later scene
+   paints above the previous scene without an extra scroll wrapper. */
+html.bambu-original-stack{--stack-vh:100vh;scroll-padding-top:0!important;scroll-snap-type:none!important}
+@supports(height:100dvh){html.bambu-original-stack{--stack-vh:100dvh}}
+html.bambu-original-stack,html.bambu-original-stack body{overflow-x:clip!important;overflow-y:visible!important}
+html.bambu-original-stack body main#main.bambu-home{display:block!important;position:relative!important;overflow:visible!important;contain:none!important;transform:none!important;isolation:isolate!important}
+html.bambu-original-stack body main#main.bambu-home>section[data-original-stack]{
+ position:sticky!important;top:0!important;bottom:auto!important;
+ z-index:var(--original-layer)!important;isolation:isolate!important;
+ scroll-snap-align:start!important;scroll-snap-stop:always!important;
+ min-height:var(--stack-vh)!important;
+}
+html.bambu-original-stack body main#main.bambu-home>section.relaunch-hero.home-scene.bambu-immersive:first-of-type[data-original-stack]{
+ min-height:max(0px,calc(var(--stack-vh) - var(--chapter-opening-offset,var(--bambu-header-height,76px))))!important;
+ scroll-snap-align:none!important
+}
+html.bambu-original-stack body main#main.bambu-home>section[data-original-stack][data-stack-tall]{position:relative!important;top:auto!important}
+html.bambu-original-stack body main#main.bambu-home>section[data-original-stack][data-stack-tall] :is(.aud-inner,.work-fullbleed,.process-fullbleed){height:auto!important}
+html.bambu-original-stack body main#main.bambu-home>section.relaunch-utility{position:relative!important;z-index:10!important;scroll-snap-align:start!important;scroll-snap-stop:normal!important}
+html.bambu-original-stack body>footer.cinematic-home-footer{position:relative!important;z-index:11!important;scroll-snap-align:start!important;min-height:0!important}
+html.bambu-original-stack body>header{scroll-snap-align:start!important;scroll-snap-stop:always!important}
+@media(prefers-reduced-motion:no-preference){
+ html.bambu-original-stack.original-stack-ready{scroll-snap-type:y mandatory!important}
+}
+html.bambu-original-stack:has(dialog[open]),html.bambu-original-stack:has(details.mobile-nav[open]),html.bambu-original-stack:has(details.bambu-cross-current[open]),html.bambu-original-stack.bambu-chapter-zoomed{scroll-snap-type:none!important}
+html.bambu-original-stack body main#main.bambu-home [data-home-scene]{touch-action:pan-y pinch-zoom}
+html.bambu-original-stack body main#main.bambu-home [data-home-scene] :is(button,a,input){touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){
+ html.bambu-original-stack{scroll-snap-type:none!important;scroll-behavior:auto!important}
+ html.bambu-original-stack body main#main.bambu-home>section[data-original-stack]{position:relative!important;top:auto!important}
+}
+@media(max-width:700px){
+ /* Original hero and audience spacing: reclaim only the reserved space
+    from the old large chapter arrows; use existing native tab controls. */
+ html.bambu-original-stack body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-tabs{margin-bottom:clamp(15px,3vh,36px)!important}
+ html.bambu-original-stack body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-actions{right:var(--edge)!important}
+ html.bambu-original-stack body main#main.bambu-home>section.why-drawing .why-drawing-reason:last-child{padding-right:0!important}
+}
