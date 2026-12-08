@@ -1,7 +1,7 @@
 name: Blue editorial cards private review
 on:
   push:
-    branches: [review/blue-editorial-cards-20261208]
+    branches: [review/blue-editorial-cards-20261208, review/blue-stacked-cards-20261208]
   workflow_dispatch:
 permissions:
   contents: read

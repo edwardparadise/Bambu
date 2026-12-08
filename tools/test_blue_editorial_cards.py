@@ -28,8 +28,8 @@ def serve():
     threading.Thread(target=s.serve_forever,daemon=True).start()
     try:yield "http://127.0.0.1:"+str(s.server_port)
     finally:s.shutdown();s.server_close()
-def context(browser,origin,w,h):
-    c=browser.new_context(viewport={"width":w,"height":h},is_mobile=w<=700,has_touch=w<=700,device_scale_factor=1,reduced_motion="reduce")
+def context(browser,origin,w,h,motion="reduce"):
+    c=browser.new_context(viewport={"width":w,"height":h},is_mobile=w<=700,has_touch=w<=700,device_scale_factor=1,reduced_motion=motion)
     c.route("**/*",lambda r:r.continue_() if r.request.method in ("GET","HEAD") and r.request.url.startswith((origin+"/","data:","blob:")) else r.abort())
     return c
 def ready(p,origin,path="/"):
@@ -71,8 +71,7 @@ def verify(p,c,origin,w,h):
     for ident,n in [("card-audience-rail",4),("card-project-rail",3),("card-process-rail",5)]:
         r=p.locator("#"+ident);assert r.locator(":scope>[data-card-item]").count()==n
         assert r.evaluate("e=>e.scrollWidth>e.clientWidth+20"),"Horizontal rail missing"
-        if w<=700:
-            assert r.evaluate("""e=>{const r=e.getBoundingClientRect(),c=e.children[1].getBoundingClientRect();return c.left<r.right&&c.right>r.right}"""),"Missing next-card preview"
+        assert r.evaluate("""e=>{const r=e.getBoundingClientRect(),a=e.children[0].getBoundingClientRect(),b=e.children[1].getBoundingClientRect();return Math.abs(a.width-r.width)<=3&&b.left>=r.right-2}"""),"Adjacent card must not peek"
         nav=r.locator("..").locator(".card-selectors a");nav.last.click();p.wait_for_timeout(250)
         assert r.evaluate("e=>e.scrollLeft>30")
         nav.first.click();p.wait_for_timeout(250);assert r.evaluate("e=>e.scrollLeft<=3")
@@ -115,6 +114,40 @@ with serve() as origin,sync_playwright() as pw:
                 p.screenshot(path=str(OUT/f"homepage-{w}-full.png"),full_page=True,animations="disabled")
             results.append(verify(p,c,origin,w,h));assert not err,err
         except Exception as e:failures.append({"viewport":w,"error":str(e),"trace":traceback.format_exc()})
+        finally:c.close()
+    # Normal-motion acceptance: rest at the opening, then inspect the real
+    # sticky layer order and reverse navigation during native scrolling.
+    for w,h in [(1440,900),(390,844),(320,568)]:
+        c=context(browser,origin,w,h,"no-preference");p=c.new_page()
+        try:
+            ready(p,origin);p.wait_for_function("document.documentElement.classList.contains('stack-ready')")
+            p.evaluate("""async()=>{await Promise.all([...document.querySelectorAll('main img')].map(i=>{i.loading='eager';return i.decode()}))}""")
+            p.wait_for_timeout(200)
+            assert p.locator(".stack-chapter").count()==5
+            assert p.evaluate("getComputedStyle(document.documentElement).scrollSnapType==='y mandatory'")
+            p.evaluate("scrollTo(0,0)");p.wait_for_timeout(300)
+            assert p.evaluate("""()=>{const h=document.querySelector('body>header').getBoundingClientRect().height,a=document.querySelector('.card-hero').getBoundingClientRect(),b=document.querySelectorAll('.stack-chapter')[1].getBoundingClientRect();return a.height>=innerHeight-h-4&&b.top>=innerHeight-4}"""),"Opening must occupy the full available viewport"
+            if A.engine=="chromium":p.screenshot(path=str(OUT/f"stack-opening-{w}.png"),animations="disabled")
+            # Temporarily suspend native snap to inspect a genuine intermediate
+            # scroll position; restore it before the real gesture checks.
+            p.evaluate("""()=>{const r=document.documentElement,c=document.querySelectorAll('.stack-chapter')[1],h=document.querySelector('body>header').getBoundingClientRect().height;r.style.setProperty('scroll-snap-type','none','important');scrollTo({top:c.getBoundingClientRect().top+scrollY-h-(innerHeight-h)*.48,behavior:'instant'})}""")
+            p.wait_for_timeout(150)
+            overlap=p.evaluate("""()=>{const cs=[...document.querySelectorAll('.stack-chapter')],h=document.querySelector('body>header').getBoundingClientRect().height,a=cs[0].firstElementChild.getBoundingClientRect(),b=cs[1].firstElementChild.getBoundingClientRect();const top=document.elementFromPoint(innerWidth*.65,Math.min(innerHeight-10,b.top+20));return {priorTop:a.top,nextTop:b.top,priorBottom:a.bottom,header:h,covered:cs[1].contains(top),tall:cs[0].hasAttribute('data-tall')}}""")
+            if w>=390:
+                assert not overlap["tall"],overlap
+            if not overlap["tall"]:
+                assert abs(overlap["priorTop"]-overlap["header"])<=4 and overlap["nextTop"]<overlap["priorBottom"]-10 and overlap["covered"],overlap
+                if A.engine=="chromium":p.screenshot(path=str(OUT/f"stack-transition-{w}.png"),animations="disabled")
+            p.evaluate("""()=>{document.documentElement.style.removeProperty('scroll-snap-type');scrollTo({top:0,behavior:'instant'})}""");p.wait_for_timeout(400)
+            if A.engine=="chromium" and w==390:
+                cdp=c.new_cdp_session(p);swipe(cdp,p,w*.85,h*.76,w*.85,h*.24)
+                p.wait_for_timeout(450)
+                forward=p.evaluate("scrollY");assert forward>100,forward
+                swipe(cdp,p,w*.85,h*.24,w*.85,h*.76);p.wait_for_timeout(450)
+                assert p.evaluate("scrollY")<forward-50
+                cdp.detach()
+            results.append({"stack_viewport":w,"status":"PASS","overlap":overlap})
+        except Exception as e:failures.append({"stack_viewport":w,"error":str(e),"trace":traceback.format_exc()})
         finally:c.close()
     # Preserve original page structure. Validate all active sitemap routes at
     # narrow and desktop widths; record every action's geometry and semantics.
