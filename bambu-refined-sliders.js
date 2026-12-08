@@ -3,7 +3,6 @@
 (() => {
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const stories=[
-    {selector:'.bambu-company-principles__grid',name:'How we work'},
     {selector:'main[data-study="delivery-network"] .about-articles',name:'Delivery principles'},
     {selector:'.operator-roadmap',name:'Operator stages'}
   ];

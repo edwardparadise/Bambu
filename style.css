@@ -2068,3 +2068,61 @@ html.bambu-review-four body main#main .bambu-bronze-resources>nav>a span{color:#
 @media(max-width:750px){html.bambu-review-four body main#main .bambu-bronze-resources{grid-template-columns:1fr!important}.bambu-capabilities-images{gap:20px}}
 @media(max-width:530px){.bambu-capabilities-images{grid-template-columns:1fr}.bambu-capability-feature figure{height:clamp(190px,58vw,310px)}}
 @media(prefers-reduced-motion:reduce){.bambu-capability-feature img,.bambu-bronze-resources>nav>a{transition:none!important}}
+
+
+/* Editorial 05 — concise About, distinct capability accents, practical phases. */
+html.bambu-review-four body main#main.bambu-company-page>:is(.bambu-directors-editorial,.bambu-about-capability,.bambu-company-principles){
+ padding:clamp(35px,6vw,85px) clamp(22px,5.5vw,96px)!important;background:#F4F3EE!important;color:#202123!important;
+ border:0!important;border-top:1px solid #B89B6866!important;margin:0!important;width:100%!important;max-width:none!important
+}
+html.bambu-review-four body main#main.bambu-company-page .bambu-directors-intro{max-width:820px;margin:0 0 30px}
+html.bambu-review-four body main#main.bambu-company-page :is(.bambu-directors-intro,.bambu-about-capability-heading,.bambu-company-principles__heading) h2{
+ font:650 clamp(2.15rem,4.9vw,4.8rem)/1.05 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:-.05em!important;margin:0 0 17px!important;color:#202123!important
+}
+html.bambu-review-four body main#main.bambu-company-page :is(.bambu-directors-intro,.bambu-about-capability-heading,.bambu-company-principles__heading) h2 span{color:#AA4850!important}
+html.bambu-review-four body main#main.bambu-company-page :is(.bambu-directors-intro,.bambu-about-capability-heading,.bambu-company-principles__heading)>.kicker{color:#AA4850!important;font-weight:700;letter-spacing:.13em}
+.bambu-director-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,55px)}
+.bambu-director-pair article{border-top:2px solid #AA4850;padding:18px 0 0}
+.bambu-director-pair article:nth-child(2){border-color:#B89B68}
+.bambu-director-pair h3,.bambu-about-capability-grid h3{font:690 clamp(1.4rem,2.7vw,2.6rem)/1.1 "BAMBU Manrope",Manrope,Arial,sans-serif;letter-spacing:-.035em;color:#202123;margin:0 0 13px}
+.bambu-director-pair p,.bambu-about-capability-grid p,.bambu-directors-intro>p:not(.kicker),.bambu-about-capability-heading>p:not(.kicker){font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.56;max-width:64ch;margin:0 0 12px;color:#343733}
+.bambu-about-capability-heading{max-width:840px;margin-bottom:28px}
+.bambu-about-capability-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,44px)}
+.bambu-about-capability-grid article{min-width:0;display:block}
+.bambu-about-capability-grid article img{display:block;width:100%;height:clamp(200px,25vw,330px);object-fit:cover;object-position:center;border-radius:0 25px 0 0}
+.bambu-about-capability-grid article>div{border-top:3px solid #AA4850;padding:17px 0}
+.bambu-about-capability-grid article:nth-child(2)>div{border-color:#B89B68}
+.bambu-about-capability-grid article:nth-child(3)>div{border-color:#007B9B}
+.bambu-about-capability-grid article:nth-child(4)>div{border-color:#34464A}
+.bambu-about-image-credit{font-size:.72rem;color:#67645C;margin:12px 0 0}
+html.bambu-review-four body main#main.bambu-company-page .bambu-company-principles__grid.bambu-static-principles{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(15px,3vw,28px)!important;
+ overflow:visible!important;scroll-snap-type:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;transform:none!important
+}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article{
+ min-width:0!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;
+ flex:none!important;scroll-snap-align:none!important;padding:clamp(17px,3vw,32px)!important;background:#AA4850!important;color:#F4F3EE!important;border:0!important;border-radius:0 22px 0 0!important
+}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(2){background:#D8B570!important;color:#202123!important}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(3){background:#34464A!important;color:#F4F3EE!important}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(4){background:#007D9D!important;color:#fff!important}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article :is(span,h3,p){color:inherit!important}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles h3{font-size:clamp(1.2rem,2.8vw,2rem)!important;line-height:1.12!important;letter-spacing:-.034em!important;margin:10px 0 12px!important}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles p{font-size:clamp(.83rem,1.3vw,1rem)!important;line-height:1.46!important}
+html.bambu-review-four body main#main .bambu-capabilities-headline{margin-bottom:clamp(20px,3vw,37px)}
+html.bambu-review-four body main#main .bambu-capability-feature:nth-child(1){--cap-colour:#AA4850;--cap-band:#AA4850}
+html.bambu-review-four body main#main .bambu-capability-feature:nth-child(2){--cap-colour:#866600;--cap-band:#E3B927}
+html.bambu-review-four body main#main .bambu-capability-feature:nth-child(3){--cap-colour:#24713D;--cap-band:#43A960}
+html.bambu-review-four body main#main .bambu-capability-feature:nth-child(4){--cap-colour:#006D8A;--cap-band:#00B9EB}
+html.bambu-review-four body main#main .bambu-capability-feature-copy{border-top:7px solid var(--cap-band,var(--cap-colour))!important}
+html.bambu-review-four body main#main>section.bambu-practical-process .bambu-phase-headline h1{font:650 clamp(2.55rem,5.4vw,5.6rem)/1.04 "BAMBU Manrope",Manrope,Arial,sans-serif!important;letter-spacing:-.052em!important;color:#202123!important;margin:0 0 18px!important}
+html.bambu-review-four body main#main>section.bambu-practical-process .bambu-phase-headline h1 em{color:#AA4850!important;font-style:normal!important;font-weight:inherit!important}
+html.bambu-review-four body main#main .bambu-practical-stage{position:relative;padding:clamp(21px,3.4vw,38px) 0!important;border-top:1px solid #B89B6866!important}
+html.bambu-review-four body main#main .bambu-practical-stage-label>span{display:inline-flex;align-items:center;justify-content:center;min-width:43px;min-height:43px;padding:5px;color:white;background:#AA4850;font-size:1.08rem;font-weight:700;border-radius:0 10px 0 0}
+html.bambu-review-four body main#main .bambu-practical-stage:nth-of-type(2) .bambu-practical-stage-label>span{background:#B89B68;color:#202123}
+html.bambu-review-four body main#main .bambu-practical-stage:nth-of-type(3) .bambu-practical-stage-label>span{background:#34464A}
+html.bambu-review-four body main#main .bambu-practical-stage:nth-of-type(4) .bambu-practical-stage-label>span{background:#006D8A}
+html.bambu-review-four body main#main .bambu-practical-stage:nth-of-type(5) .bambu-practical-stage-label>span{background:#202123}
+html.bambu-review-four body main#main .bambu-practical-output{background:#EDE7DC!important;padding:12px 15px!important;border:0!important;border-left:3px solid #B89B68!important}
+@media(max-width:700px){.bambu-director-pair,.bambu-about-capability-grid{grid-template-columns:1fr;gap:22px}.bambu-about-capability-grid article img{height:clamp(200px,60vw,340px)}html.bambu-review-four body main#main.bambu-company-page .bambu-company-principles__grid.bambu-static-principles{gap:9px!important}html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article{padding:15px 12px!important}}
+@media(max-width:350px){html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles p{font-size:.8rem!important}}

@@ -556,7 +556,6 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
 (() => {
   const zones = [
     ['main.r2-operators .operator-intelligence', ['MEMBER', 'LAYOUT', 'SERVICES', 'OPERATIONS']],
-    ['main.bambu-company-page .bambu-company-principles', ['CLIENT', 'DESIGN', 'COST', 'DELIVERY']],
     ['main.innovation-page .r2-responsibility', ['REUSE', 'MATERIALS', 'PEOPLE', 'OPERATION']],
     ['main.r2-tenants .occupier-tech', ['BRIEF', 'TECHNOLOGY', 'APPROVALS', 'HANDOVER']],
     ['main[data-study="delivery-network"] .bambu-editorial-journey', ['SCOPE', 'SPECIALISTS', 'COORDINATION', 'DELIVERY']]
@@ -574,13 +573,6 @@ document.querySelectorAll('a[href="operators"]').forEach(link=>{const text=link.
       notes.append(span);
     });
     section.append(notes);
-  }
-  const principles=document.querySelector('main.bambu-company-page .bambu-company-principles__heading');
-  if(principles && !principles.querySelector('.bambu-slider-cue')){
-    const p=document.createElement('p');
-    p.className='bambu-slider-cue';
-    p.textContent='Explore the four principles using the arrows.';
-    principles.append(p);
   }
 })();
 
@@ -628,6 +620,7 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
  root.classList.add('bambu-natural-editorial');
  function mount(){
   root.dataset.editorialMounted='true';
+  for(const a of document.querySelectorAll('main a[href]')){const u=new URL(a.href,location.href);if(u.origin===location.origin&&/^\/delivery-network(?:\.html)?\/?$/.test(u.pathname)){a.href='/approach';if(/delivery network/i.test(a.textContent))a.textContent='How we work';}}
   const menu=document.querySelector('header details.mobile-nav');
   if(menu){
    const samePage=menu.querySelector('a[data-bambu-primary-nav="clients"]');
