@@ -37,7 +37,7 @@ def ready(p,origin,path="/"):
     p.evaluate("document.fonts.ready");p.wait_for_timeout(180)
     reject=p.get_by_role("button",name="Reject optional",exact=True)
     if reject.count() and reject.first.is_visible():reject.first.click(timeout=4000)
-    p.wait_for_function("document.documentElement.classList.contains('original-stack-ready')",timeout=5000)
+    p.wait_for_function("document.documentElement.classList.contains('deck-ready')",timeout=5000)
 def swipe(cdp,p,x1,y1,x2,y2):
     cdp.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[{"x":x1,"y":y1}]})
     for n in range(1,15):
@@ -46,65 +46,81 @@ def swipe(cdp,p,x1,y1,x2,y2):
         p.wait_for_timeout(22)
     cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]});p.wait_for_timeout(600)
 
+
+def go(p,i):
+    p.locator(".deck-navigation select").select_option(str(i))
+    p.wait_for_timeout(800)
+    p.wait_for_function("""i=>{const a=[...document.querySelectorAll('.deck-anchor')][i],h=document.querySelector('body>header');return Math.abs(a.getBoundingClientRect().top-h.getBoundingClientRect().bottom)<=5}""",arg=i,timeout=7000)
+
 def verify(p,c,origin,w,h,motion):
     chapters=p.locator("main.bambu-home>section[data-original-stack]")
-    assert chapters.count()==5
+    assert chapters.count()==6
     assert p.locator(".chapter-nav-pair").count()==0
-    assert p.locator("main.bambu-home>section.relaunch-hero").count()==1
-    assert p.locator(".why-drawing-art img").count()==1
+    assert p.locator(".relaunch-utility").count()==0
+    assert p.locator("main .deck-contact footer.site-footer").count()==1
+    assert p.locator(".deck-contact-details .deck-workbook").get_attribute("href").endswith("office-move-and-refurbishment-workbook.pdf")
+    assert p.locator(".deck-contact-details .bambu-company-registration").count()==1
     assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"Page overflow"
-    p.evaluate("scrollTo({top:0,behavior:'instant'})");p.wait_for_timeout(500)
-    assert p.evaluate("""()=>{const a=document.querySelector('.relaunch-hero').getBoundingClientRect(),b=document.querySelector('#bambu-approach').getBoundingClientRect();return a.bottom>=innerHeight-4&&b.top>=innerHeight-4}"""),"Opening must fill screen; next card must not peek"
+    go(p,0)
+    initial=p.evaluate("""()=>{const h=document.querySelector('body>header').getBoundingClientRect(),a=document.querySelector('.relaunch-hero').getBoundingClientRect(),b=document.querySelector('#bambu-approach').getBoundingClientRect();return {header:h.bottom,opening:a.top,bottom:a.bottom,next:b.top,height:innerHeight}}""")
+    assert abs(initial["opening"]-initial["header"])<=5 and initial["bottom"]>=initial["height"]-4 and initial["next"]>=initial["height"]-4,initial
+    if A.engine=="chromium":p.screenshot(path=str(OUT/f"opening-{w}-{motion}.png"),animations="disabled")
+    overlap={"reduced_motion":True}
     if motion=="no-preference":
-        assert p.evaluate("getComputedStyle(document.documentElement).scrollSnapType==='y mandatory'")
-        p.evaluate("""()=>{document.documentElement.style.setProperty('scroll-snap-type','none','important');const a=document.querySelector('#bambu-approach');scrollTo({top:Math.max(0,a.getBoundingClientRect().top+scrollY-innerHeight*.48),behavior:'instant'})}""")
-        p.wait_for_timeout(180)
-        overlap=p.evaluate("""()=>{const a=document.querySelector('.relaunch-hero'),b=document.querySelector('#bambu-approach'),r=a.getBoundingClientRect(),s=b.getBoundingClientRect(),top=document.elementFromPoint(innerWidth*.65,Math.min(innerHeight-8,s.top+15));return {priorTop:r.top,nextTop:s.top,priorBottom:r.bottom,covered:b.contains(top),tall:a.hasAttribute('data-stack-tall'),position:getComputedStyle(a).position,mainOverflow:getComputedStyle(a.parentElement).overflowY,bodyOverflow:getComputedStyle(document.body).overflowY}}""")
-        if w>=390:assert not overlap["tall"],overlap
-        if not overlap["tall"]:
-            assert abs(overlap["priorTop"])<=4 and overlap["nextTop"]<overlap["priorBottom"]-10 and overlap["covered"],overlap
-            if A.engine=="chromium":p.screenshot(path=str(OUT/f"overlap-{w}.png"),animations="disabled")
-        p.evaluate("""()=>{document.documentElement.style.removeProperty('scroll-snap-type');scrollTo({top:0,behavior:'instant'})}""");p.wait_for_timeout(350)
-        if A.engine=="chromium" and w==390:
-            cdp=c.new_cdp_session(p);swipe(cdp,p,w*.86,h*.78,w*.86,h*.22);p.wait_for_timeout(450)
-            forward=p.evaluate("scrollY");assert forward>100,forward
-            swipe(cdp,p,w*.86,h*.22,w*.86,h*.78);p.wait_for_timeout(450)
-            assert p.evaluate("scrollY")<forward-50;cdp.detach()
-    else:
-        assert p.evaluate("getComputedStyle(document.documentElement).scrollSnapType==='none'")
-        overlap={"reduced_motion":True}
-    # Disable snap while checking direct control access, so automated
-    # element scrolling does not change the chapter under the click.
-    p.evaluate("document.documentElement.style.setProperty('scroll-snap-type','none','important')")
-    for selector,count in [('[data-home-scene="02B"]',4),('[data-home-scene="03C"]',3),('[data-home-scene="04B"]',5)]:
-        scene=p.locator(selector);tabs=scene.locator('[role=tab]')
+        p.evaluate("""()=>{const r=document.documentElement,a=document.querySelectorAll('.deck-anchor')[1],h=document.querySelector('body>header').getBoundingClientRect().height;r.style.setProperty('scroll-snap-type','none','important');scrollTo({top:a.getBoundingClientRect().top+scrollY-h-(innerHeight-h)*.45,behavior:'instant'})}""")
+        p.wait_for_timeout(300)
+        overlap=p.evaluate("""()=>{const a=document.querySelector('.relaunch-hero'),b=document.querySelector('#bambu-approach'),r=a.getBoundingClientRect(),s=b.getBoundingClientRect(),h=document.querySelector('body>header').getBoundingClientRect().bottom,top=document.elementFromPoint(innerWidth*.67,Math.min(innerHeight-8,s.top+15));return {priorTop:r.top,nextTop:s.top,priorBottom:r.bottom,header:h,covered:b.contains(top),lift:a.style.getPropertyValue('--deck-lift'),priorHeight:r.height,available:innerHeight-h}}""")
+        assert overlap["nextTop"]<overlap["priorBottom"]-10 and overlap["covered"] and float(overlap["lift"].replace("px",""))>0,overlap
+        if overlap["priorHeight"]<=overlap["available"]+4:assert abs(overlap["priorTop"]-overlap["header"])<=5,overlap
+        if A.engine=="chromium":p.screenshot(path=str(OUT/f"overlap-{w}.png"),animations="disabled")
+        p.evaluate("document.documentElement.style.removeProperty('scroll-snap-type')")
+    go(p,1)
+    for card,selector,count in [(1,'[data-home-scene="02B"]',4),(3,'[data-home-scene="03C"]',3),(4,'[data-home-scene="04B"]',5)]:
+        go(p,card);scene=p.locator(selector);tabs=scene.locator('[role=tab]')
         assert tabs.count()==count
-        scene.evaluate("e=>e.closest('section').scrollIntoView({block:'start',behavior:'instant'})")
-        p.wait_for_timeout(180)
         for i in [count-1,0]:
-            tabs.nth(i).click()
+            tabs.nth(i).click(timeout=7000)
             assert tabs.nth(i).get_attribute("aria-selected")=="true"
             assert scene.locator('[role=tabpanel]:visible').count()==1
-    # Original slider, study, and project route.
-    p.evaluate("scrollTo({top:0,behavior:'instant'})");p.wait_for_timeout(250)
+            if card==1:
+                assert scene.evaluate("""e=>{const a=e.querySelector('.aud-tabs').getBoundingClientRect(),b=e.querySelector('.aud-panel:not([hidden]) .aud-actions').getBoundingClientRect();return b.top>=a.bottom-1}"""),"Audience buttons cover selector"
+        if A.engine=="chromium":p.screenshot(path=str(OUT/f"card-{card}-{w}-{motion}.png"),animations="disabled")
+    go(p,5)
+    assert p.locator(".deck-contact-email").get_attribute("href")=="mailto:hello@bambuinteriors.co.uk"
+    assert p.locator(".deck-contact .bambu-footer-invite__cta").get_attribute("href")=="/contact"
+    p.locator(".deck-contact-details>summary").click(timeout=7000)
+    assert p.locator(".deck-contact-details").evaluate("e=>e.open")
+    assert p.locator(".deck-contact-details .deck-workbook").is_visible()
+    p.locator(".deck-contact-details>summary").click(timeout=7000)
+    if A.engine=="chromium":p.screenshot(path=str(OUT/f"contact-{w}-{motion}.png"),animations="disabled")
+    go(p,0)
     slider=p.locator("[data-bambu-hero-range]");slider.focus();slider.press("Home")
     assert slider.input_value()=="0"
     slider.evaluate("e=>{e.value='50';e.dispatchEvent(new Event('input',{bubbles:true}))}")
-    p.locator("[data-study-open]").click();assert p.locator("#design-study-modal[open]").count()==1
+    p.locator("[data-study-open]").click(timeout=7000);assert p.locator("#design-study-modal[open]").count()==1
     p.locator("[data-study-close]").click();slider.press("End");assert slider.input_value()=="100"
-    p.locator('[data-home-scene="03C"]').evaluate("e=>e.closest('section').scrollIntoView({block:'start',behavior:'instant'})")
-    p.locator("#w-p-0 a.underlink").click();p.wait_for_url("**/case-studies#case-havas")
+    if A.engine=="chromium" and w==390 and motion=="no-preference":
+        go(p,0);cdp=c.new_cdp_session(p);swipe(cdp,p,w*.87,h*.79,w*.87,h*.26);p.wait_for_timeout(450)
+        forward=p.evaluate("scrollY");assert forward>100,forward
+        swipe(cdp,p,w*.87,h*.26,w*.87,h*.79);p.wait_for_timeout(450)
+        assert p.evaluate("scrollY")<forward-40
+        cdp.detach()
+    go(p,3)
+    if w<=700:
+        menu=p.locator("header details.mobile-nav");menu.locator(":scope>summary").click(timeout=7000);assert menu.evaluate("e=>e.open")
+        assert menu.locator("a[href='/services']").count()>=1
+        menu.locator(":scope>summary").click(timeout=7000)
+    else:assert p.locator("header nav.desktop-nav a[href='/services']").count()==1
+    p.locator("#w-p-0 a.underlink").click(timeout=7000);p.wait_for_url("**/case-studies#case-havas")
     assert p.locator("#case-havas").count()==1
-    return {"width":w,"motion":motion,"status":"PASS","overlap":overlap}
+    return {"width":w,"motion":motion,"status":"PASS","opening":initial,"overlap":overlap}
 results=[];failures=[]
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
     for w,h,motion in [(1440,900,"no-preference"),(390,844,"no-preference"),(320,568,"no-preference"),(390,844,"reduce")]:
         c=context(browser,origin,w,h,motion);p=c.new_page();err=[];p.on("pageerror",lambda e:err.append(str(e)))
         try:
-            ready(p,origin)
-            p.wait_for_timeout(500)
-            if A.engine=="chromium":p.screenshot(path=str(OUT/f"opening-{w}-{motion}.png"),animations="disabled")
+            ready(p,origin);p.wait_for_timeout(500)
             results.append(verify(p,c,origin,w,h,motion));assert not err,err
         except Exception as e:failures.append({"viewport":w,"motion":motion,"error":str(e),"trace":traceback.format_exc()})
         finally:c.close()
