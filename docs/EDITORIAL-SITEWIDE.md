@@ -18,3 +18,7 @@ Shared site.js additive adapter, style.css additive editorial rules, targeted gu
 
 ## Acceptance follow-up
 See [Editorial acceptance checkpoint, 8 December 2026](EDITORIAL-ACCEPTANCE-20261208.md) for the verified prior CI failure, refined route classification, consent candidate and outstanding checks. The earlier route plan is retained as history; the new checklist is the target for the candidate. No production approval.
+
+
+## Curated mobile presentation follow-up
+See [Mobile editorial pitch](MOBILE-PITCH-20261208.md). The earlier generic adapter is replaced with a source-derived mobile summary, and the complete classic source remains. Review-only candidate pending acceptance.

@@ -210,3 +210,22 @@ html.bambu-original-stack.mobile-deck body .deck-contact footer.site-footer.cine
 /* A visitor can always choose ordinary reading. The edge and translucency
    exist only during actual movement; stationary scenes stay opaque. */
 @media(prefers-reduced-motion:reduce){html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]{opacity:1!important;outline:0!important;will-change:auto!important}}
+
+
+/* Editorial rhythm: keep the original reveal and imagery, but do not pad
+   shorter informational scenes to a whole empty viewport. */
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]:not(.relaunch-hero):not(.deck-contact){min-height:0!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section.why-drawing[data-original-stack]>.why-drawing-inner,
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="02B"] .aud-inner,
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="03C"] .work-fullbleed,
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home [data-home-scene][data-home-scene][data-home-scene="04B"] .process-fullbleed{min-height:clamp(390px,66svh,610px)!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]>.bambu-home-peek{
+ display:flex!important;position:relative!important;align-items:center!important;min-height:44px!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:9px clamp(20px,6vw,42px)!important;background:#F4F3EE!important;color:#202123!important;border:0!important;border-top:1px solid #B89B6870!important;border-radius:15px 15px 0 0!important;font-size:.88rem!important;font-weight:700!important;text-decoration:none!important;line-height:1.25!important;z-index:4!important;
+}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]>.bambu-home-peek:focus-visible{outline:2px solid #B89B68!important;outline-offset:-3px!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack][data-deck-entering]{outline-color:#B89B6860!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>.deck-anchor{scroll-snap-stop:normal!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack].deck-contact,
+html.bambu-original-stack.mobile-deck body .deck-contact footer.site-footer.cinematic-home-footer{min-height:clamp(480px,78svh,760px)!important}
+html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]>.bambu-home-peek.bambu-pitch-peek-once{animation:bambu-pitch-peek-lift .44s ease-out 1 both}
+@media(prefers-reduced-motion:reduce){html.bambu-original-stack.mobile-deck.deck-ready body main#main.bambu-home>section[data-original-stack]>.bambu-home-peek{animation:none!important}}

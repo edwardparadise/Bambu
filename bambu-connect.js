@@ -3,6 +3,7 @@
   const header = document.querySelector('body > header');
   if (!header) return;
   const root = document.documentElement;
+  const simpleMenu=root.classList.contains('bambu-simple-menu');
   const menuWordmark = header.querySelector('img.unified-wordmark');
   const measureHeader = () => {
     root.style.setProperty('--bambu-header-height', header.offsetHeight + 'px');
@@ -65,12 +66,12 @@
       const row = entry.matches('a') ? entry : entry.querySelector(':scope > summary');
       if (!row) return;
       row.setAttribute('data-cross-row','');
-      row.style.setProperty('min-height',entry.matches('.bambu-mobile-contact')?'56px':'var(--paired-tile-min,clamp(102px,30vw,132px))','important');
-      if (!entry.matches('.bambu-mobile-contact')) row.setAttribute('data-paired-index',String(i+1).padStart(2,'0'));
+      row.style.setProperty('min-height',simpleMenu?'48px':entry.matches('.bambu-mobile-contact')?'56px':'var(--paired-tile-min,clamp(102px,30vw,132px))','important');
+      if (!simpleMenu&&!entry.matches('.bambu-mobile-contact')) row.setAttribute('data-paired-index',String(i+1).padStart(2,'0'));
       row.style.setProperty('font-size','clamp(.88rem,3.85vw,1.125rem)','important');
       row.style.setProperty('font-weight','700','important');
       row.style.setProperty('letter-spacing','.015em','important');
-      row.style.setProperty('text-transform','uppercase','important');
+      row.style.setProperty('text-transform',simpleMenu?'none':'uppercase','important');
       entry.setAttribute('data-cross-enter','');
       entry.style.setProperty('--cross-delay', (180 + Math.floor(i / 2) * 65) + 'ms');
       entry.style.setProperty('--cross-side', i % 2 ? '42px' : '-42px');
@@ -107,7 +108,7 @@
     }
     function traceTile(event) {
       const tile = event.target.closest('.mobile-expertise > summary, .mobile-nav > nav > a');
-      if (!tile || !nativeMenu.open || reducedMotion.matches || !line.animate) return;
+      if (simpleMenu || !tile || !nativeMenu.open || reducedMotion.matches || !line.animate) return;
       if (event.type === 'focusin' && !tile.matches(':focus-visible')) return;
       if (event.type === 'pointerover' && (event.pointerType !== 'mouse' || tile.contains(event.relatedTarget))) return;
       if (light.parentNode === tile && sweep?.playState === 'running') return;

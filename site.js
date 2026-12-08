@@ -8,35 +8,16 @@
   const desktop=document.querySelector('header .desktop-nav');
   const mobile=document.querySelector('header .mobile-nav > nav');
   if(!desktop || !mobile) return;
+  // Seven direct destinations. The pages themselves explain their related services.
+  document.documentElement.classList.add('bambu-simple-menu');
   const groups=[
-    {id:'about',name:'About us',intro:'The people and partnership behind BAMBU.',links:[
-      ['Our Story','about','The BAMBU brand and the experience behind it.'],
-      ['Meet the Team','team','The people behind the work.']]},
-    {id:'experience',name:'Our experience',href:'case-studies',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
-    {id:'services',name:'Our services',intro:'Six connected capabilities, from first brief through to handover.',links:[
-      ['Strategy & Design','workplace-design','Briefs, test fits and technical design.','practice-scope.svg'],
-      ['Commercial Fit-Out','commercial-fit-out','New workplaces and upgrades to existing offices.','delivery-trades.svg'],
-      ['Construction Management','construction-management','Commercial control and accountable coordination.','practice-coordinate.svg'],
-      ['Furniture & Finishes','furniture-ff-e','Workstations, breakout furniture and FF&E.','practice-scope.svg'],
-      ['AV & Technology','av-technology','Connected meeting rooms and integrated systems.','tech-network-av.svg'],
-      ['Aftercare','maintenance-aftercare','Support beyond practical completion.','practice-specialists.svg'],
-      ['Furniture Partnership','furniture-partnership','Meet our furniture partner.']]},
-    {id:'approach',name:'How we work',intro:'Understand the brief, make the decisions, deliver the detail.',links:[
-      ['Our Approach','approach','Five connected stages from brief to handover.','practice-coordinate.svg'],
-      ['Materials & Specification','material-innovation','Character, performance and product evidence.','tech-environment.svg'],
-      ['Delivery Network','delivery-network','The right specialist team for the project.','practice-specialists.svg'],
-      ['Feasibility & Test Fits','feasibility','Compare layouts and building options.'],
-      ['Fit-Out Guide','fit-out-guide','Understand the steps before committing.'],
-      ['Budgeting','project-budgeting','Understand the allowances that shape the budget.'],
-      ['Programme','project-programme','See how design, approvals and construction fit together.'],
-      ['Licence to Alter','licence-to-alter','Understand landlord approvals.']]},
-    {id:'clients',name:'Who we work with',intro:'A more considered response to every property and brief.',links:[
-      ['Occupiers','tenants','Workplaces built around people.','practice-scope.svg'],
-      ['Workspace Operators','operators','Flexible office spaces that work commercially.','operator-capacity.svg'],
-      ['Landlords','landlords','Refurbish and reposition space for its next occupier.','operator-landlord-meeting.svg'],
-      ['Agents','agents','Test fits, scope and viewing support for prospects.','practice-scope.svg']]},
+    {id:'about',name:'About us',href:'/about',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'experience',name:'Our experience',href:'/case-studies',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'services',name:'Our services',href:'/services',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'approach',name:'How we work',href:'/approach',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
+    {id:'clients',name:'Who we work with',href:'/#bambu-approach',desktopClass:'bambu-nav-cases',mobileClass:'bambu-mobile-cases'},
     {id:'journal',name:'Journal',href:'/journal',desktopClass:'bambu-nav-cases bambu-nav-journal',mobileClass:'bambu-mobile-cases bambu-mobile-journal'},
-    {id:'contact',name:'Get in touch',href:'contact',desktopClass:'nav-contact',mobileClass:'bambu-mobile-contact'}
+    {id:'contact',name:'Get in touch',href:'/contact',desktopClass:'nav-contact',mobileClass:'bambu-mobile-contact'}
   ];
   // Editorial text navigation: no decorative image tiles or faux-thumbnail boxes.
   const link=(entry)=>'<a class="bambu-nav-link" href="'+entry[1]+'"><span class="bambu-nav-link__copy"><strong>'+entry[0]+'</strong><small>'+entry[2]+'</small></span><span class="bambu-nav-link__arrow" aria-hidden="true">↗</span></a>';
@@ -772,8 +753,12 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
    a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(history.length>1){e.preventDefault();history.back()}});
    group.append(a);
   }
-  const next=mode==='classic'?'cards':'classic',u=new URL(location.href);u.searchParams.set('view',next);
-  const a=link(next==='classic'?'Use classic website':'Use card view',u.href);a.dataset.bambuViewToggle=next;
+  const u=new URL(location.href);
+  const detail=u.searchParams.get('detail')==='1'||(u.hash.startsWith('#pitch-source-'));
+  const next=mode==='classic'||detail?'cards':'classic';
+  u.searchParams.delete('detail');u.searchParams.set('view',next);
+  if(u.hash.startsWith('#pitch-'))u.hash='';
+  const a=link(next==='classic'?'Classic website':'Card view',u.href);a.dataset.bambuViewToggle=next;
   a.addEventListener('click',()=>{try{localStorage.setItem(preference,next)}catch{}});
   group.append(a);
   const offices=panel.querySelector('.paired-menu-offices');panel.insertBefore(group,offices||null);
@@ -783,9 +768,8 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
 })();
 
 
-/* BAMBU — editorial site-wide review. 8 December 2026.
-   The website remains ordinary, addressable HTML. Only source-verified
-   storytelling groups become vertical cards on touch-size displays. */
+/* BAMBU editorial presentation — curated mobile pitch. Desktop and classic
+   keep the original source, including technical content, forms and URLs. */
 (()=>{
  const root=document.documentElement,main=document.querySelector('main#main');
  if(!main)return;
@@ -793,221 +777,1675 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
  const routes=new Set(['index','tenants','landlords','agents','operators','approach','services','contact','feasibility','licence-to-alter','fit-out-guide','office-refurbishment','office-relocation','workplace-design','commercial-fit-out','construction-management','furniture-ff-e','furniture-partnership','av-technology','maintenance-aftercare','landlord-refurbishment','flexible-workspace','project-budgeting','project-programme','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','working-with-bambu','material-innovation','about','team','delivery-network','journal','case-studies','journal-higher-risk-buildings','journal-introducing-bambu','privacy']);
  if(!routes.has(slug))return;
  root.classList.add('bambu-editorial-review');
- const utility=new Set(['agents','contact','feasibility','licence-to-alter','fit-out-guide','office-refurbishment','office-relocation','furniture-partnership','maintenance-aftercare','flexible-workspace','project-budgeting','project-programme','space-brief','lease-decision','landlord-readiness','fitout-readiness','project-glossary','about','team','journal','journal-higher-risk-buildings','journal-introducing-bambu','privacy']);
- const small=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
- let mode='cards';try{mode=localStorage.getItem('bambu-mobile-view-v1')||mode}catch{}
- const request=new URLSearchParams(location.search).get('view');
- if(request==='cards'||request==='classic')mode=request;
- const deck=small.matches&&mode!=='classic'&&slug!=='index'&&!utility.has(slug);
- if(deck)root.classList.add('bambu-editorial-deck');
- const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const selectors=[
-  '.services-grid.bambu-four-capability-grid > a.service-tile',
-  '.tube-stations > li',
-  '.strategy-panels > article.strategy-stage',
-  '.asset-roadmap > li',
-  '.operator-roadmap > li',
-  '.bambu-journey-steps > li',
-  'article.guide-step',
-  '[data-delivery-sequence] [data-phase-panel]',
-  '.bambu-company-principles__grid > article',
-  'main[data-study="delivery-network"] .about-articles > article'
- ];
- const routeLabels={
-  services:'Discuss your workplace project',
-  approach:'Start with a conversation',
-  'workplace-design':'Explore your space',
-  'case-studies':'Put that experience to work',
-  tenants:'Discuss your next workplace',
-  landlords:'Discuss your building',
-  operators:'Discuss your workspace',
-  agents:'Discuss a property or brief'
- };
  function enhance(){
-  if(root.dataset.editorialMounted)return;root.dataset.editorialMounted='true';
-  // Only decorative arrow glyphs are replaced; link text, attributes,
-  // interactive controls, form actions and media remain the originals.
+  root.dataset.editorialMounted='true';
   for(const a of main.querySelectorAll('a.cta,a.underlink,a.text-link,a.bambu-visit-link')){
    if(a.closest('form,[role=tablist],nav,.bambu-cs-photo-track')||a.hasAttribute('download')||a.querySelector('img,video,input,button'))continue;
    const href=a.getAttribute('href');if(!href||/^(mailto:|tel:|javascript:)/i.test(href))continue;
    let url;try{url=new URL(href,location.href)}catch{continue}if(url.origin!==location.origin)continue;
-   a.classList.add('editorial-action');
-   if(a.classList.contains('cta'))a.classList.add('editorial-primary');
-   for(const glyph of a.querySelectorAll('[aria-hidden=true]')){
-    if(/^[↗→]$/.test(glyph.textContent.trim()))glyph.textContent='→';
-   }
+   a.classList.add('editorial-action');if(a.classList.contains('cta'))a.classList.add('editorial-primary');
   }
-  if(!deck)return;
-  const header=document.querySelector('body>header');
-  const groupItems=new Map();
-  for(const selector of selectors){
-   for(const node of main.querySelectorAll(selector)){
-    if(node.closest('form,.faq-section,.bambu-cs-photo-track,[data-delivery-checklist]'))continue;
-    const parent=node.parentElement;
-    if(!groupItems.has(parent))groupItems.set(parent,new Set());
-    groupItems.get(parent).add(node);
-   }
-  }
-  const nested=new Set(),containers=new Set();
-  for(const [parent,set] of groupItems){
-   if(set.size<2)continue;
-   parent.classList.add('editorial-sequence');
-   for(let e=parent;e&&e!==main;e=e.parentElement){e.classList.add('editorial-story-container');containers.add(e)}
-   const items=[...set];
-   for(const item of items){
-    item.hidden=false;item.inert=false;item.removeAttribute('data-inactive');item.removeAttribute('aria-hidden');
-    if(item.getAttribute('role')==='tabpanel'){item.removeAttribute('role');item.removeAttribute('aria-labelledby')}
-    if(item.getAttribute('tabindex')==='0')item.removeAttribute('tabindex');
-    nested.add(item);
-   }
-  }
-  // A page's existing hero, explanation, gallery or next-step section is
-  // a card. Group wrappers keep their headings with the following sequence.
-  // Do not create empty cards or split unrelated small proof points.
-  // Case studies have a real opening wrapper around the introductory
-  // section and horizontal gallery. Keep the gallery intact as one chapter.
-  const opening=slug==='case-studies'?main.querySelector(':scope>.bambu-cs-opening'):null;
-  if(opening){opening.classList.add('editorial-story-container');containers.add(opening)}
-  const direct=[...main.children].flatMap(e=>e===opening?[...e.children]:[e])
-   .filter(e=>e.matches('section,article,aside')&&!e.hidden&&!e.matches('.relaunch-final')&&e.querySelector('h1,h2,h3'));
-  const cards=new Set(nested);
-  direct.forEach(e=>{
-   if(![...nested].some(n=>e.contains(n))&&!e.closest('form'))cards.add(e);
-  });
-  // Existing page CTA(s) and the original legal footer are retained. A
-  // single final invitation is enough: use the existing last CTA if
-  // present, otherwise give the original footer invitation card treatment.
-  const footer=document.querySelector('body>footer.site-footer');
-  const last=direct[direct.length-1];
-  const isContact=a=>{try{return /\/contact(?:\.html)?\/?$/.test(new URL(a.href).pathname)}catch{return false}};
-  const close=last&&[...last.querySelectorAll('a[href]')].some(isContact)&&!containers.has(last)?last:null;
-  if(close)close.classList.add('editorial-closing');
-  if(footer){
-   footer.classList.add('editorial-route-footer');
-   const invite=footer.querySelector('.bambu-footer-invite');
-   const top=footer.querySelector('.footer-top'),bottom=footer.querySelector('.footer-bottom');
-   if(close&&invite)invite.hidden=true;
-   else if(invite){
-    invite.classList.add('editorial-footer-invitation');
-    const head=invite.querySelector('h2');
-    // Use a contextual heading only where an existing generic invite is
-    // serving as the last card; retain original description and link.
-    if(head&&routeLabels[slug])head.textContent=routeLabels[slug]+'.';
-   }
-   if(top&&bottom){
-    const info=document.createElement('details');info.className='editorial-footer-info';
-    const summary=document.createElement('summary');summary.textContent='Company information, offices and privacy';
-    info.append(summary);footer.append(info);info.append(top,bottom);
-   }
-  }
-  const ordered=[...main.querySelectorAll('section,article,aside,li,a.service-tile,div[data-phase-panel]')].filter(e=>cards.has(e));
-  let counter=0;
-  for(const card of ordered){
-   if(!card.id){let id='story-'+slug+'-'+(++counter);while(document.getElementById(id))id+='-card';card.id=id}
-   card.classList.add('editorial-story-card');card.setAttribute('data-editorial-card','');
-   // Service tiles and technical chapters use paper; existing photographic
-   // compositions and original opening treatments are preserved.
-   if(nested.has(card))card.classList.add('editorial-step-card');
-  }
-  // Keep independent native flow anchors for real deep links, return
-  // restoration and snap positions. No duplicate IDs or DOM cloning.
-  const anchors=ordered.map((card,i)=>{
-   const a=document.createElement('span');a.className='editorial-flow-anchor';a.setAttribute('aria-hidden','true');card.before(a);
-   card.style.setProperty('--editorial-layer',String(i+2));
-   return a;
-  });
-  const allTop=[...main.children].filter(e=>!e.classList.contains('editorial-flow-anchor'));
-  allTop.forEach((e,i)=>{if(e.classList.contains('editorial-story-container')||e.classList.contains('editorial-story-card'))e.style.setProperty('--editorial-chapter-layer',String(i+2))});
-  // Existing phase labels remain explicit navigation, now to the actual
-  // vertical stages. No autoplay or competing horizontal controller.
-  for(const rail of main.querySelectorAll('.tube-stations')){
-   const list=[...rail.children].filter(e=>e.classList.contains('editorial-story-card'));
-   if(!list.length)continue;
-   const section=rail.closest('section');
-   const tabs=[...section.querySelectorAll('[data-phase-index]')];
-   tabs.forEach((b,i)=>{
-    if(!list[i])return;
-    b.removeAttribute('aria-pressed');b.setAttribute('aria-controls',list[i].id);
-    b.addEventListener('click',()=>go(list[i],true));
-   });
-  }
-  let frame=0,headerHeight=0,viewport=0;
-  function measure(){
-   frame=0;headerHeight=Math.round(header?.getBoundingClientRect().height||0);viewport=Math.round(innerHeight);
-   const available=Math.max(1,viewport-headerHeight);
-   root.style.setProperty('--editorial-header',headerHeight+'px');root.style.setProperty('--editorial-viewport',viewport+'px');
-   ordered.forEach(card=>card.style.setProperty('--editorial-excess',Math.max(0,card.offsetHeight-available)+'px'));
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
-  function go(card,focus=false,offset=0){
-   const i=ordered.indexOf(card);if(i<0)return;
-   const y=anchors[i].getBoundingClientRect().top+scrollY-(header?.getBoundingClientRect().height||0)+offset;
-   window.scrollTo({top:Math.max(0,y),behavior:reduce.matches?'instant':'smooth'});
-   if(focus&&!card.matches('a[href]')){card.tabIndex=-1;card.focus({preventScroll:true})}
-  }
-  function active(){
-   const h=header?.getBoundingClientRect().bottom||0;
-   let i=0;for(let j=1;j<anchors.length;j++)if(anchors[j].getBoundingClientRect().top<=h+8)i=j;
-   return i;
-  }
-  // Each page has a small selector in the existing menu, not extra
-  // persistent chrome. Use the original section titles.
-  const menu=header?.querySelector('details.mobile-nav'),panel=menu?.querySelector('nav');
-  if(panel&&ordered.length>1){
-   const index=document.createElement('details');index.className='editorial-page-index';
-   const title=document.createElement('summary');title.textContent='Explore this page';index.append(title);
-   const select=document.createElement('select');select.setAttribute('aria-label','Jump to a section');
-   const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose a section';select.append(placeholder);
-   ordered.forEach(card=>{
-    const name=card.querySelector('h1,h2,h3,.bambu-route-summary strong,.bambu-route-kicker')?.textContent.trim()||card.getAttribute('aria-label')||card.id;
-    const o=document.createElement('option');o.value=card.id;o.textContent=name.slice(0,110);select.append(o);
-   });
-   index.append(select);select.addEventListener('change',()=>{
-    const card=ordered.find(c=>c.id===select.value);if(!card)return;
-    menu.open=false;index.open=false;select.value='';requestAnimationFrame(()=>go(card,true));
-   });
-   panel.insertBefore(index,panel.querySelector('.bambu-view-tools,.paired-menu-offices')||null);
-  }
-  // Preserve exact case/project gallery position and vertical card on Back.
-  const rails=[...main.querySelectorAll('.bambu-cs-rail,.bambu-cs-photo-track,.bambu-pager-rail,.bambu-rhythm-rail,#occupier-tech-rail')].filter(r=>!r.classList.contains('editorial-sequence'));
-  function save(){
-   if(!ordered.length)return;
-   const i=active(),h=header?.getBoundingClientRect().bottom||0;
-   const state={id:ordered[i].id,offset:Math.max(0,Math.round(h-anchors[i].getBoundingClientRect().top)),rails:rails.map(r=>Math.round(r.scrollLeft))};
-   try{history.replaceState({...history.state,bambuEditorialState:state},'')}catch{}
-  }
-  main.addEventListener('click',e=>{if(e.target.closest('a[href]'))save()},true);
-  window.addEventListener('pagehide',save);
-  if('ResizeObserver'in window){const observer=new ResizeObserver(schedule);ordered.forEach(c=>observer.observe(c));if(header)observer.observe(header)}
-  window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
-  document.fonts?.ready.then(schedule);
-  main.addEventListener('focusin',e=>{
-   const card=e.target.closest('.editorial-story-card');if(!card||e.target===card||reduce.matches)return;
-   const r=e.target.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(headerHeight+1,Math.min(innerHeight-1,r.top+r.height/2));
-   if(r.top<headerHeight-2||r.bottom>innerHeight+2||!card.contains(document.elementFromPoint(x,y))){
-    const i=ordered.indexOf(card);if(i>=0)window.scrollTo({top:Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-headerHeight+Math.max(0,r.top-card.getBoundingClientRect().top-(viewport-headerHeight)+r.height+12)),behavior:'instant'});
-   }
-  });
-  root.classList.add('editorial-deck-ready');measure();
-  const nav=performance.getEntriesByType?.('navigation')[0],state=history.state?.bambuEditorialState;
-  if(nav?.type==='back_forward'&&state){
-   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    rails.forEach((r,i)=>{if(Number.isFinite(state.rails?.[i]))r.scrollLeft=state.rails[i]});
-    const card=ordered.find(c=>c.id===state.id);
-    if(card){const i=ordered.indexOf(card);window.scrollTo({top:Math.max(0,anchors[i].getBoundingClientRect().top+scrollY-headerHeight+Math.max(0,Math.min(card.offsetHeight-1,Number(state.offset)||0))),behavior:'instant'})}
-   }));
-  }else if(location.hash){
-   const id=decodeURIComponent(location.hash.slice(1)),target=document.getElementById(id),card=target?.closest('.editorial-story-card');
-   if(card&&target===card)requestAnimationFrame(()=>go(card));
-  }
-  // The card layout is designed for the initial viewport. Changing
-  // across the touch/desktop breakpoint is a clean mode reload with
-  // the current content anchor, not a partially transformed layout.
-  // Do not reload during small visual-viewport or browser toolbar changes.
-  small.addEventListener('change',e=>{
-   if(e.matches||!ordered.length)return;
-   save();const u=new URL(location.href);u.hash=ordered[active()]?.id||'';location.replace(u.href);
-  });
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(enhance),{once:true});else requestAnimationFrame(enhance);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance,{once:true});else enhance();
+})();
+
+(()=>{
+ const plans={
+ "services": [
+  {
+   "title": "From the first brief to handover.",
+   "lead": "Office fit-outs, refurbishments, Cat A+ works and workplace design. One coordinated appointment, with scope and responsibilities agreed from the start.",
+   "rows": [
+    [
+     "Find the right fit",
+     "Choose the service that best suits the building, the brief and where you are in the process."
+    ]
+   ],
+   "links": [
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/services.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Workplace design.",
+   "lead": "Test the brief before committing to a space. Develop a workplace that suits the people, the building and the commercial requirements.",
+   "rows": [
+    [
+     "Strategy & test fits",
+     "Compare layouts, capacity, feasibility and cost."
+    ],
+    [
+     "Concept & technical design",
+     "Coordinate materials, furniture, building services and approvals."
+    ]
+   ],
+   "links": [
+    [
+     "Explore workplace design",
+     "/workplace-design"
+    ]
+   ],
+   "source": "Workplace Design",
+   "art": null
+  },
+  {
+   "title": "Office fit-out & refurbishment.",
+   "lead": "Deliver the agreed design through a coordinated programme, including work in occupied buildings.",
+   "rows": [
+    [
+     "Fit-out",
+     "Cat B works, specialist trades, procurement and construction."
+    ],
+    [
+     "Refurbishment",
+     "Plan upgrades and reconfiguration around the way the workplace operates."
+    ]
+   ],
+   "links": [
+    [
+     "Explore fit-out delivery",
+     "/commercial-fit-out"
+    ],
+    [
+     "Occupied office refurbishment",
+     "/office-refurbishment"
+    ]
+   ],
+   "source": "Office Fit-Out & Refurbishment",
+   "art": null
+  },
+  {
+   "title": "Landlord & Cat A+ works.",
+   "lead": "Prepare existing office space for the next letting. Compare essential repairs, Cat A, Cat A+ and targeted improvements.",
+   "rows": [
+    [
+     "Investment",
+     "Prioritise works against condition, cost and the intended occupier."
+    ],
+    [
+     "Letting proposition",
+     "Coordinate layouts, specifications and the programme with the agent."
+    ]
+   ],
+   "links": [
+    [
+     "Explore landlord works",
+     "/landlord-refurbishment"
+    ]
+   ],
+   "source": "Landlord & Cat A+ Works",
+   "art": null
+  },
+  {
+   "title": "Furniture & finishes.",
+   "lead": "Select furniture, finishes and joinery around the workplace, its technical requirements and the agreed budget.",
+   "rows": [
+    [
+     "Work settings",
+     "Task seating, desks, meeting rooms and breakout spaces."
+    ],
+    [
+     "Coordination",
+     "Review samples, power, data, installation access and procurement."
+    ]
+   ],
+   "links": [
+    [
+     "Explore furniture & finishes",
+     "/furniture-ff-e"
+    ],
+    [
+     "Materials & specification",
+     "/material-innovation"
+    ]
+   ],
+   "source": "Furniture & finishes",
+   "art": null
+  },
+  {
+   "title": "Design and delivery, connected.",
+   "lead": "Agree the scope, cost reporting, programme and specialist responsibilities before work begins.",
+   "rows": [
+    [
+     "Construction management",
+     "Defined packages, interfaces and accountable coordination."
+    ],
+    [
+     "AV & technology",
+     "Meeting-room systems and workplace infrastructure."
+    ],
+    [
+     "Aftercare",
+     "Commissioning, handover and ongoing support."
+    ]
+   ],
+   "links": [
+    [
+     "Construction management",
+     "/construction-management"
+    ],
+    [
+     "AV & technology",
+     "/av-technology"
+    ],
+    [
+     "Maintenance & aftercare",
+     "/maintenance-aftercare"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Design and delivery, connected.",
+   "art": null
+  }
+ ],
+ "approach": [
+  {
+   "title": "Think freely. Build intelligently.",
+   "lead": "We test design, cost, approvals and buildability together before the key decisions are fixed.",
+   "rows": [
+    [
+     "One accountable conversation",
+     "People, design, commercial decisions and construction inform the same brief."
+    ]
+   ],
+   "links": [
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/approach.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Understand & plan.",
+   "lead": "Agree how your people work and what the building allows. Compare layouts, building suitability, budget and programme before committing.",
+   "rows": [
+    [
+     "Understand",
+     "Agree the brief, decision owners and what the workplace must achieve."
+    ],
+    [
+     "Plan",
+     "Check feasibility, lease milestones, services, approvals and cost."
+    ]
+   ],
+   "links": [
+    [
+     "Feasibility & test fits",
+     "/feasibility"
+    ],
+    [
+     "Project budgeting",
+     "/project-budgeting"
+    ]
+   ],
+   "source": "Five connected phases. One accountable conversation.",
+   "art": null
+  },
+  {
+   "title": "Design & coordinate.",
+   "lead": "Develop a concept that works for the people using the space and for the realities of the building.",
+   "rows": [
+    [
+     "Design",
+     "Coordinate the layout, materials, furniture and technical services."
+    ],
+    [
+     "Early clarity",
+     "Review approvals, procurement and buildability while decisions can still change."
+    ]
+   ],
+   "links": [
+    [
+     "Workplace design",
+     "/workplace-design"
+    ],
+    [
+     "Materials & specification",
+     "/material-innovation"
+    ],
+    [
+     "Licence to Alter",
+     "/licence-to-alter"
+    ]
+   ],
+   "source": "Design",
+   "art": null
+  },
+  {
+   "title": "Deliver & support.",
+   "lead": "Coordinate procurement, construction, cost and quality, with a clear plan for opening and the life of the workplace afterwards.",
+   "rows": [
+    [
+     "Deliver",
+     "Agree scope, specialist responsibilities, reporting and change control."
+    ],
+    [
+     "Support",
+     "Plan commissioning, handover, defects and future adaptations."
+    ]
+   ],
+   "links": [
+    [
+     "Construction management",
+     "/construction-management"
+    ],
+    [
+     "Delivery network",
+     "/delivery-network"
+    ],
+    [
+     "Project programme",
+     "/project-programme"
+    ]
+   ],
+   "source": "Deliver",
+   "art": {
+    "src": "/assets/visuals/bambu-site-coordination-plain-hd.webp",
+    "alt": "Site coordination in a workplace under construction",
+    "caption": "Illustrative site coordination image",
+    "kind": "photo"
+   }
+  },
+  {
+   "title": "A clearer way forward.",
+   "lead": "Whether you are comparing options or preparing to start on site, establish the next decision and the information needed to make it.",
+   "rows": [
+    [
+     "Practical guidance",
+     "Understand budgets, programme, landlord approvals and the steps from first look to first day."
+    ]
+   ],
+   "links": [
+    [
+     "Fit-out planning guide",
+     "/fit-out-guide"
+    ],
+    [
+     "Working with BAMBU",
+     "/working-with-bambu"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "A clearer route from idea to delivery.",
+   "art": null
+  }
+ ],
+ "tenants": [
+  {
+   "title": "Let's get to know how you work.",
+   "lead": "Stay, move or refurbish with a clear understanding of the options. Bring layout, cost, approvals and delivery into one practical plan.",
+   "rows": [
+    [
+     "Start with your people",
+     "How you meet, focus and collaborate shapes the workplace brief."
+    ]
+   ],
+   "links": [
+    [
+     "Start an occupier brief",
+     "/space-brief"
+    ],
+    [
+     "Discuss your workplace",
+     "/contact?type=Office%20refurbishment"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/visuals/cult-audience/occupier-office.webp",
+    "alt": "Contemporary workplace setting",
+    "caption": "Furniture imagery: Cult Furniture",
+    "kind": "photo"
+   }
+  },
+  {
+   "title": "Find the right space.",
+   "lead": "Compare staying, moving and refurbishing before making a commitment.",
+   "rows": [
+    [
+     "People & space",
+     "Headcount, working patterns, meeting demand and accessibility."
+    ],
+    [
+     "Feasibility",
+     "Test layouts, building services, cost, lease dates and approvals."
+    ]
+   ],
+   "links": [
+    [
+     "Workplace design",
+     "/workplace-design"
+    ],
+    [
+     "Lease decision",
+     "/lease-decision"
+    ],
+    [
+     "Office feasibility",
+     "/feasibility"
+    ]
+   ],
+   "source": "Start with the space you need, and the building you have.",
+   "art": null
+  },
+  {
+   "title": "Resolve the technical detail.",
+   "lead": "Bring the building systems and the workplace design into the same conversation.",
+   "rows": [
+    [
+     "Digital & environmental",
+     "Fibre, networks, AV, cooling, fresh air and lighting."
+    ],
+    [
+     "Approvals & safety",
+     "Landlord consent, building control, fire safety, testing and commissioning."
+    ],
+    [
+     "Standards",
+     "Coordinate relevant assessment targets with specialist assessors."
+    ]
+   ],
+   "links": [
+    [
+     "AV & technology",
+     "/av-technology"
+    ],
+    [
+     "Licence to Alter",
+     "/licence-to-alter"
+    ]
+   ],
+   "source": "The details that keep your project moving.",
+   "art": null
+  },
+  {
+   "title": "From brief to opening day.",
+   "lead": "Coordinate design, procurement, specialist trades, cost, programme and the handover.",
+   "rows": [
+    [
+     "A practical plan",
+     "Resolve constraints before fixing scope and programme."
+    ],
+    [
+     "An agreed next step",
+     "A building walk and an initial discussion can help identify what is needed."
+    ]
+   ],
+   "links": [
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Fit-out planning guide",
+     "/fit-out-guide"
+    ],
+    [
+     "Discuss your workplace",
+     "/contact?type=Office%20refurbishment"
+    ]
+   ],
+   "source": "Let's review your workplace.",
+   "art": null
+  }
+ ],
+ "landlords": [
+  {
+   "title": "Prepare your asset for its next occupier.",
+   "lead": "Prioritise investment against the condition of the floor, the intended occupier and the letting strategy.",
+   "rows": [
+    [
+     "Compare the options",
+     "Essential repairs, Cat A, Cat A+ and targeted refurbishment."
+    ]
+   ],
+   "links": [
+    [
+     "Start a landlord brief",
+     "/landlord-readiness"
+    ],
+    [
+     "Discuss your property",
+     "/contact?type=Landlord%20refurbishment"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/visuals/cult-audience/landlord-lounge.webp",
+    "alt": "Contemporary commercial lounge setting",
+    "caption": "Furniture imagery: Cult Furniture",
+    "kind": "photo"
+   }
+  },
+  {
+   "title": "Know where investment will matter.",
+   "lead": "Understand the building before committing to a specification or programme.",
+   "rows": [
+    [
+     "Review the asset",
+     "Existing services, equipment condition, lease obligations identified by advisers and survey needs."
+    ],
+    [
+     "Set the budget",
+     "Agree priorities, cost range and target occupiers."
+    ],
+    [
+     "Choose the works",
+     "Compare essential works and optional upgrades, with approvals and lead times."
+    ]
+   ],
+   "links": [
+    [
+     "Explore landlord refurbishment",
+     "/landlord-refurbishment"
+    ],
+    [
+     "Feasibility",
+     "/feasibility"
+    ]
+   ],
+   "source": "Know where investment will make a difference.",
+   "art": null
+  },
+  {
+   "title": "Coordinate the building and the brief.",
+   "lead": "Bring the technical assessment, design and commercial decisions together.",
+   "rows": [
+    [
+     "Building condition",
+     "Assess equipment and available records; consider reuse and upgrades with specialists."
+    ],
+    [
+     "Design & services",
+     "Layouts, finishes, lighting, connectivity and technical interfaces."
+    ],
+    [
+     "Approvals & delivery",
+     "Agree scope, access, Licence to Alter, procurement and handover."
+    ]
+   ],
+   "links": [
+    [
+     "Licence to Alter",
+     "/licence-to-alter"
+    ],
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ]
+   ],
+   "source": "Seven services. One clearer letting proposition.",
+   "art": null
+  },
+  {
+   "title": "Give the market clarity.",
+   "lead": "Give agents and occupiers credible plans, specifications and an indicative programme rather than commitments that have not been agreed.",
+   "rows": [
+    [
+     "Plans & visuals",
+     "Test fits and clearly labelled visual material."
+    ],
+    [
+     "Cost options",
+     "Essential works, targeted enhancements and optional upgrades."
+    ],
+    [
+     "Delivery plan",
+     "Agreed scope, approval assumptions and indicative milestones."
+    ]
+   ],
+   "links": [
+    [
+     "Support for agents",
+     "/agents"
+    ],
+    [
+     "Landlord readiness",
+     "/landlord-readiness"
+    ],
+    [
+     "Discuss your property",
+     "/contact?type=Landlord%20refurbishment"
+    ]
+   ],
+   "source": "A clearer letting package.",
+   "art": null
+  }
+ ],
+ "agents": [
+  {
+   "title": "Show a prospect how the space could work.",
+   "lead": "Give prospective occupiers a clearer basis for comparing buildings. Test the brief against the floorplate and clarify the landlord's offer.",
+   "rows": [
+    [
+     "What fits?",
+     "Headcount, desks, meeting rooms, circulation and the team's working pattern."
+    ]
+   ],
+   "links": [
+    [
+     "Start an agent brief",
+     "/contact?role=agent#project-brief"
+    ],
+    [
+     "Workplace design",
+     "/workplace-design"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/visuals/cult-audience/agent-meeting.webp",
+    "alt": "Meeting setting in a commercial interior",
+    "caption": "Furniture imagery: Cult Furniture",
+    "kind": "photo"
+   }
+  },
+  {
+   "title": "Give the viewing a working brief.",
+   "lead": "Put the occupier's requirements alongside the landlord's proposed works.",
+   "rows": [
+    [
+     "Who provides what?",
+     "Record what is included, what needs pricing and who can confirm it."
+    ],
+    [
+     "What will it take?",
+     "Use an annotated plan, indicative costs and a programme; identify access, services and approval assumptions."
+    ]
+   ],
+   "links": [
+    [
+     "Landlord works",
+     "/landlords"
+    ],
+    [
+     "Fit-out feasibility",
+     "/feasibility"
+    ],
+    [
+     "Discuss a property or brief",
+     "/contact?role=agent#project-brief"
+    ]
+   ],
+   "source": "Give the viewing a working brief.",
+   "art": null
+  }
+ ],
+ "operators": [
+  {
+   "title": "Make the workplace work commercially.",
+   "lead": "Assess potential sites before lease commitment. Match capacity, amenities, services and capital costs to the operating model.",
+   "rows": [
+    [
+     "Live centres",
+     "Plan works around members and ongoing operations."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss a potential site",
+     "/contact?type=Flexible%20workspace"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/visuals/cult-audience/operator-cafe.webp",
+    "alt": "Shared amenity setting in a workspace",
+    "caption": "Furniture imagery: Cult Furniture",
+    "kind": "photo"
+   }
+  },
+  {
+   "title": "Test the operating model.",
+   "lead": "Compare the floorplate, intended desk mix and shared spaces against the commercial assumptions.",
+   "rows": [
+    [
+     "Private offices & amenities",
+     "Test usable capacity, circulation, meeting rooms, kitchens and lounges."
+    ],
+    [
+     "Building services",
+     "Review mechanical and electrical condition, power, connectivity and cooling with specialists."
+    ]
+   ],
+   "links": [
+    [
+     "Flexible workspace",
+     "/flexible-workspace"
+    ],
+    [
+     "Explore feasibility",
+     "/feasibility"
+    ]
+   ],
+   "source": "Does the floorplate support the operating model?",
+   "art": null
+  },
+  {
+   "title": "From acquisition to opening.",
+   "lead": "Work with the landlord, agent and operator to clarify what the proposed site will require.",
+   "rows": [
+    [
+     "Lease & scope",
+     "Review landlord works, approval assumptions and programme implications with advisers."
+    ],
+    [
+     "Design & build",
+     "Coordinate the agreed scheme, procurement, fit-out and handover around the operating plan."
+    ]
+   ],
+   "links": [
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Project programme",
+     "/project-programme"
+    ]
+   ],
+   "source": "From capacity assumptions to a workable delivery plan.",
+   "art": null
+  },
+  {
+   "title": "Compare the proposition.",
+   "lead": "More private offices or more shared amenity? Compare capacity, costs, member experience and opening programme against the actual building.",
+   "rows": [
+    [
+     "A considered investment",
+     "Review maintenance, durability and the ability to adapt over time."
+    ]
+   ],
+   "links": [
+    [
+     "Explore operator experience",
+     "/case-studies#experience-operators"
+    ],
+    [
+     "Discuss a potential site",
+     "/contact?type=Flexible%20workspace"
+    ]
+   ],
+   "source": "Compare the operating model.",
+   "art": null
+  }
+ ],
+ "workplace-design": [
+  {
+   "title": "What are you planning?",
+   "lead": "Compare the options before committing to a space. Set the brief around the people, the building and the commercial requirements.",
+   "rows": [
+    [
+     "Occupiers & landlords",
+     "Staying, moving, refurbishing or preparing a fitted suite."
+    ],
+    [
+     "Agents & operators",
+     "Test capacity, indicative budgets, suite mix and amenities."
+    ]
+   ],
+   "links": [
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/strategy-design-sketch.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU design study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Brief & feasibility.",
+   "lead": "Establish what the workplace must achieve, then test the options.",
+   "rows": [
+    [
+     "People & commercial brief",
+     "Headcount, attendance, accessibility, budget, lease dates and decision owners."
+    ],
+    [
+     "Building suitability",
+     "Test fits, power, ventilation, survey needs, approvals and programme."
+    ],
+    [
+     "Output",
+     "An agreed brief, options appraisal, outline costs and programme."
+    ]
+   ],
+   "links": [
+    [
+     "Feasibility & test fits",
+     "/feasibility"
+    ],
+    [
+     "Space brief",
+     "/space-brief"
+    ]
+   ],
+   "source": "Agree what the workplace needs to do",
+   "art": null
+  },
+  {
+   "title": "Concept & coordination.",
+   "lead": "Develop the look and feel and coordinate the technical requirements before design sign-off.",
+   "rows": [
+    [
+     "Concept",
+     "Layouts, materials, furniture, cost and accessibility."
+    ],
+    [
+     "Specialists",
+     "Lighting, ventilation, power, data, AV, acoustics, fire systems and access control."
+    ],
+    [
+     "Output",
+     "Agreed concept and coordinated design package, with approvals and changes tracked."
+    ]
+   ],
+   "links": [
+    [
+     "Materials & specification",
+     "/material-innovation"
+    ],
+    [
+     "AV & technology",
+     "/av-technology"
+    ]
+   ],
+   "source": "Agree the concept and coordinate the design",
+   "art": null
+  },
+  {
+   "title": "Ready to start on site.",
+   "lead": "Align approvals, procurement and mobilisation with a credible programme.",
+   "rows": [
+    [
+     "Permissions & orders",
+     "Landlord and statutory routes, lead times and agreed release dates."
+    ],
+    [
+     "Site readiness",
+     "Access, insurance, protection, phasing and construction arrangements."
+    ],
+    [
+     "Output",
+     "Pre-start programme, procurement schedule and clear decision owners."
+    ]
+   ],
+   "links": [
+    [
+     "Licence to Alter",
+     "/licence-to-alter"
+    ],
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Clear the conditions for starting on site",
+   "art": null
+  }
+ ],
+ "commercial-fit-out": [
+  {
+   "title": "Built around the way you work.",
+   "lead": "Coordinate design, trades, building services and furniture under an agreed scope, cost and programme.",
+   "rows": [
+    [
+     "The opening day",
+     "Work backwards from occupation, allowing for commissioning, cleaning and move-in."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss a fit-out",
+     "/contact?type=Commercial%20fit-out"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/commercial-fit-out.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Agree the lead-in.",
+   "lead": "Set the brief, scope, budget and opening date before fixing the site start.",
+   "rows": [
+    [
+     "Pre-start",
+     "Surveys, approvals, access, responsibilities and commercial baseline."
+    ],
+    [
+     "Procurement",
+     "Release coordinated joinery, glazing, furniture, lighting and equipment against lead times."
+    ]
+   ],
+   "links": [
+    [
+     "Project programme",
+     "/project-programme"
+    ],
+    [
+     "Project budgeting",
+     "/project-budgeting"
+    ]
+   ],
+   "source": "Agree the lead-in",
+   "art": null
+  },
+  {
+   "title": "Build in a coordinated sequence.",
+   "lead": "Set the site up properly, then coordinate specialist trades and interfaces against the agreed programme.",
+   "rows": [
+    [
+     "Mobilisation",
+     "Access, protection, welfare, logistics and existing building condition."
+    ],
+    [
+     "Delivery",
+     "Trade sequence, concealed works inspections, progress reports, cost and quality."
+    ],
+    [
+     "Change",
+     "Record variations, forecast cost and programme impacts."
+    ]
+   ],
+   "links": [
+    [
+     "Construction management",
+     "/construction-management"
+    ]
+   ],
+   "source": "Build in a coordinated sequence",
+   "art": null
+  },
+  {
+   "title": "Finish, test and open.",
+   "lead": "Coordinate furniture, AV, IT and the move-in plan alongside progressive snagging and inspection.",
+   "rows": [
+    [
+     "Quality & readiness",
+     "Close out defects, coordinate systems and check room readiness."
+    ],
+    [
+     "Handover",
+     "Commissioning records, certificates, manuals, warranties, training and aftercare."
+    ]
+   ],
+   "links": [
+    [
+     "Furniture & finishes",
+     "/furniture-ff-e"
+    ],
+    [
+     "Maintenance & aftercare",
+     "/maintenance-aftercare"
+    ]
+   ],
+   "source": "Commission, hand over and open",
+   "art": null
+  },
+  {
+   "title": "Clear scope. Clear accountability.",
+   "lead": "Agree the appointment, procurement route and contractual responsibilities before delivery.",
+   "rows": [
+    [
+     "Delivery route",
+     "Design and build or defined construction management packages, with agreed reporting and change control."
+    ]
+   ],
+   "links": [
+    [
+     "Our experience",
+     "/case-studies"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Clear scope. Clear accountability.",
+   "art": null
+  }
+ ],
+ "construction-management": [
+  {
+   "title": "One programme. Many moving parts.",
+   "lead": "Define specialist packages, responsibilities and programme interfaces before work starts.",
+   "rows": [
+    [
+     "The appointment",
+     "Construction management is distinct from a single design-and-build contract. Agree responsibilities and contractual risk."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss construction management",
+     "/contact?type=Office%20fit-out"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/construction-management.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Plan & coordinate.",
+   "lead": "Build a programme around actual dependencies and make the interfaces visible.",
+   "rows": [
+    [
+     "Package planning",
+     "Define scopes, exclusions, decision owners, procurement and milestones."
+    ],
+    [
+     "Site coordination",
+     "Resolve trade junctions, access, deliveries, safety and inspections."
+    ]
+   ],
+   "links": [
+    [
+     "Delivery network",
+     "/delivery-network"
+    ],
+    [
+     "Project programme",
+     "/project-programme"
+    ]
+   ],
+   "source": "Plan the work",
+   "art": null
+  },
+  {
+   "title": "Control change. Close out properly.",
+   "lead": "Record scope changes, cost and programme impacts before revised instructions are acted on.",
+   "rows": [
+    [
+     "Commercial reporting",
+     "Track quotations, variations, approved instructions and forecast exposure."
+    ],
+    [
+     "Completion",
+     "Coordinate inspections, commissioning, records, warranties and commercial close-out."
+    ]
+   ],
+   "links": [
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Working with BAMBU",
+     "/working-with-bambu"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Track change",
+   "art": null
+  }
+ ],
+ "furniture-ff-e": [
+  {
+   "title": "Furniture that makes the workplace.",
+   "lead": "Select, coordinate and install task seating, desks, collaborative furniture and bespoke joinery to suit the workplace.",
+   "rows": [
+    [
+     "Work settings",
+     "Consider individual work, meetings, storage, focus and breakout spaces."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss furniture & FF&E",
+     "/contact?type=Furniture%20and%20FF%26E"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/furniture-materials.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Beautiful furniture. Properly specified.",
+   "lead": "Review how the furniture will be used and how it performs, not just how it looks.",
+   "rows": [
+    [
+     "Performance",
+     "Ergonomics, durability, cleaning, fire requirements and warranties."
+    ],
+    [
+     "Selection",
+     "Dimensions, finishes, samples, cost, availability and lead times."
+    ]
+   ],
+   "links": [
+    [
+     "Materials & specification",
+     "/material-innovation"
+    ]
+   ],
+   "source": "Review specifications",
+   "art": null
+  },
+  {
+   "title": "Coordinate, install and hand over.",
+   "lead": "Integrate furniture with power, data, lighting, circulation and construction before releasing orders.",
+   "rows": [
+    [
+     "Interfaces",
+     "Clearances, door swings, floor boxes, lifts and delivery access."
+    ],
+    [
+     "Installation",
+     "Delivery slots, assembly, protection, damage checks, care information and inventory."
+    ]
+   ],
+   "links": [
+    [
+     "AV & technology",
+     "/av-technology"
+    ],
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Coordinate the interfaces",
+   "art": null
+  }
+ ],
+ "av-technology": [
+  {
+   "title": "Technology that belongs in the room.",
+   "lead": "Plan conferencing, displays, sound, controls and connectivity alongside the architecture.",
+   "rows": [
+    [
+     "User experience",
+     "Start with how rooms are booked and used, hybrid meetings, visibility and simple controls."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss workplace AV",
+     "/contact?type=AV%20and%20workplace%20technology"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/av-meeting-room.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Make the infrastructure work.",
+   "lead": "Coordinate connectivity, cabling, comms spaces, power and Wi-Fi with the appropriate specialists.",
+   "rows": [
+    [
+     "Building interfaces",
+     "Ceiling space, acoustic conditions, lighting, cooling and containment."
+    ],
+    [
+     "Integrated design",
+     "Displays, cameras, microphones, speakers and controls aligned with sightlines, furniture and room layouts."
+    ]
+   ],
+   "links": [
+    [
+     "Workplace design",
+     "/workplace-design"
+    ],
+    [
+     "Furniture & finishes",
+     "/furniture-ff-e"
+    ]
+   ],
+   "source": "Check the infrastructure",
+   "art": null
+  },
+  {
+   "title": "Test before handover.",
+   "lead": "Agree integrated testing, user training and handover records with the client and specialist teams.",
+   "rows": [
+    [
+     "Room readiness",
+     "Calls, content sharing, audio, camera views, booking, network and control interfaces."
+    ],
+    [
+     "User support",
+     "Quick-start guidance, support contacts and outstanding issue tracking."
+    ]
+   ],
+   "links": [
+    [
+     "Our experience",
+     "/case-studies#case-havas"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Test before handover",
+   "art": null
+  }
+ ],
+ "landlord-refurbishment": [
+  {
+   "title": "Spend where the next occupier will notice.",
+   "lead": "Compare essential repairs, Cat A and Cat A+ works against the target occupier and letting strategy.",
+   "rows": [
+    [
+     "Assess the asset",
+     "Condition information, existing services, market requirements and constraints."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss landlord works",
+     "/contact?type=Landlord%20refurbishment"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/landlord-refurbishment.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Invest where it matters.",
+   "lead": "Distinguish essential work from market-facing improvements and optional enhancements.",
+   "rows": [
+    [
+     "Essential works",
+     "Defects, required repairs and services needing further assessment."
+    ],
+    [
+     "Targeted upgrade",
+     "Finishes, lighting or services justified by the brief."
+    ],
+    [
+     "Cat A+",
+     "An agreed fitted-office proposition, tested against budget and letting priorities."
+    ]
+   ],
+   "links": [
+    [
+     "Landlord readiness",
+     "/landlord-readiness"
+    ],
+    [
+     "Project budgeting",
+     "/project-budgeting"
+    ]
+   ],
+   "source": "Compare investment options",
+   "art": null
+  },
+  {
+   "title": "Coordinate the design and letting proposition.",
+   "lead": "Develop layouts, finishes, lighting and technical proposals around the agreed strategy.",
+   "rows": [
+    [
+     "Delivery readiness",
+     "Specification, procurement, approvals, phasing and existing services."
+    ],
+    [
+     "Agent information",
+     "Indicative plans, sample finishes, clearly labelled visuals and scope assumptions."
+    ]
+   ],
+   "links": [
+    [
+     "Support for agents",
+     "/agents"
+    ],
+    [
+     "Landlord services",
+     "/landlords"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Support marketing",
+   "art": null
+  }
+ ],
+ "working-with-bambu": [
+  {
+   "title": "A practical relationship from day one.",
+   "lead": "Agree the point of contact, scope, reporting and change-control arrangements from the start.",
+   "rows": [
+    [
+     "Know the building",
+     "Test the floorplate, services, lease and practical constraints."
+    ],
+    [
+     "Set the budget",
+     "Agree scope, allowances, priorities and unknowns."
+    ]
+   ],
+   "links": [
+    [
+     "Feasibility",
+     "/feasibility"
+    ],
+    [
+     "Project budgeting",
+     "/project-budgeting"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/working-with-bambu.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Resolve the detail. Bring it to life.",
+   "lead": "Develop the coordinated design and plan the approvals and procurement before delivering the fit-out.",
+   "rows": [
+    [
+     "Design & approvals",
+     "Layout, finishes, services, landlord submissions and technical reviews."
+    ],
+    [
+     "Delivery & aftercare",
+     "Specialist trades, programme, quality, commissioning, documents and support."
+    ]
+   ],
+   "links": [
+    [
+     "Workplace design",
+     "/workplace-design"
+    ],
+    [
+     "Licence to Alter",
+     "/licence-to-alter"
+    ],
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Maintenance & aftercare",
+     "/maintenance-aftercare"
+    ]
+   ],
+   "source": "From first look to first day.",
+   "art": null
+  },
+  {
+   "title": "Know where decisions stand.",
+   "lead": "Every appointment is different. Agree responsibilities, deliverables and reporting format at the outset.",
+   "rows": [
+    [
+     "Progress",
+     "Milestones, upcoming decisions and programme risks."
+    ],
+    [
+     "Commercial",
+     "Scope, allowances, variations and forecast cost."
+    ],
+    [
+     "Quality",
+     "Inspections, issues, commissioning and handover records."
+    ]
+   ],
+   "links": [
+    [
+     "Project programme",
+     "/project-programme"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Know where decisions stand.",
+   "art": null
+  }
+ ],
+ "delivery-network": [
+  {
+   "title": "Specialists where they matter.",
+   "lead": "One coordinated plan, with the specialist team selected around the agreed scope.",
+   "rows": [
+    [
+     "Select for capability",
+     "Technical experience, resources, programme fit, insurance and relevant competence."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss your project",
+     "/contact?type=Office%20fit-out"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/delivery-network.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Coordinate the interfaces.",
+   "lead": "The glazed partition, ceiling, joinery and AV package all need to work together.",
+   "rows": [
+    [
+     "Defined scope",
+     "Select mechanical, electrical, partitions, glazing, furniture, flooring and other packages to suit the project."
+    ],
+    [
+     "Clear accountability",
+     "Agree contractual responsibilities, design information, sequence, approvals and change control."
+    ]
+   ],
+   "links": [
+    [
+     "Construction management",
+     "/construction-management"
+    ],
+    [
+     "Project programme",
+     "/project-programme"
+    ]
+   ],
+   "source": "Interfaces are where projects succeed or fail.",
+   "art": null
+  },
+  {
+   "title": "Quality that can be checked.",
+   "lead": "Coordinate specifications, samples, inspections and commissioning where relevant, with an organised handover.",
+   "rows": [
+    [
+     "A network that can evolve",
+     "Consider suitable new products and specialist techniques against technical evidence, installation methods and long-term support."
+    ]
+   ],
+   "links": [
+    [
+     "Materials & specification",
+     "/material-innovation"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Quality that can be checked.",
+   "art": null
+  }
+ ],
+ "material-innovation": [
+  {
+   "title": "Finishes with a purpose.",
+   "lead": "A palette shaped around the character, performance, cost, maintenance and installation requirements of the workplace.",
+   "rows": [
+    [
+     "Set priorities",
+     "Consider what can be retained or reused before specifying new materials."
+    ]
+   ],
+   "links": [
+    [
+     "Discuss a specification",
+     "/contact?type=Office%20fit-out"
+    ]
+   ],
+   "source": "",
+   "art": {
+    "src": "/assets/studies/pencil-heroes/material-innovation.webp",
+    "alt": "",
+    "caption": "Illustrative BAMBU study",
+    "kind": "sketch"
+   }
+  },
+  {
+   "title": "Specify with evidence.",
+   "lead": "Compare physical samples and technical data, not just images.",
+   "rows": [
+    [
+     "Materials",
+     "Colour, texture, cleaning, durability, lead times and compatibility."
+    ],
+    [
+     "Coordination",
+     "Refine the palette around lighting, furniture, installation and procurement."
+    ],
+    [
+     "Long-term use",
+     "Consider repairability, maintenance and retaining what works."
+    ]
+   ],
+   "links": [
+    [
+     "Furniture & finishes",
+     "/furniture-ff-e"
+    ],
+    [
+     "Workplace design",
+     "/workplace-design"
+    ]
+   ],
+   "source": "From your brief to a considered specification.",
+   "art": null
+  },
+  {
+   "title": "Better spaces. Measurable intentions.",
+   "lead": "Agree relevant assessment targets with the client, landlord and assessors; ratings depend on independent assessment.",
+   "rows": [
+    [
+     "Fit-out & wellbeing",
+     "SKA, BREEAM, WELL and Fitwel, where relevant."
+    ],
+    [
+     "Connectivity",
+     "WiredScore where the building and brief call for it."
+    ],
+    [
+     "Technical options",
+     "Compare lighting, glazing films and acoustic products against their evidence and suitability."
+    ]
+   ],
+   "links": [
+    [
+     "Commercial fit-out",
+     "/commercial-fit-out"
+    ],
+    [
+     "Get in touch",
+     "/contact"
+    ]
+   ],
+   "source": "Which standard fits the brief?",
+   "art": null
+  }
+ ]
+};
+ const root=document.documentElement,main=document.querySelector('main#main'),header=document.querySelector('body>header');
+ if(!main||!header)return;
+ const slug=location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'').replace(/\/$/,'').split('/').pop()||'index';
+ const plan=plans[slug];if(!plan)return;
+ const touch=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const url=new URL(location.href);
+ let preference='cards';try{preference=localStorage.getItem('bambu-mobile-view-v1')||preference}catch{}
+ if(['classic','cards'].includes(url.searchParams.get('view')))preference=url.searchParams.get('view');
+ const source=[...main.children],headings=[...main.querySelectorAll('h1,h2,h3')];
+ const clean=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'').trim();
+ const targets=plan.map((entry,i)=>{
+   const needle=clean(entry.source||'');
+   const node=needle?headings.find(h=>clean(h.textContent)===needle)||headings.find(h=>clean(h.textContent).includes(needle)):main.querySelector('h1');
+   const target=node||main.querySelector('h1')||source[0]||main;
+   if(!target.id)target.id='pitch-source-'+slug+'-'+(i+1);
+   return target;
+ });
+ const hash=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}};
+ function fullDetail(){
+  const h=hash();
+  return url.searchParams.get('detail')==='1'||preference==='classic'||(h&&!h.startsWith('pitch-'+slug+'-')&&!!document.getElementById(h));
+ }
+ const oldStates=source.map(node=>({node,hidden:node.hidden,inert:node.inert}));
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+ const deck=make('div','bambu-pitch');deck.setAttribute('aria-label','Concise mobile website');deck.hidden=true;
+ const cards=[],anchors=[];
+ function id(i){return 'pitch-'+slug+'-'+(i+1)}
+ function detailHref(i){
+  const u=new URL(location.href);u.searchParams.delete('view');u.searchParams.set('detail','1');u.hash=targets[i].id;return u.pathname+u.search+u.hash;
+ }
+ function addLink(label,href,cls){const a=make('a',cls,label);a.href=href;return a}
+ plan.forEach((entry,i)=>{
+  const anchor=make('span','bambu-pitch-anchor');anchor.id=id(i);anchor.setAttribute('aria-hidden','true');anchors.push(anchor);deck.append(anchor);
+  const card=make('section','bambu-pitch-card');card.dataset.pitchCard='';card.dataset.pitchIndex=String(i);card.style.setProperty('--pitch-layer',String(i));
+  if(i===plan.length-1)card.dataset.pitchLast='';
+  if(entry.art)card.dataset.pitchArt=entry.art.kind;
+  const content=make('div','bambu-pitch-content');const h=make(i?'h2':'h1','bambu-pitch-title',entry.title);h.id=id(i)+'-title';h.tabIndex=-1;card.setAttribute('aria-labelledby',h.id);content.append(h);
+  const lead=make('p','bambu-pitch-lead',entry.lead);content.append(lead);
+  if(entry.art){const f=make('figure','bambu-pitch-figure');const img=make('img');img.src=entry.art.src;img.alt=entry.art.alt;img.loading=i?'lazy':'eager';img.decoding='async';if(!i)img.fetchPriority='high';f.append(img,make('figcaption','',entry.art.caption));content.append(f)}
+  if(entry.rows.length){const dl=make('dl','bambu-pitch-points');entry.rows.forEach(([t,d])=>{const row=make('div','bambu-pitch-point');row.append(make('dt','',t),make('dd','',d));dl.append(row)});content.append(dl)}
+  const actions=make('div','bambu-pitch-actions');
+  entry.links.forEach(([label,href])=>actions.append(addLink(label,href,href.startsWith('/contact')?'bambu-pitch-contact':'bambu-pitch-link')));
+  actions.append(addLink('Read the full detail',detailHref(i),'bambu-pitch-detail'));
+  content.append(actions);card.append(content);
+  if(i+1<plan.length){
+   const peek=addLink(plan[i+1].title,'#'+id(i+1),'bambu-pitch-peek');peek.setAttribute('aria-label','Next chapter: '+plan[i+1].title);card.append(peek);
+  }
+  cards.push(card);deck.append(card);
+ });
+ main.prepend(deck);
+ let active=false,frame=0,position=0,offset=0,initial=true,restoring=false;
+ function head(){return Math.round(header.getBoundingClientRect().height)}
+ function anchorY(i){return anchors[i].getBoundingClientRect().top+scrollY}
+ function current(){
+  const y=scrollY+head()+10;let i=0;
+  for(let j=1;j<anchors.length;j++){if(anchorY(j)<=y)i=j;else break}
+  return i;
+ }
+ function sourcePosition(){
+  const y=scrollY+head()+10;let i=0;
+  targets.forEach((t,j)=>{if(t.getBoundingClientRect().top+scrollY<=y)i=j});
+  return i;
+ }
+ function remember(){
+  if(!active||restoring)return;
+  const i=current();position=i;offset=Math.max(0,Math.round(scrollY+head()-anchorY(i)));
+  try{history.replaceState({...history.state,bambuPitch:{slug,index:i,offset}},'')}catch{}
+ }
+ function go(i,focus=false,extra=0){
+  if(!active||!anchors[i])return;
+  const top=Math.max(0,anchorY(i)-head()+Math.max(0,Math.min(cards[i].offsetHeight-1,extra)));
+  window.scrollTo({top,behavior:reduced.matches||!focus?'instant':'smooth'});
+  if(focus)cards[i].querySelector('.bambu-pitch-title')?.focus({preventScroll:true});
+ }
+ function measure(){
+  frame=0;if(!active)return;
+  const h=head(),available=Math.max(1,innerHeight-h);
+  root.style.setProperty('--pitch-header',h+'px');
+  root.style.setProperty('--pitch-available',available+'px');
+  const zoom=window.visualViewport&&Math.abs(window.visualViewport.scale-1)>.02;
+  root.classList.toggle('bambu-pitch-zoomed',!!zoom);
+  cards.forEach(card=>card.toggleAttribute('data-pitch-fits',!zoom&&card.offsetHeight<=available+1));
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(measure)}
+ function sync(){
+  const wanted=touch.matches&&!fullDetail();
+  if(wanted===active&&!initial){schedule();return}
+  const first=initial;initial=false;
+  if(active){remember();position=current()}
+  else if(!first)position=sourcePosition();
+  active=wanted;
+  root.classList.toggle('bambu-pitch-ready',active);
+  deck.hidden=!active;deck.inert=!active;
+  for(const state of oldStates){state.node.hidden=active||state.hidden;state.node.inert=active||state.inert;state.node.toggleAttribute('data-pitch-source-hidden',active)}
+  if(active){
+   measure();
+   const state=history.state?.bambuPitch;
+   const back=performance.getEntriesByType?.('navigation')[0]?.type==='back_forward';
+   const hashIndex=anchors.findIndex(a=>a.id===hash());
+   if(first&&hashIndex>=0){position=hashIndex;offset=0}
+   else if(first&&back&&state?.slug===slug){position=Math.max(0,Math.min(cards.length-1,state.index||0));offset=state.offset||0}
+   if(!first||hashIndex>=0||(back&&state?.slug===slug)){
+    restoring=true;requestAnimationFrame(()=>{measure();go(position,false,offset);restoring=false});
+   }
+   try{const key='bambu-pitch-intro-'+slug;if(!reduced.matches&&!sessionStorage.getItem(key)){cards[0].querySelector('.bambu-pitch-peek')?.classList.add('bambu-pitch-peek-once');sessionStorage.setItem(key,'1')}}catch{}
+  }else if(!first&&targets[position])requestAnimationFrame(()=>targets[position].scrollIntoView({block:'start',behavior:'instant'}));
+  else if(first&&fullDetail()&&hash()){const target=document.getElementById(hash());if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))}
+ }
+ deck.addEventListener('click',event=>{
+  const a=event.target.closest('a[href]');if(!a||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  if(a.matches('.bambu-pitch-peek')){
+   event.preventDefault();const i=anchors.findIndex(x=>x.id===a.hash.slice(1));if(i<0)return;
+   try{history.pushState({...history.state,bambuPitch:{slug,index:i,offset:0}},'',a.hash)}catch{}
+   go(i,true);return;
+  }
+  remember();
+ });
+ deck.addEventListener('focusin',event=>{
+  if(!active||reduced.matches||event.target.matches('.bambu-pitch-title'))return;
+  const card=event.target.closest('.bambu-pitch-card');if(!card)return;
+  const rect=event.target.getBoundingClientRect(),x=Math.max(1,Math.min(innerWidth-1,rect.left+rect.width/2)),y=Math.max(head()+1,Math.min(innerHeight-1,rect.top+rect.height/2));
+  if(rect.top<head()||rect.bottom>innerHeight||!card.contains(document.elementFromPoint(x,y)))go(Number(card.dataset.pitchIndex),false,Math.max(0,rect.top-card.getBoundingClientRect().top-(innerHeight-head())+rect.height+12));
+ });
+ window.addEventListener('pagehide',remember);
+ window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
+ window.addEventListener('popstate',()=>{if(active){const i=anchors.findIndex(a=>a.id===hash());if(i>=0)go(i)}});
+ touch.addEventListener('change',sync);
+ window.addEventListener('resize',schedule,{passive:true});window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);cards.forEach(c=>ro.observe(c));ro.observe(header)}
+ document.fonts?.ready.then(schedule);
+ sync();
 })();

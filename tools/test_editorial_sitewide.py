@@ -43,14 +43,28 @@ def swipe(cdp,p,x1,y1,x2,y2):
 
 
 
-# All active routes retain their own URL. Explicit utility pages are
-# traditional reading/forms, not fake slides. Verify every route at a
-# narrow phone viewport and a normal desktop.
+# Every original source route stays addressable; only selected marketing
+# routes receive a curated pitch. Long-form and utility content stays classic.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
 routes.append("/privacy")
-utility={"agents","contact","feasibility","licence-to-alter","fit-out-guide","office-refurbishment","office-relocation","furniture-partnership","maintenance-aftercare","flexible-workspace","project-budgeting","project-programme","space-brief","lease-decision","landlord-readiness","fitout-readiness","project-glossary","about","team","journal","journal-higher-risk-buildings","journal-introducing-bambu","privacy"}
-expected={"/services":(".service-tile",4),"/approach":(".tube-stations>li",5),"/workplace-design":(".strategy-stage",4),"/commercial-fit-out":(".strategy-stage",8),"/construction-management":(".strategy-stage",4),"/furniture-ff-e":(".strategy-stage",4),"/av-technology":(".strategy-stage",4),"/landlord-refurbishment":(".strategy-stage",4),"/operators":(".operator-roadmap>li",5),"/feasibility":(".guide-step",4)}
+expected={"/services":6,"/approach":5,"/tenants":4,"/landlords":4,"/agents":2,"/operators":4,"/workplace-design":4,"/commercial-fit-out":5,"/construction-management":3,"/furniture-ff-e":3,"/av-technology":3,"/landlord-refurbishment":3,"/working-with-bambu":3,"/delivery-network":3,"/material-innovation":3}
 results=[];failures=[]
+def verify_pitch(p,route):
+    cards=p.locator(".bambu-pitch-card")
+    assert cards.count()==expected[route],(route,cards.count())
+    assert p.locator(".bambu-pitch").is_visible()
+    assert p.locator("main>[data-pitch-source-hidden]").count()>0
+    assert cards.evaluate_all("""els=>els.every(e=>{
+      const h=e.querySelector('.bambu-pitch-title'),l=e.querySelector('.bambu-pitch-lead'),a=e.querySelector('.bambu-pitch-actions');
+      const r=e.getBoundingClientRect(),b=e.querySelector('.bambu-pitch-content').getBoundingClientRect();
+      return !!(h?.textContent.trim()&&l?.textContent.trim()&&a?.querySelector('a[href]')&&r.height>100&&b.bottom<=r.bottom+2&&e.scrollWidth<=e.clientWidth+3)
+    })"""),"Incomplete or overflowing pitch chapter"
+    assert p.locator(".bambu-pitch-peek").count()==cards.count()-1
+    assert p.locator(".bambu-pitch-peek").evaluate_all("els=>els.every(a=>document.getElementById(a.hash.slice(1))&&a.textContent.trim()&&a.getBoundingClientRect().height>=44)")
+    assert cards.last.locator(".bambu-pitch-peek").count()==0
+    assert p.locator("main .bambu-pitch-detail").count()==cards.count()
+    assert p.locator("main .bambu-pitch-detail").evaluate_all("els=>els.every(a=>new URL(a.href).searchParams.get('detail')==='1'&&document.getElementById(a.hash.slice(1)))")
+    assert p.locator("main>[data-pitch-source-hidden]").evaluate_all("els=>els.every(e=>e.hidden&&e.inert)")
 with serve() as origin,sync_playwright() as pw:
     browser=getattr(pw,A.engine).launch()
     for w,h in [(390,844),(1440,900)]:
@@ -63,49 +77,63 @@ with serve() as origin,sync_playwright() as pw:
                 assert p.locator("html.bambu-editorial-review").count()==1
                 assert p.locator("main#main").count()==1
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+3"),"Horizontal document overflow"
-                if w==390 and slug not in utility and slug!="index":
-                    p.wait_for_function("document.documentElement.classList.contains('editorial-deck-ready')")
-                    cards=p.locator("[data-editorial-card]")
-                    assert cards.count()>=2,"Meaningful cards missing"
-                    assert cards.evaluate_all("a=>a.every(e=>!e.hidden&&!e.inert&&e.getBoundingClientRect().height>0)"),"Hidden narrative content"
-                    assert p.locator(".editorial-page-index select").count()==1
-                    if route in expected:
-                        selector,n=expected[route];items=p.locator(selector)
-                        assert items.count()==n
-                        assert items.evaluate_all("a=>a.every(e=>e.hasAttribute('data-editorial-card')&&!e.hidden&&!e.inert)"),"Source narrative not converted"
-                    if route=="/case-studies":
-                        assert p.locator(".bambu-cs-card").count()==3
-                        assert p.locator(".bambu-cs-photo-track").count()==3
-                        assert p.locator(".bambu-cs-rail").evaluate("e=>e.scrollWidth>e.clientWidth"),"Project swipe missing"
-                    assert p.locator("footer .editorial-footer-info").count()==1
-                elif w==1440 or slug in utility:
-                    assert p.locator("[data-editorial-card]").count()==0,"Desktop/utility must preserve layout"
-                if route in ("/services","/approach","/workplace-design","/case-studies","/"):
+                assert p.locator(".desktop-nav .bambu-nav-group").count()==0,"Nested desktop menus retained"
+                assert p.locator(".desktop-nav > a").count()==7
+                assert p.locator(".mobile-nav nav > .mobile-expertise").count()==0
+                if w==390 and route in expected:verify_pitch(p,route)
+                else:
+                    assert p.locator("html.bambu-pitch-ready").count()==0
+                    assert p.locator("main>[data-pitch-source-hidden]").count()==0
+                if route=="/":
+                    assert p.locator("[data-bambu-hero-range]").count()==1
+                    if w==390:
+                        p.wait_for_function("document.documentElement.classList.contains('deck-ready')")
+                        assert p.locator(".bambu-home-peek").count()==5
+                if route=="/case-studies":
+                    assert p.locator(".bambu-cs-card").count()==3
+                    assert p.locator(".bambu-cs-photo-track").count()==3
+                if route in ("/services","/approach","/landlords","/workplace-design","/case-studies","/"):
                     if A.engine=="chromium":p.screenshot(path=str(OUT/f"{slug}-{w}.png"),animations="disabled")
                 assert not errors,errors
-                results.append({"route":route,"width":w,"cards":p.locator("[data-editorial-card]").count(),"status":"PASS"})
+                results.append({"route":route,"width":w,"cards":p.locator(".bambu-pitch-card:visible").count(),"status":"PASS"})
             except Exception as e:failures.append({"route":route,"width":w,"error":str(e),"trace":traceback.format_exc()})
             finally:p.close()
         c.close()
-    # Real phone-size native overlap and folded/touch viewport initial
-    # layout. Physical hinge and in-place fold/unfold remain device QA.
     for w,h in [(320,568),(390,844),(768,1024)]:
         c=browser.new_context(viewport={"width":w,"height":h},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="no-preference")
         c.route("**/*",lambda r:r.continue_() if r.request.method in ("GET","HEAD") and r.request.url.startswith((origin+"/","data:","blob:")) else r.abort())
         p=c.new_page()
         try:
+            for route in ["/services","/landlords","/approach","/workplace-design"]:
+                ready(p,origin,route+"?view=cards")
+                verify_pitch(p,route)
+                assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+3")
+                assert p.locator(".bambu-pitch-card").evaluate_all("""els=>els.every(e=>!e.hasAttribute('data-pitch-fits')||e.offsetHeight<=innerHeight-document.querySelector('header').offsetHeight+2)""")
             ready(p,origin,"/services?view=cards")
-            p.wait_for_function("document.documentElement.classList.contains('editorial-deck-ready')")
-            assert p.locator(".service-tile[data-editorial-card]").count()==4
-            p.evaluate("""()=>{document.documentElement.style.setProperty('scroll-snap-type','none','important');const a=document.querySelectorAll('.services-grid .editorial-flow-anchor')[1],h=document.querySelector('header').getBoundingClientRect().height;scrollTo({top:a.getBoundingClientRect().top+scrollY-h-(innerHeight-h)*.45,behavior:'instant'})}""")
-            p.wait_for_timeout(250)
-            g=p.evaluate("""()=>{const [a,b]=document.querySelectorAll('.services-grid .service-tile'),r=a.getBoundingClientRect(),s=b.getBoundingClientRect();return {position:getComputedStyle(a).position,priorBottom:r.bottom,nextTop:s.top,covered:b.contains(document.elementFromPoint(innerWidth*.5,Math.min(innerHeight-5,s.top+20)))}}""")
-            assert g["position"]=="sticky" and g["priorBottom"]>g["nextTop"]+5 and g["covered"],g
-            if A.engine=="chromium":p.screenshot(path=str(OUT/f"services-transition-{w}.png"),animations="disabled")
-            ready(p,origin,"/services?view=classic")
-            assert p.locator("[data-editorial-card]").count()==0
+            p.locator(".bambu-pitch-peek").first.click()
+            p.wait_for_timeout(500)
+            assert p.evaluate("location.hash==='#pitch-services-2'")
+            assert p.locator(".bambu-pitch-card").nth(1).locator("h2").evaluate("e=>e.getBoundingClientRect().top<innerHeight&&e.getBoundingClientRect().bottom>0")
+            href=p.locator(".bambu-pitch-detail").nth(1).get_attribute("href")
+            p.goto(origin+href,wait_until="load")
+            p.wait_for_function("!document.documentElement.classList.contains('bambu-pitch-ready')")
             assert p.locator(".service-tile").count()==4
-            results.append({"phone_width":w,"overlap":g,"classic":True,"status":"PASS"})
+            assert p.locator(".service-tile").first.is_visible()
+            assert p.evaluate("localStorage.getItem('bambu-mobile-view-v1')==='cards'")
+            p.go_back(wait_until="load")
+            p.wait_for_function("document.documentElement.classList.contains('bambu-pitch-ready')")
+            assert p.evaluate("location.hash==='#pitch-services-2'")
+            ready(p,origin,"/services?view=classic")
+            assert p.locator("html.bambu-pitch-ready").count()==0
+            assert p.locator(".service-tile").count()==4
+            ready(p,origin,"/services?view=cards")
+            menu=p.locator("header details.mobile-nav")
+            menu.locator("summary").first.click()
+            assert menu.evaluate("e=>e.open")
+            assert menu.locator("nav > a[data-cross-row]").count()==7
+            assert menu.locator("nav > a[href='/services']").count()==1
+            if A.engine=="chromium":p.screenshot(path=str(OUT/f"menu-{w}.png"),animations="disabled")
+            results.append({"phone_width":w,"pitch_routes":4,"peek":True,"full_detail":True,"back":True,"classic":True,"menu":True,"status":"PASS"})
         except Exception as e:failures.append({"phone_width":w,"error":str(e),"trace":traceback.format_exc()})
         finally:c.close()
     # Consent acceptance uses an intercepted, non-tracking Google script.

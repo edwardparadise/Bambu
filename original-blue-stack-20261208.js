@@ -42,6 +42,12 @@
    if(!s.id)s.id=ids[i];s.setAttribute('data-original-stack','');s.style.setProperty('--original-layer',String(i+1));
    const a=document.createElement('div');a.className='deck-anchor';a.setAttribute('aria-hidden','true');s.before(a);return a;
   });
+  // A titled next-chapter edge follows each complete section, never a floating rail.
+  chapters.slice(0,-1).forEach((chapter,i)=>{
+   const peek=document.createElement('a');peek.className='bambu-home-peek';peek.href='#'+chapters[i+1].id;peek.textContent=labels[i+1];peek.setAttribute('aria-label','Next chapter: '+labels[i+1]);
+   peek.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(i+1,true)});chapter.append(peek);
+  });
+  try{if(!reduce.matches&&!sessionStorage.getItem('bambu-home-peek-seen')){chapters[0].querySelector('.bambu-home-peek')?.classList.add('bambu-pitch-peek-once');sessionStorage.setItem('bambu-home-peek-seen','1')}}catch{}
   // Preload the opening photo of every scene. Other variants retain lazy
   // loading; no full-page reveal gate or arbitrary timeout.
   initial.forEach(s=>{
