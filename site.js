@@ -732,3 +732,54 @@ document.querySelectorAll('.team-detail').forEach(detail => {
 
 // Keep personal addresses out of the rendered site; enquiries use the contact form.
 document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEach(a=>{if(/(?:ed|joe)@bambuinteriors\.co\.uk/i.test(a.getAttribute('href'))){a.href='/contact#project-enquiry';a.textContent='Start an enquiry';}});
+
+
+/* Blue editorial card preview: contextual architectural CTA treatments.
+   This branch is isolated; preserve every href, label, attribute and form.
+   Decorative markup alone changes on ordinary text CTAs. */
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.documentElement,main=document.querySelector('main#main');
+ if(!main||/noindex/i.test(document.querySelector('meta[name="robots"]')?.content||''))return;
+ const slug=location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/,'')||'index';
+ if(slug==='privacy')return;
+ const contextual={
+ 'workplace-design':'grid','feasibility':'dimension','landlord-readiness':'dimension','fitout-readiness':'dimension','lease-decision':'dimension','space-brief':'dimension','project-budgeting':'dimension',
+ 'commercial-fit-out':'junction','construction-management':'junction','office-refurbishment':'junction','landlord-refurbishment':'junction','project-programme':'junction','licence-to-alter':'junction','av-technology':'junction',
+ 'maintenance-aftercare':'continuous','furniture-ff-e':'material','furniture-partnership':'material','material-innovation':'material',
+ 'about':'marker','approach':'marker','delivery-network':'marker','working-with-bambu':'marker',
+ 'tenants':'curve','landlords':'curve','operators':'curve','agents':'curve','contact':'curve','services':'material','case-studies':'material'
+ };
+ const NS='http://www.w3.org/2000/svg';
+ function arrow(){
+  const end=document.createElement('span');end.className='arch-end';end.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS(NS,'svg'),path=document.createElementNS(NS,'path');
+  svg.setAttribute('class','arch-arrow');svg.setAttribute('viewBox','0 0 20 20');svg.setAttribute('width','20');svg.setAttribute('height','20');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('fill','none');
+  path.setAttribute('d','M3 10h13m-5-5 5 5-5 5');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.55');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path);end.append(svg);return end;
+ }
+ function kind(a,label){
+  const url=new URL(a.href,location.href),dest=url.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/,'')||'index';
+  if(/^get in touch$|^start (?:an |a |your )?(?:enquiry|brief|conversation)|^email bambu$/i.test(label)||url.searchParams.has('role'))return 'curve';
+  if(dest==='contact')return contextual[slug]||'curve';
+  return contextual[dest]||contextual[slug]||'open';
+ }
+ function enhance(a){
+  if(a.classList.contains('bambu-arch-action')||a.hasAttribute('download')||a.closest('form,header,nav,[role="tablist"],.study-shell,.private-brief,.bambu-cookie-panel')||a.querySelector('img,input,button,video,canvas,svg:not([aria-hidden="true"]):not([aria-hidden="true"] *)'))return;
+  const href=a.getAttribute('href');if(!href||href.startsWith('#')||/^(mailto:|tel:|javascript:)/i.test(href))return;
+  const url=new URL(href,location.href);if(url.origin!==location.origin)return;
+  const clone=a.cloneNode(true);clone.querySelectorAll('[aria-hidden="true"],.bambu-visit-arrow').forEach(el=>el.remove());
+  const label=clone.textContent.trim().replace(/\s*[↗→←↓↑]\s*$/u,'').trim();
+  if(!label||label.length>105)return;
+  const detail=a.classList.contains('bambu-footer-invite__cta')?'curve':kind(a,label);
+  a.dataset.archKind=detail;a.classList.add('bambu-arch-action');a.classList.remove('bambu-visit-link','bambu-visit-cue');
+  const span=document.createElement('span');span.className='arch-label';span.textContent=label;
+  a.replaceChildren(span,arrow());
+  if(detail==='marker'){const m=document.createElement('span');m.className='arch-marker';m.setAttribute('aria-hidden','true');const b=document.createElement('b'),i=document.createElement('i');b.textContent='B';i.textContent='01';m.append(b,i);a.append(m)}
+ }
+ if(!document.querySelector('link[href*="bambu-card-actions-20261208.css"]')){
+  const style=document.createElement('link');style.rel='stylesheet';style.href='/bambu-card-actions-20261208.css?v=1';document.head.append(style);
+ }
+ root.classList.add('bambu-architectural-review');
+ main.querySelectorAll('a.cta,a.underlink').forEach(enhance);
+ document.querySelectorAll('footer.site-footer a.bambu-footer-invite__cta').forEach(enhance);
+ main.querySelectorAll('.card-why a[data-arch-kind="marker"],.card-process a[data-arch-kind="marker"]').forEach(a=>a.classList.add('arch-light'));
+});

@@ -1,0 +1,43 @@
+name: Blue editorial cards private review
+on:
+  push:
+    branches: [review/blue-editorial-cards-20261208]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blue-editorial-cards-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check bambu-card-home-20261208.js && node --check site.js
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual homepage browser verification
+        run: python tools/test_blue_editorial_cards.py --engine ${{ matrix.engine }} --output "$RUNNER_TEMP/curved-evidence"
+      - name: Encrypt private browser evidence
+        if: always()
+        run: |
+          test -d "$RUNNER_TEMP/curved-evidence"
+          tar -czf "$RUNNER_TEMP/curved-evidence.tar.gz" -C "$RUNNER_TEMP/curved-evidence" .
+          openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/curved-evidence.tar.gz" -outform DER -out "$RUNNER_TEMP/curved-evidence.cms" tools/curved-homepage-recipient.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: encrypted-blue-editorial-cards-${{ matrix.engine }}
+          path: ${{ runner.temp }}/curved-evidence.cms
+          if-no-files-found: ignore
+          retention-days: 3
