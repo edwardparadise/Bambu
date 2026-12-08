@@ -45,6 +45,16 @@ def swipe(cdp,p,x1,y1,x2,y2):
         cdp.send("Input.dispatchTouchEvent",{"type":"touchMove","touchPoints":[{"x":x1+(x2-x1)*t,"y":y1+(y2-y1)*t}]})
         p.wait_for_timeout(22)
     cdp.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]});p.wait_for_timeout(600)
+def check_actions(locator, label):
+    # Do not overlook pseudo-element scroll overflow, clipped labels or arrows.
+    bad=locator.evaluate_all("""a=>a.flatMap(e=>{
+      const r=e.getBoundingClientRect();if(!r.width||!r.height)return [];
+      const t=e.querySelector('.arch-label'),arrow=e.querySelector('.arch-end');
+      const b=t?.getBoundingClientRect(),s=arrow?.getBoundingClientRect();
+      const inside=x=>x&&x.left>=r.left-2&&x.right<=r.right+2&&x.top>=r.top-2&&x.bottom<=r.bottom+2;
+      return r.height>=43&&e.scrollWidth<=e.clientWidth+2&&inside(b)&&inside(s)&&t.scrollWidth<=t.clientWidth+2&&!!e.getAttribute('href')&&!!t.textContent.trim()?[]:[{label:t?.textContent,kind:e.dataset.archKind,href:e.getAttribute('href'),width:r.width,height:r.height,scroll:e.scrollWidth,client:e.clientWidth,labelWidth:t?.clientWidth,labelScroll:t?.scrollWidth,arrowInside:inside(s),labelInside:inside(b)}]
+    })""")
+    assert not bad, f"{label}: {bad}"
 def verify(p,c,origin,w,h):
     assert p.locator(".editorial-card").count()==5
     assert "cradle-to-grave" not in p.locator("body").inner_text().lower()
@@ -55,7 +65,7 @@ def verify(p,c,origin,w,h):
     assert p.locator(".card-story").count()==7 and p.locator(".card-stage").count()==5
     assert p.locator(".card-project .credit").text_content()=="Building reference photograph"
     assert set(p.locator("main a.bambu-arch-action").evaluate_all("a=>a.map(x=>x.dataset.archKind)"))=={"curve","material","marker","open","dimension","grid","junction","continuous"}
-    assert p.locator("main a.bambu-arch-action").evaluate_all("a=>a.every(x=>x.getBoundingClientRect().height>=43&&x.scrollWidth<=x.clientWidth+2)"),"Home CTA overflow"
+    check_actions(p.locator("main a.bambu-arch-action"),"Home CTA geometry")
     assert p.locator("footer .card-workbook").count()==1
     assert p.locator("footer.card-footer").evaluate("f=>f.getBoundingClientRect().bottom-f.querySelector('.footer-bottom').getBoundingClientRect().bottom<=35"),"Excess footer space"
     for ident,n in [("card-audience-rail",4),("card-project-rail",3),("card-process-rail",5)]:
@@ -119,7 +129,7 @@ with serve() as origin,sync_playwright() as pw:
                     p.goto(origin+route,wait_until="load");continue
                 ready(p,origin,route)
                 actions=p.locator("a.bambu-arch-action")
-                assert actions.evaluate_all("""a=>a.every(e=>{if(!e.getBoundingClientRect().width||!e.getBoundingClientRect().height)return true;return e.scrollWidth<=e.clientWidth+3&&e.getBoundingClientRect().height>=43&&!!e.getAttribute('href')&&!!e.querySelector('.arch-label')?.textContent.trim()})"""),"Contextual CTA overflow"
+                check_actions(actions,"Contextual CTA geometry")
                 assert not err,err
                 results.append({"route":route,"width":w,"contextual_actions":actions.count(),"status":"PASS"})
             except Exception as e:failures.append({"route":route,"width":w,"error":str(e)})

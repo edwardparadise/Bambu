@@ -776,7 +776,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(detail==='marker'){const m=document.createElement('span');m.className='arch-marker';m.setAttribute('aria-hidden','true');const b=document.createElement('b'),i=document.createElement('i');b.textContent='B';i.textContent='01';m.append(b,i);a.append(m)}
  }
  if(!document.querySelector('link[href*="bambu-card-actions-20261208.css"]')){
-  const style=document.createElement('link');style.rel='stylesheet';style.href='/bambu-card-actions-20261208.css?v=1';document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href='/bambu-card-actions-20261208.css?v=2';document.head.append(style);
  }
  root.classList.add('bambu-architectural-review');
  main.querySelectorAll('a.cta,a.underlink').forEach(enhance);

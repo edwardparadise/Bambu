@@ -272,3 +272,6 @@ html.bambu-card-review body>footer.site-footer.card-footer .page-position.is-in-
  html.bambu-card-review{scroll-behavior:auto!important}
  html.bambu-card-review #main.card-home *{animation:none!important;transition:none!important}
 }
+
+/* Retain the ordinary masthead rather than the old floating chapter menu. */
+html.bambu-card-review.bambu-menu-docked.bambu-navigation-ready body>header{position:sticky!important;top:0!important;z-index:1300!important}
