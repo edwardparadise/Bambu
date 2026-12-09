@@ -491,3 +491,22 @@ The final protected preview is source `055ee536`, build `240a0c16-d84a-4225-9869
 Ed adds a Who we work with correction to the authorised final deployment sequence. From checkpoint `2acd9927`, Occupiers now uses the current footer lounge and Agents the existing marble lift lobby, with Landlords/Operators retained. Four legacy figcaptions are removed; descriptive alt text and meaningful copy/links remain. Fixed image frames contain gentle hover/focus scale/brightening, gated by fine pointer and reduced-motion preferences. Homepage imagery, Access and stable Studio drafts remain unchanged. Local Journal/static and all 22 Studio tests pass; CI/hosted/deployed checks are next.
 
 The Review 07 full-file CI job has now failed for the same 46 HTML files as Review 06, although scoped anonymous HTML comparisons are exact. Diagnostics will distinguish runner response errors/transformation from source differences without weakening the byte gate. The request and source asset provenance are preserved in `reviews/2026-12-09-founder-review-08.md`.
+
+
+## 9 December 2026 · Review 08 deployed and visually verified
+
+Exact application `234b7dc2da761398b363cea2dc85ae332d6fca05` (tree `218d6fcaff0d99a55fb8c13dd6ae7891e45a6afb`) equals tested PR reference `efb5e5d64ba4de3a7564424763b82f5c89f2ba44`. Run `48302353883` passes 22 Studio tests, Chromium/WebKit 137 each and 405 cross-engine checks. Main promotion used the expected-head lease; PR #65 is observed merged at 19:36:36 Bangkok.
+
+Production build `fa37d8e9-17a9-42a6-bf95-cefd2bd56881` succeeded at 19:37:24.982 Bangkok. Deployment `89819f69-42f2-4b42-9531-c9d67350b4cc` serves version `b9eb557d-7481-40b8-8fcd-09bdfa4d38f6` at 100%. Protected-preview build `b975e735-ef01-4527-b26a-4a5eacb7750e` and deployment `652e3d1b-7d64-42aa-a910-1b7105b3b731` serve the same source. Both actual image rows, zero captions, cover crops, hover/keyboard response, no overflow and Studio isolation are verified. Both changed files match www anonymously; full-file and post-main verification are still being observed at this milestone. Source and rollback are in `RELEASE-REVIEW08-20261209.md`. No Access or draft choice changed.
+
+
+### Review 08 complete anonymous file comparison
+
+The unchanged `python tools/check_deployment.py` exits 0 for application `234b7dc2da761398b363cea2dc85ae332d6fca05`: **654 public files match the checkout**. Both changed files also match www. No cookies, credentials, fingerprint/network changes or security configuration changes were used. The automatic post-main repeat passes all source/browser jobs and its complete-file job `148304141816` is being observed separately. Evidence and hashes are saved in `reviews/2026-12-09-review08-release-evidence.json`.
+
+
+### Review 08 CI diagnostic completed
+
+Push file job `148304141816` failed at 19:44:13 Bangkok after 15 attempts; all 46 HTML files remain pending and the other 608 assets match. The three recorded samples (`about.html`, `agents.html`, `approach.html`) return HTTP 200, the correct paths, no content encoding and exactly 367 extra bytes with a Cloudflare analytics-script marker absent from source. This proves added analytics markup in the sampled runner responses. The other 43 HTML failures are consistent with the pattern but were not individually classified. Exact hashes and metadata are in the release JSON. All source/browser jobs pass, and the separate unchanged complete anonymous checker passed all 654 files. Do not describe the push CI run as green.
+
+The requested website changes remain deployed and verified. No security/analytics/cache setting or request identity was changed and no comparison was relaxed. Future checker maintenance may explicitly validate the observed provider-added block while retaining exact underlying HTML integrity; this is a separately recorded automation limitation, not a content rollback requirement. Final records change only excluded documentation and use `[skip ci]`; continue from application `234b7dc2da761398b363cea2dc85ae332d6fca05` with saved Studio choices preserved.

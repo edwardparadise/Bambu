@@ -1,10 +1,10 @@
 # BAMBU website development
 
-## Review 08 continuation in progress — 9 December 2026
+## Current checkpoint — Review 08 deployed
 
-Ed's latest “also” request continues the explicitly authorised final corrections and deployment. On Who we work with, use the existing footer lounge for Occupiers, retain the Landlords and Operators photographs, give Agents the existing marble lift-lobby photograph, remove all four legacy image captions and add restrained hover/focus image movement with reduced-motion support. This supersedes Review 03 entry 73 for this route only; homepage choices remain. See `docs/reviews/2026-12-09-founder-review-08.md`. Continue from verified checkpoint `2acd9927`; candidate CI and hosted/deployed acceptance are pending. No new Access, draft-storage or enquiry change is authorised or needed.
+Ed's latest “also” request continues the explicitly authorised final corrections and deployment. Review 08 is now deployed as exact tested application `234b7dc2da761398b363cea2dc85ae332d6fca05` through PR #65. Who we work with uses the footer lounge for Occupiers and a distinct existing lift lobby for Agents; the other two photographs remain. Four legacy captions are removed and the images have restrained hover/focus feedback with reduced-motion support. This supersedes Review 03 entry 73 on this route only. See `docs/RELEASE-REVIEW08-20261209.md` and the review receipt for source, tests, deployment, visual evidence and rollback. Homepage choices, Access and stable Studio storage are preserved.
 
-Review 07's post-main full-file job `148288631418` has now failed on all 46 HTML files. The same failure occurred in Review 06 job `148270366266`; all non-HTML assets pass and focused current anonymous HTML comparisons match exactly. The runner-specific cause is not yet established. Preserve exact-byte verification and add safe diagnostics; never describe this inherited CI result as a complete pass or weaken the comparison to hide it.
+All pre-release gates pass: 22 Studio tests, Chromium/WebKit 137 each and 405 cross-engine checks. Actual preview and production rendering are verified. The inherited CI-only 46-HTML comparison failure now has safe diagnostics without relaxing exact-byte acceptance: all three sampled HTTP 200 responses contain 367 added bytes of Cloudflare analytics markup absent from source. All 654 current public files match anonymously and both changed files match www. The separate post-main CI file job failed and is documented in the release record; do not silently promote the workspace-run result to a CI pass. Future checker maintenance must explicitly validate any provider-added analytics block and continue rejecting other content differences. Do not alter security or remove arbitrary scripts to obtain a green check.
 
 ## Scope and source of truth
 
@@ -14,7 +14,7 @@ GitHub is the permanent source of truth for website development. Company documen
 
 ## Authorisation and releases
 
-Review 07 is deployed from exact tested application `055ee53665fa1fbdf19a69ad3d57ebe293605728`, merged through PR #64. It corrects the clipped Approach service cards with three-plus-two desktop rows, two tablet columns and one phone column, preserving all five service links and images. Ed explicitly authorised this correction and deployment; that approval has been used and the live result is verified. See `docs/RELEASE-REVIEW07-20261209.md` for application, tests, deployment and rollback evidence. All earlier approved content remains, including Review 06's Journal/Contact refinements and authorised public opening.
+Review 08 is deployed from exact tested application `234b7dc2da761398b363cea2dc85ae332d6fca05`, merged through PR #65. Ed's authorised audience-image, caption and hover refinement is complete, with the existing main/private-preview boundary intact. See `docs/RELEASE-REVIEW08-20261209.md` for application, tests, deployment and rollback evidence. Earlier approved changes remain, including Review 07's complete Approach service-card layout and Review 06's Journal/Contact refinements and public opening.
 
 The main bare/www website is now public. Existing Access protects the base Worker hostname and all BAMBU Worker preview deployments through `public` and `preview_worker` destinations. The existing reusable policy, identities, session/cookie settings and separate Space application are unchanged. Keep Preview Studio and Space private. Do not reintroduce main-site authentication or change other security settings without the relevant instruction.
 

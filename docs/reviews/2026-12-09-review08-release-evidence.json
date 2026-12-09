@@ -1,0 +1,287 @@
+{
+  "review": "08",
+  "date": "2026-12-09",
+  "timezone": "Asia/Bangkok",
+  "startingCheckpoint": "2acd9927dab7d676399d55026591ae813f9dabe9",
+  "application": "234b7dc2da761398b363cea2dc85ae332d6fca05",
+  "tree": "218d6fcaff0d99a55fb8c13dd6ae7891e45a6afb",
+  "testedMergeReference": "efb5e5d64ba4de3a7564424763b82f5c89f2ba44",
+  "pullRequest": 65,
+  "preview": {
+    "build": {
+      "id": "b975e735-ef01-4527-b26a-4a5eacb7750e",
+      "status": "stopped",
+      "outcome": "success",
+      "source": "234b7dc2da761398b363cea2dc85ae332d6fca05",
+      "finished": "2026-12-09T12:31:31.495Z"
+    },
+    "deployment": {
+      "id": "652e3d1b-7d64-42aa-a910-1b7105b3b731",
+      "created_on": "2026-12-09T12:31:28.130195Z",
+      "tag": "234b7dc"
+    },
+    "url": "https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/who-we-work-with?review=1"
+  },
+  "localChecks": {
+    "journalSource": "pass",
+    "static": {
+      "html": 46,
+      "css": 74,
+      "result": "pass"
+    },
+    "studio": {
+      "passed": 22,
+      "failed": 0
+    },
+    "copyAndLinks": "unchanged",
+    "fourDistinctImages": true,
+    "declaredDimensions": "match"
+  },
+  "actualPreview": {
+    "viewportWidth": 1363,
+    "captions": 0,
+    "pageOverflow": false,
+    "normalMotion": true,
+    "fineHover": true,
+    "frameWidth": [
+      571.78125,
+      571.796875
+    ],
+    "frameHeight": 395.265625,
+    "fit": "cover",
+    "occupierObjectPosition": "50% 59%",
+    "transition": "0.7s",
+    "keyboardFocus": {
+      "destination": "/landlords",
+      "visibleOutline": "2px solid rgb(177, 108, 89)",
+      "transform": "matrix(1.04, 0, 0, 1.04, 0, 0)",
+      "filter": "brightness(1.03) saturate(1.04)"
+    },
+    "studio": "Final Review visible; no saved draft changed"
+  },
+  "images": [
+    {
+      "card": "Occupiers",
+      "path": "/assets/visuals/cult-audience/landlord-lounge.webp",
+      "width": 1440,
+      "height": 1650
+    },
+    {
+      "card": "Landlords",
+      "path": "/assets/r3/cata.webp",
+      "width": 1500,
+      "height": 844
+    },
+    {
+      "card": "Workspace operators",
+      "path": "/assets/r3/furniture.webp",
+      "width": 1500,
+      "height": 844
+    },
+    {
+      "card": "Agents",
+      "path": "/assets/r3/landlord.webp",
+      "width": 1500,
+      "height": 844
+    }
+  ],
+  "ci": {
+    "run": 48302353883,
+    "status": "success",
+    "checkedOutSha": "efb5e5d64ba4de3a7564424763b82f5c89f2ba44",
+    "studio": 22,
+    "chromium": 137,
+    "webkit": 137,
+    "crossEngine": 405,
+    "jobs": [
+      {
+        "id": 148297692723,
+        "name": "static-site-audit",
+        "conclusion": "success"
+      },
+      {
+        "id": 148298071860,
+        "name": "browser-checks (chromium)",
+        "conclusion": "success"
+      },
+      {
+        "id": 148298071876,
+        "name": "cross-engine-responsive",
+        "conclusion": "success"
+      },
+      {
+        "id": 148298071972,
+        "name": "browser-checks (webkit)",
+        "conclusion": "success"
+      },
+      {
+        "id": 148300422771,
+        "name": "verify-production-files",
+        "conclusion": "skipped"
+      }
+    ]
+  },
+  "production": {
+    "status": "deployed",
+    "build": {
+      "id": "fa37d8e9-17a9-42a6-bf95-cefd2bd56881",
+      "status": "stopped",
+      "outcome": "success",
+      "source": "234b7dc2da761398b363cea2dc85ae332d6fca05",
+      "finished": "2026-12-09T12:37:24.982Z"
+    },
+    "deployment": {
+      "id": "89819f69-42f2-4b42-9531-c9d67350b4cc",
+      "created_on": "2026-12-09T12:37:20.627537Z",
+      "versions": [
+        {
+          "version_id": "b9eb557d-7481-40b8-8fcd-09bdfa4d38f6",
+          "percentage": 100
+        }
+      ]
+    },
+    "version": {
+      "id": "b9eb557d-7481-40b8-8fcd-09bdfa4d38f6",
+      "number": 686,
+      "created_on": "2026-12-09T12:37:19.905599Z"
+    },
+    "actualBrowser": {
+      "url": "https://bambuinteriors.co.uk/who-we-work-with",
+      "viewportWidth": 1363,
+      "captions": 0,
+      "allFourImagesDecoded": true,
+      "fourDistinctImages": true,
+      "proportionalCover": true,
+      "occupierPosition": "50% 59%",
+      "horizontalOverflow": false,
+      "studioScripts": 0,
+      "keyboardDestination": "/agents",
+      "keyboardImageScale": 1.04,
+      "visibleFocusOutline": true
+    }
+  },
+  "accessAndStorageChanged": false,
+  "pullRequestMergedAt": "2026-12-09T12:36:36Z",
+  "postMainRun": {
+    "id": 48303361105,
+    "static": {
+      "job": 148301233200,
+      "result": "success",
+      "studioTests": 22
+    },
+    "chromium": {
+      "job": 148301691360,
+      "result": "success",
+      "passed": 137,
+      "failed": 0
+    },
+    "webkit": {
+      "job": 148301691310,
+      "result": "success",
+      "passed": 137,
+      "failed": 0
+    },
+    "crossEngine": {
+      "job": 148301691222,
+      "result": "success",
+      "passed": 405
+    },
+    "fileComparison": {
+      "job": 148304141816,
+      "status": "completed",
+      "result": "failure",
+      "completedAt": "2026-12-09T12:44:13Z",
+      "pendingHtmlFiles": 46,
+      "otherPublicFilesMatched": 608,
+      "attempts": 15,
+      "diagnostics": [
+        {
+          "actual_bytes": 11221,
+          "actual_sha256": "ac2d15ea389200f29b9debfaf785b67bbae97bd9474bca68d246fa5d05acc688",
+          "content_encoding": null,
+          "content_type": "text/html",
+          "expected_bytes": 10854,
+          "expected_markers": [],
+          "expected_sha256": "6d8d4cd7bb9fc7b575d3a75690a366b4cb4b5b4292b29dace1159f88eda3273b",
+          "file": "about.html",
+          "first_difference_byte": 10840,
+          "http_status": 200,
+          "reason": "content_mismatch",
+          "response_host": "bambuinteriors.co.uk",
+          "response_markers": [
+            "cloudflare_analytics_script"
+          ],
+          "response_path": "/about"
+        },
+        {
+          "actual_bytes": 7626,
+          "actual_sha256": "60b4023022dd5b8e503e83d7bbfb4ba18301cd24359dff4f8e1bf23f749b581e",
+          "content_encoding": null,
+          "content_type": "text/html",
+          "expected_bytes": 7259,
+          "expected_markers": [],
+          "expected_sha256": "63b7181cef99a1f52044397defbc95e44a5034ed4ba9f7a1180f5545e88999e6",
+          "file": "agents.html",
+          "first_difference_byte": 7244,
+          "http_status": 200,
+          "reason": "content_mismatch",
+          "response_host": "bambuinteriors.co.uk",
+          "response_markers": [
+            "cloudflare_analytics_script"
+          ],
+          "response_path": "/agents"
+        },
+        {
+          "actual_bytes": 22510,
+          "actual_sha256": "35f521de7426e4ce9adb5dd795bd47756e9e99c35f29c023e0d843a3012a9983",
+          "content_encoding": null,
+          "content_type": "text/html",
+          "expected_bytes": 22143,
+          "expected_markers": [],
+          "expected_sha256": "63bce54e15c1c675d0681a0c9223a57d021bf51c581857437550c13d4bf0e1a6",
+          "file": "approach.html",
+          "first_difference_byte": 22128,
+          "http_status": 200,
+          "reason": "content_mismatch",
+          "response_host": "bambuinteriors.co.uk",
+          "response_markers": [
+            "cloudflare_analytics_script"
+          ],
+          "response_path": "/approach"
+        }
+      ],
+      "interpretation": "The three sampled HTTP 200 HTML responses contain added Cloudflare analytics markup, 367 bytes each, absent from the source. Remaining HTML mismatches are consistent with this pattern but were not individually classified. No access/network failure or altered application source is established by these samples."
+    },
+    "status": "failure"
+  },
+  "wwwChangedFileCheck": {
+    "source": "234b7dc2da761398b363cea2dc85ae332d6fca05",
+    "www_changed_files": [
+      {
+        "path": "who-we-work-with.html",
+        "host": "www.bambuinteriors.co.uk",
+        "matches": true,
+        "source_sha256": "30c0a22af1dc71adb41feb3cb9fa0cd53b53de0d099bfb49c4bd89414144726b",
+        "diagnostic": null
+      },
+      {
+        "path": "style.css",
+        "host": "www.bambuinteriors.co.uk",
+        "matches": true,
+        "source_sha256": "95b66026fe3d4565fc89af54c2ec2366510addf440bae827b9daa2c171a8266f",
+        "diagnostic": null
+      }
+    ]
+  },
+  "anonymousFullFileCheck": {
+    "host": "bambuinteriors.co.uk",
+    "source": "234b7dc2da761398b363cea2dc85ae332d6fca05",
+    "command": "python tools/check_deployment.py",
+    "exitCode": 0,
+    "publicFiles": 654,
+    "result": "654 public files match the checkout.",
+    "credentialsSupplied": false,
+    "requestIdentityChanged": false,
+    "securityConfigurationChanged": false
+  }
+}

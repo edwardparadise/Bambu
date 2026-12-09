@@ -1,12 +1,13 @@
 # Website roadmap
 
-## In progress: Review 08 audience photographs
+## Completed: Review 08 audience photographs
 
-- Replace Occupiers with the existing footer lounge and Agents with the existing lift-lobby image; retain the other two photographs.
-- Remove all four legacy captions; preserve substantive wording and destinations.
-- Add restrained hover/focus image movement with fixed clipping and reduced-motion support.
-- Local Journal/static checks and 22 Studio tests pass. Next: exact-candidate CI, actual hosted crop/hover verification, authorised deployment and permanent release evidence.
-- Diagnose the inherited post-main HTML comparison failures through safe response metadata while retaining exact bytes and existing security.
+- Occupiers uses the exact footer lounge; Agents has the existing marble lift lobby. Landlords and Operators retain their distinct photographs.
+- Four legacy captions are removed; substantive wording, alt descriptions and links remain.
+- Fine-pointer hover and keyboard focus gently scale/brighten images within fixed frames. Reduced-motion visitors retain still images.
+- Exact candidate run `48302353883` passes 22 Studio tests, Chromium/WebKit 137 each and 405 cross-engine checks. Application `234b7dc2da761398b363cea2dc85ae332d6fca05` is merged through PR #65 and deployed at 100% under the continuing explicit authority.
+- Actual preview and public rendering pass. Homepage imagery, private Preview Studio/Space, public main and saved choices are unchanged. All 654 public files match bare main anonymously, and both changed files match www.
+- The separate post-main CI comparison fails for HTML with added edge analytics markup in its three samples; no mismatch is waived. Record/evidence: `RELEASE-REVIEW08-20261209.md`. Future checker maintenance can validate the observed provider block without ignoring arbitrary document changes.
 
 ## Completed: Review 07 Approach service cards
 
