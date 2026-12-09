@@ -288,3 +288,7 @@ Outstanding: precise sketch edits (How we work requested pendant/table plan diff
 
 ## 2026-12-09 — Signature Blue approval and Cult source recovery
 See [SIGNATURE-CULT-20261209.md](SIGNATURE-CULT-20261209.md). Preview only; source checks passed, browser/mobile QA pending.
+
+
+## 9 December 2026 — Founder completion audit
+Isolated branch `review/founder-completion-audit-20261209` from `ac08100f5941777e7fab458f5ef0ccbcb5a0be91`: compact directors-first Team page, original Cult portraits/descriptions, 20-word continuous homepage rotation and stable bronze menu hover. Source checks passed; artwork target mismatch and browser/preview acceptance remain open. See [completion audit and handover](FOUNDER-COMPLETION-AUDIT-20261209.md). No production deployment or access changes. Reconcile with active website review work before merging.
