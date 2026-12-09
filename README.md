@@ -4,11 +4,11 @@ Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serve
 
 ## Current release checkpoint
 
-Review 05 is deployed and verified on the main website and protected preview from `4f3532b`: 21 new choices and Ed’s wide office-background portrait, following his explicit DEPLOY instruction. See [Review 05](docs/reviews/2026-12-09-founder-review-05.md) and [production release evidence](docs/RELEASE-REVIEW05-20261209.md). Later unsupplied Studio choices remain drafts.
+Review 06 is deployed and the main website is public at https://bambuinteriors.co.uk/ without sign-in. Ed explicitly approved the final Journal/Contact refinements and public sharing. Application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb` is merged through PR #63; production deployment `b12942cc-f6da-4b25-ac89-b469201e7d6c` routes 100% to version `1d02a2b9-7e7c-4a4e-bad5-a8a0d012c4f7`.
 
-The reviewed website is deployed to production from `4f3532bd105eeeb0eb992bac66910be882539e80`, following successful exact-application pre-release CI. Active deployment `469cef54-edc2-4a38-b847-7e439797ff35` serves version `55e63dbd-8847-4030-bae7-f7b76e01799b` at 100%. Signed-in browser checks verify the new production content and the absence of Studio controls, including with `?review=1`. **Existing Cloudflare Access still protects the website: public opening awaits a specific approval.** The separate protected preview has the final Studio round and preserves the previous review as a read-only export. See [release and rollback references](docs/RELEASE-REVIEW05-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything.
+The Journal uses the notes/pencil sketch and a proportionally filled reception image without the visual illustrative badge. Contact uses the coloured planning-conversation sketch. All previous approved changes, including Ed’s wide office-background portrait, remain. Exact-candidate CI, actual production pages and anonymous bare/www access are verified. The full anonymous deployed-file comparison passes: all 654 public files match the checkout. Preview Studio, base Worker hostname and Space remain protected; Studio stays inactive on production even with `?review=1`.
 
-Dated design sections below retain historical context. The latest approved decisions in `docs/DECISIONS.md` and the review records supersede older presentation directions where explicitly recorded.
+See [Review 06 release and rollback evidence](docs/RELEASE-REVIEW06-20261209.md), [the review mapping](docs/reviews/2026-12-09-founder-review-06.md) and [current handover](docs/HANDOVER.md). The existing final Studio round and original assets are preserved. Later unsupplied choices remain drafts. Dated sections below retain historical context; the latest approved decisions supersede older directions where recorded.
 
 ## Publish a Journal entry
 
@@ -28,7 +28,7 @@ The independent `.github/workflows/audience-hybrid.yml` pull-request workflow al
 
 On production pushes, `tools/check_deployment.py` compares served public files with the exact checkout after the preceding gates pass. The current workflow stores browser review evidence for seven days, encrypting the screenshots. A commit to `main`, a passing test or a build response alone is not proof of the correct public deployment: verify the Worker version and actual served files.
 
-Review 05 pre-release run `48287270615` passes all source/browser jobs. Its automatic post-main repeat is run `48290876755`; the latest observed status is recorded in the release log. Anonymous file comparison remains blocked by the existing Access sign-in redirect; a byte-match pass is not claimed. Authenticated production checks and exact Worker deployment/version evidence are recorded separately from public access and served-byte verification.
+Review 06 pre-release run `48292758601` passes all applicable source/browser jobs. Its automatic post-main repeat is `48293692552`; status and anonymous deployed-file comparison are recorded in the release log. The previously documented Access block on main is resolved by Ed’s explicit public-sharing approval. Preview/Space access remains protected.
 
 ## Editorial principles
 

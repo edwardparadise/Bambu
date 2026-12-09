@@ -1,5 +1,16 @@
 # Website roadmap
 
+## Completed: Review 06 and public sharing
+
+- Journal: notes/pencil sketch, removed visual illustrative badge and proportional reception-image fill.
+- Contact: existing coloured planning-conversation sketch, preserving page treatment and functionality.
+- Exact candidate CI and production/preview browser checks pass. Application `5f247cf` is merged through PR #63 and deployed at 100%.
+- Founder-authorised main-site sign-in removal completed. Anonymous main/www/Journal/Contact return 200; base Worker, all previews and Space remain protected.
+- Keep the same Studio namespace and existing choices. Public share link: `https://bambuinteriors.co.uk/`.
+- Evidence, file comparison and separate content/Access rollback: `RELEASE-REVIEW06-20261209.md`.
+
+The dated milestones below retain their original release context; Review 06 resolves the formerly pending public-opening decision.
+
 ## Completed: Review 05 production release
 
 - Implemented: 21 new exported choices plus Ed’s wide office-background portrait correction. Preserve the earlier 81 choices and original files.
@@ -8,14 +19,14 @@
 - Review 05 publication is complete. Existing Access is unchanged; the pending public-opening decision is separate. See `RELEASE-REVIEW05-20261209.md` for actual served-page evidence and rollback references.
 - See `reviews/2026-12-09-founder-review-05.md` for implementation and acceptance.
 
-## Active: public opening after the 9 December production deployment
+## Earlier milestone: initial release and public-opening decision
 
 - Founder approval received to publish the reviewed website and prepare a final Studio round. The earlier Pasted text(7) attachment duplicated the existing 81-entry Review 04 file; Pasted text(8) is the new Review 05 above.
 - Earlier completed milestone: Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` merged through PR #61 and was deployed to production and the protected preview before Review 05. Signed-in production content and absence of Studio/review controls are verified.
 - Completed: stable `final-20261209` Studio round, preserved previous-review data with read-only brief/export and verified production isolation. Actual browser export succeeds; optional import was denied permission and not retried.
 - Completed: Journal/static gates (46 HTML pages, 74 CSS files, zero errors), 22 Studio tests, Chromium/WebKit 134/134 each, 405 cross-engine route checks and 12 audience cases. Lamp and four product delivery copies are 960-square WebPs; original images are preserved. The 56 intrinsic-metadata corrections and external-image dimensions are verified.
 - Logo audit complete: the A exterior exactly matches the U under 180-degree rotation and translation. Preserve existing geometry and animation.
-- Pending: specific approval to open the main website publicly while retaining private review access. Existing Cloudflare Access remains unchanged. Post-main source/browser CI also passes; only unauthenticated served-byte comparison is blocked by the sign-in redirect. See `RELEASE-20261209.md` for deployment and rollback records.
+- Subsequently completed in Review 06: explicit public-opening approval received and implemented with private preview/Space retained. The earlier Access-blocked file-check evidence remains historical in `RELEASE-20261209.md`; current evidence is in `RELEASE-REVIEW06-20261209.md`.
 - Follow-up: receive Nico/team photographs and collect final tweaks in the separate Studio round. Keep device/touch and actual file-transfer evidence separate from emulated/DOM checks.
 
 ## Active: founder review studio
@@ -43,4 +54,4 @@
 
 ## Approval-dependent future work
 
-Cross-device shared editing, live collaborative approvals or automatic image/text generation would require an authenticated service design and any relevant access/expenditure approvals. They are not part of the browser-local version. The authorised 9 December production deployment is complete; public opening awaits the separate Access decision above. Later Studio tweaks require a new release decision. Existing Access and other security restrictions remain unchanged.
+Cross-device shared editing, live collaborative approvals or automatic image/text generation would require an authenticated service design and any relevant access/expenditure approvals. They are not part of the browser-local version. The authorised Review 06 production deployment and main-site public opening are complete. Later Studio tweaks require a new release decision. Preview/Space Access and other security restrictions remain unchanged.

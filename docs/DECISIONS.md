@@ -88,3 +88,7 @@ The explicit DEPLOY instruction has been fulfilled: exact tested application `4f
 ### 9 December 2026 — Review 06 and public-sharing approval
 
 Ed explicitly asks to deploy the three Journal/Contact changes using our creative judgement without rechecking, and to remove the site password/sign-in so he can share a link with friends. This supersedes the earlier pending public-opening decision for the main website only. Keep Preview Studio and Space private and preserve saved choices. Use existing artwork, proportional image cropping and the verified scoped Access change; no new images, expenditure, identity changes or outgoing messages are authorised by this task. The exact scope and Access rollback payload are in Review 06.
+
+### Review 06 public opening completed
+
+Exact tested Review 06 is deployed. The founder-authorised password/sign-in removal is now active for bare/www main domains. Website Access retains the private base Worker and all previews using the documented `public` + `preview_worker` destinations; the reusable policy, identities/settings and Space are unchanged. Anonymous access is verified separately from actual browser rendering. The previous pending public-opening decision is resolved; do not ask for it again or restore authentication automatically. Keep private Studio choices as drafts. Evidence and separate content/Access rollback are in `RELEASE-REVIEW06-20261209.md`.

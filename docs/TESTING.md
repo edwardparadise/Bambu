@@ -1,5 +1,13 @@
 # Website testing
 
+## Current release verification — Review 06 and public opening
+
+Exact application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb` and tested merge-reference `5ff40d50ca2769a43e1ed64a9fd3c53c538d5251` share tree `3687c319ca462c78bbde2230802d1b4b00195269`. Quality run `48292758601` completed successfully: static/22 Studio tests, Chromium/WebKit 134/134 each and 405 route/profile checks. Both browser reports identify the tested merge-reference and no physical devices. The independent audience workflow is not triggered by these changed paths.
+
+Actual preview and production browser checks verify both new sketches, readable layouts with no horizontal overflow, and a reception image/frame each 521.70 × 442.03 px with cover fit and no badge. Production `?review=1` has zero Studio scripts/controls; the protected authenticated preview still loads Final Review Studio after the Access change.
+
+Anonymous HEAD verification: main/www/Journal/Contact return 200; base Worker/preview/Space return 302 to Access. No credentials or cookies were supplied. The complete reusable policy and Space app compare unchanged, and website app settings differ only in the intended primary domain/destinations. Deployed-file comparison result and automatic post-main run `48293692552` status are recorded in `RELEASE-REVIEW06-20261209.md`. The old main-site Access blocker in historical sections below is resolved by the explicitly approved scoped public opening.
+
 ## Review 05 verified — 9 December 2026
 
 Journal generation and the 46-HTML/74-CSS static audit pass. All 22 Studio DOM tests pass, including final-round persistence/archive and production isolation. Changed JavaScript/Python syntax and diff checks pass. The new portrait is 1536 × 1024 and lossless WebP encoding matches the generated PNG exactly; source/photo likeness is a visual review, not a pixel-equality claim. Workbook inspection covers all six pages: exact primary SVG vectors replace all old logos, complete normalised wording matches the original, and pixel differences are confined to logos and corrected intro wraps. The download label now correctly says six pages.
@@ -251,3 +259,7 @@ The four same-photo derivatives pass the unchanged full image gates; earlier shi
 ### Protected-production verification diagnostic
 
 The excluded deployment-check tool now makes one HEAD preflight without following authentication redirects. Nine fixed redirect/status fixtures confirm no follow-up GET or token-bearing URL output; matching, mismatching and custom 404 byte fixtures remain intact. The 652-file deployment scope is unchanged. A real production preflight exits non-zero with `BLOCKED: deployment verification cannot run anonymously: Cloudflare Access requires authentication`, before requesting any file bodies. This is evidence of the existing access gate, not a successful file comparison. No Access configuration or public website asset is changed by this diagnostic.
+
+### Review 06 complete anonymous deployed-file match
+
+`python tools/check_deployment.py` completed with exit 0: **654 public files match the checkout** for application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`. No cookies or credentials were supplied, no mismatch was waived and exclusions were unchanged. This completes public served-file acceptance, separately from the passing CI/browser and Access-boundary checks. The final documentation-only checkpoint changes no application assets.

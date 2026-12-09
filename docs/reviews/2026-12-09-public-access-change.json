@@ -2,7 +2,7 @@
   "account_id": "57939d140c3b3b76ddfa827960c450c7",
   "application_id": "284579a2-af40-4ad4-b215-a86ab4d89cba",
   "authorised_change": "Open bambuinteriors.co.uk and www without sign-in; preserve all BAMBU Worker previews, base Worker hostname and Space protection.",
-  "status": "Prepared; not applied at this source checkpoint.",
+  "status": "Applied and verified: main/www public; base Worker, all previews and Space protected.",
   "before": {
     "type": "self_hosted",
     "name": "BAMBU Interiors website - private review",
@@ -40,7 +40,8 @@
       }
     ]
   },
-  "planned": {
+  "rollback": "PUT the before payload to the same application endpoint. This restores the previous app coverage; do not delete/recreate policies or applications.",
+  "after": {
     "type": "self_hosted",
     "name": "BAMBU Interiors website - private review",
     "domain": "bambu.edwardparadise.workers.dev",
@@ -73,5 +74,54 @@
       }
     ]
   },
-  "rollback": "PUT the before payload to the same application endpoint. This restores the previous app coverage; do not delete/recreate policies or applications."
+  "applied_at": "2026-12-09T11:41:30Z",
+  "verification": {
+    "app_payload_matches": true,
+    "reusable_policy_unchanged": true,
+    "space_application_unchanged": true,
+    "anonymous_results": [
+      {
+        "url": "https://bambuinteriors.co.uk/",
+        "status": 200,
+        "redirect_host": null,
+        "redirect_path": ""
+      },
+      {
+        "url": "https://www.bambuinteriors.co.uk/",
+        "status": 200,
+        "redirect_host": null,
+        "redirect_path": ""
+      },
+      {
+        "url": "https://bambuinteriors.co.uk/journal",
+        "status": 200,
+        "redirect_host": null,
+        "redirect_path": ""
+      },
+      {
+        "url": "https://bambuinteriors.co.uk/contact",
+        "status": 200,
+        "redirect_host": null,
+        "redirect_path": ""
+      },
+      {
+        "url": "https://bambu.edwardparadise.workers.dev/",
+        "status": 302,
+        "redirect_host": "wild-king-9f3d.cloudflareaccess.com",
+        "redirect_path": "/cdn-cgi/access/login/bambu.edwardparadise.workers.dev"
+      },
+      {
+        "url": "https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/contact?review=1",
+        "status": 302,
+        "redirect_host": "wild-king-9f3d.cloudflareaccess.com",
+        "redirect_path": "/cdn-cgi/access/login/review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev"
+      },
+      {
+        "url": "https://space.bambuinteriors.co.uk/",
+        "status": 302,
+        "redirect_host": "wild-king-9f3d.cloudflareaccess.com",
+        "redirect_path": "/cdn-cgi/access/login/space.bambuinteriors.co.uk"
+      }
+    ]
+  }
 }

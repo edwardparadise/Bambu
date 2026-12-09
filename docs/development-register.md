@@ -460,3 +460,13 @@ Actual signed-in production checks confirm the 1536 × 1024 portrait covers its 
 ### 9 December 2026 — Review 06 authorised and prepared
 
 Ed requests immediate production deployment of three Journal/Contact refinements and explicitly authorises removal of the main website sign-in for sharing with friends. Two scoped implementation agents selected existing notes/planning sketches and changed only Journal source/styles and the Contact image. Root independently checked the choices and current Cloudflare schema. A read-only Access audit confirms the all-requests Worker destination must become a preview-only Worker destination, retaining the private base Worker hostname and existing reusable Allow policy. Space is a separate application and is untouched. Exact receipt, choices and reversible Access payloads are recorded in `reviews/2026-12-09-founder-review-06.md` and adjacent files. Candidate CI, actual rendering and deployment are next; no new Access state is yet claimed.
+
+### 9 December 2026 — Review 06 deployed and main website opened publicly
+
+Exact application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb` passed quality run `48292758601` (22 Studio, Chromium/WebKit 134 each, 405 routes/profiles) and actual protected-preview acceptance. PR #63 merged following leased main promotion. Production build `cfc1ef57-7e64-4ea0-8ffc-b6627509fdd0` succeeded at 18:40:56.221 Bangkok; deployment `b12942cc-f6da-4b25-ac89-b469201e7d6c` serves version `1d02a2b9-7e7c-4a4e-bad5-a8a0d012c4f7` at 100%.
+
+At 18:41:30 Bangkok, the specifically authorised website Access update opened bare/www while retaining base Worker and all preview protection. Complete policy and Space app comparisons are unchanged. Cookie-free requests prove public main/www/Journal/Contact and protected Worker/preview/Space. Actual production visuals and Studio isolation pass; authenticated private Studio still loads. No credentials, outgoing messages or user draft changes occurred. Source, release/access evidence and rollback are saved in `RELEASE-REVIEW06-20261209.md` and the adjacent Review 06 records.
+
+### Review 06 complete anonymous deployed-file match
+
+`python tools/check_deployment.py` completed with exit 0: **654 public files match the checkout** for application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`. No cookies or credentials were supplied, no mismatch was waived and exclusions were unchanged. This completes public served-file acceptance, separately from the passing CI/browser and Access-boundary checks. The final documentation-only checkpoint changes no application assets.

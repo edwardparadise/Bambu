@@ -1,6 +1,16 @@
 # Website handover
 
-## Current checkpoint — Review 05 deployed and verified on the main website
+## Current checkpoint — Review 06 live and public
+
+Ed explicitly authorised the three final Journal/Contact refinements, deployment and removal of the main sign-in for sharing with friends. All are complete. Main application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`, tree `3687c319ca462c78bbde2230802d1b4b00195269`, matches tested PR merge-reference `5ff40d50ca2769a43e1ed64a9fd3c53c538d5251`. PR #63 is observed merged. Quality run `48292758601` passes static/22 Studio, Chromium/WebKit 134 each and 405 cross-engine route/profile checks.
+
+Production build `cfc1ef57-7e64-4ea0-8ffc-b6627509fdd0` succeeded at 18:40:56.221 Bangkok; deployment `b12942cc-f6da-4b25-ac89-b469201e7d6c` serves version `1d02a2b9-7e7c-4a4e-bad5-a8a0d012c4f7` at 100%. The same tested source is on the existing protected preview. Actual production Journal/Contact imagery, proportional image fill, absent visual badge and Studio isolation are verified.
+
+At 18:41:30 Bangkok on 9 December 2026, the approved website Access update opened bare/www while retaining the private base Worker and all preview deployments. The full reusable Allow policy/settings and Space app are verified unchanged. Cookie-free checks now return 200 for main/www/Journal/Contact and 302 to Access for Worker/preview/Space. Signed-in preview Studio still loads. No user drafts were reset. Share `https://bambuinteriors.co.uk/`; do not give friends a private review link or password.
+
+Anonymous deployed-file comparison has completed successfully: all **654 public files match the checkout**. See `RELEASE-REVIEW06-20261209.md` for exact evidence, the post-main repeat and separate content/Access rollback. Continue from this release. Historical release records below describe their earlier access state; the former pending public-opening decision is now resolved.
+
+## Previous checkpoint — Review 05 deployed and verified on the main website
 
 The new `Pasted text(8).txt` contains 102 entries: the earlier 81 are unchanged and 21 are additional. Ed also explicitly requests a CGI-extended Team portrait that fills its frame. These additions were implemented in the protected preview, then explicitly approved for production by Ed’s “Make it live replace the existing website and DEPLOY” instruction. See `reviews/2026-12-09-founder-review-05.md` for the full mapping and `ARTWORK-ED-PORTRAIT-20261209.md` for the image provenance and exact prompt.
 
@@ -87,6 +97,6 @@ The historical Review 03 audit recorded 51 baseline issues, down from 54. Those 
 
 ## Next executable action / remaining limits
 
-Continue from the verified Review 05 production release and its documentation checkpoint. Record the automatic post-main repeat outcome when available. Public opening remains a separate Access decision; after any approved change, verify unauthenticated access and exact served files while keeping the review preview private. Do not replay Reviews 01–05 or reset saved choices. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
+Continue from the verified Review 06 public release and its documentation checkpoint. Record the automatic post-main repeat outcome when available. Public sharing is now authorised and enabled; retain protected preview/Space access. Do not replay Reviews 01–06 or reset saved choices. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
 
-A read-only Access query found no separate application for the exact preview hostname. Any future approved public opening must preserve the existing Worker/preview coverage carefully; no security configuration has been changed.
+The website Access app now explicitly protects the base Worker and all preview deployments. Its existing policy and Space app are unchanged. Saved before/after payloads support a later instructed restoration of main sign-in without deleting any app or policy.
