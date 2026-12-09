@@ -5,3 +5,6 @@ Outstanding: retouch assets/process/workshop-story-v1.webp (remove plan, muted g
 
 ## Source verification
 JavaScript syntax parsed successfully for site.js and hero-cinematic-trial.js. Verified Team sketch and story link removed, leadership follows introductory section, Cult address wording present, and homepage retains original logo-flight dialog/script. These are source checks only, not rendered browser acceptance.
+
+## Hosted preview — 9 December 2026
+Cloudflare manual preview build ce5a2e04-d648-4419-94a8-81ff390b0b50 succeeded for a3501c40735672d16648ceaa721933975c477132. Verified deployment: c70736d5-8ff1-4233-8707-b6963d0b8f22. Branch URL: https://review-palette-team-implementation-20261209-bambu.edwardparadise.workers.dev/?hero=cinematic&palette-review=1&intro=1 . Production deployment unchanged. Browser access was unavailable, so visual/interaction acceptance remains outstanding. Original workshop sketch still requires retouch; no access changes made.
