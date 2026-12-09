@@ -1,12 +1,2 @@
 'use strict';
-(()=>{
- const r=document.documentElement,hero=document.querySelector('main.bambu-home>.paper-welcome');
- if(!hero||!r.classList.contains('bambu-cinematic-trial'))return;
- const word=hero.querySelector('[data-cine-word]'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
- // One short, optional visual sequence; never alter the accessible heading.
- const variants=[['character','var(--palette-word-blue,#BFE8F3)'],['clarity','#E5B0AC'],['ambition','#E3C483'],['character','var(--palette-word-blue,#BFE8F3)']];
- let i=0,timer,fade,stopped=false;
- function stop(){stopped=true;clearTimeout(timer);clearTimeout(fade);if(word){word.classList.remove('cine-fading');word.textContent=variants[0][0];word.style.setProperty('--cine-word-colour',variants[0][1]);}}
- function next(){if(stopped||reduced.matches||document.hidden||!word||i===variants.length-1)return;word.classList.add('cine-fading');fade=setTimeout(()=>{if(stopped)return;i++;word.textContent=variants[i][0];word.style.setProperty('--cine-word-colour',variants[i][1]);word.classList.remove('cine-fading');if(i<variants.length-1)timer=setTimeout(next,3200)},165)}
- if(!reduced.matches&&word){timer=setTimeout(next,3800);hero.addEventListener('focusin',stop,{once:true});hero.addEventListener('pointerdown',stop,{once:true,passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});reduced.addEventListener('change',e=>{if(e.matches){stop()}})}
-})();
+(()=>{const r=document.documentElement,hero=document.querySelector('main.bambu-home>.paper-welcome');if(!hero||!r.classList.contains('bambu-cinematic-trial'))return;const word=hero.querySelector('[data-cine-word]'),reduced=matchMedia('(prefers-reduced-motion: reduce)');if(!word)return;const variants=[['character','#D4B77D'],['clarity','#B7C9AA'],['ambition','#E5B0AC']];let i=0,timer,fade;function paint(){word.textContent=variants[i][0];word.style.setProperty('--cine-word-colour',variants[i][1]);word.classList.remove('cine-fading')}function pause(){clearTimeout(timer);clearTimeout(fade);word.classList.remove('cine-fading')}function schedule(){pause();if(reduced.matches||document.hidden)return;timer=setTimeout(()=>{word.classList.add('cine-fading');fade=setTimeout(()=>{i=(i+1)%variants.length;paint();schedule()},165)},3500)}paint();schedule();document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',()=>{if(reduced.matches){pause();i=0;paint()}else schedule()})})();

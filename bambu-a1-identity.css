@@ -65,7 +65,7 @@ body .bambu-opening .opening-wordmark .opening-letter{
   transform-origin:50% 72%;
 }
 body .bambu-opening .opening-wordmark .opening-letter > path{
-  stroke:#00B9EB!important;
+  stroke:#29AAE1!important;
   stroke-width:11!important;
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
@@ -193,7 +193,7 @@ body .bambu-opening.opening-active .opening-wordmark .opening-interiors-bronze{
     transform:none!important;
   }
   html.bambu-navigation-ready body > header .bambu-nav-panel a.bambu-nav-link:focus-visible{
-    outline:2px solid #00b9eb!important;
+    outline:2px solid #29AAE1!important;
     outline-offset:3px!important;
   }
   html.bambu-navigation-ready body > header .bambu-nav-link__copy{

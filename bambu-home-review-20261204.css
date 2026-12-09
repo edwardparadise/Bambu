@@ -1,6 +1,6 @@
 /* Palette stays on the traces, never the link backgrounds. */
 html body > header {
- --bambu-trace-blue:#00B9EB;
+ --bambu-trace-blue:#29AAE1;
  --bambu-trace-red:#E1816C;
  --bambu-trace-bronze:#C5A76C;
  --bambu-trace-green:#8DB49A;
@@ -14,7 +14,7 @@ html body main#main.bambu-home > section.bambu-immersive .bambu-floor-area{color
 html body main#main.bambu-home > section.bambu-immersive .bambu-hero-destination:is(:hover,:focus-visible){background:#293438!important;color:#fff!important;}
 html.bambu-navigation-ready body > header .desktop-nav > a,
 html.bambu-navigation-ready body > header .desktop-nav .nav-group-toggle {
- --nav-rule:#00b9eb!important;
+ --nav-rule:#29AAE1!important;
  background-image:linear-gradient(90deg,var(--bambu-trace-blue) 64%,var(--bambu-trace-blue) 100%)!important;
  background-position:left .6rem bottom 4px!important;
  background-repeat:no-repeat!important;
@@ -42,7 +42,7 @@ html.bambu-navigation-ready body > header :is(.desktop-nav a,.desktop-nav button
 }
 .preview-nav-tile{position:relative!important;}
 .preview-nav-outline{position:absolute!important;inset:0;width:100%!important;height:100%!important;overflow:visible;display:block!important;pointer-events:none;z-index:2;}
-.preview-nav-outline path{fill:none;stroke:var(--bambu-trace-stroke,#00b9eb);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;}
+.preview-nav-outline path{fill:none;stroke:var(--bambu-trace-stroke,#29AAE1);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;}
 .preview-nav-tile:is(:hover,:focus-visible,:active,[aria-current=page],.is-current) > .preview-nav-outline path,
 details[open] > summary.preview-nav-tile > .preview-nav-outline path{
  opacity:1;stroke-dashoffset:0;
@@ -89,7 +89,7 @@ html body>footer.site-footer>.bambu-footer-glint{
   transform:translateX(-6px) rotate(25deg);border-color:rgba(184,155,104,.76);
  }
  html body>header:is(:hover,:focus-within) .bambu-header-geometry::after{
-  transform:translateX(8px) scale(1.045);border-color:rgba(0,185,235,.65);
+  transform:translateX(8px) scale(1.045);border-color:rgba(41, 170, 225,.65);
  }
  .site-footer[data-preview-glint=played]>.bambu-footer-glint::before{
    animation:bambu-footer-glint-once 1.05s cubic-bezier(.25,.56,.28,1) both;
@@ -157,8 +157,8 @@ html body .bambu-review-sticky-contact{
 }
 html body .bambu-review-sticky-contact[hidden]{display:none!important}
 html body .bambu-review-sticky-contact img{width:21px;height:21px;object-fit:contain}
-html body .bambu-review-sticky-contact:is(:hover,:active,:focus-visible){background:#242629!important;color:#f5f1e9!important;border-color:#00b9eb!important}
-html body .bambu-review-sticky-contact:focus-visible{outline:2px solid #00b9eb;outline-offset:3px}
+html body .bambu-review-sticky-contact:is(:hover,:active,:focus-visible){background:#242629!important;color:#f5f1e9!important;border-color:#29AAE1!important}
+html body .bambu-review-sticky-contact:focus-visible{outline:2px solid #29AAE1;outline-offset:3px}
 html body footer.site-footer .footer-bottom a.bambu-cookie-settings,
 html body footer.site-footer .footer-bottom a.bambu-cookie-settings:is(:hover,:focus-visible,:active){
  font-family:var(--review-address-font,inherit)!important;
@@ -172,7 +172,7 @@ html body footer.site-footer .footer-bottom a.bambu-cookie-settings:is(:hover,:f
  text-transform:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
 }
 html body footer.site-footer .footer-bottom a.bambu-cookie-settings:focus-visible{
- outline:2px solid #00b9eb!important;outline-offset:3px!important;
+ outline:2px solid #29AAE1!important;outline-offset:3px!important;
 }
 
 /* Read the five stages at a glance, then swipe through the detail. */
@@ -221,7 +221,7 @@ html body main#main.bambu-home > section.bambu-immersive [data-bambu-hero-scrub]
 /* Mobile menu: the blue perimeter, not a red fill, signals the opened or tapped tile. */
 html body > header .masthead details.mobile-nav > nav,
 html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav {
- --bambu-menu-accent:#00B9EB!important;
+ --bambu-menu-accent:#29AAE1!important;
  -webkit-tap-highlight-color:transparent!important;
 }
 html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav :is(a,summary),
@@ -233,11 +233,11 @@ html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > n
 }
 html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav .mobile-expertise[open] > summary > span,
 html.bambu-navigation-ready body > header .masthead details.mobile-nav[open] > nav :is(a,summary)[data-blue-trace] > span{color:#70DDFA!important;}
-html body > header .masthead details.mobile-nav[open] > summary svg.bambu-utility-icon path{stroke:#00B9EB!important;}
-html body > header .masthead details.mobile-nav[open] > summary .menu-bars > span{background:#00B9EB!important;}
+html body > header .masthead details.mobile-nav[open] > summary svg.bambu-utility-icon path{stroke:#29AAE1!important;}
+html body > header .masthead details.mobile-nav[open] > summary .menu-bars > span{background:#29AAE1!important;}
 html body > header .masthead .mobile-nav nav :is(a,summary):is([data-blue-trace],:focus-visible,[aria-current=page],.is-current)> .preview-nav-outline path,
 html body > header .masthead .mobile-nav nav details[open] > summary > .preview-nav-outline path{
- opacity:1;stroke:var(--bambu-trace-stroke,#00B9EB);stroke-width:1.65;stroke-dashoffset:0;
+ opacity:1;stroke:var(--bambu-trace-stroke,#29AAE1);stroke-width:1.65;stroke-dashoffset:0;
 }
 @media(prefers-reduced-motion:no-preference){
  html body > header .masthead .mobile-nav nav :is(a,summary):is([data-blue-trace],:focus-visible,:active,:hover) > .preview-nav-outline path,
@@ -357,8 +357,8 @@ html body footer.site-footer .footer-bottom .bambu-company-registration a.bambu-
 }
 html body footer.site-footer .bambu-footer-curated > strong{display:none!important;}
 html body footer.site-footer a.bambu-footer-invite__cta.bambu-visit-link:is(:hover,:focus-visible,:active) > span:last-child{
- background:#00b9eb!important;color:#17292f!important;border-color:#00b9eb!important;
- box-shadow:0 0 0 3px #00b9eb35!important;
+ background:#29AAE1!important;color:#17292f!important;border-color:#29AAE1!important;
+ box-shadow:0 0 0 3px #29AAE135!important;
 }
 html body footer.site-footer a.bambu-footer-invite__cta.bambu-visit-link:is(:hover,:focus-visible,:active) .bambu-visit-arrow{color:#17292f!important;}
 @media(prefers-reduced-motion:no-preference){

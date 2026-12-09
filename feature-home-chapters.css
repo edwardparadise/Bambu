@@ -18,8 +18,8 @@ html.bambu-paper-home body main#main.bambu-home :is(.paper-actions a,a.paper-lin
  background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;white-space:normal!important;text-transform:none!important;
  text-decoration:underline!important;text-underline-offset:6px!important;text-decoration-thickness:1px!important;text-decoration-color:#B89B68!important
 }
-html.bambu-paper-home body main#main.bambu-home .paper-actions a.paper-primary{color:#006D87!important;font-weight:750!important;text-decoration-color:currentColor!important}
-html.bambu-paper-home body main#main.bambu-home :is(.paper-actions a,a.paper-link):focus-visible{outline:2px solid #006D87!important;outline-offset:4px!important}
+html.bambu-paper-home body main#main.bambu-home .paper-actions a.paper-primary{color:#28566A!important;font-weight:750!important;text-decoration-color:currentColor!important}
+html.bambu-paper-home body main#main.bambu-home :is(.paper-actions a,a.paper-link):focus-visible{outline:2px solid #28566A!important;outline-offset:4px!important}
 html.bambu-paper-home body main#main.bambu-home .paper-welcome-media{display:block!important;position:relative!important;min-width:0!important;max-width:none!important;margin:0!important;align-self:center!important}
 html.bambu-paper-home body main#main.bambu-home>section.paper-welcome .bambu-hero-world{
  display:block!important;position:relative!important;inset:auto!important;z-index:0!important;isolation:isolate!important;
@@ -73,7 +73,7 @@ html.bambu-paper-home body main#main.bambu-home :is(.paper-audience-photos img,.
 html.bambu-paper-home body main#main.bambu-home .paper-tabs:not([hidden]){display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0 17px!important;border-bottom:1px solid #B89B6870!important;margin:0 0 13px!important;padding:0!important}
 html.bambu-paper-home body main#main.bambu-home .paper-tabs button{position:relative!important;display:inline-flex!important;align-items:center!important;min-height:44px!important;padding:8px 0!important;margin:0!important;background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;color:#595A54!important;font-size:clamp(.84rem,1.05vw,1rem)!important;font-weight:600!important;text-transform:none!important;cursor:pointer!important}
 html.bambu-paper-home body main#main.bambu-home .paper-tabs button[aria-selected=true]{border-bottom-color:#A78E62!important;color:#202123!important;font-weight:750!important}
-html.bambu-paper-home body main#main.bambu-home .paper-tabs button:focus-visible{outline:2px solid #006D87!important;outline-offset:3px!important}
+html.bambu-paper-home body main#main.bambu-home .paper-tabs button:focus-visible{outline:2px solid #28566A!important;outline-offset:3px!important}
 html.bambu-paper-home body main#main.bambu-home :is(.paper-audience-panel,.paper-project-copy,.paper-process-step) h3{font-size:clamp(1.55rem,2.5vw,2.7rem)!important;line-height:1.14!important;letter-spacing:-.035em!important;font-weight:650!important;color:#202123!important;margin:0 0 10px!important;text-transform:none!important}
 html.bambu-paper-home body main#main.bambu-home :is(.paper-audience-panel,.paper-project-copy,.paper-process-step) p{max-width:54ch!important;line-height:1.55!important;font-size:clamp(.94rem,1.15vw,1.05rem)!important;color:#444643!important;margin:0 0 10px!important}
 html.bambu-paper-home body main#main.bambu-home :is(.paper-audience-panel,.paper-project-copy,.paper-process-step) p.kicker{font-size:.72rem!important;letter-spacing:.09em!important;text-transform:uppercase!important;color:#76654B!important;font-weight:700!important}

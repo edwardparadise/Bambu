@@ -6,7 +6,7 @@
    The illustrated full-bleed openers, signature and typography remain intact. */
 
 :root {
- --bambu-route-people:#00b9eb;
+ --bambu-route-people:#29AAE1;
  --bambu-route-design:#af4f39;
  --bambu-route-commercial:#b89b68;
  --bambu-route-delivery:#527e68;
@@ -823,7 +823,7 @@ body footer.site-footer::after{
 :root{
  --bambu-studio-ink:#2a2b29;
  --bambu-studio-paper:#f4f1ea;
- --bambu-studio-cyan:#00b9eb;
+ --bambu-studio-cyan:#29AAE1;
  --bambu-studio-bronze:#b89b68;
  --bambu-studio-clay:#af614b;
  --bambu-studio-green:#527e68;
@@ -1230,7 +1230,7 @@ body main#main[data-study="delivery-network"] .bambu-delivery-art img{
 
 /* DELIVERY / BAMBU IN PRACTICE: three stages with distinct colour and a
    functioning related-service link on every card. */
-body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(1){--journey-tone:#00b9eb;--journey-paper:#f1f7f7;}
+body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(1){--journey-tone:#29AAE1;--journey-paper:#f1f7f7;}
 body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(2){--journey-tone:#b89b68;--journey-paper:#f8f3e9;}
 body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(3){--journey-tone:#527e68;--journey-paper:#f1f6f0;}
 body main#main .bambu-editorial-journey .bambu-journey-steps>li:nth-child(n){
@@ -1323,7 +1323,7 @@ body main#main .bambu-studio-annotations i{
  background:#f3eee6;border:2px solid var(--dot-tone,#b89b68);
  box-shadow:0 0 0 3px #f6f2ea;
 }
-body main#main .bambu-studio-annotations>span:nth-child(1){--dot-tone:#00b9eb;}
+body main#main .bambu-studio-annotations>span:nth-child(1){--dot-tone:#29AAE1;}
 body main#main .bambu-studio-annotations>span:nth-child(2){--dot-tone:#af614b;}
 body main#main .bambu-studio-annotations>span:nth-child(3){--dot-tone:#b89b68;}
 body main#main .bambu-studio-annotations>span:nth-child(4){--dot-tone:#527e68;}

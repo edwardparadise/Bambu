@@ -15,14 +15,14 @@ html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.pa
  letter-spacing:-.057em!important;max-width:14ch!important;margin:0 0 23px!important;text-shadow:0 2px 18px #0005!important
 }
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome [data-cine-word]{
- display:inline-block;color:var(--cine-word-colour,#BFE8F3);transition:opacity .16s ease,color .2s ease
+ display:inline-block;color:var(--cine-word-colour,#B7C9AA);transition:opacity .16s ease,color .2s ease
 }
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome [data-cine-word].cine-fading{opacity:0}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-kicker{color:#D4B77D!important}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome :is(.paper-welcome-description,.paper-welcome-support,.paper-location){color:#F4F3EE!important;text-shadow:0 1px 10px #0009}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-location{color:#E2DED6!important}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-actions a{color:#F4F3EE!important;background:transparent!important;border:0!important;text-decoration-color:#D4B77D!important}
-html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-actions a.paper-primary{color:#66DEFC!important;text-decoration-color:currentColor!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-actions a.paper-primary{color:#29AAE1!important;text-decoration-color:currentColor!important}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-welcome-media{display:contents!important}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .bambu-hero-world{
  position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;
@@ -74,3 +74,13 @@ html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.pa
 }
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome #design-reveal .bambu-hero-range-wrap{grid-area:1/1!important;min-width:0!important;width:100%!important}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome [data-cine-word]{white-space:nowrap}
+
+/* Founder approval: a clear opening, no competing calls to action, copy above reveal. */
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome{grid-template-rows:minmax(0,1fr) auto auto!important;align-items:stretch!important;gap:clamp(14px,3vw,30px)!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-welcome-copy{display:contents!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .cine-heading{grid-area:1/1!important;position:relative;z-index:3;max-width:min(86%,950px);align-self:start}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .cine-support-copy{grid-area:2/1!important;position:relative;z-index:3;max-width:660px;align-self:end;color:#F4F3EE!important;text-shadow:0 1px 10px #0009}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .cine-support-copy p{margin:0 0 .55rem!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .paper-study-controls{grid-area:3/1!important;align-self:end!important;width:100%!important;max-width:none!important;justify-self:stretch!important}
+html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome [data-cine-word]{color:var(--cine-word-colour,#D4B77D)!important;white-space:normal}
+@media(max-width:850px){html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .cine-heading{max-width:100%}html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome .cine-support-copy{max-width:100%}}
