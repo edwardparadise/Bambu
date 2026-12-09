@@ -311,19 +311,41 @@ def menu_target_geometry(target):
     }""")
 
 def check_mobile_menu_email(p,menu):
+    """The contact block follows the offices and remains reachable in the drawer."""
     panel=menu.locator(':scope > nav')
     contact=panel.locator(':scope > p.paired-menu-email')
+    label=contact.locator(':scope > span.paired-menu-contact-label')
     email=contact.locator('a[href="mailto:hello@bambuinteriors.co.uk"]')
+    expect(contact).to_have_count(1)
+    assert contact.evaluate("e=>e===e.parentElement.lastElementChild&&e.previousElementSibling?.classList.contains('paired-menu-offices')"),'Menu contact must follow the offices at the bottom'
+    expect(label).to_have_count(1)
+    expect(label).to_have_text('Get in touch at')
     expect(email).to_have_count(1)
     expect(email).to_have_text('hello@bambuinteriors.co.uk')
     assert all(line.strip().lower()!='at' for line in contact.inner_text().splitlines()),'Orphan contact wording'
+    saved_scroll=panel.evaluate('e=>e.scrollTop')
+    saved_page_scroll=p.evaluate('scrollY')
+    saved_focus=p.evaluate_handle('document.activeElement')
     try:
-        for edge in ('top','bottom'):
-            panel.evaluate("(e,edge)=>e.scrollTo({top:edge==='top'?0:e.scrollHeight,behavior:'instant'})",edge)
-            metrics=menu_target_geometry(email)
-            assert metrics['targetInside'] and metrics['textInside'] and metrics['oneLine'] and metrics['unobscured'],('Menu email clipped, wrapped or covered',edge,metrics)
+        for method in ('panel scroll','keyboard focus','scrollIntoView'):
+            panel.evaluate("e=>e.scrollTo({top:0,behavior:'instant'})")
+            if method=='panel scroll':
+                panel.evaluate("e=>e.scrollTo({top:e.scrollHeight,behavior:'instant'})")
+            elif method=='keyboard focus':
+                panel.locator(':scope > a[data-bambu-primary-nav]').last.focus()
+                p.keyboard.press('Tab');expect(email).to_be_focused()
+            else:
+                email.scroll_into_view_if_needed()
+            for name,target in (('label',label),('email',email)):
+                metrics=menu_target_geometry(target)
+                assert metrics['targetInside'] and metrics['textInside'] and metrics['oneLine'] and metrics['unobscured'],('Menu contact clipped, wrapped or covered',method,name,metrics)
+                if name=='email':
+                    assert metrics['rect']['width']>=44 and metrics['rect']['height']>=44,('Menu email hit area is too small',method,metrics)
+            assert abs(p.evaluate('scrollY')-saved_page_scroll)<=3,('Menu contact moved the page',method)
     finally:
-        panel.evaluate("e=>e.scrollTo({top:0,behavior:'instant'})")
+        saved_focus.evaluate("e=>{if(e?.isConnected)e.focus({preventScroll:true})}")
+        saved_focus.dispose()
+        panel.evaluate("(e,top)=>e.scrollTo({top,behavior:'instant'})",saved_scroll)
 
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1

@@ -2139,26 +2139,32 @@ html.bambu-review-four body main#main .bambu-practical-output{background:#EDE7DC
 
 /* Review 09: retain the footer menu control without the old masthead rule. */
 html.bambu-review-four.bambu-footer-in-view body>header::after{content:none!important;display:none!important}
-/* The direct email stays in view above the independently scrolling links and offices. */
+/* Review 10: direct contact follows the office details and remains fully scrollable. */
 html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav{
- box-sizing:border-box!important;min-height:0!important;padding-top:0!important;
- padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
- scroll-padding-top:60px!important;scroll-padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
+ box-sizing:border-box!important;min-height:0!important;padding-top:12px!important;
+ padding-bottom:max(28px,env(safe-area-inset-bottom))!important;
+ scroll-padding-top:12px!important;scroll-padding-bottom:max(28px,env(safe-area-inset-bottom))!important;
  overscroll-behavior-y:contain!important
 }
 html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email{
- display:block!important;position:sticky!important;top:0!important;z-index:4!important;flex:none!important;
- width:100%!important;max-width:100%!important;min-width:0!important;min-height:52px!important;
- margin:0!important;padding:0 0 8px!important;border:0!important;border-radius:0!important;
- background:#202123!important;box-shadow:none!important;overflow:visible!important;transform:none!important
+ display:block!important;position:static!important;top:auto!important;z-index:auto!important;flex:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;min-height:0!important;
+ margin:18px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+ color:#FFFFFF!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;transform:none!important
+}
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email>.paired-menu-contact-label{
+ display:block!important;width:max-content!important;max-width:100%!important;margin:0!important;padding:0!important;
+ color:#FFFFFF!important;font-size:clamp(.86rem,3.8vw,1rem)!important;font-weight:400!important;line-height:1.4!important;
+ white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important
 }
 html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email>a{
  display:flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;
  min-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
- color:var(--bambu-signature-blue)!important;background:transparent!important;box-shadow:none!important;
- font-size:clamp(.86rem,3.8vw,1rem)!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;
+ color:#FFFFFF!important;background:transparent!important;box-shadow:none!important;
+ font-size:clamp(.86rem,3.8vw,1rem)!important;font-weight:400!important;letter-spacing:0!important;line-height:1.4!important;
  white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-transform:none!important;
- text-decoration:underline!important;text-underline-offset:4px!important;transform:none!important
+ text-decoration:none!important;text-underline-offset:4px!important;transform:none!important
 }
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email>a:is(:hover,:focus-visible){text-decoration:underline!important}
 html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email>a:focus-visible{outline:2px solid #B89B68!important;outline-offset:2px!important}
 html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-offices{flex:none!important}

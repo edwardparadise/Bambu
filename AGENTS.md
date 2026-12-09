@@ -1,6 +1,12 @@
 # BAMBU website development
 
-## Current checkpoint — Review 09 deployed
+## Current checkpoint — Review 10 menu contact prepared
+
+The latest founder instruction moves the menu contact back below the office addresses, with white text and the unbroken label “Get in touch at” above the complete single-line email link. This supersedes only Review 09's sticky blue email at the top. Use normal flow as the final navigation child, retaining safe-area padding, a 44-pixel mailto target and keyboard/scroll access. All nine links, offices, other Review 09 colour/footer corrections, Access boundaries and stable Studio drafts remain.
+
+Continue from repository `4da7e7038a1fb920bcbb30e4989ca8eff87b338f`; production still serves application `3771bfda877b3fb2041a462e287d1bd4e159d63a` until the new candidate is verified and deployed. This is a further correction within the explicitly authorised final-update deployment sequence. Source/static/syntax checks pass; exact-candidate browser acceptance and deployment are pending. See `docs/reviews/2026-12-09-founder-review-10.md`. The prior strict CI analytics/HTML mismatch remains historical evidence, not a result for this candidate.
+
+## Previous checkpoint — Review 09 deployed
 
 Continue from deployed application `3771bfda877b3fb2041a462e287d1bd4e159d63a`, merged through PR #66 at 20:40:35 Bangkok on 9 December 2026. The authorised refinement restores inline “30 years” to its sentence colour, applies exact Signature Blue `#29AAE1` to the large plus and active brand accents, refreshes the canonical logo/favicon references, removes only the bronze header rule at the footer and keeps a sticky, single-line email link above the existing menu content. Preserve all nine primary links, the floating hamburger, photograph-footer accent and deliberately darker `#28566A` readable links.
 

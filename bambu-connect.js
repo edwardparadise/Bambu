@@ -90,16 +90,19 @@
       offices.append(address);
       panel.append(offices);
     }
-    // Keep the direct email reachable while the existing navigation scrolls.
+    // Keep the direct contact after the office details in the scrolling menu.
     // Primary links remain direct children so their ordering and focus logic stay intact.
     if (panel && !panel.querySelector(':scope > .paired-menu-email')) {
       const email = document.createElement('p');
       email.className = 'paired-menu-email';
+      const label = document.createElement('span');
+      label.className = 'paired-menu-contact-label';
+      label.textContent = 'Get in touch at';
       const link = document.createElement('a');
       link.href = 'mailto:hello@bambuinteriors.co.uk';
       link.textContent = 'hello@bambuinteriors.co.uk';
-      email.append(link);
-      panel.prepend(email);
+      email.append(label, link);
+      panel.append(email);
     }
     const ns = 'http://www.w3.org/2000/svg';
     const light = document.createElementNS(ns,'svg');

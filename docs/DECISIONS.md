@@ -1,5 +1,9 @@
 # Website decisions
 
+## 9 December 2026 — Review 10 contact placement and wording
+
+Ed explicitly reverses only the prior top-of-menu blue contact treatment. Put the contact after both office addresses as the final navigation child in normal flow. Display “Get in touch at” as one unbroken white line, followed by the complete white email on its own unbroken line. Retain a genuine mailto action and visible focus; use normal text without a permanent underline, with underline on hover/focus. Keep adequate bottom/safe-area space and menu scrolling so the previous unreachable email fault does not return. This is a continuing authorised final-release correction, with no Access, Studio-storage or unrelated brand change. Full request and screenshot provenance: `reviews/2026-12-09-founder-review-10.md`.
+
 ## 9 December 2026 — Review 09 final colour and mobile navigation polish
 
 Ed's latest request continues the explicitly authorised update/deploy sequence. Return only the inline “30 years” phrase to inherited text colour. Keep the approved canonical wordmark geometry and Signature Blue `#29AAE1`; correct the mobile plus, older raster favicon fallback and active About principle background. Preserve deliberately darker `#28566A` readable links on light paper, original assets and other discipline colours.

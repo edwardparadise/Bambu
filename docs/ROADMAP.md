@@ -1,5 +1,9 @@
 # Website roadmap
 
+## In verification: Review 10 menu contact refinement
+
+The bottom contact block is prepared in white with a single-line “Get in touch at” label above the single-line email. Existing regression coverage is being adapted to verify placement after offices and complete label/email reachability through scrolling and keyboard access at portrait and short-landscape sizes. Publishing/static/syntax checks pass; exact-candidate CI, hosted acceptance and authorised deployment remain pending. Preserve all other approved changes and saved choices.
+
 ## Completed: Review 09 colour and mobile navigation polish
 
 - Deployed inherited inline experience text colour, Signature Blue plus/brand consistency, the canonical SVG-derived favicon PNG and refreshed asset URLs.

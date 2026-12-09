@@ -1,5 +1,9 @@
 # Website testing
 
+## Pending verification — Review 10 bottom contact
+
+Local Journal consistency, 46-HTML/74-CSS audit, changed JavaScript parsing and diff checks pass. The existing 138-case browser suite is being adapted for normal-flow contact at the end of the menu: both label and email must remain single-line, complete, unobscured and reachable through scrolling and keyboard navigation, with a 44-pixel email target. Nine-link, Escape/focus, footer and 844 × 390 landscape acceptance remain. Exact-candidate CI and hosted acceptance are pending; no new physical-device or post-main result is inferred from Review 09.
+
 ## Current release verification — Review 09
 
 Application `3771bfda877b3fb2041a462e287d1bd4e159d63a` and tested merge-reference `aa18227fe726a3816e21b16773810a6a5f5c0cf8` share tree `359a55cbb19fa86e405ed4d0e7c4d2ab630a50ae`. Exact-candidate quality run `48313593613` passes static/22 Studio, Chromium 138/138, WebKit 138/138 and 405 cross-engine checks. Audience run `48313593539` passes all 12 checks. Every checkout log identifies the exact tested merge reference. Local Journal/static (46 HTML/74 CSS), changed JavaScript parsing, Python compile and diff checks also pass; canonical SVG colours and PNG provenance are recorded in the Review 09 receipt.

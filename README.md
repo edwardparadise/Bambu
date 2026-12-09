@@ -1,6 +1,12 @@
 # BAMBU Interiors
 
-## Current checkpoint — Review 09 deployed
+## Current checkpoint — Review 10 menu contact prepared
+
+The latest founder instruction moves the menu contact back below the office addresses, with white text and the unbroken label “Get in touch at” above the complete single-line email link. This supersedes only Review 09's sticky blue email at the top. Use normal flow as the final navigation child, retaining safe-area padding, a 44-pixel mailto target and keyboard/scroll access. All nine links, offices, other Review 09 colour/footer corrections, Access boundaries and stable Studio drafts remain.
+
+Continue from repository `4da7e7038a1fb920bcbb30e4989ca8eff87b338f`; production still serves application `3771bfda877b3fb2041a462e287d1bd4e159d63a` until the new candidate is verified and deployed. This is a further correction within the explicitly authorised final-update deployment sequence. Source/static/syntax checks pass; exact-candidate browser acceptance and deployment are pending. See `docs/reviews/2026-12-09-founder-review-10.md`. The prior strict CI analytics/HTML mismatch remains historical evidence, not a result for this candidate.
+
+## Previous checkpoint — Review 09 deployed
 
 The latest authorised refinements are live at [bambuinteriors.co.uk](https://bambuinteriors.co.uk/). The inline “30 years” matches its sentence, the large plus uses Signature Blue, active logo/favicon references are refreshed, the floating footer menu keeps its hamburger without the long bronze line, and the menu email is a sticky, single-line link above the existing navigation and offices. The nine primary links and approved artwork remain.
 

@@ -1,6 +1,12 @@
 # Website handover
 
-## Current checkpoint — Review 09 deployed
+## Current checkpoint — Review 10 menu contact prepared
+
+The latest founder instruction moves the menu contact back below the office addresses, with white text and the unbroken label “Get in touch at” above the complete single-line email link. This supersedes only Review 09's sticky blue email at the top. Use normal flow as the final navigation child, retaining safe-area padding, a 44-pixel mailto target and keyboard/scroll access. All nine links, offices, other Review 09 colour/footer corrections, Access boundaries and stable Studio drafts remain.
+
+Continue from repository `4da7e7038a1fb920bcbb30e4989ca8eff87b338f`; production still serves application `3771bfda877b3fb2041a462e287d1bd4e159d63a` until the new candidate is verified and deployed. This is a further correction within the explicitly authorised final-update deployment sequence. Source/static/syntax checks pass; exact-candidate browser acceptance and deployment are pending. See `docs/reviews/2026-12-09-founder-review-10.md`. The prior strict CI analytics/HTML mismatch remains historical evidence, not a result for this candidate.
+
+## Previous checkpoint — Review 09 deployed
 
 Continue from application `3771bfda877b3fb2041a462e287d1bd4e159d63a`, tree `359a55cbb19fa86e405ed4d0e7c4d2ab630a50ae`. Tested merge-reference `aa18227fe726a3816e21b16773810a6a5f5c0cf8` has the identical tree. PR #66 is observed merged at 20:40:35 Bangkok on 9 December 2026. Ed's continuing deployment authority is fulfilled for this refinement; earlier approved changes remain intact.
 
