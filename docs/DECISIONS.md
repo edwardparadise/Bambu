@@ -84,3 +84,7 @@ Ed explicitly instructs: “Make it live replace the existing website and DEPLOY
 ### Review 05 release completed
 
 The explicit DEPLOY instruction has been fulfilled: exact tested application `4f3532bd105eeeb0eb992bac66910be882539e80` is on main and production, verified through successful Cloudflare build/version evidence and actual signed-in pages. Preserve the separate final Studio round and existing Access; this content release does not silently change either. See `RELEASE-REVIEW05-20261209.md` for the approved scope, evidence and preceding-version rollback.
+
+### 9 December 2026 — Review 06 and public-sharing approval
+
+Ed explicitly asks to deploy the three Journal/Contact changes using our creative judgement without rechecking, and to remove the site password/sign-in so he can share a link with friends. This supersedes the earlier pending public-opening decision for the main website only. Keep Preview Studio and Space private and preserve saved choices. Use existing artwork, proportional image cropping and the verified scoped Access change; no new images, expenditure, identity changes or outgoing messages are authorised by this task. The exact scope and Access rollback payload are in Review 06.
