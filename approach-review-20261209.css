@@ -135,3 +135,95 @@ html body main#main.approach-redesign>section.bambu-review03-openbook .bambu-ope
 @media(prefers-reduced-motion:reduce){
   html body main#main.approach-redesign .approach-resource-links>a{transition:none!important}
 }
+
+/* Founder review 07: readable service cards, arranged in three plus two.
+   This directory is not a horizontal rail. Keep text in normal flow and
+   reserve a separate area for the arrow so long titles can grow freely. */
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  grid-auto-columns:auto!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  gap:clamp(18px,2vw,30px)!important;
+  overflow:visible!important;
+  scroll-snap-type:none!important;
+  padding:0!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a{
+  grid-column:span 2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:360px!important;
+  max-height:none!important;
+  padding:clamp(22px,2.2vw,34px)!important;
+  padding-bottom:88px!important;
+  transform:none!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a:nth-child(n+4){
+  grid-column:span 3!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a::after{
+  height:auto!important;
+  transform:none!important;
+  background:linear-gradient(0deg,rgba(22,39,31,.94),rgba(22,39,31,.65) 36%,rgba(22,39,31,.13) 75%,transparent)!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a>span,
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a>strong{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a>span{
+  font-size:.72rem!important;
+  line-height:1.5!important;
+  letter-spacing:.12em!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a>strong{
+  font-size:clamp(1.65rem,2.4vw,2.25rem)!important;
+  font-weight:500!important;
+  line-height:1.12!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a>b{
+  inset:auto 22px 22px auto!important;
+  width:42px!important;
+  height:42px!important;
+  padding:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a:focus-visible{
+  outline:3px solid #28566A!important;
+  outline-offset:4px!important;
+}
+@media(max-width:1099px){
+  html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a:nth-child(n){
+    grid-column:auto!important;
+  }
+}
+@media(max-width:639px){
+  html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a{
+    min-height:330px!important;
+  }
+}

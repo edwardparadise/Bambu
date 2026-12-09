@@ -1,5 +1,11 @@
 # Website testing
 
+## Review 07 service-card regression — candidate prepared
+
+The production defect reproduced at 1363 px: five approximately 224 px cards left only 116 px for each heading, while text scroll widths reached 183–224 px. Whole-page overflow stayed clear because the cards clipped their own text. `check_approach_cards` now measures rendered text ranges, label overflow and arrow separation inside each card, complete wording/destinations, image coverage and responsive row counts. It runs at the existing 390/768/1440 px profiles plus focused 320/1024/1920 px checks, increasing the expected per-engine result count from 134 to 137. The focused cases also check keyboard focus on every service link.
+
+Journal generation, the 46-HTML/74-CSS static audit, all 22 Studio tests, changed JavaScript/Python syntax and diff checks pass locally. Exact candidate Chromium/WebKit, cross-engine CI and hosted visual acceptance are pending. No local browser acceptance is inferred from source checks; this workspace has no installed Playwright browser binaries. Review 06 is still the verified production application at this candidate checkpoint.
+
 ## Current release verification — Review 06 and public opening
 
 Exact application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb` and tested merge-reference `5ff40d50ca2769a43e1ed64a9fd3c53c538d5251` share tree `3687c319ca462c78bbde2230802d1b4b00195269`. Quality run `48292758601` completed successfully: static/22 Studio tests, Chromium/WebKit 134/134 each and 405 route/profile checks. Both browser reports identify the tested merge-reference and no physical devices. The independent audience workflow is not triggered by these changed paths.

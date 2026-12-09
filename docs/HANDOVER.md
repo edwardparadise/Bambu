@@ -1,5 +1,11 @@
 # Website handover
 
+## Active correction — Review 07 service-card clipping
+
+Ed supplied an Approach screenshot showing clipped service headings and explicitly authorised the correction and production deployment. Start from verified main/review `9ab63fd60797a9d58f6388867bfdadf6c04835db`; Review 06 remains the deployed application until the candidate passes its exact gates. The candidate removes Approach's obsolete rail enhancement, uses three-plus-two desktop cards, two columns at 640–1099 px and one below 640 px, resets inherited text padding and repairs the image contrast overlay. All five titles, images and destinations remain.
+
+Local Journal/static checks, all 22 Studio tests, JavaScript/Python syntax and diff checks pass. A new rendered-text regression covers internal card clipping at 320, 390, 768, 1024, 1440 and 1920 px. Exact-candidate browser CI, hosted preview inspection and production release are next; do not claim those pending checks passed. See `reviews/2026-12-09-founder-review-07.md`. Keep main public, preview/Space private and the existing Studio storage untouched. No further deployment approval is needed for this correction.
+
 ## Current checkpoint — Review 06 live and public
 
 Ed explicitly authorised the three final Journal/Contact refinements, deployment and removal of the main sign-in for sharing with friends. All are complete. Main application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`, tree `3687c319ca462c78bbde2230802d1b4b00195269`, matches tested PR merge-reference `5ff40d50ca2769a43e1ed64a9fd3c53c538d5251`. PR #63 is observed merged. Quality run `48292758601` passes static/22 Studio, Chromium/WebKit 134 each and 405 cross-engine route/profile checks.

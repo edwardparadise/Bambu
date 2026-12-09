@@ -470,3 +470,8 @@ At 18:41:30 Bangkok, the specifically authorised website Access update opened ba
 ### Review 06 complete anonymous deployed-file match
 
 `python tools/check_deployment.py` completed with exit 0: **654 public files match the checkout** for application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`. No cookies or credentials were supplied, no mismatch was waived and exclusions were unchanged. This completes public served-file acceptance, separately from the passing CI/browser and Access-boundary checks. The final documentation-only checkpoint changes no application assets.
+
+
+## 9 December 2026 · Review 07 service-card correction prepared
+
+Ed supplied a screenshot of clipped headings on Approach and explicitly authorised fixing and deploying the section. Starting main/review is `9ab63fd60797a9d58f6388867bfdadf6c04835db`; current production remains Review 06 `5f247cf`. The candidate removes only Approach's old rail enhancer, creates a three-plus-two desktop grid with two/one-column smaller layouts, resets accumulated text padding and repairs the image gradient. Five titles, images and destination links remain. A new regression measures internal text clipping and arrow overlap at six widths, with 137 expected checks per browser engine. Local Journal/static, 22 Studio, syntax and diff checks pass; exact-candidate browser gates, hosted preview and production deployment are the next actions. See `reviews/2026-12-09-founder-review-07.md`. Public main, protected preview/Space and draft storage remain unchanged.

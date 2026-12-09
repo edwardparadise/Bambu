@@ -1,5 +1,9 @@
 # Website decisions
 
+## 9 December 2026 — Review 07 service cards and release authority
+
+Ed explicitly authorised correcting the clipped Approach service headings and deploying the result, proposing two rows and delegating the final design. Use three cards above two wider cards on desktop, two columns at 640–1099 px and one below 640 px. Retain the five existing titles, photographs and service destinations. Remove the obsolete horizontal-rail enhancement instead of hiding its controls; keep heading text in normal flow with separate arrow space and a functioning contrast gradient. The regression must inspect text inside the clipped card, not only page overflow. This authority covers the layout release; it does not change the existing public-main/private-preview boundary or saved Studio choices.
+
 ## 9 December 2026 — interactive founder review
 
 Ed requested the preview-and-select interaction for all website wording, images, layouts and graphic designs, including the ability to request more options and edit content personally.

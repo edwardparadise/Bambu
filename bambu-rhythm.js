@@ -132,7 +132,8 @@
     enhanceStages('main.innovation-page .materials-selection-process','.bambu-journey-steps','Specification');
     enhanceStages('main.commercial-fit-out-page .fitout-process','.fitout-sequence','Fit-out');
     enhanceAccordion();
-    enhanceRail('main.approach-redesign .approach-service-grid','BAMBU services');
+    // Approach services remain a responsive directory: all five links are
+    // visible in rows, without the rail's fixed widths or swipe controls.
     enhanceRail('main.innovation-page .r2-responsibility-grid','Responsible design principles');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

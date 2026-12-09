@@ -133,6 +133,65 @@ def check_team(p,origin):
         expect(button).to_have_attribute('aria-expanded','false');expect(description).to_be_hidden()
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+3')
 
+def check_approach_cards(p,width):
+    """Catch text clipped inside cards even when the page itself never overflows."""
+    section=p.locator('section.approach-services')
+    cards=section.locator('.approach-service-grid > a')
+    assert cards.count()==5
+    assert cards.locator('strong').all_text_contents()==[
+        'Workplace strategy & design','Commercial design & fit-out',
+        'Furniture & FF&E','AV & technology','Construction management',
+    ],'Every approved service heading must remain complete'
+    assert cards.evaluate_all("els=>els.map(e=>new URL(e.href).pathname)")==[
+        '/workplace-design','/commercial-fit-out','/furniture-ff-e',
+        '/av-technology','/construction-management',
+    ],'Every service card must retain its destination'
+    assert section.locator('.bambu-rhythm-rail-controls').count()==0,'The static grid must not advertise a swipe rail'
+    geometry=cards.evaluate_all("""cards=>{
+      const tolerance=2,issues=[],details=[];
+      const rect=r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height});
+      const inside=(inner,outer)=>inner.left>=outer.left-tolerance&&inner.right<=outer.right+tolerance
+        &&inner.top>=outer.top-tolerance&&inner.bottom<=outer.bottom+tolerance;
+      const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>tolerance
+        &&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>tolerance;
+      const grid=cards[0].parentElement,gridBox=grid.getBoundingClientRect();
+      if(grid.scrollWidth>grid.clientWidth+tolerance)issues.push({problem:'Grid needs horizontal scrolling'});
+      const bounds=cards.map(card=>card.getBoundingClientRect());
+      cards.forEach((card,index)=>{
+        const box=bounds[index],title=card.querySelector('strong'),arrow=card.querySelector('b[aria-hidden]');
+        const arrowBox=arrow?.getBoundingClientRect(),image=card.querySelector('img');
+        const detail={index,title:title?.textContent,card:rect(box),labels:[]};
+        details.push(detail);
+        const issue=(problem,extra={})=>issues.push({index,title:title?.textContent,problem,...extra});
+        if(!inside(box,gridBox))issue('Card extends beyond the grid');
+        if(card.scrollWidth>card.clientWidth+tolerance||card.scrollHeight>card.clientHeight+tolerance)issue('Card clips its own content');
+        if(!image||getComputedStyle(image).objectFit!=='cover'||!inside(box,image.getBoundingClientRect()))issue('Image must cover its complete card without stretching');
+        if(!arrowBox||arrowBox.width<20||arrowBox.height<20||!inside(arrowBox,box))issue('Link arrow is missing or outside its card');
+        for(const label of card.querySelectorAll(':scope > span,:scope > strong')){
+          const style=getComputedStyle(label),range=document.createRange();range.selectNodeContents(label);
+          const lines=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0);
+          detail.labels.push({text:label.textContent,clientWidth:label.clientWidth,scrollWidth:label.scrollWidth,lines:lines.map(rect)});
+          if(!lines.length||style.display==='none'||style.visibility!=='visible'||Number(style.opacity)===0)issue('Service text is not visible',{text:label.textContent});
+          if(label.scrollWidth>label.clientWidth+tolerance||label.scrollHeight>label.clientHeight+tolerance)issue('Service text overflows its text box',{text:label.textContent});
+          for(const line of lines){
+            if(!inside(line,box))issue('Rendered text is clipped by the card',{text:label.textContent,line:rect(line)});
+            if(arrowBox&&overlaps(line,arrowBox))issue('Rendered text overlaps the link arrow',{text:label.textContent,line:rect(line)});
+          }
+        }
+        for(let j=0;j<index;j++)if(overlaps(box,bounds[j]))issue('Service cards overlap',{other:j});
+      });
+      const rows=[];
+      bounds.forEach(box=>{
+        let row=rows.find(row=>Math.abs(row.top-box.top)<=tolerance);
+        if(!row){row={top:box.top,count:0};rows.push(row)}
+        row.count++;
+      });
+      return {issues,details,rows:rows.sort((a,b)=>a.top-b.top).map(row=>row.count)};
+    }""")
+    assert not geometry['issues'],geometry
+    expected_rows=[1,1,1,1,1] if width<640 else [2,2,1] if width<1100 else [3,2]
+    assert geometry['rows']==expected_rows,('Service cards must form readable responsive rows',geometry)
+
 def check_cult_structure(p):
     assert p.locator('main.cult-partnership-page h1').count()==1
     assert p.locator('[data-setting-panel]').count()==5
@@ -330,6 +389,7 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator(".bambu-practical-image img").count()==(0 if route=="/approach" else 2)
                     assert p.locator(".bambu-practical-stage").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-2)")
                     if route=="/approach":
+                        check_approach_cards(p,w)
                         assert p.locator(".bambu-interchange-inputs li").count()==4
                         assert p.locator(".approach-service-grid img").count()==5
                         assert p.locator(".approach-service-grid a[href*='maintenance-aftercare']").count()==0
@@ -356,6 +416,21 @@ with serve() as origin,sync_playwright() as pw:
             except Exception as e:failures.append({"route":route,"width":w,"error":str(e),"trace":traceback.format_exc()})
             finally:p.close()
         c.close()
+    # The reported defect appeared on a wide desktop and was hidden by each
+    # card's overflow clipping. Exercise the small phone and intermediate
+    # tablet widths too, without repeating the complete route suite.
+    for w,h in [(320,568),(1024,768),(1920,1080)]:
+        c=context(browser,origin,w,h,'reduce');p=c.new_page()
+        try:
+            ready(p,origin,'/approach')
+            check_natural(p)
+            check_approach_cards(p,w)
+            for card in p.locator('.approach-service-grid > a').all():
+                card.focus();expect(card).to_be_focused()
+            if A.engine=='chromium':p.locator('section.approach-services').screenshot(path=str(OUT/f'approach-service-cards-{w}.png'),animations='disabled')
+            results.append({'approach_service_cards':w,'status':'PASS'})
+        except Exception as e:failures.append({'approach_service_cards':w,'error':str(e),'trace':traceback.format_exc()})
+        finally:p.close();c.close()
     # Retain useful interaction coverage from the earlier layout/menu suites,
     # using the currently approved pages instead of obsolete layout selectors.
     for w,h in [(390,844),(768,1024),(1440,900)]:

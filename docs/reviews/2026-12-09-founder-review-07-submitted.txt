@@ -1,0 +1,1 @@
+and you need to fix this which wasn't picked up in the preview mode (see attached) id suggest making two rows and resizing the image boxes until the lettering thats insdie fits inside the boxes or redesign it yourself a better way if you think. but you have my authority to deploy it once its done
