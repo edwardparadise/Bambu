@@ -13,6 +13,8 @@
 
 - Completed: cumulative Review 03 adds 45 entries after the earlier 32; service retirement, Team controls, About/Approach layouts, project consistency, integrated Cult page and Journal edits are deployed in the protected preview as `531e58e`. Exact build/deployment evidence and focused desktop checks are recorded in `HANDOVER.md` and `TESTING.md`. Earlier selections and saved draft history are preserved.
 
+- Source checked: Review 04 adds four entries to the prior 77. Case Studies Directors' introduction and About type scale, black kicker and Nico wording are prepared for protected-preview build and focused browser verification. See `reviews/2026-12-09-founder-review-04.md`.
+
 ## Existing follow-up work
 
 - Journal-generation mismatch resolved in Review 03. Resolve the remaining legacy-page release-audit assertions before production.

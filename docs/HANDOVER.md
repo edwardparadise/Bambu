@@ -1,5 +1,9 @@
 # Website handover
 
+## Review 04 source work — 9 December 2026
+
+Received the cumulative 81-entry export at clean checkpoint `187db745c89ff1f621fbeb334fff14cc8283dd31`. The first 77 entries exactly repeat Review 03. Four additions update the Case Studies organisation-logo introduction, align About's opening type scale with Services, make its DESIGN & CONSTRUCTION kicker black and revise Nico's paragraph. Exact submission and mapping: `reviews/2026-12-09-founder-review-04.md`. Source checks pass; the next action is an exact-commit build on the existing protected preview, then actual About/Case Studies verification. The deployed application below remains current until that build succeeds.
+
 ## Current verified preview checkpoint — Review 03, 9 December 2026
 
 **Branch:** `review/founder-completion-audit-20261209`. **Deployed application:** `531e58ea3521961d19502f6cde4c94594f85fe20`, tree `1c36b9d72cde61dd52aa92999e669c81675ca2eb`. **Receipt checkpoint:** `15ac8951691b3d19d4349d048bd00b01632cb7e2`. The documentation-only completion commit following this application records verification; it is not a newer deployed application.

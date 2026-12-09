@@ -44,3 +44,18 @@ html body main#main.bambu-company-page .bambu-about-capability-grid img.bambu-cu
     max-height: 420px;
   }
 }
+
+/* Founder review 04: match the Services opening scale and keep the two lines readable. */
+html body main#main.bambu-company-page #about-headline {
+  font: 650 clamp(2.7rem, 6vw, 5.8rem)/1.04 "BAMBU Manrope", Manrope, Arial, sans-serif !important;
+  letter-spacing: -.055em !important;
+  max-width: 100% !important;
+}
+@media (min-width: 951px) {
+  html body main#main.bambu-company-page #our-story > .bambu-paper-copy {
+    max-width: min(66%, 900px) !important;
+  }
+}
+html body main#main.bambu-company-page #studio-and-builder .bambu-directors-intro > .kicker {
+  color: #000 !important;
+}
