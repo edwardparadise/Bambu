@@ -2,13 +2,23 @@
 
 ## Current work — authorised production release preparation
 
-The founder has now explicitly authorised the reviewed website to go live and requested a fresh final-review Studio round. The new attachment is an exact duplicate of the 81-entry Review 04 submission; no entries need reapplying. See `RELEASE-20261209.md` for the authorisation, duplicate-file hash, scope, quality gates and rollback references. **Candidate 1 is saved in PR #61 and deployed to the protected preview. Its CI found specific issues requiring correction; production remains unchanged.**
+Four full-frame 960-square product WebP derivatives are now prepared to reduce the Cult gallery decoding cost, preserving all original files and the unchanged image test. See the final preparation section in `RELEASE-20261209.md`; replacement candidate CI remains required.
 
-Prepared source includes the final Studio round `final-20261209` with untouched earlier data available read-only/export, corrected release-audit defects, accurate intrinsic image metadata and the lossless 960 × 960 Cult lamp asset (966,976 bytes). A mathematical vector audit confirms the A exterior and upside-down U already have exactly the same path shape; no logo edit is needed. Local Journal/static checks pass (46 HTML pages, 74 CSS files, zero errors), all 166 image ratios checked pass and all 22 Studio tests pass. Candidate 1's static CI and all nine cross-engine profiles pass. Focused current-site and audience checks require the narrow corrections below; replacement CI is pending.
+The founder has now explicitly authorised the reviewed website to go live and requested a fresh final-review Studio round. The new attachment is an exact duplicate of the 81-entry Review 04 submission; no entries need reapplying. See `RELEASE-20261209.md` for the authorisation, duplicate-file hash, scope, quality gates and rollback references. **Candidate 2 is deployed to the protected preview. One Chromium Cult image check remains unresolved; static, WebKit, cross-engine and audience gates pass, while production remains unchanged.**
+
+Prepared source includes the final Studio round `final-20261209` with untouched earlier data available read-only/export, corrected release-audit defects, accurate intrinsic image metadata and the lossless 960 × 960 Cult lamp asset (966,976 bytes). A mathematical vector audit confirms the A exterior and upside-down U already have exactly the same path shape; no logo edit is needed. Local Journal/static checks pass (46 HTML pages, 74 CSS files, zero errors), all 166 image ratios checked pass and all 22 Studio tests pass. Candidate 1's static CI and all nine cross-engine profiles pass. Candidate 2 verifies the external-image and Footer corrections; the remaining Cult image check is tracked below.
 
 Production remains at main source `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`; deployment `b65ce1ce-e04a-491d-bf13-966e1b99ae27`; Worker version `c49ba4f8-52bb-4517-8ef0-9ee60a32add9`. Preserve these rollback references and existing Access.
 
-## Current protected preview — Candidate 1, 9 December 2026
+## Current protected preview — Candidate 2, 9 December 2026
+
+Application `ef141c7fa8fbb10c90551d0da73cabf9bf25a43e`, tree `71873090672db7a8553dd271c41d09a8fd035a64`, matches PR merge-reference `ed39e1078221170ce7cdf71fc419ec63207eadd4`. Successful build `1b3b535f-a577-42ca-8ca5-5efd9adcd1f6` finished at 17:23:40.625 Bangkok; deployment `ffd7eadf-635e-415e-83a0-a4a186dbf982`, tag `ef141c7`, was created at 17:23:38.518728 Bangkok.
+
+Quality run `48280552838` passes static and WebKit 134/134; Chromium is 133/134 with six later Cult image decodes failing in the 390 px check. Both approved external images and corrected dimensions pass; cross-engine job `148221993442` also passes, with production-file verification correctly skipped on the pull request. Audience run `48280552859` passes all 12 cases, verifying the Footer review-panel fix. Actual browser checks verify `release-final-20261209b`, Final Review zero choices/Previous review, the 960-square lamp and product photos 22/27 decoding at 4200 square after filter selection.
+
+Four active photos 17/18/22/27 total 70.56 megapixels. Resource pressure is a plausible explanation for the shifting Chromium failures, not a proved cause. Four same-photo 960-square lossless WebP delivery copies are being prepared with original files, copy and crops preserved. No checks are removed; the next candidate still needs CI.
+
+## Earlier protected preview — Candidate 1, 9 December 2026
 
 Application `a3d4e809b47ae17936b6a2b4b4ceb04f10f9381d`, tree `bb019f92baa21e8aa76174104e3fb0cd904c31b3`, is saved in [PR #61](https://github.com/edwardparadise/Bambu/pull/61). Its PR merge-reference commit `b0dec323135d68e06d0198fdcf898e365d50376e` has the same verified tree. Existing automation deployed the application through build `ccb39a4d-ca2b-4872-ab06-2dffc1fa2ef6`, finished at 17:04:03.365 Bangkok. Deployment `1196ecfe-ef45-40d2-ba9a-8e8e23733338`, tag `a3d4e80`, was created at 17:04:00.545499 Bangkok.
 
@@ -57,4 +67,4 @@ The historical Review 03 audit recorded 51 baseline issues, down from 54. Those 
 
 ## Next executable action / remaining limits
 
-Complete and save the focused Candidate 1 corrections, run the exact next candidate through both current CI workflows, verify its protected-preview build, then deploy the authorised checked application and verify served production files. Do not replay Reviews 01–04 or reset saved choices. The old static-audit and oversized-lamp source issues are resolved. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
+Complete and save the four same-photo delivery optimisations, run the exact next candidate through both current CI workflows, verify its protected-preview build, then deploy the authorised checked application and verify served production files. Do not replay Reviews 01–04 or reset saved choices. The static, external-image dimension and Footer review-panel corrections are verified; the remaining Cult decode check is unresolved. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.

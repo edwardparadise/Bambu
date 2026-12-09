@@ -2,7 +2,7 @@
 
 ## Current release-preparation status — 9 December 2026
 
-The founder has authorised production release. Candidate 1 is saved and deployed to the protected preview; CI identified specific image-check and preview-control issues, with corrections and replacement CI pending. Production remains unchanged. Local results are: Journal generation passes; static audit passes over 46 HTML pages and 74 CSS files with zero errors; all 166 source image ratios checked pass after the initial 54 intrinsic-metadata corrections; 22 Studio DOM tests pass. Two further external-image tag corrections are in preparation. Historical failures below are retained as dated evidence and do not describe the present static result. See `RELEASE-20261209.md` for scope, rollback references and remaining gates.
+The founder has authorised production release. Candidate 2 is deployed to the protected preview: static, WebKit 134/134 and all 12 audience cases pass; Chromium is 133/134 with one Cult image-decoding check unresolved; cross-engine job `148221993442` passes. Production remains unchanged. Local results are: Journal generation passes; static audit passes over 46 HTML pages and 74 CSS files with zero errors; all 166 source image ratios checked pass after the initial 54 intrinsic-metadata corrections; 22 Studio DOM tests pass. Two further external-image tag corrections now pass CI, bringing the total to 56. Historical results below remain dated evidence. See `RELEASE-20261209.md` for scope, rollback references and remaining gates.
 
 The updated `site-quality.yml` runs current approved-site tests in Chromium/WebKit and public-route profiles across Chromium/WebKit/Firefox. The independent `audience-hybrid.yml` pull-request gate remains active, with current audience, keyboard, link and no-JavaScript behaviour tested in Chromium/WebKit at five widths. Candidate 1 passes the static job and all nine cross-engine profiles; detailed current-site/audience results appear in the latest checkpoint below. Actual browser export succeeded; browser import met an upload-permission denial and was not retried. Physical-device/touch or import acceptance is not inferred from source or DOM checks.
 
@@ -199,3 +199,25 @@ Both approved external images load in the actual browser. Their verified dimensi
 The protected preview deployed Candidate 1 through build `ccb39a4d-ca2b-4872-ab06-2dffc1fa2ef6`, finished at 17:04:03.365 Bangkok. Deployment `1196ecfe-ef45-40d2-ba9a-8e8e23733338`, tag `a3d4e80`, was created at 17:04:00.545499 Bangkok. Actual browser checks show Final Review with zero new choices and Previous review visible; export download succeeded. Optional browser import was blocked by an upload-permission denial and was not retried. Actual browser import remains unverified, distinct from the passing DOM import tests.
 
 Production remains at `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`. No production deployment, corrected-candidate CI pass, physical-device pass or production served-file match is claimed at this checkpoint. Access is unchanged.
+
+## Candidate 2 CI and protected-preview evidence — 9 December 2026
+
+Candidate `ef141c7fa8fbb10c90551d0da73cabf9bf25a43e`, tree `71873090672db7a8553dd271c41d09a8fd035a64`, matches PR merge-reference `ed39e1078221170ce7cdf71fc419ec63207eadd4`.
+
+| Gate | Observed Candidate 2 result |
+| --- | --- |
+| Quality run `48280552838`, static | Pass |
+| Current-site WebKit | Pass, 134/134 |
+| Current-site Chromium | 133/134; only Cult at 390 px fails, with six later image decodes |
+| Approved external image/dimension checks | Pass for both images |
+| Cross-engine profiles | Pass, job `148221993442` |
+| Production-file verification | Correctly skipped on this pull request |
+| Audience run `48280552859` | All 12 cases pass: two engines × five widths plus two no-JavaScript cases; Footer fix verified |
+
+Successful protected-preview build `1b3b535f-a577-42ca-8ca5-5efd9adcd1f6` finished at 17:23:40.625 Bangkok. Deployment `ffd7eadf-635e-415e-83a0-a4a186dbf982`, tag `ef141c7`, was created at 17:23:38.518728 Bangkok. Actual browser checks verify `release-final-20261209b`, Final Review zero choices/Previous review, native 960-square lamp delivery and successful 4200-square decoding of product photos 22/27 after filter selection.
+
+Active product photos 17/18/22/27 are each 4200 × 4200, totalling 70.56 megapixels. The shifting Chromium failures are consistent with resource pressure, but no precise cause is established. Four same-photo 960 × 960 lossless WebP delivery copies are being prepared, preserving originals, copy and crops. All image checks remain required; next-candidate CI is pending. Production remains unchanged.
+
+### Four product delivery derivatives prepared
+
+The four 4200-square product sources are preserved and have full-frame 960-square lossless WebP derivatives. Pixel equality against each resized source, ICC retention, visual inspection, original-file identity and the four-only HTML substitution proof pass. Journal generation, the 46-page/74-stylesheet static audit and whitespace checks pass. Candidate 2's sole Chromium image failure remains the historical baseline; the replacement candidate must pass the unchanged full image gate.

@@ -404,3 +404,15 @@ Quality run `48277084611` passes the static job and all nine cross-engine profil
 Focused corrections are being prepared: require explicit review mode for the Footer review panel, check every image sequentially and permit only the existing approved external image GET requests. Save the next exact candidate and rerun both CI workflows before claiming acceptance or releasing production. Main production remains `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`; existing deployment/version and Access are unchanged. Nico/team photos remain a follow-up.
 
 The actual browser loads both approved external images and verifies Unsplash at 1800 × 1011 and the Cult sofa at 1008 × 800. Candidate 2 preparation corrects their declared dimensions and the sofa's capped 800w/1008w responsive candidates without replacing images. This adds two intrinsic-tag corrections to the initial 54, for 56 total; replacement CI remains pending.
+
+## 9 December 2026 — Candidate 2 preview and remaining Cult image check
+
+Saved `ef141c7fa8fbb10c90551d0da73cabf9bf25a43e`, tree `71873090672db7a8553dd271c41d09a8fd035a64`, with matching PR merge-reference `ed39e1078221170ce7cdf71fc419ec63207eadd4`. Quality run `48280552838` passes static and WebKit 134/134; Chromium is 133/134 with one Cult check at 390 px failing six later image decodes. Both external-image/dimension corrections pass. Cross-engine job `148221993442` also passes; production-file verification is correctly skipped on the pull request. Audience run `48280552859` passes all 12 cases, including no-JavaScript and the Footer control correction.
+
+Protected-preview build `1b3b535f-a577-42ca-8ca5-5efd9adcd1f6` succeeded, finished at 17:23:40.625 Bangkok; deployment `ffd7eadf-635e-415e-83a0-a4a186dbf982`, tag `ef141c7`, was created at 17:23:38.518728 Bangkok. Actual browser checks confirm query `release-final-20261209b`, Final Review zero choices/Previous review, the 960-square lamp and photos 22/27 decoding at 4200 square after filter selection.
+
+The four active 4200-square product photos 17/18/22/27 total 70.56 megapixels. Resource pressure is plausible but unproved. Same-photo 960-square lossless WebP delivery copies are in preparation, preserving originals, copy and crops; no acceptance checks are removed. Next-candidate CI remains required. Production stays at `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`; Access is unchanged and Nico/team photos remain a follow-up.
+
+### 9 December 2026 — same-photo product image delivery correction
+
+Prepared four native 960-square lossless WebPs for the Cult products whose 4200-square originals imposed excessive decoding work. Originals, all product content, links and crop rules are retained. Delivery bytes fall 41.46% and source pixels 94.78%; exact resized-pixel/ICC preservation and scoped source checks pass. No image test is removed. Commit, replacement CI and production verification remain the next actions.
