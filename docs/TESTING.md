@@ -1,10 +1,10 @@
 # Website testing
 
-## Current release-preparation status — 9 December 2026
+## Current release verification — 9 December 2026
 
-The founder has authorised production release. Candidate 2 is deployed to the protected preview: static, WebKit 134/134 and all 12 audience cases pass; Chromium is 133/134 with one Cult image-decoding check unresolved; cross-engine job `148221993442` passes. Production remains unchanged. Local results are: Journal generation passes; static audit passes over 46 HTML pages and 74 CSS files with zero errors; all 166 source image ratios checked pass after the initial 54 intrinsic-metadata corrections; 22 Studio DOM tests pass. Two further external-image tag corrections now pass CI, bringing the total to 56. Historical results below remain dated evidence. See `RELEASE-20261209.md` for scope, rollback references and remaining gates.
+Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` passed all pre-release gates and is deployed to production and the protected preview. Quality run `48282040403` passes 22 Studio tests, the 46-HTML/74-CSS audit, Chromium/WebKit 134/134 each and 405 route checks (45 routes × nine profiles). Audience run `48282040221` passes all 12 cases. All post-main source/browser jobs in run `48283046964` also pass. Authenticated production checks are complete; unauthenticated served-file verification remains blocked by existing Cloudflare Access, whose removal is not authorised at this checkpoint. Historical Candidate 1/2 failures below are resolved for the released tree.
 
-The updated `site-quality.yml` runs current approved-site tests in Chromium/WebKit and public-route profiles across Chromium/WebKit/Firefox. The independent `audience-hybrid.yml` pull-request gate remains active, with current audience, keyboard, link and no-JavaScript behaviour tested in Chromium/WebKit at five widths. Candidate 1 passes the static job and all nine cross-engine profiles; detailed current-site/audience results appear in the latest checkpoint below. Actual browser export succeeded; browser import met an upload-permission denial and was not retried. Physical-device/touch or import acceptance is not inferred from source or DOM checks.
+The current workflows retain all image, interaction, audience and route/profile requirements. Actual browser export succeeded; browser import met an upload-permission denial and was not retried, while DOM import tests pass. Physical-device/touch or browser import acceptance is not inferred from automated tests. See `RELEASE-20261209.md` for exact deployments, rollback and the public-opening approval boundary.
 
 ## Baseline established on 9 December 2026
 
@@ -221,3 +221,27 @@ Active product photos 17/18/22/27 are each 4200 × 4200, totalling 70.56 megapix
 ### Four product delivery derivatives prepared
 
 The four 4200-square product sources are preserved and have full-frame 960-square lossless WebP derivatives. Pixel equality against each resized source, ICC retention, visual inspection, original-file identity and the four-only HTML substitution proof pass. Journal generation, the 46-page/74-stylesheet static audit and whitespace checks pass. Candidate 2's sole Chromium image failure remains the historical baseline; the replacement candidate must pass the unchanged full image gate.
+
+## Candidate 3 release and production verification — 9 December 2026
+
+Candidate/main `b79d4648211c60bfc494bb0680c14915fc2ccf92`, tree `5a9a1aa58d65ef2e5857bd46f965f14949ae0868`, equals tested PR merge-reference `7e37a25c913e0b4f09b85b42bf7904c736175a95`. PR #61 merged at 17:37:29 Bangkok.
+
+| Gate or observation | Verified result |
+| --- | --- |
+| Quality run `48282040403` | Success: 22 Studio tests; 46 HTML/74 CSS, zero errors; Chromium 134/134; WebKit 134/134; 405 route checks across 45 routes/nine profiles |
+| Audience run `48282040221` | All 12 cases pass |
+| Post-main run `48283046964` | Static `148230381165`, Chromium `148230868661`, WebKit `148230868720` and cross-engine `148230868854` all pass |
+| Post-main served-file job `148233165928` | Still running against the existing Access wall; no byte-match pass claimed |
+| Hosted product imagery | All four new product delivery files and the lamp decode at native 960 × 960 in actual Chrome, through Breakout/Workspaces filters |
+| Protected Studio | Final Review, zero initial choices, Previous review and export download verified; legacy data preserved |
+| Signed-in production homepage | Approved copy, nine navigation links and `site.js` query `release-final-20261209b` present |
+| Production with `?review=1` | Zero Studio controls, panels or scripts; zero legacy Footer review panels |
+| Unauthenticated production request | Redirects to existing Cloudflare Access; public availability and served-byte match not established |
+
+Production build `ec085cc5-4bfb-4ed7-b65e-5a54a775742a` succeeded for exact main at 17:38:23.539 Bangkok. Deployment `8246157f-6ad6-484d-9d35-6331611cd2ba` was created at 17:38:19.322059; active version `0dbba180-cac3-4dac-b153-daaea4cf46a4` at 17:38:18.586635 receives 100% traffic. Protected-preview build `4daf1095-57d3-4c92-a6b1-7fd6022b56b8` succeeded at 17:32:21.344; deployment `1f0670c4-79d7-4bb7-b8ad-a58466bf216e`, tag `b79d464`, was created at 17:32:18.42403. All dates are 9 December 2026 and times Bangkok.
+
+The four same-photo derivatives pass the unchanged full image gates; earlier shifting decode failures remain historical evidence without a proved precise cause. Originals, full frames, ICC profiles, product content, links and crops remain preserved. Access application `284579a2-af40-4ad4-b215-a86ab4d89cba` still covers bare/www/Worker. A read-only query found no separate application for the exact preview hostname, so any later approved public opening must preserve Worker/preview protection carefully. No security change occurred. Public-opening approval is pending; authenticated deployment verification must not be described as public launch or unauthenticated file comparison. Optional browser import and physical-device acceptance remain unverified.
+
+### Protected-production verification diagnostic
+
+The excluded deployment-check tool now makes one HEAD preflight without following authentication redirects. Nine fixed redirect/status fixtures confirm no follow-up GET or token-bearing URL output; matching, mismatching and custom 404 byte fixtures remain intact. The 652-file deployment scope is unchanged. A real production preflight exits non-zero with `BLOCKED: deployment verification cannot run anonymously: Cloudflare Access requires authentication`, before requesting any file bodies. This is evidence of the existing access gate, not a successful file comparison. No Access configuration or public website asset is changed by this diagnostic.

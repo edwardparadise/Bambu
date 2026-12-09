@@ -4,7 +4,7 @@ Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serve
 
 ## Current release checkpoint
 
-The founder authorised the reviewed website for production on 9 December 2026 and requested a separate final Preview Studio round. The release is being prepared; candidate CI and deployment are not yet verified at this checkpoint. See [release preparation and rollback references](docs/RELEASE-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything. The current Studio round preserves the previous review as a read-only export and must remain inactive on production.
+The reviewed website is deployed to production from `b79d4648211c60bfc494bb0680c14915fc2ccf92`, following successful pre-release CI and PR #61. Signed-in browser checks verify the new production content and the absence of Studio controls, including with `?review=1`. **Existing Cloudflare Access still protects the website: public opening awaits a specific approval.** The separate protected preview has the final Studio round and preserves the previous review as a read-only export. See [release and rollback references](docs/RELEASE-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything.
 
 Dated design sections below retain historical context. The latest approved decisions in `docs/DECISIONS.md` and the review records supersede older presentation directions where explicitly recorded.
 
@@ -18,13 +18,15 @@ Run `python3 editorial/publish.py` from the repository. Open journal.html and fo
 
 ## Quality gate before release
 
-The current release workflow is `.github/workflows/site-quality.yml`. Run `python3 editorial/publish.py --check` and `python3 tools/audit_site.py` from the repository root, check browser JavaScript syntax and run `node --test tools/test_review_studio.cjs` with jsdom 26.1.0 available through `NODE_PATH`. Fix reported source errors before publishing. The 9 December preparation checkpoint passes the Journal/static gates and all 22 Studio tests; this does not imply the subsequent browser jobs have passed.
+The current release workflow is `.github/workflows/site-quality.yml`. Run `python3 editorial/publish.py --check` and `python3 tools/audit_site.py` from the repository root, check browser JavaScript syntax and run `node --test tools/test_review_studio.cjs` with jsdom 26.1.0 available through `NODE_PATH`. Fix reported source errors before publishing. The released candidate passes the Journal/static gates, all 22 Studio tests, Chromium and WebKit at 134/134 each, 405 route/profile checks and all 12 independent audience cases; exact runs are recorded in `docs/TESTING.md`.
 
 The workflow runs `tools/test_editorial_sitewide.py` in Chromium and WebKit for the current approved site, including **390px, 768px and 1440px** layouts and focused smaller-width checks. `tools/test_cross_engine.py` adds public-route smoke checks across Chromium, WebKit and Firefox, mobile/tablet/desktop sizes and reduced-motion settings. Tests cover navigation, images, overflow, the design viewer and local enquiry preparation. Keep physical-device evidence separate from emulated viewports.
 
 The independent `.github/workflows/audience-hybrid.yml` pull-request workflow also remains active. It retains the Chromium/WebKit audience checks at five widths, aligned with the current approved imagery, copy, keyboard operation, destinations and no-JavaScript fallback.
 
 On production pushes, `tools/check_deployment.py` compares served public files with the exact checkout after the preceding gates pass. The current workflow stores browser review evidence for seven days, encrypting the screenshots. A commit to `main`, a passing test or a build response alone is not proof of the correct public deployment: verify the Worker version and actual served files.
+
+Post-main run `48283046964` passes all source/browser jobs. Its unauthenticated file-check job is blocked by the existing Access sign-in redirect; a byte-match pass is not claimed. Authenticated production checks and exact Worker deployment/version evidence are recorded separately from public access and served-byte verification.
 
 ## Editorial principles
 

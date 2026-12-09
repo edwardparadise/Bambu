@@ -1,16 +1,59 @@
 """Match the deployed static files to this checkout, respecting asset exclusions."""
 import os
+import re
 from concurrent.futures import ThreadPoolExecutor
 from subprocess import check_output
 from time import sleep
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
-from urllib.request import Request, urlopen
+from urllib.parse import quote, unquote, urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from audit_site import ROOT, asset_excluded
 
 BASE = os.environ.get('BAMBU_TEST_URL', 'https://bambuinteriors.co.uk/').rstrip('/') + '/'
 PUBLIC_EXTENSIONS = ('.css', '.html', '.jpg', '.jpeg', '.js', '.png', '.pdf', '.svg', '.txt', '.webp', '.xml', '.json')
+
+
+class NoPreflightRedirect(HTTPRedirectHandler):
+    """Inspect one HEAD response without visiting its authentication target."""
+
+    def redirect_request(self, request, fp, code, message, headers, new_url):
+        return None
+
+
+def check_public_access(base):
+    request = Request(base, headers={'User-Agent': 'BAMBU deployment check'}, method='HEAD')
+    try:
+        with build_opener(NoPreflightRedirect()).open(request, timeout=30) as response:
+            status, location = response.status, response.headers.get('Location', '')
+    except HTTPError as error:
+        # urllib represents a deliberately unfollowed redirect as HTTPError.
+        status, location = error.code, error.headers.get('Location', '')
+        error.close()
+    except (OSError, URLError):
+        # Do not print exception URLs: an upstream redirect could carry tokens.
+        raise SystemExit('BLOCKED: deployment preflight could not reach the configured site. '
+                         'No file bodies were requested; byte comparison was not run.') from None
+
+    reason = None
+    if 300 <= status < 400 and location:
+        target = urlsplit(urljoin(base, location))
+        host = (target.hostname or '').lower()
+        path = unquote(target.path).lower()
+        if host == 'cloudflareaccess.com' or host.endswith('.cloudflareaccess.com') or '/cdn-cgi/access/' in path:
+            reason = 'Cloudflare Access requires authentication'
+        elif re.search(r'/(?:login|signin|sign-in)(?:/|$)', path) or host.startswith(('login.', 'signin.')):
+            reason = 'the site redirects to a sign-in service'
+    elif status == 401:
+        reason = 'HTTP 401 requires authentication'
+    elif status == 403:
+        reason = 'HTTP 403 denies unauthenticated access'
+    if reason:
+        # Never include Location or its query/fragment, which may contain an
+        # Access token. A blocked check is not successful deployment evidence.
+        raise SystemExit('BLOCKED: deployment verification cannot run anonymously: ' + reason + '. '
+                         'Authentication or an authorised access-policy decision is required. '
+                         'No file bodies were requested; byte comparison was not run.')
 
 
 def public_paths():
@@ -31,6 +74,7 @@ def matches(path, revision):
 
 
 def main():
+    check_public_access(BASE)
     revision = os.environ.get('GITHUB_SHA') or check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     public = public_paths()
     pending = public.copy()

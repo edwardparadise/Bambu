@@ -1,16 +1,26 @@
 # Website handover
 
-## Current work — authorised production release preparation
+## Current checkpoint — production deployed, public opening awaiting approval
 
 Four full-frame 960-square product WebP derivatives are now prepared to reduce the Cult gallery decoding cost, preserving all original files and the unchanged image test. See the final preparation section in `RELEASE-20261209.md`; replacement candidate CI remains required.
 
-The founder has now explicitly authorised the reviewed website to go live and requested a fresh final-review Studio round. The new attachment is an exact duplicate of the 81-entry Review 04 submission; no entries need reapplying. See `RELEASE-20261209.md` for the authorisation, duplicate-file hash, scope, quality gates and rollback references. **Candidate 2 is deployed to the protected preview. One Chromium Cult image check remains unresolved; static, WebKit, cross-engine and audience gates pass, while production remains unchanged.**
+The founder authorised the reviewed website to go live and requested a fresh final-review Studio round. The new attachment exactly duplicates the 81-entry Review 04 submission; no entries need reapplying. **Candidate 3 passed all pre-release gates and is deployed to production and the protected preview. Signed-in production verification is complete. Existing Cloudflare Access remains active, so public opening awaits specific approval.** See `RELEASE-20261209.md` for exact evidence and rollback references.
 
-Prepared source includes the final Studio round `final-20261209` with untouched earlier data available read-only/export, corrected release-audit defects, accurate intrinsic image metadata and the lossless 960 × 960 Cult lamp asset (966,976 bytes). A mathematical vector audit confirms the A exterior and upside-down U already have exactly the same path shape; no logo edit is needed. Local Journal/static checks pass (46 HTML pages, 74 CSS files, zero errors), all 166 image ratios checked pass and all 22 Studio tests pass. Candidate 1's static CI and all nine cross-engine profiles pass. Candidate 2 verifies the external-image and Footer corrections; the remaining Cult image check is tracked below.
+The released source includes stable Studio round `final-20261209`, untouched earlier review/export, corrected metadata and 960-square lossless delivery files for the lamp and four product photos, with originals preserved. The A exterior already exactly matches the upside-down U; no logo edit was needed. Quality run `48282040403` passes 22 Studio tests, the 46-HTML/74-CSS static audit, Chromium and WebKit 134/134 each, and 405 route checks across 45 routes/nine profiles. Audience run `48282040221` passes all 12 cases. Earlier Candidate 1/2 failures are resolved for the released tree.
 
-Production remains at main source `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`; deployment `b65ce1ce-e04a-491d-bf13-966e1b99ae27`; Worker version `c49ba4f8-52bb-4517-8ef0-9ee60a32add9`. Preserve these rollback references and existing Access.
+Previous production rollback: source `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`; deployment `b65ce1ce-e04a-491d-bf13-966e1b99ae27`; Worker version `c49ba4f8-52bb-4517-8ef0-9ee60a32add9`. Preserve these references and existing Access.
 
-## Current protected preview — Candidate 2, 9 December 2026
+## Current application and deployments — Candidate 3
+
+Production main is `b79d4648211c60bfc494bb0680c14915fc2ccf92`, tree `5a9a1aa58d65ef2e5857bd46f965f14949ae0868`, equal to tested PR merge-reference `7e37a25c913e0b4f09b85b42bf7904c736175a95`. PR #61 merged at 17:37:29 Bangkok on 9 December. Production build `ec085cc5-4bfb-4ed7-b65e-5a54a775742a` succeeded at 17:38:23.539. Active deployment `8246157f-6ad6-484d-9d35-6331611cd2ba` was created at 17:38:19.322059; version `0dbba180-cac3-4dac-b153-daaea4cf46a4` at 17:38:18.586635 receives 100% traffic. All times are Bangkok.
+
+Protected-preview build `4daf1095-57d3-4c92-a6b1-7fd6022b56b8` succeeded at 17:32:21.344 Bangkok; deployment `1f0670c4-79d7-4bb7-b8ad-a58466bf216e`, tag `b79d464`, was created at 17:32:18.42403. Actual hosted Chrome checks confirm all four new product photos and the lamp decode at 960 square; the browser was returned to the homepage Studio. Final Review zero choices, Previous review and export download are verified. Optional browser import was denied permission and not retried; DOM import tests pass.
+
+The signed-in production homepage shows the approved copy, nine navigation links and query `release-final-20261209b`. Production `?review=1` exposes zero Studio controls/panels/scripts and zero legacy Footer review panels. An unauthenticated request instead reaches the existing Access sign-in. Access application `284579a2-af40-4ad4-b215-a86ab4d89cba` (BAMBU Interiors website - private review) still covers bare/www/Worker. Specific approval to open the main website publicly while retaining private preview access is pending; do not claim public launch.
+
+Post-main quality run `48283046964` passes static, Chromium, WebKit and cross-engine jobs (`148230381165`, `148230868661`, `148230868720`, `148230868854`). Only unauthenticated file-check job `148233165928` remains running against Access; no byte match is claimed. The checker is receiving an explicit non-zero authentication diagnostic. Deployment is verified through the signed-in browser and exact Cloudflare build/version evidence.
+
+## Earlier protected preview — Candidate 2, 9 December 2026
 
 Application `ef141c7fa8fbb10c90551d0da73cabf9bf25a43e`, tree `71873090672db7a8553dd271c41d09a8fd035a64`, matches PR merge-reference `ed39e1078221170ce7cdf71fc419ec63207eadd4`. Successful build `1b3b535f-a577-42ca-8ca5-5efd9adcd1f6` finished at 17:23:40.625 Bangkok; deployment `ffd7eadf-635e-415e-83a0-a4a186dbf982`, tag `ef141c7`, was created at 17:23:38.518728 Bangkok.
 
@@ -57,14 +67,16 @@ Existing protected preview: `https://review-founder-completion-audit-20261209-ba
 
 Studio drafts stay in the current browser and device; export JSON to keep a portable copy. Source fingerprints prevent older text/image choices overwriting changed defaults. No local drafts were reset. Cult product/enquiry preparation stays local and sends no message.
 
-## Verified checks
+## Earlier Review 04 verified checks
 
 Review 04 source checks preserve all 61 links and 67 images across About and Case Studies, with valid IDs/ARIA targets and parsed scoped CSS. No interactive JavaScript changed, so the 19 passing Studio tests from Review 03 were not repeated for this text/CSS-only batch.
 
 Actual authenticated desktop checks at 1348 px verified About's heading at 80.88 px, weight 650, 1.04 line height and −.055em tracking. Its 791.83 px title area displays both lines without clipping or horizontal page overflow; the existing terracotta accent and background sketch remain. The kicker computes to `rgb(0,0,0)`. Nico's full paragraph is visible in the screenshot. Case Studies displays the complete new Directors' introduction, with approximately 82 px matching content/layout height and visible overflow. The deployed About stylesheet query is `review04`. No QA Studio choice was saved or existing storage reset; the About preview was left available for founder review.
 
-The historical Review 03 audit recorded 51 baseline issues, down from 54. Those numbers describe that checkpoint. The release-preparation audit now has zero errors; Candidate 1's CI and protected-preview evidence are recorded above, with corrected-candidate acceptance and production deployment pending. Full dated evidence is in `TESTING.md`.
+The historical Review 03 audit recorded 51 baseline issues, down from 54. Those numbers describe that checkpoint. Candidate 3 has zero static errors and passes the complete pre-release browser gates; current production and Access limits are recorded above. Full dated evidence is in `TESTING.md`.
 
 ## Next executable action / remaining limits
 
-Complete and save the four same-photo delivery optimisations, run the exact next candidate through both current CI workflows, verify its protected-preview build, then deploy the authorised checked application and verify served production files. Do not replay Reviews 01–04 or reset saved choices. The static, external-image dimension and Footer review-panel corrections are verified; the remaining Cult decode check is unresolved. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
+Record the post-main workflow outcome and Access-blocked file-check diagnostic. Resolve the pending specific public-opening approval; after any approved change, verify unauthenticated access and exact served files while keeping the review preview private. Do not replay Reviews 01–04 or reset saved choices. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
+
+A read-only Access query found no separate application for the exact preview hostname. Any future approved public opening must preserve the existing Worker/preview coverage carefully; no security configuration has been changed.

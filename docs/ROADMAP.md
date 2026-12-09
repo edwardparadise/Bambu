@@ -1,12 +1,13 @@
 # Website roadmap
 
-## Active: authorised 9 December production release
+## Active: public opening after the 9 December production deployment
 
 - Founder approval received to publish the reviewed website and prepare a final Studio round. Latest attachment exactly duplicates the existing 81-entry Review 04 file; no additional review changes.
-- Source prepared: stable `final-20261209` Studio round, zero initial final choices, preserved previous-review data with read-only brief and complete export, unchanged production isolation.
-- Source verified: Journal generation and static audit pass (46 HTML pages, 74 CSS files, zero errors); 22 Studio tests pass. Cult lamp optimised losslessly to 966,976 bytes at 960 × 960; 54 image tags corrected and all 166 source ratios checked pass.
+- Completed: Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` is merged through PR #61 and deployed to production and the protected preview. Signed-in production content and absence of Studio/review controls are verified.
+- Completed: stable `final-20261209` Studio round, preserved previous-review data with read-only brief/export and verified production isolation. Actual browser export succeeds; optional import was denied permission and not retried.
+- Completed: Journal/static gates (46 HTML pages, 74 CSS files, zero errors), 22 Studio tests, Chromium/WebKit 134/134 each, 405 cross-engine route checks and 12 audience cases. Lamp and four product delivery copies are 960-square WebPs; original images are preserved. The 56 intrinsic-metadata corrections and external-image dimensions are verified.
 - Logo audit complete: the A exterior exactly matches the U under 180-degree rotation and translation. Preserve existing geometry and animation.
-- Pending: persist the exact candidate, run current site-quality and independent audience-hybrid browser gates, build/review the protected preview, deploy the authorised production version and verify served files. See `RELEASE-20261209.md` for rollback and verification records.
+- Pending: specific approval to open the main website publicly while retaining private review access. Existing Cloudflare Access remains unchanged. Post-main source/browser CI also passes; only unauthenticated served-byte comparison is blocked by the sign-in redirect. See `RELEASE-20261209.md` for deployment and rollback records.
 - Follow-up: receive Nico/team photographs and collect final tweaks in the separate Studio round. Keep device/touch and actual file-transfer evidence separate from emulated/DOM checks.
 
 ## Active: founder review studio
@@ -26,12 +27,12 @@
 
 ## Existing follow-up work
 
-- Journal-generation mismatch resolved in Review 03. Remaining static release-audit defects are resolved in the 9 December release preparation; the current responsive/browser gates are pending.
-- Team and Cult focused desktop acceptance completed in Review 03. Complete remaining responsive/device acceptance and the earlier broader checks of all 20 rotating words, menu interactions and logo movement.
+- Journal-generation mismatch and static release-audit defects are resolved; Candidate 3 passes the current responsive/browser gates. Historical Candidate 1/2 failures remain documented and are resolved for the released tree.
+- Team and Cult desktop and current automated responsive acceptance are complete. Keep physical-device/touch review separate from those results.
 - Finish the separately recorded site-walk selective colour request.
 - Cult lamp delivery asset optimised in release preparation; preserve its original source chunks.
 - Record physical-device acceptance separately from automated or viewport tests.
 
 ## Approval-dependent future work
 
-Cross-device shared editing, live collaborative approvals or automatic image/text generation would require an authenticated service design and any relevant access/expenditure approvals. They are not part of the browser-local version. The current 9 December production release is explicitly authorised; later Studio tweaks require a new release decision. Existing Access and other security restrictions remain unchanged.
+Cross-device shared editing, live collaborative approvals or automatic image/text generation would require an authenticated service design and any relevant access/expenditure approvals. They are not part of the browser-local version. The authorised 9 December production deployment is complete; public opening awaits the separate Access decision above. Later Studio tweaks require a new release decision. Existing Access and other security restrictions remain unchanged.

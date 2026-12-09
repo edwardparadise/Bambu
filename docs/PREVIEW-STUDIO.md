@@ -6,7 +6,7 @@ The studio is an editing and comparison layer on the private website preview. Op
 
 ## Final review round
 
-The next protected-preview update introduces **BAMBU / FINAL REVIEW**. Its source is prepared; check `HANDOVER.md` for the verified deployment status. This round starts with zero new choices, while later visits and source updates retain any final tweaks you save. It uses the same protected preview address. The public website cannot activate the Studio, even with `?review=1`.
+The protected preview now has **BAMBU / FINAL REVIEW**, verified on the released application `b79d4648211c60bfc494bb0680c14915fc2ccf92`. This round starts with zero new choices, while later visits and source updates retain any final tweaks you save. It uses the same protected preview address. The production website cannot activate the Studio, even with `?review=1`; its existing Access sign-in remains in place pending separate public-opening approval.
 
 Your earlier browser-local review is preserved separately. From the welcome view or **All saved choices**, open **Previous review** to read the earlier brief or choose **Export previous review**. That download contains the exact original stored JSON, including entries that no longer match the updated pages. The earlier choices do not apply themselves to the final round. If the old file cannot be opened, its original contents remain available for export.
 

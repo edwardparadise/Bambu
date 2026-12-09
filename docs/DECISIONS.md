@@ -62,3 +62,11 @@ Ed now expressly requests the reviewed website to be made live and a new Preview
 Use the stable final-round key `bambu-website-review-v1-final-20261209`. Keep the earlier `bambu-website-review-v1` data untouched and expose a read-only earlier brief and full original JSON export. Do not auto-apply archived choices. Retain explicit v1 imports, current-round persistence and the production-host guard, including `?review=1`.
 
 The requested A/U exterior relationship is already exact under 180-degree rotation and translation; keep the existing geometry and separate A crossbar. Preserve the homepage logo animation. Nico and the team will provide updated photographs later; do not fabricate replacements. Release preparation and verified/pending gates are recorded in `RELEASE-20261209.md`.
+
+## 9 December 2026 — production deployment and public-access boundary
+
+All pre-release gates pass for Candidate 3, `b79d4648211c60bfc494bb0680c14915fc2ccf92`, and PR #61 is merged. The exact application is deployed on production and verified in a signed-in browser. Preserve the final Studio round on the private preview; production must remain unable to load Studio or the legacy Footer review panel even with `?review=1`. The four same-photo 960-square product derivatives are accepted delivery optimisations, with original photographs, product copy, links and crops preserved.
+
+Existing Cloudflare Access application `284579a2-af40-4ad4-b215-a86ab4d89cba` (BAMBU Interiors website - private review) still covers the bare domain, www and Worker. Production release approval did not itself change that security configuration. A specific request to open the main website publicly while keeping the review preview private is awaiting Ed's approval; no Access change or public-launch claim is authorised by this checkpoint. Unauthenticated served-byte verification is blocked by the sign-in redirect, while authenticated deployment verification is complete. Later Studio choices and Nico/team photographs remain follow-up work.
+
+A read-only Access query found no separate application for the exact preview hostname. Any future approved public opening must preserve the existing Worker/preview coverage carefully; no security configuration has been changed.
