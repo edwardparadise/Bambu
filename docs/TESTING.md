@@ -151,3 +151,17 @@ No repeated interactive test run was needed for the final scoped CSS/query corre
 The uploaded 81-entry review has the entire prior 77-entry file as an exact byte prefix; only four additions are applied. Source comparison against `187db745c89ff1f621fbeb334fff14cc8283dd31` confirms About's 30 links/six images and Case Studies' 31 links/61 images are unchanged, including image descriptions and dimensions. Both pages retain unique IDs (ten and twelve respectively) and valid ARIA targets. The scoped About stylesheet parses with ten top-level rules. Saved submission bytes match the attachment; implementation/document whitespace checks pass separately from that verbatim file.
 
 Actual pre-change browser observations show the About font family is already Manrope; its 64.704 px heading is smaller than Services/Experience at about 81 px. The selected correction follows Services' existing 650 weight, 6vw scale, 1.04 line height and −.055em tracking, and increases the About desktop text allowance. No JavaScript or interactive behaviour changed, so no repeat Studio suite or new implementation-mirroring tests were added. Final rendered typography, black kicker, wording and overflow checks follow the protected build. Wider previously documented release limits remain open.
+
+### Review 04 deployed desktop verification
+
+Exact application `68964ec7f7c8db6a41007acd461983c4d68429c2`, tree `aff91dede33e6f74ec307a5745383943f5771e24`, deployed through successful build `5de4d539-07d2-4029-9ed5-41ba00c1a6e4`. Deployment `0a98a510-fe9a-477b-869c-5842fee76b51`, tag `68964ec`, was created at 16:31:27 Bangkok on 9 December 2026; build finished at 16:31:29.
+
+Actual authenticated desktop inspection at a 1348 px viewport confirms:
+
+- About serves the `review04` stylesheet query. The title uses the same Manrope family and 650 weight as Services, at 80.88 px with 84.1152 px line height (1.04) and −4.4484 px tracking (−.055em). Desktop title area is 791.83 px wide, up from 611.86 px. Screenshot confirms two complete lines, the original terracotta accent and preserved sketch. The larger glyphs remain visible despite their font metrics extending beyond the tight line box.
+- DESIGN & CONSTRUCTION computes to `rgb(0,0,0)` and is visibly black.
+- Nico's complete new paragraph is readable in the actual directors section, including in-house teams and specialist subcontractors.
+- Case Studies displays the full supplied Directors' introduction with the corrected sentence break/tense. Layout height is 81.52 px and content height 82 px, a rounding difference, with visible overflow.
+- Both pages' document and viewport widths are 1348 px; no horizontal overflow is observed. Studio remains available; no QA Studio choice was saved or review storage reset.
+
+This is focused desktop preview acceptance. No mobile/touch hardware, cross-engine, actual review-file transfer or whole-site release sign-off is claimed. Existing broader release gates remain open.

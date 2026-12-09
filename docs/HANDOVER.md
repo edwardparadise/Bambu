@@ -1,35 +1,42 @@
 # Website handover
 
-## Review 04 source work — 9 December 2026
+## Current verified preview checkpoint — Review 04, 9 December 2026
 
-Received the cumulative 81-entry export at clean checkpoint `187db745c89ff1f621fbeb334fff14cc8283dd31`. The first 77 entries exactly repeat Review 03. Four additions update the Case Studies organisation-logo introduction, align About's opening type scale with Services, make its DESIGN & CONSTRUCTION kicker black and revise Nico's paragraph. Exact submission and mapping: `reviews/2026-12-09-founder-review-04.md`. Source checks pass; the next action is an exact-commit build on the existing protected preview, then actual About/Case Studies verification. The deployed application below remains current until that build succeeds.
+**Branch:** `review/founder-completion-audit-20261209`. **Deployed application:** `68964ec7f7c8db6a41007acd461983c4d68429c2`, tree `aff91dede33e6f74ec307a5745383943f5771e24`. **Receipt checkpoint:** `187db745c89ff1f621fbeb334fff14cc8283dd31`. The documentation-only completion commit following this application records verification; it is not another application deployment.
 
-## Current verified preview checkpoint — Review 03, 9 December 2026
+Protected-preview build `5de4d539-07d2-4029-9ed5-41ba00c1a6e4` succeeded for that exact application commit using the existing `npx wrangler preview` trigger. Deployment `0a98a510-fe9a-477b-869c-5842fee76b51`, tag `68964ec`, was created at 16:31:27 Bangkok on 9 December 2026; build finished at 16:31:29. No production, Access or paid-service configuration changed.
 
-**Branch:** `review/founder-completion-audit-20261209`. **Deployed application:** `531e58ea3521961d19502f6cde4c94594f85fe20`, tree `1c36b9d72cde61dd52aa92999e669c81675ca2eb`. **Receipt checkpoint:** `15ac8951691b3d19d4349d048bd00b01632cb7e2`. The documentation-only completion commit following this application records verification; it is not a newer deployed application.
+## Latest implemented scope
 
-The final protected-preview build `36cf8624-8341-48af-b290-518c90674639` succeeded for the exact application commit. Deployment `0909d7b0-90a8-401c-be2b-b3d0018f6e67`, tag `531e58e`, was created at 16:11:33 Bangkok on 9 December 2026; build completed at 16:11:36. The first Review 03 build deployed `86c5a58`; browser inspection then identified the small homepage emphasis correction included in `531e58e`. No production, Access or paid-service configuration changed.
+The exact cumulative 81-entry export is preserved in `reviews/2026-12-09-founder-review-04-submitted.txt`; its first 77 entries are byte-identical to the prior submission. The four-entry mapping is in `reviews/2026-12-09-founder-review-04.md`.
 
-## Implemented scope
+- Case Studies' organisation-logo introduction now explicitly describes the Directors' design-and-build career experience, retaining the founder's wording with light grammar corrections.
+- About's heading uses the Services opening's Manrope weight, scale, tracking and line height. Its desktop copy allowance is wider so the two-part title fits; the terracotta second line and sketch remain.
+- About's DESIGN & CONSTRUCTION kicker is exact black.
+- Nico's supplied account names in-house teams and specialist subcontractors and uses Bambu capitalisation.
 
-The exact 77-entry cumulative export and 45 new entries are preserved in `reviews/2026-12-09-founder-review-03-submitted.txt` and `reviews/2026-12-09-founder-review-03.md`. Reviews 01/02 remain incorporated, including original/nose-outline artwork alternatives, homepage audience choices, project accounts and enlarged process illustration.
+The preceding application `531e58ea3521961d19502f6cde4c94594f85fe20` remains the verified Review 03 baseline. Reviews 01–03, the illustration alternatives, audience choices, longer project accounts, enlarged process image, Team controls, Cult integration and Journal updates remain incorporated. Their exact build evidence and decisions are in the earlier review records and development register.
 
-Review 03 groups About’s site/workshop content, adds a real Cult showroom photograph, makes four Team descriptions plus-controlled, synchronises project accounts/locations/notes, updates Services/audience imagery, tightens Approach layouts/hover contrast, integrates Cult with shared BAMBU navigation/footer/Studio, and updates the Journal and its source template.
+## Preserved decisions and boundaries
 
-The founder explicitly withdrew Maintenance & aftercare. This later instruction overrides earlier repeated copy. Remove the service/page and use handover/completion throughout; redirect three old routes temporarily to Services. Detailed-project presentation changes also supersede the earlier homepage-only limitation, without changing historical project/image provenance. Audience entry 73 is applied literally: Agents on Who we work with uses the homepage Operators image; homepage Agents still uses the footer lounge.
+BAMBU does not provide an ongoing Maintenance & aftercare service. Retain ordinary project handover, commissioning, warranties and agreed completion/snagging responsibilities. The three retired service URLs redirect to Services. Do not restore the earlier maintenance paragraph from a repeated draft export.
+
+Historical project/image provenance remains documented; a presentation edit is not evidence that an earlier contract originated with BAMBU. Audience Review 03 entry 73 is applied literally: Agents on Who we work with uses the homepage Operators image; homepage Agents retains the footer lounge.
 
 ## Preview and workflow
 
-Existing protected preview: `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev`. Review mode is `?review=1`. Use the existing exact-commit `npx wrangler preview` build configuration. Never run generic `wrangler deploy`, change Access, or publish production without explicit approval.
+Existing protected preview: `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev`. Review mode is `?review=1`. Use the existing exact-commit preview build configuration. Never run generic `wrangler deploy`, change Access or publish production without explicit approval.
 
-Studio drafts stay in the current browser and device; export JSON to keep a portable copy. Source fingerprints prevent older choices overwriting changed defaults. No local drafts are reset. Product/enquiry preparation on Cult stays local and never sends a message.
+Studio drafts stay in the current browser and device; export JSON to keep a portable copy. Source fingerprints prevent older text/image choices overwriting changed defaults. No local drafts were reset. Cult product/enquiry preparation stays local and sends no message.
 
 ## Verified checks
 
-The existing 19 Studio tests pass after catalogue/suggestion updates. Team interaction and Cult local-enquiry source/DOM checks pass, including disabled submission before handlers initialise. Journal sources/template/generated outputs agree, resolving the previous generation gate. The official Cult photograph is visually verified, 1340 × 1340, with unchanged downloaded bytes and provenance in the review record. The full static audit has 51 remaining baseline issues, down from 54, with no new errors. Checks of 43 changed HTML pages pass for images, IDs and ARIA targets.
+Review 04 source checks preserve all 61 links and 67 images across About and Case Studies, with valid IDs/ARIA targets and parsed scoped CSS. No interactive JavaScript changed, so the 19 passing Studio tests from Review 03 were not repeated for this text/CSS-only batch.
 
-Actual authenticated desktop checks at a 1348 px viewport verified Team hover/click/keyboard controls, About grouping/photo, Approach compact cards/Open Book/resource contrast, Services imagery, complete project accounts, audience selections, Journal wording and all three retired-route destinations. Cult's shared shell/Studio, filter, shortlist, prefilling and local-only brief preview worked. No QA Studio decision was saved or existing draft storage reset. The final homepage stylesheet query is `founder-review-20261209e`; live computed styles confirm the corrected inline “30 years” emphasis at the inherited 17.524 px font and approximately 81.66 px width. Detailed evidence and limits are in `TESTING.md` and the Review 03 record.
+Actual authenticated desktop checks at 1348 px verified About's heading at 80.88 px, weight 650, 1.04 line height and −.055em tracking. Its 791.83 px title area displays both lines without clipping or horizontal page overflow; the existing terracotta accent and background sketch remain. The kicker computes to `rgb(0,0,0)`. Nico's full paragraph is visible in the screenshot. Case Studies displays the complete new Directors' introduction, with approximately 82 px matching content/layout height and visible overflow. The deployed About stylesheet query is `review04`. No QA Studio choice was saved or existing storage reset; the About preview was left available for founder review.
 
-## Remaining work / limits
+The broader Review 03 audit remains 51 baseline issues, down from 54 with zero introduced errors; Journal generation and both missing Cult shell resources were resolved. Full historical evidence is in `TESTING.md`.
 
-Continue from this deployed checkpoint and collect the next founder review in the Studio. Do not replay Reviews 01–03 or reset saved choices. Existing mobile/touch hardware, cross-engine, actual browser review-file transfer and broader legacy static-audit gates remain. The oversized Cult lamp asset remains an existing optimisation item. Production is unchanged and still requires separate founder approval.
+## Next executable action / remaining limits
+
+Continue founder review from this checkpoint. Do not replay Reviews 01–04 or reset saved choices. Mobile/touch hardware, cross-engine, actual browser review-file transfer and the broader legacy static-audit gates remain. The oversized Cult lamp asset remains an existing optimisation item. Production remains unchanged and requires separate founder approval.
