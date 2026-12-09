@@ -1,8 +1,10 @@
 # Website roadmap
 
-## In verification: Review 10 menu contact refinement
+## Completed: Review 10 menu contact refinement
 
-The bottom contact block is prepared in white with a single-line “Get in touch at” label above the single-line email. Existing regression coverage is being adapted to verify placement after offices and complete label/email reachability through scrolling and keyboard access at portrait and short-landscape sizes. Publishing/static/syntax checks pass; exact-candidate CI, hosted acceptance and authorised deployment remain pending. Preserve all other approved changes and saved choices.
+- Deployed the normal-flow contact after both office addresses: white single-line “Get in touch at”, then the complete white email, with a 44-pixel target and preserved focus/scroll access.
+- Application `8f16d94c3b8f86bbe94a5ad5d78e274055000b5a` is merged through PR #67 and deployed at 100%. Exact-candidate gates pass 22 Studio, 138 checks per browser engine, 405 cross-engine and 12 audience checks; actual preview/public rendering is verified.
+- All 43 changed public files match anonymously on both domains. The post-main repeat remains running and needs its own final record. Preserve the other approved changes, Access boundaries, stable Studio choices and original assets. Nico/team photographs remain dependent on supply. Evidence: `RELEASE-REVIEW10-20261209.md`.
 
 ## Completed: Review 09 colour and mobile navigation polish
 

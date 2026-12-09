@@ -1,10 +1,14 @@
 # Website handover
 
-## Current checkpoint — Review 10 menu contact prepared
+## Current checkpoint — Review 10 deployed
 
-The latest founder instruction moves the menu contact back below the office addresses, with white text and the unbroken label “Get in touch at” above the complete single-line email link. This supersedes only Review 09's sticky blue email at the top. Use normal flow as the final navigation child, retaining safe-area padding, a 44-pixel mailto target and keyboard/scroll access. All nine links, offices, other Review 09 colour/footer corrections, Access boundaries and stable Studio drafts remain.
+Continue from application `8f16d94c3b8f86bbe94a5ad5d78e274055000b5a`, tree `dbd747c1d3b5cd640e102169a882bddbd9e7a613`, promoted to main through observed merged PR #67. Exact tested merge-reference `ac256b86f055ab90775810e88e3daead5d8f8333` shares that tree. Ed's continuing deployment authority is fulfilled for the contact refinement.
 
-Continue from repository `4da7e7038a1fb920bcbb30e4989ca8eff87b338f`; production still serves application `3771bfda877b3fb2041a462e287d1bd4e159d63a` until the new candidate is verified and deployed. This is a further correction within the explicitly authorised final-update deployment sequence. Source/static/syntax checks pass; exact-candidate browser acceptance and deployment are pending. See `docs/reviews/2026-12-09-founder-review-10.md`. The prior strict CI analytics/HTML mismatch remains historical evidence, not a result for this candidate.
+The menu contact is the final child after the office addresses, with static positioning, white “Get in touch at” and the white email on separate unbroken lines. The email keeps its 44-pixel target; scrolling, focus, Escape and page-scroll restoration remain. All nine primary links and Review 09's other colour/footer corrections are preserved.
+
+Quality run `48322258581` passes 22 Studio, 138 Chromium, 138 WebKit and 405 cross-engine checks; audience run `48322258532` passes 12. Actual protected-preview and public production inspection verifies placement, white single-line text, unobscured interaction and closing/focus/scroll behaviour. Production build `25607e83-fa1c-4a4f-b96b-d2f41cc57a7c` succeeded at 21:25:25.299 Bangkok on 9 December 2026. Deployment `33da6440-53bf-4253-9d89-459cc0c9875b`, created at 21:25:21.017491 Bangkok, serves version `7368d689-146b-47ca-9491-5f4abe22b5fb`, number 688, at 100%.
+
+At 21:26:52 Bangkok, all 43 changed public files (41 HTML and two assets) match exact candidate bytes on both bare and www through anonymous requests without cookies and the unchanged strict checker. This is not a full-inventory result. Next action: record the final post-main repeat, which remains running, separately from these verified results. Full evidence is in `RELEASE-REVIEW10-20261209.md`; rollback is Review 09 version `a7b31d1a-5c9b-4151-b5ce-88fbe2a61b39`. Main stays public; protected preview/Studio/Space, Access and `final-20261209` drafts remain unchanged. Nico/team photographs remain unsupplied.
 
 ## Previous checkpoint — Review 09 deployed
 

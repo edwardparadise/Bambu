@@ -1,10 +1,12 @@
 # BAMBU Interiors
 
-## Current checkpoint — Review 10 menu contact prepared
+## Current checkpoint — Review 10 deployed
 
-The latest founder instruction moves the menu contact back below the office addresses, with white text and the unbroken label “Get in touch at” above the complete single-line email link. This supersedes only Review 09's sticky blue email at the top. Use normal flow as the final navigation child, retaining safe-area padding, a 44-pixel mailto target and keyboard/scroll access. All nine links, offices, other Review 09 colour/footer corrections, Access boundaries and stable Studio drafts remain.
+The latest menu adjustment is live at [bambuinteriors.co.uk](https://bambuinteriors.co.uk/). The contact sits below the office addresses, with white “Get in touch at” on one line above the white email address. It scrolls normally with the menu and keeps its accessible email target, keyboard focus and bottom clearance. Other approved colour, footer and navigation changes remain.
 
-Continue from repository `4da7e7038a1fb920bcbb30e4989ca8eff87b338f`; production still serves application `3771bfda877b3fb2041a462e287d1bd4e159d63a` until the new candidate is verified and deployed. This is a further correction within the explicitly authorised final-update deployment sequence. Source/static/syntax checks pass; exact-candidate browser acceptance and deployment are pending. See `docs/reviews/2026-12-09-founder-review-10.md`. The prior strict CI analytics/HTML mismatch remains historical evidence, not a result for this candidate.
+Application `8f16d94c3b8f86bbe94a5ad5d78e274055000b5a` is merged through PR #67 and deployed at 100%. Candidate gates pass 22 Studio, 138 Chromium, 138 WebKit, 405 cross-engine and 12 audience checks. Actual preview/public rendering is verified; all 43 changed public files match anonymously on both bare and www. This is a changed-file comparison, not a full inventory. The post-main repeat remains running.
+
+See [Review 10 release evidence](docs/RELEASE-REVIEW10-20261209.md), [the request receipt](docs/reviews/2026-12-09-founder-review-10.md) and [current handover](docs/HANDOVER.md). Main remains public while Preview Studio and Space remain protected. Saved review choices and original assets are preserved; Nico/team photographs are still to be supplied. The dated sections below retain their historical release context.
 
 ## Previous checkpoint — Review 09 deployed
 

@@ -1,10 +1,16 @@
 # Website testing
 
-## Pending verification — Review 10 bottom contact
+## Current release verification — Review 10 bottom contact
 
-Local Journal consistency, 46-HTML/74-CSS audit, changed JavaScript parsing and diff checks pass. The existing 138-case browser suite is being adapted for normal-flow contact at the end of the menu: both label and email must remain single-line, complete, unobscured and reachable through scrolling and keyboard navigation, with a 44-pixel email target. Nine-link, Escape/focus, footer and 844 × 390 landscape acceptance remain. Exact-candidate CI and hosted acceptance are pending; no new physical-device or post-main result is inferred from Review 09.
+Application `8f16d94c3b8f86bbe94a5ad5d78e274055000b5a` and merge-reference `ac256b86f055ab90775810e88e3daead5d8f8333` share tree `dbd747c1d3b5cd640e102169a882bddbd9e7a613`. Quality run `48322258581` passes 22 Studio, Chromium 138/138, WebKit 138/138 and 405 cross-engine checks; audience run `48322258532` passes 12. Local Journal/static (46 HTML/74 CSS), syntax and diff checks also pass.
 
-## Current release verification — Review 09
+Both engines pass the normal-flow contact checks at 320/390/768 portrait widths and 844 × 390 landscape: contact follows the offices, label and email are separate complete lines, the email is reachable/unobscured with a 44-pixel target, and nine-link access, scrolling, Escape and focus restoration remain. This is viewport emulation, not a physical-device result.
+
+Actual protected-preview inspection at 1363 × 936 and subsequent public production inspection verify the contact is the static final navigation child after the offices. Label and email both compute to `#FFFFFF`, each on one unobscured line; the email target is 44 pixels high. Escape closes the menu and restores the “Open menu” control and page scroll (`scrollY = 4805` on production). Current Review 10 assets are loaded.
+
+At 21:26:52 Bangkok on 9 December 2026, all 43 changed public files (41 HTML, two assets) match exact candidate bytes on bare and www anonymously, without cookies and with the unchanged strict checker. Detailed rows are retained in release evidence. This is not a full-inventory comparison. The post-main repeat remains running; no new analytics mismatch or overall push pass is inferred from historical results. Production/deployment evidence is in `RELEASE-REVIEW10-20261209.md`.
+
+## Previous release verification — Review 09
 
 Application `3771bfda877b3fb2041a462e287d1bd4e159d63a` and tested merge-reference `aa18227fe726a3816e21b16773810a6a5f5c0cf8` share tree `359a55cbb19fa86e405ed4d0e7c4d2ab630a50ae`. Exact-candidate quality run `48313593613` passes static/22 Studio, Chromium 138/138, WebKit 138/138 and 405 cross-engine checks. Audience run `48313593539` passes all 12 checks. Every checkout log identifies the exact tested merge reference. Local Journal/static (46 HTML/74 CSS), changed JavaScript parsing, Python compile and diff checks also pass; canonical SVG colours and PNG provenance are recorded in the Review 09 receipt.
 
