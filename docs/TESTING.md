@@ -81,3 +81,13 @@ Read-only HTML comparisons against source `9cbf49decd17760dceb40180b9e019769491c
 The existing process image was inspected and its dimensions confirmed as 1672 × 941 / 208,114 bytes. All three changed CSS rules are scoped to the homepage process section, and the stylesheet query is refreshed. `git diff --check` passes. No interactive code or storage behaviour changed; the previously passing nineteen Studio tests were not repeated for this text/CSS-only batch. No new tests mirroring the copy were added.
 
 Actual enlarged crop, project-panel overflow and deployed text checks are pending the protected preview build at this checkpoint. Previously recorded broad Journal/static failures and mobile/touch, cross-engine, physical-phone and actual file-transfer acceptance remain outstanding.
+
+## Review 02 deployed desktop verification
+
+Exact checked application `1370618266903159727a2b144443ef6aebe21a77`, tree `2c04bb6a9379abc268008e0132b4f4e5a914cfb5`, was deployed through successful build `28f9c24b-8a7a-481f-b411-13bff30b2ec3`. Deployment `66c3e3d8-1dd7-422c-883f-febbe4916218`, tag `1370618`, was created at 14:27:01 Bangkok on 9 December 2026; build completed at 14:27:04. API evidence confirms the exact commit and existing preview command. No production or Access settings changed.
+
+The authenticated browser reloaded the canonical `/?review=1` URL and observed the new introduction and `founder-review-20261209c` stylesheet query. Real SAGA and MSCI tab selections displayed all three paragraphs and the location text. Screenshots confirm readable complete copy and the removed SAGA paragraph. Both active panels measured 556.75 px with 557 px content height (rounding only) and visible overflow. The active Havas panel showed `KING’S CROSS PANCRAS SQUARE`. Document and viewport widths both measured 1348 px.
+
+The original process image was measured before and after deployment in the same desktop viewport: 566.19 × 377.45 px became 679.42 × 452.94 px (20% wider and taller). The revised screenshot retains all three figures and their heads, the table and material samples. Cover/right-centre fit was observed, and the source decoded at 1672 × 941. The process lead, collaborative brief phrase, building-control paragraph and full aftercare paragraph were observed in the actual page. Studio opens, lists the newly supplied wording and workshop image, and offers Export review. No saved draft was introduced, cleared or migrated.
+
+This completes the focused desktop checks pending in the preceding source checkpoint. No mobile/touch, cross-engine, physical-phone, actual file-transfer or whole-site sign-off is claimed. The existing broad release failures remain open.
