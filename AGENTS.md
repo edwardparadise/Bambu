@@ -22,6 +22,8 @@ Illustration figures remain minimal: no eyes, eyebrows, mouth or expressions. Th
 
 Never invent BAMBU projects, testimonials, commercial claims or manufacturer work. Distinguish the founder's previous professional experience from BAMBU's own contracts. Never access or reuse former-employer confidential information. Keep internal costs, margin, profit and confidential supplier information out of client-facing pages, APIs and exports. Cult's private systems are not authorised by the existence of a partnership discussion. Preserve the Zero Workspace outreach hold until at least 23 March 2027, with no automatic release.
 
+Follow the founder's recorded homepage-only introduction and SAGA-caption choices in `docs/reviews/2026-12-09-founder-review-02.md`; the earlier 6 December homepage decision is corroborated in the development register. Preserve factual career/project context on the detailed experience page and truthful building-reference image descriptions. A wording edit does not change project or image provenance.
+
 ## Implementation and continuity
 
 The site is static HTML/CSS/JavaScript with a sizeable existing style cascade. Prefer narrow changes to broad refactoring. Coordinate active work and isolate changes before parallel implementation. Do not overwrite another agent's branch or feature.

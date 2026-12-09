@@ -31,3 +31,13 @@ The founder pasted twenty Studio draft entries into the development conversation
 - Apply the Occupiers, Landlords and Agents paragraphs, Workspace Operators heading, and audience-name capitalisation in the eight brief/detail links. Preserve link targets. Correct only minor punctuation and `tenant-ready` in the supplied wording.
 - Expand the Havas description from the founder's supplied account, retaining all stated scope and working-hours details. Correct King’s Cross and uninterrupted, and divide into readable paragraphs. Do not invent additional project claims or change existing experience attribution.
 - Do not clear, migrate or overwrite the browser-local review. Existing source fingerprints prevent old drafts applying over changed text/image defaults. Unmatched saved entries remain exportable; their presence in the saved-item count is intentional.
+
+## 9 December 2026 — expanded Studio review 02
+
+The cumulative 32-entry submission repeats Review 01 and adds twelve entries, preserved in `reviews/2026-12-09-founder-review-02.md`. Apply eleven additional changes; the repeated Feasibility phrase is already correct. Keep all prior choices and review history.
+
+Use the supplied friendly start-up homepage introduction. The founder's 6 December homepage-only removal of previous-role wording is already recorded; keep detailed experience-page career context. Remove the requested SAGA photo paragraph, while preserving truthful building-reference alt text, thumbnail labels, detailed-page explanation and repository provenance.
+
+Expand SAGA and MSCI using only the founder's supplied scope/delivery accounts, with British spelling, punctuation and three paragraphs each. The exact `London` field belongs to MSCI; the exact `KING’S CROSS` field belongs to Havas. Apply their supplied location strings without changing the footer addresses. Apply the four process wording changes and retain the unchanged Feasibility phrase.
+
+Enlarge the existing homepage workshop illustration through the scoped grid and cover fit: desktop columns become `.8fr / 1.2fr`, the crop is right-centred to remove empty left paper, and the stacked layout loses its 280 px height cap. Preserve the asset and other illustrations. The additional mobile height becomes available only where the former cap constrained it; actual mobile acceptance remains open.

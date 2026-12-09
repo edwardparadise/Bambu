@@ -9,6 +9,7 @@
 - Use the Studio to collect Ed's selections page by page. Complete mobile/touch, cross-engine and actual browser file-transfer acceptance before production.
 - Convert accepted choices into reviewed source changes and preserve their decision history.
 - Completed: first submitted review recorded in `reviews/2026-12-09-founder-review-01.md`; audience wording/images, Havas detail and nose outlines deployed as `54e8c00` and verified in the actual desktop preview. Existing local drafts retained.
+- Source implemented: expanded cumulative review recorded in `reviews/2026-12-09-founder-review-02.md`; homepage introduction, SAGA/MSCI descriptions, two location labels, four process wording changes and larger workshop illustration. One new entry already matches. Source regression checks pass; protected preview build and rendered checks pending at this checkpoint.
 
 ## Existing follow-up work
 

@@ -26,3 +26,7 @@ A preview-only studio now covers wording, image/background choices, local raster
 ## 9 December 2026 — submitted Studio review 01
 
 The founder's copied twenty-entry review is recorded in `reviews/2026-12-09-founder-review-01.md`. It explicitly updates the materials illustration preference to allow subtle nose outlines, retains the otherwise blank faces, and supplies homepage audience wording/images and expanded Havas detail. The exact implemented application `54e8c00` was deployed through the existing protected preview and passed the focused desktop artwork, audience and Havas review. Prior illustration variants and browser-local review history are preserved. See the latest `HANDOVER.md` for build/deployment evidence and outstanding release gates.
+
+## 9 December 2026 — expanded Studio review 02
+
+The cumulative 32-entry review adds twelve entries to Review 01; eleven change content or presentation. Mapping and original added text are preserved in `reviews/2026-12-09-founder-review-02.md`. Homepage introduction, SAGA/MSCI descriptions, Havas/MSCI locations, process wording and a larger existing process illustration are source-implemented. Prior choices, links, images and local review history remain intact. Source regression checks pass; preview build and rendered acceptance are pending at this checkpoint. See `HANDOVER.md` for the latest executable action.

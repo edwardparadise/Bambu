@@ -1,5 +1,13 @@
 # Website handover
 
+## Active continuation — expanded review 02, 9 December 2026
+
+Current source candidate continues from `9cbf49decd17760dceb40180b9e019769491c779`; the last verified deployed application below remains `54e8c00` until the new preview build succeeds. The cumulative founder submission repeats Review 01 and adds twelve entries, recorded in `reviews/2026-12-09-founder-review-02.md`. Eleven additional changes are implemented: homepage project introduction, SAGA/MSCI descriptions, deletion of the SAGA photo paragraph, two project locations, enlarged existing process illustration and four process wording fields. The Feasibility phrase already matches.
+
+Links, images and Review 01 choices are preserved. British spelling/punctuation and readable paragraphs were applied without adding scope. Factual photo descriptions and detailed experience-page career context remain. The process artwork receives a wider desktop column and right-centred cover crop; no image was regenerated. Source regression checks pass as recorded in `TESTING.md`. Studio logic and browser-local persistence were not changed.
+
+**Next:** persist the exact checked candidate, build only the existing protected preview, verify enlarged artwork and complete SAGA/MSCI text in the actual browser, then replace this active-candidate block with exact deployment evidence. No production, access or paid-service change is authorised. Existing broader release blockers and device acceptance remain open.
+
 ## Verified checkpoint — 9 December 2026
 
 **Branch:** `review/founder-completion-audit-20261209`. **Deployed application commit:** `54e8c00eb92a3a8c6d61017a683c496817a54bb3`. **Exact checked tree:** `3197f641d699dcdd7adbebdb8829083ace71b98f`. This handover is a documentation-only follow-up to that application commit. Previous deployed application: `2cae0086c5264f6a657e6e570045d67f25d62e78`; previous documentation checkpoint: `5891b59ade1f5f1926189c5c3987160b2ade4064`. Original history and assets remain preserved.

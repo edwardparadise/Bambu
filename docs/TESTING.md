@@ -73,3 +73,11 @@ The authenticated cloud-browser session opened the canonical Approach and home r
 - Internal home navigation retains `?review=1` and Studio remains available. No QA changes were saved and no existing review state was cleared.
 
 No mobile/touch, cross-engine, physical-phone, real file-transfer or full-site acceptance is claimed for this batch. The previous broader release blockers remain open.
+
+## Review 02 source verification — 9 December 2026
+
+Read-only HTML comparisons against source `9cbf49decd17760dceb40180b9e019769491c779` passed. All 41 anchor destinations, 34 image references/alt text/dimensions and ten thumbnail labels remain unchanged. Review 01 audience markup is byte-identical; Havas prose is identical, with only its location changed. The homepage retains 33 unique IDs and seven valid unchanged tab-control mappings. SAGA and MSCI each have three non-empty paragraphs, and the deleted SAGA credit does not leave an empty paragraph.
+
+The existing process image was inspected and its dimensions confirmed as 1672 × 941 / 208,114 bytes. All three changed CSS rules are scoped to the homepage process section, and the stylesheet query is refreshed. `git diff --check` passes. No interactive code or storage behaviour changed; the previously passing nineteen Studio tests were not repeated for this text/CSS-only batch. No new tests mirroring the copy were added.
+
+Actual enlarged crop, project-panel overflow and deployed text checks are pending the protected preview build at this checkpoint. Previously recorded broad Journal/static failures and mobile/touch, cross-engine, physical-phone and actual file-transfer acceptance remain outstanding.
