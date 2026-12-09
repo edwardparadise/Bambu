@@ -274,3 +274,7 @@ Isolated source candidate on `fix/editorial-logo-flight-20261209` from `b2065ae6
 ## 9 December 2026 — Palette and Team source candidate
 
 Five private review palettes, menu hover/focus and compact Team opening in `review/palette-team-implementation-20261209`, based on original cinematic logo-flight candidate `07f5479658a6e6236da5b707a5090af704668712`. See [implementation and QA](PALETTE-TEAM-IMPLEMENTATION-20261209.md). Original How we work raster sketch remains unchanged pending retouch. Browser and hosted preview checks pending; no deployment.
+
+
+## Signature Blue comparison — 9 December 2026
+Founder requested five closer, more memorable blue alternatives around #29AAE1. Logo-only comparison intentionally keeps original site colours, bronze, charcoal, content and photographs constant. Selector: 01 — Blue Current #13A9DE; 02 — Signature Blue #29AAE1; 03 — Studio Blue #2DA4DA; 04 — Cobalt Sky #309BD4; 05 — Atelier Blue #439FD4. Existing five full palettes and original control retained. New choices use matching header/footer SVGs, favicon and opening SVG stroke; no geometry changes. Entry query ?hero=cinematic&palette=signature2&intro=1. JavaScript syntax parsed; device and rendered checks outstanding. No production deployment or access changes. Previous workshop sketch retouch remains outstanding.

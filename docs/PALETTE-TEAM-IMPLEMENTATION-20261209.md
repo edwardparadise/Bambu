@@ -8,3 +8,7 @@ JavaScript syntax parsed successfully for site.js and hero-cinematic-trial.js. V
 
 ## Hosted preview — 9 December 2026
 Cloudflare manual preview build ce5a2e04-d648-4419-94a8-81ff390b0b50 succeeded for a3501c40735672d16648ceaa721933975c477132. Verified deployment: c70736d5-8ff1-4233-8707-b6963d0b8f22. Branch URL: https://review-palette-team-implementation-20261209-bambu.edwardparadise.workers.dev/?hero=cinematic&palette-review=1&intro=1 . Production deployment unchanged. Browser access was unavailable, so visual/interaction acceptance remains outstanding. Original workshop sketch still requires retouch; no access changes made.
+
+
+## Signature Blue comparison — 9 December 2026
+Founder requested five closer, more memorable blue alternatives around #29AAE1. Logo-only comparison intentionally keeps original site colours, bronze, charcoal, content and photographs constant. Selector: 01 — Blue Current #13A9DE; 02 — Signature Blue #29AAE1; 03 — Studio Blue #2DA4DA; 04 — Cobalt Sky #309BD4; 05 — Atelier Blue #439FD4. Existing five full palettes and original control retained. New choices use matching header/footer SVGs, favicon and opening SVG stroke; no geometry changes. Entry query ?hero=cinematic&palette=signature2&intro=1. JavaScript syntax parsed; device and rendered checks outstanding. No production deployment or access changes. Previous workshop sketch retouch remains outstanding.
