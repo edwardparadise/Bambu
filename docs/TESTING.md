@@ -30,3 +30,9 @@ Coverage includes production/query gating and duplicate mount, safe multipart wo
 The upload case simulates the decoder callback; these tests do not establish actual browser image decoding, visual layout, touch use or physical-device acceptance. JavaScript syntax checks and `git diff --check` also pass. All 12 explicit studio image choices exist locally.
 
 An actual cloud-browser visit to the canonical founder preview on 9 December reached the existing **BAMBU Interiors website - private review** Cloudflare Access sign-in page. The page exposes email-code sign-in. No credentials were submitted and no access policy was changed. Authenticated rendered review remains pending.
+
+## Deployed checkpoint verification
+
+Application commit `2cae0086c5264f6a657e6e570045d67f25d62e78` has exact tree `2a87a41e9edc54c5ab3c842353ff560f62e4eb3e`, matching the staged local source used for the final passing 19-test run. Remote binary blob hashes also matched local image bytes.
+
+Cloudflare build `60edadcd-24ff-48ee-a489-42e4fe8d1ff8` completed successfully for that commit. The preview API reports deployment `aacd4b86-32ac-4e89-ade2-bbe9ec7444ac`, tag `2cae008`, deployed at 12:11:23 Bangkok on 9 December 2026. This verifies the build/source/deployment association; it does not replace authenticated rendered acceptance.

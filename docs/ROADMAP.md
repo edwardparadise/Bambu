@@ -2,9 +2,9 @@
 
 ## Active: founder review studio
 
-- Finish and verify the shared preview studio for wording, images and scoped design choices.
-- Verify safe local persistence, portable drafts, original comparison, undo and option-request briefs.
-- Publish only the tested commit to the existing protected founder preview.
+- Completed: shared preview studio for wording, images and scoped design choices.
+- Completed: 19 behavioural checks for safe local persistence, portable drafts, original comparison, undo, option requests and homepage wording.
+- Completed: tested commit `2cae008` deployed to the existing protected founder preview; build `60edadcd-24ff-48ee-a489-42e4fe8d1ff8` succeeded.
 - Check rendered operation at desktop and mobile sizes, then use the studio to collect Ed's selections page by page.
 - Convert accepted choices into reviewed source changes and preserve their decision history.
 
