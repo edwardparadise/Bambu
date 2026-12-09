@@ -1,17 +1,17 @@
 # Website roadmap
 
-## Active: Review 05 protected preview
+## Completed: Review 05 production release
 
 - Implemented: 21 new exported choices plus Ed’s wide office-background portrait correction. Preserve the earlier 81 choices and original files.
-- Completed: exact application `4f3532b` is deployed in the protected preview and actual browser checks pass. All current CI gates pass: 22 Studio tests, Chromium/WebKit 134 each, 405 route/profile checks and 12 audience cases. Draft PR #62 remains unmerged.
+- Completed: exact application `4f3532b` is deployed on production and the protected preview after Ed’s explicit DEPLOY instruction. Actual production Team/Cult/Home checks pass. All pre-release gates pass: 22 Studio tests, Chromium/WebKit 134 each, 405 route/profile checks and 12 audience cases. Deployment `469cef54-edc2-4a38-b847-7e439797ff35` serves the new version at 100%.
 - Keep the same Studio storage round and do not reset new choices.
-- Main/production and Access remain unchanged. Review 05 publication and the pending public-opening decision are separate approvals.
+- Review 05 publication is complete. Existing Access is unchanged; the pending public-opening decision is separate. See `RELEASE-REVIEW05-20261209.md` for actual served-page evidence and rollback references.
 - See `reviews/2026-12-09-founder-review-05.md` for implementation and acceptance.
 
 ## Active: public opening after the 9 December production deployment
 
-- Founder approval received to publish the reviewed website and prepare a final Studio round. The earlier Pasted text(7) attachment duplicated the existing 81-entry Review 04 file; Pasted text(8) is the new Review 05 below.
-- Completed: Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` is merged through PR #61 and deployed to production and the protected preview. Signed-in production content and absence of Studio/review controls are verified.
+- Founder approval received to publish the reviewed website and prepare a final Studio round. The earlier Pasted text(7) attachment duplicated the existing 81-entry Review 04 file; Pasted text(8) is the new Review 05 above.
+- Earlier completed milestone: Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` merged through PR #61 and was deployed to production and the protected preview before Review 05. Signed-in production content and absence of Studio/review controls are verified.
 - Completed: stable `final-20261209` Studio round, preserved previous-review data with read-only brief/export and verified production isolation. Actual browser export succeeds; optional import was denied permission and not retried.
 - Completed: Journal/static gates (46 HTML pages, 74 CSS files, zero errors), 22 Studio tests, Chromium/WebKit 134/134 each, 405 cross-engine route checks and 12 audience cases. Lamp and four product delivery copies are 960-square WebPs; original images are preserved. The 56 intrinsic-metadata corrections and external-image dimensions are verified.
 - Logo audit complete: the A exterior exactly matches the U under 180-degree rotation and translation. Preserve existing geometry and animation.

@@ -4,9 +4,9 @@ Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serve
 
 ## Current release checkpoint
 
-Review 05 is deployed and verified in the protected preview from `4f3532b` (draft PR #62): 21 new choices and Ed’s wide office-background portrait. See [Review 05](docs/reviews/2026-12-09-founder-review-05.md). Its later draft choices do not alter the production release described below.
+Review 05 is deployed and verified on the main website and protected preview from `4f3532b`: 21 new choices and Ed’s wide office-background portrait, following his explicit DEPLOY instruction. See [Review 05](docs/reviews/2026-12-09-founder-review-05.md) and [production release evidence](docs/RELEASE-REVIEW05-20261209.md). Later unsupplied Studio choices remain drafts.
 
-The reviewed website is deployed to production from `b79d4648211c60bfc494bb0680c14915fc2ccf92`, following successful pre-release CI and PR #61. Signed-in browser checks verify the new production content and the absence of Studio controls, including with `?review=1`. **Existing Cloudflare Access still protects the website: public opening awaits a specific approval.** The separate protected preview has the final Studio round and preserves the previous review as a read-only export. See [release and rollback references](docs/RELEASE-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything.
+The reviewed website is deployed to production from `4f3532bd105eeeb0eb992bac66910be882539e80`, following successful exact-application pre-release CI. Active deployment `469cef54-edc2-4a38-b847-7e439797ff35` serves version `55e63dbd-8847-4030-bae7-f7b76e01799b` at 100%. Signed-in browser checks verify the new production content and the absence of Studio controls, including with `?review=1`. **Existing Cloudflare Access still protects the website: public opening awaits a specific approval.** The separate protected preview has the final Studio round and preserves the previous review as a read-only export. See [release and rollback references](docs/RELEASE-REVIEW05-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything.
 
 Dated design sections below retain historical context. The latest approved decisions in `docs/DECISIONS.md` and the review records supersede older presentation directions where explicitly recorded.
 
@@ -28,7 +28,7 @@ The independent `.github/workflows/audience-hybrid.yml` pull-request workflow al
 
 On production pushes, `tools/check_deployment.py` compares served public files with the exact checkout after the preceding gates pass. The current workflow stores browser review evidence for seven days, encrypting the screenshots. A commit to `main`, a passing test or a build response alone is not proof of the correct public deployment: verify the Worker version and actual served files.
 
-Post-main run `48283046964` passes all source/browser jobs. Its unauthenticated file-check job is blocked by the existing Access sign-in redirect; a byte-match pass is not claimed. Authenticated production checks and exact Worker deployment/version evidence are recorded separately from public access and served-byte verification.
+Review 05 pre-release run `48287270615` passes all source/browser jobs. Its automatic post-main repeat is run `48290876755`; the latest observed status is recorded in the release log. Anonymous file comparison remains blocked by the existing Access sign-in redirect; a byte-match pass is not claimed. Authenticated production checks and exact Worker deployment/version evidence are recorded separately from public access and served-byte verification.
 
 ## Editorial principles
 

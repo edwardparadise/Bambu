@@ -1,16 +1,16 @@
 # Website handover
 
-## Current checkpoint — Review 05 deployed and verified in protected preview
+## Current checkpoint — Review 05 deployed and verified on the main website
 
-The new `Pasted text(8).txt` contains 102 entries: the earlier 81 are unchanged and 21 are additional. Ed also explicitly requests a CGI-extended Team portrait that fills its frame. This is new protected-preview work, not a duplicate submission. See `reviews/2026-12-09-founder-review-05.md` for the full mapping and `ARTWORK-ED-PORTRAIT-20261209.md` for the image provenance and exact prompt.
+The new `Pasted text(8).txt` contains 102 entries: the earlier 81 are unchanged and 21 are additional. Ed also explicitly requests a CGI-extended Team portrait that fills its frame. These additions were implemented in the protected preview, then explicitly approved for production by Ed’s “Make it live replace the existing website and DEPLOY” instruction. See `reviews/2026-12-09-founder-review-05.md` for the full mapping and `ARTWORK-ED-PORTRAIT-20261209.md` for the image provenance and exact prompt.
 
 Implemented: the wider 1536 × 1024 portrait and full-frame fit with both Studio alternatives; blue-only “30 years” and bronze WHY BAMBU; the correct vector logo throughout the six-page workbook; and the 18 Cult page requests, including shared-site typography, larger hero, varied benefit cards, bronze setting controls and complete removal of the secondary enquiry/shortlist. Original portrait, workbook and all review exports remain. The Studio round stays `final-20261209` and no saved choices are reset.
 
 Local Journal/static checks pass (46 HTML, 74 CSS), all 22 Studio integration tests pass, and syntax/diff checks pass. All six PDF pages were visually inspected; normalised wording is identical and pixels outside logo/intro-wrap regions are unchanged. Existing browser acceptance is updated to verify the intentionally removed Cult form and the retained filters/product links, plus the new full-frame portrait. Exact candidate CI and actual hosted rendering now pass. Application `4f3532bd105eeeb0eb992bac66910be882539e80`, tree `580a64bce328abd129b0f01b320e5a4dde287e5f`, matches tested merge-reference `9a937a653d82c8d2fda1e0f8863803d732cb1047`. Quality run `48287270615` succeeds: Chromium/WebKit 134/134 each, 405 route/profile checks, static and 22 Studio tests. Audience run `48287270441` passes all 12 cases. Preview build `2b8844bc-c676-4c44-86d6-a57384564187` succeeded; deployment `1625e8b0-42a5-484a-97ab-ec84529a9aea`, tag `4f3532b`, was created at 18:02:48.932456 Bangkok.
 
-Actual hosted checks confirm the full-frame portrait, both Studio image alternatives, new Cult design and functioning filters, no duplicate form/brief controls, homepage colours and successful workbook download. The tab is left at `/team?review=1` with Ed’s image editor selected and no QA drafts saved. Draft PR #62 remains unmerged. Continue from this review checkpoint; do not replay earlier choices. Full evidence and limits are in Review 05.
+Actual hosted checks confirm the full-frame portrait, both Studio image alternatives, new Cult design and functioning filters, no duplicate form/brief controls, homepage colours and successful workbook download. The existing preview remains at `/team?review=1` with Ed’s image editor available and no QA drafts saved. Review 05 has now been promoted to main; continue from this release checkpoint and do not replay earlier choices. Full evidence and limits are in Review 05.
 
-Production remains at application `b79d4648211c60bfc494bb0680c14915fc2ccf92` with its existing Access protection. Main source checkpoint is `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7`; it is not changed by this draft. Public-opening approval remains unanswered. Do not deploy Review 05 to production or change Access without the relevant approval.
+Production now serves exact application `4f3532bd105eeeb0eb992bac66910be882539e80`. Build `48fb1597-5139-420c-b1b8-e19a60203b66` succeeded at 18:24:17.610 Bangkok on 9 December 2026; deployment `469cef54-edc2-4a38-b847-7e439797ff35` routes 100% to Worker version `55e63dbd-8847-4030-bae7-f7b76e01799b`. Actual production Team, Cult and homepage checks pass; even `?review=1` does not mount Studio. The main homepage is left open for Ed. The post-main repeat is run `48290876755`: static/Studio, Chromium and WebKit jobs pass; cross-engine was still in progress at this checkpoint. Existing Access remains active and public-opening approval is unresolved. The explicit production approval has been used; do not request it again. Full evidence and the immediately preceding deployment/version for rollback are in `RELEASE-REVIEW05-20261209.md`.
 
 ## Previous release checkpoint — production deployed, public opening awaiting approval
 
@@ -20,7 +20,7 @@ The released source includes stable Studio round `final-20261209`, untouched ear
 
 Previous production rollback: source `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`; deployment `b65ce1ce-e04a-491d-bf13-966e1b99ae27`; Worker version `c49ba4f8-52bb-4517-8ef0-9ee60a32add9`. Preserve these references and existing Access.
 
-## Current application and deployments — Candidate 3
+## Previous application and deployments — Candidate 3
 
 Production main is `b79d4648211c60bfc494bb0680c14915fc2ccf92`, tree `5a9a1aa58d65ef2e5857bd46f965f14949ae0868`, equal to tested PR merge-reference `7e37a25c913e0b4f09b85b42bf7904c736175a95`. PR #61 merged at 17:37:29 Bangkok on 9 December. Production build `ec085cc5-4bfb-4ed7-b65e-5a54a775742a` succeeded at 17:38:23.539. Active deployment `8246157f-6ad6-484d-9d35-6331611cd2ba` was created at 17:38:19.322059; version `0dbba180-cac3-4dac-b153-daaea4cf46a4` at 17:38:18.586635 receives 100% traffic. All times are Bangkok.
 
@@ -54,7 +54,7 @@ Actual browser loading also verified the external Unsplash image at 1800 × 1011
 
 Protected-preview build `5de4d539-07d2-4029-9ed5-41ba00c1a6e4` succeeded for that exact application commit using the existing `npx wrangler preview` trigger. Deployment `0a98a510-fe9a-477b-869c-5842fee76b51`, tag `68964ec`, was created at 16:31:27 Bangkok on 9 December 2026; build finished at 16:31:29. No production, Access or paid-service configuration changed.
 
-## Latest implemented scope
+## Earlier Review 04 implemented scope
 
 The exact cumulative 81-entry export is preserved in `reviews/2026-12-09-founder-review-04-submitted.txt`; its first 77 entries are byte-identical to the prior submission. The four-entry mapping is in `reviews/2026-12-09-founder-review-04.md`.
 
@@ -75,7 +75,7 @@ Historical project/image provenance remains documented; a presentation edit is n
 
 Existing protected preview: `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev`. Review mode is `?review=1`. Use the existing exact-commit preview build configuration. The current production approval is recorded above; deploy only the checked scope through the verified production workflow. Do not change Access or publish future tweaks automatically.
 
-Studio drafts stay in the current browser and device; export JSON to keep a portable copy. Source fingerprints prevent older text/image choices overwriting changed defaults. No local drafts were reset. Cult product/enquiry preparation stays local and sends no message.
+Studio drafts stay in the current browser and device; export JSON to keep a portable copy. Source fingerprints prevent older text/image choices overwriting changed defaults. No local drafts were reset. The Review 05 Cult page removes its secondary enquiry/shortlist flow; product links and filters remain. No enquiry or message was sent.
 
 ## Earlier Review 04 verified checks
 
@@ -87,6 +87,6 @@ The historical Review 03 audit recorded 51 baseline issues, down from 54. Those 
 
 ## Next executable action / remaining limits
 
-Record the post-main workflow outcome and Access-blocked file-check diagnostic. Resolve the pending specific public-opening approval; after any approved change, verify unauthenticated access and exact served files while keeping the review preview private. Do not replay Reviews 01–04 or reset saved choices. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
+Continue from the verified Review 05 production release and its documentation checkpoint. Record the automatic post-main repeat outcome when available. Public opening remains a separate Access decision; after any approved change, verify unauthenticated access and exact served files while keeping the review preview private. Do not replay Reviews 01–05 or reset saved choices. Physical-device/touch evidence remains distinct from DOM/viewport tests; the successful browser export does not establish browser import acceptance. Nico/team photographs remain outstanding. Later final-round choices remain drafts for a separate release decision.
 
 A read-only Access query found no separate application for the exact preview hostname. Any future approved public opening must preserve the existing Worker/preview coverage carefully; no security configuration has been changed.

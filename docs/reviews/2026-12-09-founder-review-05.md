@@ -6,7 +6,7 @@ Received `Pasted text(8).txt`, SHA-256 `937855d7616500ff157491153880d1674d1bc626
 
 Ed also explicitly asks in chat for his Team photograph's background to be extended using CGI to fill the available space. The current 900-square image was contained inside a 3:2 charcoal-backed card. Signed-in inspection confirmed that the actual preview was serving the latest released source but lacked this edit. No browser draft was cleared or replayed.
 
-Start from source checkpoint `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7` on `review/founder-completion-audit-20261209`. These additions are for the existing protected review preview. The previous production approval covered Reviews 01–04; later Studio changes remain drafts. Keep production at its verified application `b79d4648211c60bfc494bb0680c14915fc2ccf92`, preserve existing Access and the stable `final-20261209` review namespace.
+Implementation started from source checkpoint `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7` on `review/founder-completion-audit-20261209`, initially for the existing protected preview. Ed subsequently instructed “Make it live replace the existing website and DEPLOY”, explicitly approving this Review 05 production release. It is now deployed as recorded below. Preserve existing Access, the stable `final-20261209` namespace and later unsupplied Studio choices.
 
 ## Implementation mapping
 
@@ -32,11 +32,11 @@ Start from source checkpoint `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7` on `revi
 
 ## Verification and deployment
 
-Implementation and verification are complete in the protected preview. Production and Access remain unchanged. No messages or enquiries were sent.
+Implementation and verification are complete in the protected preview and production following the explicit DEPLOY instruction. Access remains unchanged. No messages or enquiries were sent.
 
 ## Verified protected-preview checkpoint
 
-Application `4f3532bd105eeeb0eb992bac66910be882539e80`, tree `580a64bce328abd129b0f01b320e5a4dde287e5f`, is saved in draft [PR #62](https://github.com/edwardparadise/Bambu/pull/62). The tested PR merge-reference `9a937a653d82c8d2fda1e0f8863803d732cb1047` has exactly the same tree.
+Application `4f3532bd105eeeb0eb992bac66910be882539e80`, tree `580a64bce328abd129b0f01b320e5a4dde287e5f`, was reviewed through [PR #62](https://github.com/edwardparadise/Bambu/pull/62). The tested PR merge-reference `9a937a653d82c8d2fda1e0f8863803d732cb1047` has exactly the same tree.
 
 Existing protected-preview build `2b8844bc-c676-4c44-86d6-a57384564187` succeeded for that exact application at 18:02:51.500 Bangkok on 9 December 2026. Deployment `1625e8b0-42a5-484a-97ab-ec84529a9aea`, tag `4f3532b`, was created at 18:02:48.932456 Bangkok. Canonical host remains `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev`, with `?review=1` for Studio.
 
@@ -57,4 +57,8 @@ Existing protected-preview build `2b8844bc-c676-4c44-86d6-a57384564187` succeede
 
 Browser screenshot and desktop interaction observations are separate from the automated emulated viewport checks; no physical-device test is claimed. No new browser import was attempted after the previous upload-permission denial. No saved user review was reset, imported, overwritten or cleared. The review tab is left on `/team?review=1`, with Ed’s image editor selected for comparison.
 
-Production remains deployment `8246157f-6ad6-484d-9d35-6331611cd2ba`, Worker version `0dbba180-cac3-4dac-b153-daaea4cf46a4` at 100%, from the earlier application `b79d464`. It was checked again after this preview update. Main remains `cc0dcb1`; no production or Access changes were made. Preview changes await Ed’s review and a subsequent release decision. Nico/team photography and the unanswered public-opening approval remain follow-up items.
+## Authorised production release
+
+Ed’s subsequent explicit DEPLOY instruction was acted on. Main fast-forwarded to `4f3532bd105eeeb0eb992bac66910be882539e80`; production build `48fb1597-5139-420c-b1b8-e19a60203b66` succeeded at 18:24:17.610 Bangkok on 9 December 2026. Deployment `469cef54-edc2-4a38-b847-7e439797ff35`, created at 18:24:14.552766, routes 100% to version `55e63dbd-8847-4030-bae7-f7b76e01799b`. Actual production Team, Cult and homepage checks verified the new portrait, revised controls, correct colours and absence of Studio even with `?review=1`.
+
+The earlier production deployment `8246157f-6ad6-484d-9d35-6331611cd2ba` and version `0dbba180-cac3-4dac-b153-daaea4cf46a4` are retained as rollback references. Full evidence and limits are in `../RELEASE-REVIEW05-20261209.md`. Existing Access remains active; no public-opening or unauthenticated byte-match claim is made. Nico/team photography and later final-round tweaks remain follow-up items.
