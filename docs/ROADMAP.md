@@ -11,12 +11,12 @@
 - Completed: first submitted review recorded in `reviews/2026-12-09-founder-review-01.md`; audience wording/images, Havas detail and nose outlines deployed as `54e8c00` and verified in the actual desktop preview. Existing local drafts retained.
 - Completed: expanded cumulative review recorded in `reviews/2026-12-09-founder-review-02.md`; homepage introduction, SAGA/MSCI descriptions, two location labels, four process wording changes and larger workshop illustration deployed as `1370618`. Source regression and actual desktop copy/artwork/overflow checks pass. One new entry already matched. Existing drafts retained; mobile and wider acceptance remain open.
 
-- Source implemented: cumulative Review 03 adds 45 entries after the earlier 32; includes service retirement, Team controls, About/Approach layouts, project consistency, integrated Cult page and Journal edits. Protected-preview/rendered checkpoint follows in the handover.
+- Completed: cumulative Review 03 adds 45 entries after the earlier 32; service retirement, Team controls, About/Approach layouts, project consistency, integrated Cult page and Journal edits are deployed in the protected preview as `531e58e`. Exact build/deployment evidence and focused desktop checks are recorded in `HANDOVER.md` and `TESTING.md`. Earlier selections and saved draft history are preserved.
 
 ## Existing follow-up work
 
 - Journal-generation mismatch resolved in Review 03. Resolve the remaining legacy-page release-audit assertions before production.
-- Complete rendered acceptance of the earlier founder completion changes: Team, 20 rotating words, menu interactions, logo movement, Cult content and relevant responsive behaviour.
+- Team and Cult focused desktop acceptance completed in Review 03. Complete remaining responsive/device acceptance and the earlier broader checks of all 20 rotating words, menu interactions and logo movement.
 - Finish the separately recorded site-walk selective colour request.
 - Optimise the oversized Cult lamp asset before production.
 - Record physical-device acceptance separately from automated or viewport tests.

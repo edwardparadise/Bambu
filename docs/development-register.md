@@ -358,3 +358,13 @@ Authenticated desktop screenshots confirmed the new project introduction, comple
 - Apply the latest explicit service withdrawal across active pages; retain ordinary handover/completion. Add exact old-route redirects. Source history and assets remain recoverable.
 - Integrate About, Team, Services, project accounts, audience imagery, compact Approach sections, shared Cult shell/Studio and Journal wording. Add official Cult showroom photo with source/dimensions/hash recorded.
 - Studio’s 19 integration tests pass. Journal template/source reconciliation resolves the prior generation mismatch. Protected-preview deployment and rendered acceptance will be appended after exact-tree verification. No production, security, access or paid-service changes.
+
+### Review 03 deployed and verified
+
+The exact 77-entry submission and implemented 45-entry delta are saved on the founder review branch. First application `86c5a58b55334045e7f537d4962e7b2db3ebef2a` (tree `a49ca71c31648d446257926205db35ee82d1c074`) deployed successfully through build `febf6c73-c78b-4e55-878b-f203f948a627`, deployment `66a11107-e70a-4a5c-b1ec-4695a6860f39`. Actual desktop inspection identified one inherited homepage emphasis rule; the final narrow correction is application `531e58ea3521961d19502f6cde4c94594f85fe20`, tree `1c36b9d72cde61dd52aa92999e669c81675ca2eb`.
+
+Final build `36cf8624-8341-48af-b290-518c90674639` succeeded for that exact source. Deployment `0909d7b0-90a8-401c-be2b-b3d0018f6e67`, tag `531e58e`, was created at 16:11:33 Bangkok on 9 December 2026; build finished at 16:11:36. Live computed styles confirm the new homepage query and compact inline emphasis. Expected-head branch updates preserved the review history. This final verification record is a documentation-only follow-up, not another application deployment.
+
+Focused desktop checks pass for Team controls, About/Approach layouts, image loading/crops, project descriptions/locations, audience choices, Journal copy and all three retired-service route destinations. Cult's shared shell and Studio, filters, shortlist, setting prefill and local-only preview worked. No outgoing enquiry, QA Studio choice or storage reset occurred. Source checks cover 43 changed HTML pages; 19 Studio tests pass. Static-audit errors fell from 54 to 51, with zero introduced errors; Journal generation and both missing Cult shell resources are resolved. Full details are in `TESTING.md` and the Review 03 mapping.
+
+Next: continue founder review from the same canonical protected host. Device/touch, cross-engine, actual browser file transfer, 51 baseline release issues and the oversized Cult asset remain tracked. Production, security, Access and paid-service configuration are unchanged.

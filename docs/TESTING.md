@@ -118,4 +118,30 @@ Whitespace checks cover implementation and documentation edits. The verbatim sub
 
 The first application build (`86c5a58`) passed focused actual-browser checks of Cult shell/Studio/filter/shortlist/local enquiry, Team mouse/keyboard controls, About grouping/photo, Approach compact cards/Open Book and hover contrast, all three retired-route destinations, Services images, case tabs, audience images and Journal wording. The initial Cult mouse activation coincided with scrolling; stable native Enter produced the complete local preview. No source defect or outgoing request was indicated.
 
-Rendered homepage inspection found that an older generic `strong` rule made the new “30 years” emphasis a full-width block at 31 px. A narrow override restores inline display and inherited font/spacing while retaining Signature Blue on charcoal. The homepage stylesheet query is advanced to `founder-review-20261209e`; this correction requires a new exact-commit protected build and final visual check.
+Rendered homepage inspection found that an older generic `strong` rule made the new “30 years” emphasis a full-width block at 31 px. A narrow override restores inline display and inherited font/spacing while retaining Signature Blue on charcoal. The homepage stylesheet query is advanced to `founder-review-20261209e`; the final exact-commit build and live computed-style check are recorded below.
+
+## Actual desktop acceptance — Review 03
+
+The authenticated canonical preview was inspected at a 1348 px content viewport. No Access policy or production setting was changed. The page/source addresses below were opened directly or reached through their controls.
+
+| Area | Actual result |
+| --- | --- |
+| Cult shell and Studio | Shared BAMBU header and photo footer render correctly; Studio opens with wording, images and section items, plus Export review. No existing saved review was cleared. |
+| Cult filter/shortlist | Reception shows three products. Fawnley adds to the shortlist; Discuss your reception prefills the setting and opens optional details. |
+| Cult local preview | Native Enter on the preview button displays the synthetic test brief with the explicit unsent/unsaved message. Navigating away discards that temporary test content. Initial mouse activation occurred during scrolling and produced no status; stable keyboard activation verified the actual result. |
+| Team | Portrait hover leaves descriptions closed. Plus hover opens Ed; Enter pins while Tab moves focus to Nico, and Escape closes both. Space opens/closes Ed, and mouse clicks open/close Nico. Tequila/Anna each show their full 179 px descriptions with matching content height. |
+| About | Site leadership and workshops share one image/text composition; actual columns approximately 516/630 px. Official Cult photo decodes at 1340 × 1340 with cover fit and 63% vertical position. Screenshot confirms the selected storefront crop. |
+| Approach | Both early-decision cards render without image/blank slots. Open Book Thinking is 225 px tall in a compact two-column warm-paper composition. Resource hover computes white text/children on `rgb(52,70,74)` slate. |
+| Services / retirement | Materials and Havas glazed-walkway images decode correctly. Specialist support uses supplied copy with four remaining links including Cult. All three retired URL variants arrive at `/services?review=1`, preserving review mode. 302 is the configured rule; this observation verifies destinations, not an independently captured response status. |
+| Projects | Havas account/location visible; SAGA and MSCI tabs show complete supplied accounts. Each longer panel is about 557 px with matching content height and visible overflow. No horizontal page overflow observed. |
+| Audiences | All four requested audience images decode: materials, Cat A, furniture, furniture. The Agents selection follows entry 73 literally. |
+| Journal | Live title/lead use Bambu; Ashford workshop and furniture-support paragraph is visible. |
+| Homepage | WHY BAMBU and Handover & completion are visible; computed emphasis is exact Signature Blue `rgb(41,170,225)` on charcoal. After the second preview build, live computed styles confirm inline display, inherited 17.524 px font and approximately 81.66 px highlight width against a 491.48 px paragraph. |
+
+The verified pages retain source-based draft fingerprint protections. These checks do not inspect or claim access to the founder’s separate device storage. The browser used for checks showed zero saved Studio items; no QA Studio choice was saved. Mobile/touch hardware, cross-engine, actual browser review-file transfer and the remaining 51 baseline audit issues remain production acceptance work.
+
+### Final deployed application
+
+Application `531e58ea3521961d19502f6cde4c94594f85fe20`, tree `1c36b9d72cde61dd52aa92999e669c81675ca2eb`, was deployed through successful protected-preview build `36cf8624-8341-48af-b290-518c90674639`. Deployment `0909d7b0-90a8-401c-be2b-b3d0018f6e67`, tag `531e58e`, was created at 16:11:33 Bangkok on 9 December 2026; build completed at 16:11:36. The live page serves `feature-home-chapters.css?v=founder-review-20261209e` and the corrected emphasis measurements above. Final computed-style evidence verifies the narrow CSS correction; the other desktop acceptance observations are from the first Review 03 application, whose page functionality is unchanged by that correction. Cult was left open with the Preview Studio for founder review.
+
+No repeated interactive test run was needed for the final scoped CSS/query correction; the stylesheet parses and its deployed computed result is verified. This is focused preview acceptance, not a whole-site production sign-off.
