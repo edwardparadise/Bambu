@@ -1,5 +1,11 @@
 # Website testing
 
+## Review 08 verification in progress
+
+Local `python editorial/publish.py --check`, `python tools/audit_site.py` (46 HTML/74 CSS), all 22 `tools/test_review_studio.cjs` cases and `git diff --check` pass. Existing page acceptance covers four audience images and the four unchanged service destinations, image decoding and intrinsic dimensions. This reversible image/CSS change does not add duplicative implementation tests. Exact-candidate Chromium/WebKit/cross-engine gates and actual hosted hover, focus, crop and captions are pending.
+
+The Review 07 post-main full-file job `148288631418` has finished with failure on all 46 HTML files. Review 06 job `148270366266` has the same list; non-HTML assets matched. A focused diagnostic using the unchanged deployment-check request returned exact HTTP 200 bytes for `approach.html` (22,143 bytes) and unchanged `about.html` (10,854 bytes), both text/html without encoding and cache HIT. These scoped matches do not establish a full CI pass. Safe status/type/length/hash diagnostics are being added to the existing exact-byte gate to identify the runner difference. No Access change, challenge bypass or relaxed comparison is permitted.
+
 ## Current release verification — Review 07 service cards
 
 Exact application `055ee53665fa1fbdf19a69ad3d57ebe293605728` and tested merge-reference `289159128d98127341073c2bfaff360e5191d035` share tree `a50d11d8844fca648368bc6c3fa75d6e0aeab1c5`. Quality run `48298084357` completes successfully: static/22 Studio, Chromium and WebKit **137/137 each with zero failures**, and **405** route/profile checks. Both browser reports and the cross-engine checkout identify the tested reference.

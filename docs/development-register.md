@@ -484,3 +484,10 @@ Ed's expressly authorised Approach correction is complete. Application `055ee536
 The established production build `2ba0496c-052c-4d44-838c-082dbbb0ea71` succeeded at 19:12:02.100 Bangkok. Deployment `37c14951-3f96-466f-932f-fa86e9e13c0d` serves version `ca252eaf-e33e-491f-b2a1-fc2431ffb0cb` at 100%. Actual production shows the complete 3+2 card layout, all five titles and vector arrows, cover-fit photographs and no obsolete swipe controls/overflow. All three changed public files match anonymous responses on both bare/www domains. Main remains public and preview/Space protected; no Access or saved-choice change was made.
 
 The final protected preview is source `055ee536`, build `240a0c16-d84a-4225-9869-e64c837fa5d8`, deployment `31003392-7338-4487-8c12-b50245e4bc7a`. Post-main run `48298959288` passes all source/browser jobs; full-file job `148288631418` remains in progress. Next routine action: observe that automatic comparison. See `RELEASE-REVIEW07-20261209.md` for rollback and complete evidence. This documentation checkpoint changes no public asset.
+
+
+## 9 December 2026 · Review 08 audience update prepared
+
+Ed adds a Who we work with correction to the authorised final deployment sequence. From checkpoint `2acd9927`, Occupiers now uses the current footer lounge and Agents the existing marble lift lobby, with Landlords/Operators retained. Four legacy figcaptions are removed; descriptive alt text and meaningful copy/links remain. Fixed image frames contain gentle hover/focus scale/brightening, gated by fine pointer and reduced-motion preferences. Homepage imagery, Access and stable Studio drafts remain unchanged. Local Journal/static and all 22 Studio tests pass; CI/hosted/deployed checks are next.
+
+The Review 07 full-file CI job has now failed for the same 46 HTML files as Review 06, although scoped anonymous HTML comparisons are exact. Diagnostics will distinguish runner response errors/transformation from source differences without weakening the byte gate. The request and source asset provenance are preserved in `reviews/2026-12-09-founder-review-08.md`.

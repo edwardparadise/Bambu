@@ -45,3 +45,8 @@ The final documentation-only checkpoint changes no public assets and uses `[skip
 ## Rollback
 
 Immediately preceding production application: `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`. Deployment `b12942cc-f6da-4b25-ac89-b469201e7d6c` served Worker version `1d02a2b9-7e7c-4a4e-bad5-a8a0d012c4f7` at 100%. If the authorised correction requires rollback, restore that existing Worker version through the established release mechanism and verify the public site. Preserve current public/private access boundaries. Access rollback is a separate operation and is not part of this layout change.
+
+
+## Subsequent full-file observation during Review 08
+
+The previously running job `148288631418` has completed with failure for all 46 HTML files; non-HTML assets are absent from the mismatch list. Review 06 job `148270366266` failed with the same HTML list, so this predates the service-card correction. Focused anonymous requests using the unchanged checker identity return HTTP 200 and exact source bytes for `approach.html` (22,143) and unchanged `about.html` (10,854). The old checker conflates network/HTTP failures and body mismatches, so the precise CI-runner cause is not established. Review 08 adds safe response diagnostics without weakening exact matching or changing access. The six scoped Review 07 matches and actual production inspection remain valid; the post-main full-file job is not claimed to pass.

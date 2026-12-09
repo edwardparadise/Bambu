@@ -1,5 +1,13 @@
 # Website handover
 
+## Current work — Review 08 audience refinements
+
+Start from main/review checkpoint `2acd9927dab7d676399d55026591ae813f9dabe9`; production remains application `055ee53665fa1fbdf19a69ad3d57ebe293605728`. Ed's latest request is an addition to the explicitly authorised final corrections/deployment sequence. Only Who we work with changes: Occupiers uses the current footer lounge; Landlords and Operators retain their photographs; Agents uses the existing marble lift lobby so all four images differ. Remove the four small legacy captions and add a clipped, restrained image zoom/brightening on hover and keyboard focus, disabled for reduced motion. Keep all meaningful copy, links, homepage imagery, Access and Studio storage intact. Latest request supersedes the earlier repeated Operators/Agents image selection on this route.
+
+Local Journal/static checks and 22 Studio tests pass. The request/asset receipt is `reviews/2026-12-09-founder-review-08.md`; next actions are exact candidate CI, actual preview crop/hover acceptance, authorised production promotion and served-file verification. Do not claim these later gates complete yet.
+
+Update to the previous checkpoint: post-main file job `148288631418` failed on all 46 HTML files. The same list failed in Review 06 job `148270366266`, while non-HTML assets matched. Current focused anonymous comparisons of `approach.html` and unchanged `about.html` return HTTP 200 and exact bytes. The CI-specific cause remains unproved; safe diagnostics are being added without changing the gate, request identity, access settings or network routes.
+
 ## Current checkpoint — Review 07 service cards deployed
 
 Ed's authorised correction is complete. Approach now has three cards above two wider cards on desktop, two columns at 640–1099 px and one below 640 px. Titles remain in normal flow, the gradient covers each image and vector arrows render consistently. Five original titles, images and service destinations remain.

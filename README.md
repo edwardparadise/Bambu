@@ -1,5 +1,11 @@
 # BAMBU Interiors
 
+## Review 08 audience refinements in progress
+
+The next authorised update is scoped to Who we work with: the footer lounge for Occupiers, a distinct existing lift-lobby image for Agents, removal of the four small legacy captions and subtle image movement on hover/keyboard focus. Reduced-motion visitors retain still images. Local Journal/static checks and all 22 Studio tests pass; exact-candidate CI, hosted preview and deployment verification are next. See [the request and image mapping](docs/reviews/2026-12-09-founder-review-08.md). The live Review 07 checkpoint below remains current until the new release is verified.
+
+The previous post-main full-file CI job has now failed for the 46 HTML responses, matching a failure inherited from Review 06. Focused anonymous HTML byte comparisons pass; safe checker diagnostics are being added to establish the CI response difference without changing security or relaxing the gate.
+
 Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serves the site at https://bambuinteriors.co.uk/.
 
 ## Current release checkpoint

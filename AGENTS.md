@@ -1,5 +1,11 @@
 # BAMBU website development
 
+## Review 08 continuation in progress — 9 December 2026
+
+Ed's latest “also” request continues the explicitly authorised final corrections and deployment. On Who we work with, use the existing footer lounge for Occupiers, retain the Landlords and Operators photographs, give Agents the existing marble lift-lobby photograph, remove all four legacy image captions and add restrained hover/focus image movement with reduced-motion support. This supersedes Review 03 entry 73 for this route only; homepage choices remain. See `docs/reviews/2026-12-09-founder-review-08.md`. Continue from verified checkpoint `2acd9927`; candidate CI and hosted/deployed acceptance are pending. No new Access, draft-storage or enquiry change is authorised or needed.
+
+Review 07's post-main full-file job `148288631418` has now failed on all 46 HTML files. The same failure occurred in Review 06 job `148270366266`; all non-HTML assets pass and focused current anonymous HTML comparisons match exactly. The runner-specific cause is not yet established. Preserve exact-byte verification and add safe diagnostics; never describe this inherited CI result as a complete pass or weaken the comparison to hide it.
+
 ## Scope and source of truth
 
 This repository is the BAMBU Interiors website. It is separate from the Space by BAMBU application. Continue from the latest verified checkpoint in `docs/HANDOVER.md` and `docs/development-register.md`; read the dated decision records before changing an approved design. Preserve existing branches, original assets and uncommitted work.

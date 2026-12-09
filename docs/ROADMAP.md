@@ -1,5 +1,13 @@
 # Website roadmap
 
+## In progress: Review 08 audience photographs
+
+- Replace Occupiers with the existing footer lounge and Agents with the existing lift-lobby image; retain the other two photographs.
+- Remove all four legacy captions; preserve substantive wording and destinations.
+- Add restrained hover/focus image movement with fixed clipping and reduced-motion support.
+- Local Journal/static checks and 22 Studio tests pass. Next: exact-candidate CI, actual hosted crop/hover verification, authorised deployment and permanent release evidence.
+- Diagnose the inherited post-main HTML comparison failures through safe response metadata while retaining exact bytes and existing security.
+
 ## Completed: Review 07 Approach service cards
 
 - Corrected clipped headings with three-plus-two desktop rows, two tablet columns and one phone column. All five service titles, links and images remain, with proportional image fill, separate arrow space and visible keyboard focus.

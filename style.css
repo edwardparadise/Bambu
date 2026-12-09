@@ -1999,8 +1999,17 @@ html.bambu-review-four body main#main.bambu-audience-page>.bambu-audience-intro{
 .bambu-audience-intro h1 span{color:#AA4850}.bambu-audience-intro>p:not(.kicker){max-width:65ch;font-size:1.1rem}
 html.bambu-review-four body main#main.bambu-audience-page>.bambu-audience-directory{padding:0 clamp(22px,5.5vw,96px) clamp(32px,6vw,80px)!important;display:grid!important;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px)!important}
 .bambu-audience-feature{border-top:1px solid #B89B6870;padding:20px 0 0;min-width:0}
-.bambu-audience-feature figure{margin:0 0 16px}.bambu-audience-feature figure img{display:block;width:100%;height:clamp(230px,29vw,430px);object-fit:cover;border-radius:0 26px 0 0}
-.bambu-audience-feature figcaption{font-size:.68rem;color:#67645C;margin-top:5px}.bambu-audience-feature h2{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.045em;margin:5px 0 10px}
+/* Review 08: keep the image frame fixed while its photograph responds gently. */
+.bambu-audience-feature figure{margin:0 0 16px;overflow:hidden;border-radius:0 26px 0 0}.bambu-audience-feature figure img{display:block;width:100%;height:clamp(230px,29vw,430px);object-fit:cover;border-radius:0}
+.bambu-audience-feature figure img.bambu-audience-footer-image{object-position:50% 59%}
+@media(prefers-reduced-motion:no-preference){
+  .bambu-audience-feature figure img{transition:transform 700ms cubic-bezier(.2,.65,.3,1),filter 700ms ease}
+  .bambu-audience-feature:focus-within figure img{transform:scale(1.04);filter:brightness(1.03) saturate(1.04)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .bambu-audience-feature:hover figure img{transform:scale(1.04);filter:brightness(1.03) saturate(1.04)}
+}
+.bambu-audience-feature h2{font-size:clamp(1.8rem,3vw,3rem);letter-spacing:-.045em;margin:5px 0 10px}
 .bambu-audience-feature .kicker{color:#AA4850!important;font-size:.76rem!important}
 .bambu-audience-feature a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#28566A;font-weight:650;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:750px){html.bambu-review-four body main#main.bambu-audience-page>.bambu-audience-directory{grid-template-columns:1fr!important}.bambu-audience-feature figure img{height:clamp(200px,65vw,365px)}}

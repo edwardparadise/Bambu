@@ -1,6 +1,8 @@
 """Match the deployed static files to this checkout, respecting asset exclusions."""
 import os
 import re
+import hashlib
+import json
 from concurrent.futures import ThreadPoolExecutor
 from subprocess import check_output
 from time import sleep
@@ -61,16 +63,83 @@ def public_paths():
     return [p for p in paths if p.endswith(PUBLIC_EXTENSIONS) and not asset_excluded(ROOT / p)]
 
 
-def matches(path, revision):
+def response_markers(body, response_url='', headers=None):
+    """Classify known delivery responses without exposing their contents."""
+    content = body.lower()
+    target = urlsplit(response_url)
+    host = (target.hostname or '').lower()
+    headers = headers or {}
+    markers = []
+    if host == 'cloudflareaccess.com' or host.endswith('.cloudflareaccess.com') or '/cdn-cgi/access/' in target.path:
+        markers.append('cloudflare_access')
+    if str(headers.get('cf-mitigated', '')).lower() == 'challenge' or any(value in content for value in (
+        b'/cdn-cgi/challenge-platform/', b'cf-chl-', b'cf_chl_', b'<title>just a moment',
+    )):
+        markers.append('cloudflare_challenge')
+    if re.search(rb'error\s*(?:code\s*:?)?\s*1010\b', content):
+        markers.append('error_code_1010')
+    if b'static.cloudflareinsights.com/beacon.min.js' in content:
+        markers.append('cloudflare_analytics_script')
+    if b'data-cfemail=' in content or b'/cdn-cgi/l/email-protection' in content:
+        markers.append('cloudflare_email_obfuscation')
+    if b'rocket-loader.min.js' in content:
+        markers.append('cloudflare_rocket_loader')
+    if body.startswith(b'\x1f\x8b'):
+        markers.append('gzip_bytes')
+    return markers
+
+
+def _comparison(path, revision):
+    """Keep exact-byte acceptance, with safe metadata for failed responses."""
     url = BASE + quote(path, safe='/') + '?release=' + revision[:12]
+    expected = (ROOT / path).read_bytes()
+    actual, status, headers, response_url = None, None, {}, url
+    reason = 'content_mismatch'
     try:
         with urlopen(Request(url, headers={'User-Agent': 'BAMBU deployment check'}), timeout=30) as response:
-            return response.read() == (ROOT / path).read_bytes()
+            actual = response.read()
+            status, headers, response_url = response.status, response.headers, response.geturl()
+        if actual == expected:
+            return True, None
     except HTTPError as error:
         # The custom 404 document may legitimately be served with status 404.
-        return path == '404.html' and error.code == 404 and error.read() == (ROOT / path).read_bytes()
+        try:
+            actual = error.read()
+            status, headers, response_url = error.code, error.headers, error.geturl()
+        finally:
+            error.close()
+        if path == '404.html' and status == 404 and actual == expected:
+            return True, None
+        reason = 'http_error'
     except (OSError, URLError):
-        return False
+        reason = 'network_error'
+    target = urlsplit(response_url)
+    diagnostic = {
+        'file': path,
+        'reason': reason,
+        'http_status': status,
+        'response_host': target.hostname,
+        'response_path': target.path,
+        'content_type': headers.get('Content-Type'),
+        'content_encoding': headers.get('Content-Encoding'),
+        'expected_bytes': len(expected),
+        'actual_bytes': len(actual) if actual is not None else None,
+        'expected_sha256': hashlib.sha256(expected).hexdigest(),
+        'actual_sha256': hashlib.sha256(actual).hexdigest() if actual is not None else None,
+        'expected_markers': response_markers(expected),
+        'response_markers': response_markers(actual or b'', response_url, headers),
+    }
+    if actual is not None and actual != expected:
+        diagnostic['first_difference_byte'] = next(
+            (index for index, (left, right) in enumerate(zip(expected, actual)) if left != right),
+            min(len(expected), len(actual)),
+        )
+    return False, diagnostic
+
+
+def matches(path, revision):
+    # Existing focused callers retain the original boolean interface.
+    return _comparison(path, revision)[0]
 
 
 def main():
@@ -80,14 +149,19 @@ def main():
     pending = public.copy()
     for attempt in range(15):
         with ThreadPoolExecutor(max_workers=8) as workers:
-            outcomes = list(workers.map(lambda path: matches(path, revision), pending))
-        pending = [path for path, ok in zip(pending, outcomes) if not ok]
+            outcomes = list(workers.map(lambda path: _comparison(path, revision), pending))
+        pending = [path for path, (ok, _) in zip(pending, outcomes) if not ok]
         if not pending:
             break
         print('Awaiting deployment:', ', '.join(pending), flush=True)
         if attempt < 14:
             sleep(10)
     if pending:
+        # Reuse the final responses; do not make diagnostic requests or print
+        # bodies, headers such as Location/Set-Cookie, or token-bearing URLs.
+        diagnostics = [details for ok, details in outcomes if not ok][:3]
+        for details in diagnostics:
+            print('Deployment diagnostic: ' + json.dumps(details, sort_keys=True), flush=True)
         raise SystemExit('Deployment differs: ' + ', '.join(pending))
     print(f'{len(public)} public files match the checkout.')
 
