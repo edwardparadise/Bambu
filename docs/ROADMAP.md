@@ -8,7 +8,7 @@
 - Completed: authenticated desktop review of the Approach illustration, wording edits, comparison/undo, request and chosen states, navigation and homepage word-list editor; all test choices cleared.
 - Use the Studio to collect Ed's selections page by page. Complete mobile/touch, cross-engine and actual browser file-transfer acceptance before production.
 - Convert accepted choices into reviewed source changes and preserve their decision history.
-- First submitted review recorded in `reviews/2026-12-09-founder-review-01.md`: audience wording/image selections, Havas detail and the illustration's nose outlines are implemented for the next protected preview. Confirm its exact deployment and rendered result before marking the batch complete.
+- Completed: first submitted review recorded in `reviews/2026-12-09-founder-review-01.md`; audience wording/images, Havas detail and nose outlines deployed as `54e8c00` and verified in the actual desktop preview. Existing local drafts retained.
 
 ## Existing follow-up work
 

@@ -59,3 +59,17 @@ Remaining limits: no mobile/touch or physical-phone check, no cross-engine rende
 After the first submitted review was applied, the existing 19-test Studio suite passed again (19 pass, 0 fail). `node --check site.js`, `node --check bambu-review-studio.js` and `git diff --check` pass. All fourteen explicit image-catalogue paths exist. Every homepage link destination was compared with the prior checkpoint and remains identical. The new nose-outline WebP is 1448 × 1086 and 314,398 bytes; original assets remain unchanged.
 
 A read-only audit confirmed that changed text and image source fingerprints prevent stale local drafts from overriding the newly implemented defaults. Old saved entries and notes remain exportable. No migration or storage-clearing change was needed. The three longer Havas paragraphs use existing description styling; source CSS permits automatic height and visible overflow, so no speculative global CSS change was made. Actual rendered verification of this batch is recorded after the next protected deployment.
+
+## Review 01 deployed desktop verification
+
+Exact checked source `54e8c00eb92a3a8c6d61017a683c496817a54bb3`, tree `3197f641d699dcdd7adbebdb8829083ace71b98f`, was deployed through successful build `bc86529f-80d2-495a-9a89-c8bd1dbfe749`. Deployment `4c9b4682-fefa-49aa-9f5a-eea43d8b6c36`, tag `54e8c00`, was created at 13:43:02 Bangkok on 9 December 2026; build stopped successfully at 13:43:04. Build API confirmed the exact commit and existing `npx wrangler preview` command; deployment API confirmed the matching tag and source message.
+
+The authenticated cloud-browser session opened the canonical Approach and home review routes. Actual screenshots were inspected at approximately 1350 × 925 pixels. Verified:
+
+- Approach displays the new nose-outline asset, decoded at 1448 × 1086; all three faces have only the intended small contour and no eyes or mouths.
+- Occupiers uses `/assets/r3/materials.webp`, Operators `/assets/r3/furniture.webp`, and Agents the footer photo `/assets/visuals/cult-audience/landlord-lounge.webp`; all three decoded successfully and displayed when their real tabs were selected.
+- Revised Occupiers, Landlords and Agents copy, Workspace Operators heading and the audience link labels appear in the actual page.
+- Havas shows all three paragraphs with readable spacing and no clipping. Panel bounding height and content height both measured 557 px, with `overflow: visible`; screenshot confirmed the complete final paragraph and location line.
+- Internal home navigation retains `?review=1` and Studio remains available. No QA changes were saved and no existing review state was cleared.
+
+No mobile/touch, cross-engine, physical-phone, real file-transfer or full-site acceptance is claimed for this batch. The previous broader release blockers remain open.

@@ -4,6 +4,8 @@ Status: draft selections submitted through **Copy brief for our chat**, recorded
 
 This preserves the complete submitted text. It is a readable review record, not a reconstructed Studio JSON export. The browser's saved review remains intact.
 
+Implemented in application commit `54e8c00eb92a3a8c6d61017a683c496817a54bb3`, deployed to the existing protected founder preview by successful build `bc86529f-80d2-495a-9a89-c8bd1dbfe749`. Desktop artwork, audience and Havas checks passed. See `../HANDOVER.md` and `../TESTING.md` for exact deployment evidence and remaining acceptance limits.
+
 ## Implementation mapping
 
 | Submitted item | Treatment |
