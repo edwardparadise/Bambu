@@ -50,3 +50,10 @@ The new regression checks all five complete titles and their original links, ren
 The old production measurements would fail the new local-overflow criterion even though the earlier whole-page width check passed. This specifically addresses the gap that allowed the reported defect through preview acceptance.
 
 Exact candidate commit and tree, pull request, CI results, protected-preview rendering, production deployment and live verification are **pending**. Do not infer release success from the local source checks. Record those results before declaring this review complete. The existing production build workflow and the exact tested source must be used; preserve separate content and Access rollback records.
+
+
+## Candidate 1 hosted inspection and icon correction
+
+Candidate `908cd4abb239da8f8d716f3866d0834ce069856a`, tree `05205a5853f7cb9e281271fa0c340e6efe99851f`, is in PR #64. Protected-preview build `db0980d3-7a5e-409d-8ffc-a3f3b2c17fa8` succeeded at 18:57:49.773 Bangkok; deployment `51520df2-79c1-4116-a1d2-75c971605ae7` was created at 18:57:47.868844. Actual hosted Chrome inspection at 1363 px confirms three 386.44 px cards above two 593.13 px cards, all 360 px high. Titles now have 327.16 or 533.84 px available; every heading scroll width equals its available width and all rendered lines fit. The image gradient covers the full 360 px card; no page overflow or obsolete swipe controls remain. Final Review Studio still loads, and no choice was saved or reset.
+
+Visual inspection also found four diagonal arrow characters displaying as missing-glyph squares. Candidate 2 replaces the five card-arrow characters with equivalent inline vector icons, keeping the same directions and decorative semantics. This avoids reliance on the display font's symbol coverage. The stylesheet query is `review07b`. Candidate 1 source/browser results do not constitute final-candidate acceptance; rerun exact-candidate CI and inspect the updated hosted icons before release. Production remains Review 06 until those gates pass.

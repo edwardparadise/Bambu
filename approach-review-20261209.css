@@ -207,6 +207,14 @@ html body main#main.approach-redesign .approach-services .approach-service-grid.
   margin:0!important;
   transform:none!important;
 }
+html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a>b>svg{
+  display:block!important;
+  width:20px!important;
+  height:20px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.8!important;
+}
 html body main#main.approach-redesign .approach-services .approach-service-grid.bambu-service-directory>a:focus-visible{
   outline:3px solid #28566A!important;
   outline-offset:4px!important;
