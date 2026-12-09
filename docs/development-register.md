@@ -264,3 +264,8 @@ Implement founder's screenshot review. Dedicated audience page, explicit Team/Cu
 
 ## 9 December 2026 — Editorial 05
 Founder asked for isolated cinematic hero trial, coloured word and arrival logo, concise About and principles, image-led services red/yellow/green/blue, five phases first, removal of repetitive links and separate delivery-network archive. Hero comparison preserved via query switch; all other changes separate. Baseline `f5a43a735c71d95b428c836c0b8e5016d0e70de1`; isolated hero `67b47c9cd17e9e96cc1c25f8d562594c363e3aa8`. Original Cult source recovered as text, actual embedded media retrieval blocked; exact page restoration not complete. See natural editorial register. No live deployment or access changes.
+
+
+## 9 December 2026 — cinematic logo flight restoration
+
+Isolated source candidate on `fix/editorial-logo-flight-20261209` from `b2065ae602befddf8b59db123e32d67014d13b77`. See [logo flight restoration](CINEMATIC-LOGO-FLIGHT-20261209.md). Browser/device acceptance and preview integration pending; production untouched.

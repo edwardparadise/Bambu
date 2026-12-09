@@ -1,13 +1,5 @@
 /* Homepage-only trial. No styles for the remainder of the document. */
 html:not(.bambu-cinematic-trial) .cine-title,html.bambu-cinematic-trial .cine-paper-title{display:none!important}
-html:not(.bambu-cinematic-trial) .bambu-cine-intro,html:not(.bambu-cine-arrival) .bambu-cine-intro{display:none!important}
-html.bambu-cinematic-trial.bambu-cine-arrival body>.bambu-cine-intro{
- position:fixed!important;inset:0!important;z-index:99999!important;background:#202123!important;
- display:grid!important;place-items:center!important;pointer-events:none;animation:cine-intro-watchdog 1.65s .25s both
-}
-.bambu-cine-intro img{width:min(72vw,480px);height:auto;animation:cine-mark-in .65s ease-out both}
-@keyframes cine-mark-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-@keyframes cine-intro-watchdog{0%,62%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome{
  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:1fr auto!important;
  min-height:calc(100svh - var(--bambu-header-height,76px))!important;height:auto!important;
@@ -72,7 +64,7 @@ html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.pa
  html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome #home-title{font-size:clamp(2.2rem,9.1vw,2.7rem)!important}
  html.bambu-paper-home.bambu-cinematic-trial body main#main.bambu-home>section.paper-welcome{padding-top:23px!important;gap:12px!important}
 }
-@media(prefers-reduced-motion:reduce){html.bambu-cinematic-trial.bambu-cine-arrival body>.bambu-cine-intro{display:none!important}html.bambu-cinematic-trial [data-cine-word]{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html.bambu-cinematic-trial [data-cine-word]{transition:none!important}}
 
 /* A single accessible heading and an unconstrained drag track. */
 html:not(.bambu-cinematic-trial) .cine-title-a11y{display:none!important}

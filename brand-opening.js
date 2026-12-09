@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  if (!document.documentElement.classList.contains('bambu-cinematic-trial')) return;
   const overlay = document.querySelector('.bambu-opening');
   const drawing = overlay?.querySelector('.opening-flight');
   const header = document.querySelector('body > header');
