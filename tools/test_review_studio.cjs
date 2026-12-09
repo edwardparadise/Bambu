@@ -54,10 +54,12 @@ async function boot({ url = 'http://localhost/approach?review=1', html = fixture
   window.ResizeObserver = class { observe() {} disconnect() {} unobserve() {} };
   window.IntersectionObserver = class { observe() {} disconnect() {} unobserve() {} };
   const blobs = [];
+  const downloads = [];
   window.URL.createObjectURL = blob => { blobs.push(blob); return 'blob:http://localhost/test-' + blobs.length; };
   window.URL.revokeObjectURL = () => {};
   window.HTMLAnchorElement.prototype.click = function () {
-    if (!this.download) window.HTMLElement.prototype.click.call(this);
+    if (this.download) downloads.push(this.download);
+    else window.HTMLElement.prototype.click.call(this);
   };
   const clipboard = [];
   Object.defineProperty(window.navigator, 'clipboard', { value: { writeText: async value => { clipboard.push(value); } } });
@@ -69,7 +71,7 @@ async function boot({ url = 'http://localhost/approach?review=1', html = fixture
   window.eval(SOURCE());
   if (repeat) window.eval(SOURCE());
   await tick(440);
-  return { dom, window, document: window.document, faults, blobs, clipboard, alerts, heroTimers,
+  return { dom, window, document: window.document, faults, blobs, downloads, clipboard, alerts, heroTimers,
     runHeroTimer(ms) { const timer = [...heroTimers].find(([, value]) => value.ms === ms); assert.ok(timer, 'Expected hero timer: ' + ms); heroTimers.delete(timer[0]); timer[1].fn(); },
     close: () => window.close() };
 }
@@ -77,6 +79,7 @@ async function boot({ url = 'http://localhost/approach?review=1', html = fixture
 function tick(ms = 15) { return new Promise(resolve => setTimeout(resolve, ms)); }
 function storageOf(window) { return Object.fromEntries(Array.from({ length: window.localStorage.length }, (_, i) => window.localStorage.key(i)).map(key => [key, window.localStorage.getItem(key)])); }
 function plain(value) { return JSON.parse(JSON.stringify(value)); }
+function blobText(window, blob) { return new Promise((resolve, reject) => { const reader = new window.FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsText(blob); }); }
 function attributesOf(element) { return Object.fromEntries([...element.attributes].filter(attr => attr.name !== 'style' || attr.value).map(attr => [attr.name, attr.value])); }
 function control(scope, label, type = 'button') {
   const found = [...scope.querySelectorAll(type)].find(el => (el.getAttribute('aria-label') || el.textContent || '').trim() === label);
@@ -131,6 +134,95 @@ test('studio requires an explicitly enabled preview host; production drafts are 
     assert.equal(page.document.querySelectorAll('#bambu-review-studio').length, 1);
     assert.ok(page.window.BambuReviewStudio.getItems().length > 10);
     assert.deepEqual(page.faults, []);
+  } finally { page.close(); }
+});
+
+test('the final round isolates earlier decisions and exports every archived item without rewriting them', async () => {
+  const seed = await boot();
+  let legacy;
+  try {
+    const {entry, pack} = stateItem(seed);
+    pack.items[entry.key].value.parts[0] = 'Earlier choice that must not auto-apply ';
+    pack.items[entry.key].note = 'Keep this earlier request.';
+    pack.items[entry.key].decision = 'chosen';
+    for (let i = 0; i < 80; i++) pack.items['page/retired/text/archive' + i + '/12345678'] = {
+      kind: 'text', route: '/retired', selector: '#retired-' + i, fingerprint: '12345678', label: 'Unmatched earlier item ' + i,
+      value: {parts: ['Archived wording ' + i]}, options: [], note: 'Earlier request ' + i, decision: 'draft', updatedAt: '2026-12-09T09:00:00Z'
+    };
+    delete pack.round;
+    legacy = JSON.stringify(pack);
+  } finally { seed.close(); }
+  const page = await boot({storage: {'bambu-website-review-v1': legacy}});
+  let stored;
+  try {
+    assert.equal(page.window.BambuReviewStudio.round, 'final-20261209');
+    assert.equal(Object.keys(review(page).items).length, 0);
+    assert.equal(page.document.querySelector('#linked-copy').textContent, 'Start with clarity and talk to us today.');
+    assert.match(studio(page).querySelector('.studio-count').textContent, /^0 saved items/);
+    assert.match(studio(page).querySelector('.studio-previous-review summary').textContent, /81 saved items/);
+    assert.equal(page.window.localStorage.getItem('bambu-website-review-v1'), legacy);
+    assert.equal(page.window.localStorage.getItem('bambu-website-review-v1-final-20261209'), null);
+    const previous = studio(page).querySelector('.studio-previous-review');
+    previous.open = true;
+    await tick();
+    const previousContents = previous.querySelector('[aria-label="Previous review contents"]');
+    assert.ok(previousContents.readOnly);
+    assert.match(previousContents.value, /Earlier choice that must not auto-apply/);
+    assert.match(previousContents.value, /Earlier request 79/);
+    control(studio(page), 'Export previous review').click();
+    assert.equal(await blobText(page.window, page.blobs[0]), legacy, 'Archive exports exact original bytes, including unmatched entries');
+    assert.equal(page.downloads[0], 'bambu-website-previous-review.json');
+    assert.equal(Object.keys(review(page).items).length, 0);
+    choose(page, e => e.kind === 'text' && e.selector === '#linked-copy');
+    setValue(page.window, studio(page).querySelector('[aria-label="Edit text part 1"]'), 'My final wording');
+    save(page, true);
+    assert.equal(page.window.localStorage.getItem('bambu-website-review-v1'), legacy);
+    assert.equal(Object.keys(JSON.parse(page.window.localStorage.getItem('bambu-website-review-v1-final-20261209')).items).length, 1);
+    control(studio(page), 'Export review').click();
+    assert.match(page.downloads[1], /^bambu-website-final-review-/);
+    const currentExport = JSON.parse(await blobText(page.window, page.blobs[1]));
+    assert.equal(currentExport.round, 'final-20261209');
+    assert.equal(Object.keys(currentExport.items).length, 1);
+    stored = storageOf(page.window);
+  } finally { page.close(); }
+  const reloaded = await boot({storage: stored});
+  try {
+    assert.match(reloaded.document.querySelector('#linked-copy').textContent, /^My final wording/);
+    assert.equal(Object.keys(review(reloaded).items).length, 1);
+    assert.equal(reloaded.window.localStorage.getItem('bambu-website-review-v1'), legacy);
+  } finally { reloaded.close(); }
+});
+
+test('an unreadable previous review remains downloadable without blocking final-round saving', async () => {
+  const raw = '{"site":"bambu-website","items":BROKEN';
+  const page = await boot({storage: {'bambu-website-review-v1': raw}});
+  try {
+    assert.match(studio(page).querySelector('.studio-previous-review').textContent, /original file is preserved/);
+    control(studio(page), 'Export previous review').click();
+    assert.equal(await blobText(page.window, page.blobs[0]), raw);
+    stateItem(page);
+    assert.equal(Object.keys(review(page).items).length, 1);
+    assert.ok(page.window.localStorage.getItem('bambu-website-review-v1-final-20261209'));
+    assert.equal(page.window.localStorage.getItem('bambu-website-review-v1'), raw);
+    assert.match(studio(page).querySelector('[data-storage]').textContent, /^Saved/);
+  } finally { page.close(); }
+});
+
+test('legacy version-one exports import explicitly into the final round and cannot rename it', async () => {
+  const seed = await boot();
+  let pack;
+  try { pack = stateItem(seed).pack; delete pack.round; }
+  finally { seed.close(); }
+  const page = await boot();
+  try {
+    await importPack(page, pack);
+    assert.equal(review(page).version, 1);
+    assert.equal(review(page).round, 'final-20261209');
+    assert.equal(Object.keys(review(page).items).length, 1);
+    const incoming = plain(pack); incoming.round = 'untrusted-other-round';
+    await importPack(page, incoming);
+    assert.equal(review(page).round, 'final-20261209');
+    assert.equal(page.window.localStorage.getItem('bambu-website-review-v1'), null);
   } finally { page.close(); }
 });
 

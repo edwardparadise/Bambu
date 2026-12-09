@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from fnmatch import fnmatchcase
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -13,6 +14,35 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = {"mailto", "tel", "javascript", "data"}
 CSS_URL = re.compile(r"url\(\s*['\"]?([^)'\"]+)", re.I)
+
+
+def asset_excluded(file: Path) -> bool:
+    """Respect the repository's existing deployed-asset exclusions.
+
+    Documentation snapshots are retained in Git, but are not website routes.
+    This also lets the link audit reject a public reference to an excluded file.
+    """
+    relative = file.relative_to(ROOT).as_posix()
+    parts = relative.split("/")
+    excluded = False
+    for entry in (ROOT / ".assetsignore").read_text(encoding="utf-8").splitlines():
+        pattern = entry.strip()
+        if not pattern or pattern.startswith("#"):
+            continue
+        negate = pattern.startswith("!")
+        if negate:
+            pattern = pattern[1:]
+        directory = pattern.endswith("/")
+        anchored = pattern.startswith("/")
+        pattern = pattern.strip("/")
+        if "/" not in pattern and not anchored:
+            candidates = parts[:-1] if directory else parts
+        else:
+            end = len(parts) if not directory else len(parts) - 1
+            candidates = ["/".join(parts[:i]) for i in range(1, end + 1)]
+        if any(fnmatchcase(candidate, pattern) for candidate in candidates):
+            excluded = not negate
+    return excluded
 
 
 class Page(HTMLParser):
@@ -29,10 +59,12 @@ class Page(HTMLParser):
         self.redirect = False
         self.in_title = False
         self.title_parts = []
+        self.classes = Counter()
 
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
         self.landmarks[tag] += 1
+        self.classes.update(d.get("class", "").split())
         if tag == "title": self.in_title = True
         if tag == "meta" and d.get("http-equiv", "").lower() == "refresh": self.redirect = True
         if "id" in d:
@@ -83,7 +115,7 @@ def main():
     pages = {}
     errors = []
     for file in sorted(ROOT.rglob("*.html")):
-        if ".git" in file.parts:
+        if ".git" in file.parts or asset_excluded(file):
             continue
         page = Page()
         page.feed(file.read_text(encoding="utf-8"))
@@ -116,29 +148,38 @@ def main():
                 errors.append(f"{file.relative_to(ROOT)}: link escapes repository: {link}")
             elif not dest.exists():
                 errors.append(f"{file.relative_to(ROOT)}: missing {kind} target: {link}")
+            elif asset_excluded(dest):
+                errors.append(f"{file.relative_to(ROOT)}: {kind} target excluded from deployment: {link}")
             elif fragment and dest.suffix == ".html":
                 other = pages.get(dest)
                 if other and unquote(fragment) not in other.ids:
                     errors.append(f"{file.relative_to(ROOT)}: missing anchor: {link}")
 
-    for file in ROOT.rglob("*.css"):
+    stylesheets = [file for file in ROOT.rglob("*.css") if not asset_excluded(file)]
+    for file in stylesheets:
         for link in CSS_URL.findall(file.read_text(encoding="utf-8")):
             dest, _ = resolve(file, link)
             if dest and not dest.exists():
                 errors.append(f"{file.relative_to(ROOT)}: missing CSS asset: {link}")
+            elif dest and dest.is_relative_to(ROOT) and asset_excluded(dest):
+                errors.append(f"{file.relative_to(ROOT)}: CSS asset excluded from deployment: {link}")
 
     editorial = subprocess.run([sys.executable, str(ROOT / "editorial/publish.py"), "--check"], capture_output=True, text=True)
     if editorial.returncode:
         errors.append(editorial.stderr.strip() or editorial.stdout.strip() or "Journal source is out of sync")
 
-    # Public credibility must describe a 2026 brand launch, never a
-    # construction track record assigned to a newly launched business.
+    # Check the currently approved launch and Directors' career attribution,
+    # rather than restoring a superseded About paragraph or an old 2017 date.
     about = (ROOT / "about.html").read_text(encoding="utf-8")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     journal = (ROOT / "journal.html").read_text(encoding="utf-8")
     glossary = (ROOT / "project-glossary.html").read_text(encoding="utf-8")
-    if "launched as a new brand in 2026" not in about or "first worked together in 2017" not in about:
-        errors.append("About: brand launch and prior professional experience must both be explicit")
+    launch = (ROOT / "journal-introducing-bambu.html").read_text(encoding="utf-8")
+    experience = (ROOT / "case-studies.html").read_text(encoding="utf-8")
+    if not re.search(r"launching\s+BAMBU\s+Interiors", launch, re.I) or not re.search(r'<time\b[^>]*datetime="2026-', launch):
+        errors.append("Journal: the independent BAMBU brand launch in 2026 must remain explicit")
+    if not re.search(r"Our Directors\b[^<]*\bexperience\b[^<]*\bindustry\b", experience) or not re.search(r"\bstart-up\b", home):
+        errors.append("Experience: distinguish the Directors' career experience from BAMBU's start-up portfolio")
     if "Our clients / 001" in home or "Explore our clients" in home:
         errors.append("Homepage: audiences must not be presented as an existing BAMBU client list")
     if "why we rebranded" in journal:
@@ -173,9 +214,13 @@ def main():
     audience_section = home.split('id="bambu-approach"', 1)[-1].split('</section>', 1)[0]
     if 'class="r2-num"' in audience_section or 'class="audience-vignette"' in audience_section:
         errors.append("Homepage: outdated numbered audience graphics")
-    if len(re.findall(r'class="service-tile"', services)) != 4:
+    service_page = pages[(ROOT / "services.html").resolve()]
+    service_routes = {urlsplit(link).path.strip("/") for kind, link in service_page.links if kind == "href"}
+    primary_routes = {"workplace-design", "commercial-fit-out", "landlord-refurbishment", "furniture-ff-e"}
+    if service_page.classes["bambu-capability-feature"] != 4 or not primary_routes.issubset(service_routes):
         errors.append("Services: expected four primary capability cards")
-    if 'class="bambu-specialist-support"' not in services:
+    specialist_routes = {"construction-management", "office-refurbishment", "av-technology", "furniture-partnership"}
+    if service_page.classes["bambu-specialist-support"] != 1 or not specialist_routes.issubset(service_routes):
         errors.append("Services: keep specialist delivery pages discoverable")
     if 'id="copy-enquiry"' not in contact or 'class="bambu-optional-details bambu-enquiry-more"' not in contact:
         errors.append("Contact: simple enquiry and mail-app fallback must remain available")
@@ -198,10 +243,12 @@ def main():
         if len(re.findall(r'src="bambu-organic\.js(?:\?[^"]*)?"', raw)) != 1:
             errors.append(f"{page_file.name}: expected one organic visual script")
     organic_js = (ROOT / "bambu-organic.js").read_text(encoding="utf-8")
-    if "aria-hidden" not in organic_js or "pointer-events:none" not in (ROOT / "bambu-organic.css").read_text(encoding="utf-8"):
+    organic_code = re.sub(r"/\*.*?\*/|//[^\n]*", "", organic_js, flags=re.S)
+    organic_code = re.sub(r"^\s*(['\"])use strict\1;?", "", organic_code).strip()
+    if organic_code and ("aria-hidden" not in organic_js or "pointer-events:none" not in (ROOT / "bambu-organic.css").read_text(encoding="utf-8")):
         errors.append("Organic shapes must remain decorative and non-interactive")
 
-    print(f"Checked {len(pages)} HTML pages and {len(list(ROOT.rglob('*.css')))} stylesheets.")
+    print(f"Checked {len(pages)} deployed HTML pages and {len(stylesheets)} stylesheets.")
     for error in errors:
         print("ERROR:", error)
     if errors:

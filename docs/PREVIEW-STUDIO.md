@@ -4,6 +4,14 @@ The studio is an editing and comparison layer on the private website preview. Op
 
 [Open the current protected review on How we work](https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/approach?review=1). Use the existing private-review sign-in if prompted.
 
+## Final review round
+
+The next protected-preview update introduces **BAMBU / FINAL REVIEW**. Its source is prepared; check `HANDOVER.md` for the verified deployment status. This round starts with zero new choices, while later visits and source updates retain any final tweaks you save. It uses the same protected preview address. The public website cannot activate the Studio, even with `?review=1`.
+
+Your earlier browser-local review is preserved separately. From the welcome view or **All saved choices**, open **Previous review** to read the earlier brief or choose **Export previous review**. That download contains the exact original stored JSON, including entries that no longer match the updated pages. The earlier choices do not apply themselves to the final round. If the old file cannot be opened, its original contents remain available for export.
+
+The earlier 81-entry submitted review is also preserved permanently in the repository. The number shown under Previous review reflects what is actually saved in this browser; another device does not automatically have those entries.
+
 ## Review an item
 
 1. Choose **Select on the page**. The panel becomes a small strip so the page remains accessible. Click the wording, image or graphic you want to review. Hold Shift to select its containing section, or choose a section from the item list.
@@ -28,11 +36,11 @@ You can also save your own wording or image as another named option, then compar
 
 ## Keep and share the review
 
-Drafts save in this browser on this device. **Export review** creates a portable JSON file containing the saved choices, requests and uploaded image bytes. Add that file to the development chat or import it on another device to continue. Importing a conflicting choice offers an explicit choice of which version to retain.
+Drafts save in this browser on this device. **Export review** creates a portable JSON file containing the current final-round choices, requests and uploaded image bytes, named `bambu-website-final-review-YYYY-MM-DD.json`. Add that file to the development chat or import it on another device to continue. Earlier v1 review exports remain compatible when explicitly imported. Importing a conflicting choice offers an explicit choice of which version to retain.
 
 The studio does not provide automatic cross-device synchronisation or live collaboration. If browser storage is full, the status explains that the draft could not be saved; export it to retain the work. An unreadable earlier draft is preserved with recovery controls. Up to 800 items and 9 MB of exported review data are supported; each item can keep up to 12 alternatives.
 
-After a submitted review is incorporated into a new preview version, refresh the page to load it. Earlier saved entries remain in your review and export. Entries based on wording or images that have since changed are marked as unmatched and cannot overwrite the new source automatically; their saved counts may therefore remain. You do not need to reset the review to see incorporated changes.
+After a submitted review is incorporated into a new preview version, refresh the page to load it. Within the final round, saved entries remain in that review and export. Entries based on wording or images that have since changed are marked as unmatched and cannot overwrite the new source automatically. The pre-release review remains separately available under Previous review, so its choices do not inflate the final-round count. You do not need to reset either review to see incorporated changes.
 
 No message, enquiry or production deployment is sent by these controls.
 

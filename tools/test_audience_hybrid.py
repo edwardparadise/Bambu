@@ -1,162 +1,246 @@
-"""Independent acceptance for the homepage audience selector."""
-from pathlib import Path
-import subprocess, sys
-subprocess.run([sys.executable, str(Path(__file__).with_name("test_home_chapters.py"))], check=True)
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+"""Independent acceptance for the approved homepage audience gallery.
+
+The earlier full-screen chapter/snap design has been superseded by ordinary
+scrolling. This gate owns the four audience journeys and adjacent homepage
+sections; site-quality owns the wider site matrix.
+"""
 from functools import partial
+from http.server import ThreadingHTTPServer
+from pathlib import Path
 from threading import Thread
-from playwright.sync_api import sync_playwright, expect
+import json
+import traceback
+
+from playwright.sync_api import expect, sync_playwright
+from test_cross_engine import Handler
 
 ROOT = Path(__file__).resolve().parents[1]
-server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT)))
-Thread(target=server.serve_forever, daemon=True).start()
-base = f"http://127.0.0.1:{server.server_port}"
-# Check every source HTML page (including unlisted landing pages) for the unwanted label.
-import re
-for path in ROOT.rglob("*.html"):
-    if any(part in (".git", "node_modules") for part in path.parts):
-        continue
-    raw = path.read_text(encoding="utf-8")
-    assert not re.search(r"director(?:[’']|&rsquo;|&#8217;|&#39;)s\s+experience", raw, re.I), str(path)
-roles = [("occupier", "tenants"), ("landlord", "landlords"), ("operator", "operators"), ("agent", "agents")]
-try:
-    with sync_playwright() as pw:
-        for name in ("chromium", "webkit"):
-            browser = getattr(pw, name).launch()
-            for width in (320, 390, 430, 768, 1440):
-                page = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
-                page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(base + "/index.html")
-                why = page.locator("section.why-drawing")
-                expect(why).to_be_visible()
-                expect(why.locator("#home-why-title")).to_have_text("Why BAMBU")
-                expect(why.locator(".why-drawing-lead")).to_have_text("Every detail.Every decision.", use_inner_text=False)
-                expect(why.locator(".why-drawing-reason")).to_have_count(3)
-                expect(why.locator(".why-drawing-reason h3")).to_have_text(["Experience that informs decisions.", "Commercial clarity from the outset.", "Directors who stay involved."])
-                expect(why.locator(".why-drawing-reason p")).to_have_text(["Our founders bring more than 30 years of design and build experience between them.", "We test the brief, budget and building constraints before you commit.", "Our directors remain involved and our hands-on site teams adapt around your operations."])
-                expect(why.locator(".chapter-nav-button")).to_have_count(2)
-                art = why.locator(".why-drawing-art")
-                image = art.locator("img")
-                expect(image).to_have_count(1)
-                expect(image).to_have_attribute("src", "/assets/studies/pencil-heroes/operators.webp")
-                image.scroll_into_view_if_needed()
-                assert image.evaluate("el => el.decode().then(() => el.naturalWidth === 881 && el.naturalHeight === 437)")
-                assert image.evaluate("el => getComputedStyle(el).filter === 'none'")
-                assert art.evaluate("el => getComputedStyle(el, '::after').backgroundImage.includes('linear-gradient')")
-                if width <= 700:
-                    assert art.evaluate("el => getComputedStyle(el).position === 'relative'")
-                    assert art.evaluate("el => getComputedStyle(el, '::after').backgroundImage.includes('0.96')")
-                    expect(why.locator(".why-mobile-stat")).to_be_visible()
-                    assert why.locator(".why-drawing-reason").evaluate_all("els=>els.every(el=>getComputedStyle(el).borderLeftWidth==='0px')")
-                else:
-                    expect(why.locator(".why-mobile-stat")).to_be_hidden()
-                    assert art.evaluate("el => el.getBoundingClientRect().width / el.closest('section').getBoundingClientRect().width >= .64")
-                    assert art.evaluate("el => el.getBoundingClientRect().height / el.closest('section').getBoundingClientRect().height >= .98")
-                assert why.evaluate("el => getComputedStyle(el).backgroundColor === 'rgb(244, 243, 238)'")
-                assert why.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name,width,"why full bleed")
-                assert why.evaluate("el => el.scrollWidth <= el.clientWidth + 2")
-                assert why.locator(".why-drawing-inner").evaluate("el => getComputedStyle(el).display") == ("block" if width <= 700 else "grid")
-                if width in (390,1440):
-                    (ROOT / "audience-captures").mkdir(exist_ok=True)
-                    why.screenshot(path=str(ROOT / "audience-captures" / f"{name}-{width}-why-drawing.png"), animations="disabled")
-                root = page.locator("#audience-hybrid")
-                root.scroll_into_view_if_needed()
-                tabs = root.get_by_role("tab")
-                expect(tabs).to_have_count(4)
-                expect(tabs.first).to_have_attribute("aria-selected", "true")
-                expect(root.locator(".r2-num, .audience-vignette, .panel-icon")).to_have_count(0)
-                photos = root.locator("[data-audience-photo]")
-                expect(photos).to_have_count(4)
-                assert len(set(photos.evaluate_all("imgs => imgs.map(i => i.src)"))) == 4
-                assert root.evaluate("el => Math.abs(el.getBoundingClientRect().width - innerWidth) < 3"), (name, width, "full bleed")
-                assert root.locator("#audiences-heading").evaluate("el => getComputedStyle(el).textTransform === 'none'")
-                assert tabs.first.evaluate("el => getComputedStyle(el).textTransform === 'uppercase'")
-                assert root.locator(".aud-tabs").evaluate("el => getComputedStyle(el).borderTopRightRadius === '5px'")
-                positions = []
-                for i, (role, path) in enumerate(roles):
-                    tabs.nth(i).click()
-                    panel = root.locator(f'[data-audience-panel="{role}"]')
-                    expect(panel).to_be_visible()
-                    expect(root.locator("[data-audience-panel]:visible")).to_have_count(1)
-                    expect(panel.locator(".audience-hybrid-detail")).to_have_attribute("href", "/" + path)
-                    expect(panel.locator(".audience-hybrid-brief")).to_have_attribute("href", "/contact?role=" + role + "#project-brief")
-                    img = root.locator(f'[data-audience-photo="{role}"]')
-                    expect(root.locator(".audience-hybrid-photo.is-active")).to_have_count(1)
-                    expect(img).to_have_class(re.compile(r"\bis-active\b"))
-                    expected_photos = {"occupier": "/assets/projects/havas-meeting-room-10-02.jpg", "landlord": "/assets/projects/havas-glazed-corridor.jpg", "operator": "/assets/visuals/cult-audience/operator-cafe.webp", "agent": "/assets/visuals/cult-audience/landlord-lounge.webp"}
-                    expect(img).to_have_attribute("src", expected_photos[role])
-                    expect(panel.locator(".audience-hybrid-source-note")).to_have_count(0)
-                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).backgroundColor === 'rgba(0, 185, 235, 0.12)'"), (name, width, role, "blue active")
-                    assert tabs.nth(i).evaluate("el => getComputedStyle(el).color === 'rgb(244, 243, 238)'"), (name, width, role, "ivory active text")
-                    assert panel.locator(".kicker").evaluate("el => getComputedStyle(el).color === 'rgb(146, 223, 238)'")
-                    if width <= 700:
-                        assert root.evaluate("el => el.getBoundingClientRect().height >= innerHeight - 2"), (name, width, role, "full mobile screen")
-                        assert root.locator(".aud-inner").evaluate("el => parseFloat(getComputedStyle(el).paddingTop) >= 30")
-                    img.scroll_into_view_if_needed()
-                    assert img.evaluate("(img) => img.decode().then(() => img.naturalWidth > 0)"), role
-                    assert root.evaluate("el => el.scrollWidth <= el.clientWidth + 2"), (name, width, role)
-                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (name, width, role)
-                    assert tabs.nth(i).evaluate("el => el.getBoundingClientRect().height >= 44")
-                    assert panel.evaluate("el => el.querySelector('h3').getBoundingClientRect().bottom < document.querySelector('.aud-tabs').getBoundingClientRect().top")
-                    # Compare coordinates relative to the section, not scroll position.
-                    positions.append(root.evaluate("""el => {
-                        const r = el.getBoundingClientRect();
-                        const panel = el.querySelector('[data-audience-panel]:not([hidden])');
-                        const top = selector => panel.querySelector(selector).getBoundingClientRect().top - r.top;
-                        return [r.height,el.querySelector('.aud-tabs').getBoundingClientRect().top-r.top,top('h3'),top('.kicker'),top('p:not(.kicker)'),top('.aud-actions')];
-                    }"""))
-                    if width in (390, 1440):
-                        (ROOT / "audience-captures").mkdir(exist_ok=True)
-                        root.screenshot(path=str(ROOT / "audience-captures" / f"{name}-{width}-{role}.png"), animations="disabled")
-                for position in positions[1:]:
-                    assert all(abs(a-b)<2 for a,b in zip(position,positions[0])), (name,width,positions)
-                tabs.last.focus()
-                page.keyboard.press("Home")
-                expect(tabs.first).to_be_focused()
-                page.keyboard.press("ArrowRight")
-                expect(tabs.nth(1)).to_be_focused()
-                expect(tabs.nth(1)).to_have_attribute("aria-selected", "true")
-                for opt,count in (("03C",3),("04B",5)):
-                    scene=page.locator(f'[data-home-scene="{opt}"]')
-                    st=scene.get_by_role("tab")
-                    expect(st).to_have_count(count)
-                    for j in range(count):
-                        st.nth(j).click()
-                        expect(st.nth(j)).to_have_attribute("aria-selected","true")
-                        expect(scene.get_by_role("tabpanel")).to_have_count(1)
-                        assert st.nth(j).evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
-                    st.first.click()
-                    assert scene.evaluate("el=>getComputedStyle(el).backgroundColor==='rgb(31, 31, 33)'")
-                    if opt=="03C": assert "previous roles" not in scene.inner_text().lower()
-                    if opt=="04B":
-                        st.nth(1).click()
-                        expect(st.nth(1)).to_have_attribute("aria-selected","true")
-                        st.first.click()
-                    if width in (390,1440):
-                        scene.screenshot(path=str(ROOT/"audience-captures"/f"{name}-{width}-{opt}.png"),animations="disabled")
-                footer=page.locator("footer.cinematic-home-footer")
-                expect(footer.locator(".bambu-footer-invite__cta")).to_be_visible()
-                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).color==='rgb(244, 243, 238)'")
-                invitation=footer.locator(".bambu-footer-invite")
-                assert invitation.evaluate("el=>getComputedStyle(el).backgroundImage.includes('landlord-lounge.webp')")
-                expect(footer.locator(".cinematic-footer-logo")).to_be_visible()
-                expect(footer.locator(".footer-brand img")).to_be_hidden()
-                assert footer.locator(".cinematic-footer-logo").evaluate("el=>{const r=el.getBoundingClientRect(),p=el.closest('.bambu-footer-invite').getBoundingClientRect(),h=document.querySelector('#bambu-footer-invite-title').getBoundingClientRect();return r.top>=p.top&&r.bottom<=h.top+1&&r.left>=p.left&&r.right<=p.right}")
-                assert footer.locator(".bambu-footer-invite__cta").evaluate("el=>getComputedStyle(el).whiteSpace==='nowrap'")
-                expect(footer.locator(".bambu-cookie-settings")).to_have_count(1)
-                expect(footer.locator(".bambu-company-registration")).to_have_count(1)
-                if width in (390,1440):
-                    footer.screenshot(path=str(ROOT/"audience-captures"/f"{name}-{width}-footer.png"),animations="disabled")
-                assert not errors, errors
-                page.close()
-                print(f"PASS {name} {width}: all four tabs, images, links, keyboard, overflow", flush=True)
-            page = browser.new_page(java_script_enabled=False, viewport={"width":390,"height":844})
-            page.goto(base + "/index.html")
-            expect(page.locator("#audience-hybrid [data-audience-panel]:visible")).to_have_count(4)
-            expect(page.locator("#audience-hybrid [role=tablist]")).to_be_hidden()
-            page.close()
-            browser.close()
-finally:
-    server.shutdown()
+OUT = ROOT / "audience-captures"
+AUDIENCES = [
+    ("occupier", "tenants", "Occupiers", "/assets/r3/materials.webp",
+     "weigh up space, cost and consider all available options before committing"),
+    ("landlord", "landlords", "Landlords", "/assets/r3/cata.webp",
+     "collaborative planning for refurbishments, strip-outs, new Cat A or Cat A+ tenant-ready requirements"),
+    ("operator", "operators", "Workspace Operators", "/assets/r3/furniture.webp",
+     "capacity, amenities and fit-out costs against the operating model"),
+    ("agent", "agents", "Agents", "/assets/visuals/cult-audience/landlord-lounge.webp",
+     "use the space and collaborate on marketing for disposal"),
+]
+
+
+def ready(page, base):
+    response = page.goto(base + "/", wait_until="load")
+    assert response and response.ok
+    page.wait_for_function("document.documentElement.dataset.editorialMounted==='true'")
+    expect(page.locator("#audience-hybrid")).to_have_attribute("data-paper-enhanced", "true")
+    page.evaluate("document.fonts.ready")
+
+
+def no_overflow(page):
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), "Page overflows horizontally"
+
+
+def decoded(image):
+    assert image.evaluate("""async e=>{
+      e.loading='eager';await e.decode();
+      const w=Number(e.getAttribute('width')),h=Number(e.getAttribute('height'));
+      return e.naturalWidth>0&&w>0&&h>0&&Math.abs(w/h-e.naturalWidth/e.naturalHeight)<.005;
+    }"""), image.get_attribute("src")
+
+
+def selected(root, index):
+    tabs = root.get_by_role("tab")
+    role = AUDIENCES[index][0]
+    expect(tabs.nth(index)).to_have_attribute("aria-selected", "true")
+    assert tabs.evaluate_all("els=>els.filter(e=>e.tabIndex===0).length===1")
+    expect(root.locator("[data-audience-panel]:visible")).to_have_count(1)
+    expect(root.locator("[data-audience-photo]:visible")).to_have_count(1)
+    panel = root.locator(f'[data-audience-panel="{role}"]')
+    photo = root.locator(f'[data-audience-photo="{role}"]')
+    expect(panel).to_be_visible(); expect(photo).to_be_visible()
+    assert panel.get_attribute("id") == tabs.nth(index).get_attribute("aria-controls")
+    assert panel.get_attribute("aria-labelledby") == tabs.nth(index).get_attribute("id")
+    assert panel.evaluate("e=>!e.inert")
+    assert root.locator("[data-audience-panel][hidden]").evaluate_all("els=>els.every(e=>e.inert)")
+    return panel, photo
+
+
+def check_audiences(page, base, engine, width):
+    root = page.locator("#audience-hybrid")
+    root.scroll_into_view_if_needed()
+    tabs = root.get_by_role("tab")
+    expect(tabs).to_have_count(4)
+    expect(tabs).to_have_text(["Occupiers", "Landlords", "Operators", "Agents"])
+    expect(root.locator("#audiences-heading")).to_have_text("Who we work with")
+    expect(root.locator("[data-audience-photo]")).to_have_count(4)
+    assert len(set(root.locator("[data-audience-photo]").evaluate_all("els=>els.map(e=>e.src)"))) == 4
+    selected(root, 0)
+    for index, (role, path, heading, image, wording) in enumerate(AUDIENCES):
+        tabs.nth(index).click()
+        panel, photo = selected(root, index)
+        expect(panel.locator("h3")).to_have_text(heading)
+        expect(panel.locator("p:not(.kicker)")).to_contain_text(wording)
+        assert panel.locator(".kicker").inner_text().strip()
+        detail = panel.locator(".paper-detail")
+        brief = panel.locator(".paper-brief")
+        expect(detail).to_have_attribute("href", "/" + path)
+        expect(brief).to_have_attribute("href", "/contact?role=" + role + "#project-brief")
+        expect(photo).to_have_attribute("src", image)
+        decoded(photo)
+        assert photo.evaluate("e=>getComputedStyle(e).objectFit==='cover'&&Number(getComputedStyle(e).opacity)===1")
+        assert tabs.nth(index).evaluate("e=>e.getBoundingClientRect().height>=44")
+        # Preserve readable text and photos in the stacked phone composition
+        # and the desktop columns, without imposing obsolete fixed coordinates.
+        assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth+2&&e.scrollHeight<=e.clientHeight+2")
+        assert root.evaluate("""e=>{
+          const a=e.querySelector('.paper-audience-photos').getBoundingClientRect();
+          const b=e.querySelector('[data-audience-panel]:not([hidden])').getBoundingClientRect();
+          return a.bottom<=b.top+2||b.bottom<=a.top+2||a.right<=b.left+2||b.right<=a.left+2;
+        }""")
+        for link in (detail, brief):
+            link.scroll_into_view_if_needed()
+            assert link.evaluate("e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-2&&r.right<=innerWidth+2}")
+        no_overflow(page)
+        if width in (390, 1440):
+            root.screenshot(path=str(OUT / f"{engine}-{width}-{role}.png"), animations="disabled")
+        # Actual navigation once per engine. Every width checks the visible
+        # link's pairing; back navigation must restore the selected audience.
+        if width == 390:
+            detail.click()
+            page.wait_for_url("**/" + path)
+            expect(page.locator("main h1")).to_be_visible()
+            page.go_back(wait_until="load")
+            expect(root).to_have_attribute("data-paper-enhanced", "true")
+            selected(root, index)
+            root.locator(f'[data-audience-panel="{role}"] .paper-brief').click()
+            page.wait_for_url("**/contact?role=" + role + "#project-brief")
+            expect(page.locator(f'#project-brief-builder [name="private-role"][value="{role}"]')).to_be_checked()
+            expect(page.locator('#project-brief-builder [data-brief-step="decision"]')).to_be_visible()
+            page.go_back(wait_until="load")
+            expect(root).to_have_attribute("data-paper-enhanced", "true")
+            selected(root, index)
+    # Roving focus, direct endpoints, both arrow directions and wrapping.
+    tabs.last.focus()
+    for key, index in (("Home", 0), ("ArrowRight", 1), ("End", 3), ("ArrowRight", 0), ("ArrowLeft", 3)):
+        page.keyboard.press(key)
+        expect(tabs.nth(index)).to_be_focused()
+        selected(root, index)
+    page.keyboard.press("Home")
+    no_overflow(page)
+
+
+def check_homepage(page, engine, width):
+    assert page.evaluate("getComputedStyle(document.documentElement).scrollSnapType==='none'")
+    why = page.locator("section.why-drawing")
+    expect(why).to_be_visible()
+    expect(why.locator(".why-drawing-reason")).to_have_count(3)
+    expect(why.locator(".why-drawing-reason h3")).to_have_text([
+        "Experience that informs decisions.", "Commercial clarity from the outset.", "Directors who stay involved."])
+    expect(why.locator(".bambu-experience-years")).to_have_text("30 years")
+    decoded(why.locator(".why-drawing-art img"))
+    gallery = page.locator("#home-experience [data-project-gallery]")
+    expect(gallery.locator("[data-project-tab]")).to_have_count(3)
+    expect(gallery.locator(".bambu-project-photo")).to_have_count(10)
+    for index, name in enumerate(("Havas Media", "SAGA", "MSCI")):
+        gallery.locator("[data-project-tab]").nth(index).click()
+        panel = gallery.locator("[data-project-panel]:visible")
+        expect(panel).to_have_count(1)
+        expect(panel.locator("h3")).to_have_text(name)
+        expect(panel.locator(".bambu-project-description")).to_have_count(3)
+        assert panel.locator(".bambu-project-copy").evaluate("e=>e.scrollHeight<=e.clientHeight+2&&e.scrollWidth<=e.clientWidth+2")
+        no_overflow(page)
+    process = page.locator("#home-process-entry")
+    expect(process.locator(".paper-process-step:visible")).to_have_count(5)
+    expect(process.locator(".paper-process-step h3").last).to_have_text("Handover & completion")
+    expect(process.locator("a.paper-link")).to_have_attribute("href", "/approach")
+    decoded(process.locator(".paper-process-art img"))
+    # Check forward and reverse reachability without requiring retired chapter
+    # heights, fixed tab coordinates or wheel-capture behaviour.
+    for selector in (".paper-welcome", ".why-drawing", "#audience-hybrid", "#home-experience", "#home-process-entry", ".relaunch-utility", "#audience-hybrid"):
+        section = page.locator(selector)
+        section.scroll_into_view_if_needed()
+        assert section.evaluate("e=>{const r=e.getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<innerHeight}")
+        no_overflow(page)
+    footer = page.locator("footer.bambu-photo-footer")
+    expect(footer.locator(".bambu-photo-contact")).to_have_attribute("href", "/contact")
+    expect(footer.locator(".bambu-footer-wordmark")).to_have_count(1)
+    assert footer.locator(".bambu-photo-invitation").evaluate("e=>getComputedStyle(e).backgroundImage.includes('landlord-lounge.webp')")
+    privacy = footer.locator("a[href='/privacy#cookie-choices']")
+    privacy.scroll_into_view_if_needed(); expect(privacy).to_be_visible()
+    if width in (390, 1440):
+        footer.screenshot(path=str(OUT / f"{engine}-{width}-footer.png"), animations="disabled")
+    footer.locator(".bambu-photo-back").click()
+    page.wait_for_function("scrollY<=3")
+    # This emulates changed viewport height, not physical Safari chrome.
+    if width == 390:
+        for height in (944, 844):
+            page.set_viewport_size({"width": width, "height": height})
+            expect(page.locator(".paper-welcome h1")).to_be_visible()
+            no_overflow(page)
+
+
+def check_no_script(browser, base):
+    context = browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
+    context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
+    page = context.new_page()
+    try:
+        response = page.goto(base + "/", wait_until="load")
+        assert response and response.ok
+        root = page.locator("#audience-hybrid")
+        expect(root.locator("[data-audience-panel]:visible")).to_have_count(4)
+        expect(root.locator("[role=tablist]")).to_be_hidden()
+        for role, path, heading, image, wording in AUDIENCES:
+            panel = root.locator(f'[data-audience-panel="{role}"]')
+            panel.scroll_into_view_if_needed()
+            expect(panel.locator("h3")).to_have_text(heading)
+            expect(panel.locator("p:not(.kicker)")).to_contain_text(wording)
+            expect(panel.locator(".paper-detail")).to_have_attribute("href", "/" + path)
+            expect(panel.locator(".paper-brief")).to_have_attribute("href", "/contact?role=" + role + "#project-brief")
+        expect(page.locator("#home-experience [data-project-panel]:visible")).to_have_count(3)
+        expect(page.locator("#home-process-entry .paper-process-step:visible")).to_have_count(5)
+        no_overflow(page)
+    finally:
+        context.close()
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    failures = []
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(ROOT))) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        base = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with sync_playwright() as pw:
+                for name in ("chromium", "webkit"):
+                    browser = getattr(pw, name).launch()
+                    for width, height in ((320, 844), (390, 844), (430, 844), (768, 1024), (1440, 900)):
+                        context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=width<=768, has_touch=width<=768, reduced_motion="reduce")
+                        context.route("**/*", lambda route: route.continue_() if route.request.method in ("GET", "HEAD") and route.request.url.startswith(base + "/") else route.abort())
+                        page = context.new_page(); errors = []
+                        page.on("pageerror", lambda error: errors.append(str(error)))
+                        try:
+                            ready(page, base)
+                            check_audiences(page, base, name, width)
+                            check_homepage(page, name, width)
+                            assert not errors, errors
+                            print(f"PASS {name} {width}: four audiences, images, journeys, keyboard and current homepage", flush=True)
+                        except Exception as error:
+                            failures.append({"engine": name, "width": width, "error": str(error), "trace": traceback.format_exc()})
+                            page.screenshot(path=str(OUT / f"{name}-{width}-failure.png"), animations="disabled")
+                        finally:
+                            context.close()
+                    try:
+                        check_no_script(browser, base)
+                        print(f"PASS {name}: readable no-JavaScript content and links", flush=True)
+                    except Exception as error:
+                        failures.append({"engine": name, "javascript": False, "error": str(error), "trace": traceback.format_exc()})
+                    finally:
+                        browser.close()
+        finally:
+            server.shutdown()
+    (OUT / "audience-results.json").write_text(json.dumps({"failures": failures, "physical_devices": False}, indent=2))
+    assert not failures, failures
+
+
+if __name__ == "__main__":
+    main()

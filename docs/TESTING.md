@@ -1,5 +1,11 @@
 # Website testing
 
+## Current release-preparation status — 9 December 2026
+
+The founder has authorised production release, with exact candidate CI/deployment still pending. Current local results are: Journal generation passes; static audit passes over 46 HTML pages and 74 CSS files with zero errors; all 166 source image ratios checked pass after 54 intrinsic-metadata corrections; 22 Studio DOM tests pass. Historical failures below are retained as dated evidence and do not describe the present static result. See `RELEASE-20261209.md` for scope, rollback references and remaining gates.
+
+The updated `site-quality.yml` runs current approved-site tests in Chromium/WebKit and public-route profiles across Chromium/WebKit/Firefox. The independent `audience-hybrid.yml` pull-request gate remains active, with current audience, keyboard, link and no-JavaScript behaviour tested in Chromium/WebKit at five widths. These current browser jobs have not yet passed for a committed release candidate at this preparation checkpoint. Physical-device/touch and actual browser file-transfer acceptance are not inferred from these source or DOM checks.
+
 ## Baseline established on 9 December 2026
 
 Verified starting commit: `d86e257a51bd8b6020f8774ce96863b90f2d5ab7`, branch `review/founder-completion-audit-20261209`.
@@ -165,3 +171,11 @@ Actual authenticated desktop inspection at a 1348 px viewport confirms:
 - Both pages' document and viewport widths are 1348 px; no horizontal overflow is observed. Studio remains available; no QA Studio choice was saved or review storage reset.
 
 This is focused desktop preview acceptance. No mobile/touch hardware, cross-engine, actual review-file transfer or whole-site release sign-off is claimed. Existing broader release gates remain open.
+
+## Production release preparation — final-round Studio and source checks
+
+The latest attached review is byte-identical to the saved 81-entry Review 04 file. The Studio now isolates the final round under `final-20261209` while preserving the previous storage key. All **22 DOM integration tests pass**: the 19 earlier behaviour/security checks plus three meaningful new round/archive tests. A seeded 81-item legacy review, including 80 unmatched entries, exports its exact original bytes and never applies to the fresh round. Final-round changes save and survive reloads; an unreadable old review remains downloadable without blocking new saves; old v1 files import only explicitly and cannot change the round identity. JavaScript syntax and scoped formatting checks pass. Hosted final-round rendering remains pending.
+
+The independent vector audit confirms the A exterior and U use exactly corresponding paths under a 180-degree rotation and translation. No logo edit is necessary. Cult's replacement delivery asset is a native 960 × 960 lossless WebP, 966,976 bytes compared with the 16,947,037-byte decoded source, with original chunks preserved. Source intrinsic metadata was corrected on 54 image tags; all 166 source ratios checked pass.
+
+The current static result is **46 HTML pages, 74 CSS files, zero errors** and the Journal publishing check passes. Browser gates have been aligned with the approved design and remain pending CI execution against the exact candidate. No production deployment, current browser pass, physical-device pass or served-file match is claimed by this preparation record.

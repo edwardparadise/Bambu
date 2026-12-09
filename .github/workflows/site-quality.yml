@@ -8,62 +8,65 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: site-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   static-site-audit:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Check out website
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Validate HTML structure and internal links
-        run: python3 tools/audit_site.py
-      - name: Check JavaScript syntax
-        run: |
-          node --check site.js
-          node --check planning-tools.js
-          node --check reveal.js
-          node --check brand-opening.js
-          node --check strategy-design.js
-          node --check bambu-editorial-interactions.js
-          node --check bambu-connect.js
-          node --check bambu-home-review-20261204.js
-          node --check bambu-home-approved-20261205.js
-
-  browser-checks:
-    needs: static-site-audit
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      BAMBU_CHROMIUM: /usr/bin/google-chrome
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install browser test dependencies
-        run: |
-          pip install playwright==1.56.0
-          "$BAMBU_CHROMIUM" --version
-      - name: Test layouts, navigation, design controls and forms
-        run: python tools/test_layouts.py
-      - name: Verify published site
-        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
-        env:
-          BAMBU_TEST_URL: https://bambuinteriors.co.uk/
-          BAMBU_SCREENSHOTS: ${{ runner.temp }}/bambu-screenshots
-        run: |
-          python tools/check_deployment.py
-          python tools/test_layouts.py
-      - name: Keep responsive review images
-        if: always() && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+      - uses: actions/setup-node@v4
         with:
-          name: responsive-review
-          path: ${{ runner.temp }}/bambu-screenshots
+          node-version: '22'
+      - name: Check publishing sources and deployed-site structure
+        run: |
+          python3 editorial/publish.py --check
+          python3 tools/audit_site.py
+      - name: Check all browser JavaScript syntax
+        run: |
+          for file in *.js; do node --check "$file"; done
+      - name: Check review persistence, archives and production isolation
+        run: |
+          npm install --prefix "$RUNNER_TEMP/bambu-qa" --ignore-scripts --no-package-lock jsdom@26.1.0
+          NODE_PATH="$RUNNER_TEMP/bambu-qa/node_modules" node --test tools/test_review_studio.cjs
+
+  browser-checks:
+    needs: static-site-audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Check approved routes, responsive layouts and interactions
+        run: python tools/test_editorial_sitewide.py --engine ${{ matrix.engine }} --output "$RUNNER_TEMP/release-evidence"
+      - name: Encrypt browser review images
+        if: always()
+        run: |
+          if test -d "$RUNNER_TEMP/release-evidence"; then
+            tar -czf "$RUNNER_TEMP/release-evidence.tar.gz" -C "$RUNNER_TEMP/release-evidence" .
+            openssl cms -encrypt -binary -aes-256-cbc -in "$RUNNER_TEMP/release-evidence.tar.gz" -outform DER -out "$RUNNER_TEMP/release-evidence.cms" tools/curved-homepage-recipient.pem
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-review-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/release-evidence.cms
+            ${{ runner.temp }}/release-evidence/review-results.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -78,10 +81,12 @@ jobs:
           python-version: '3.12'
       - run: pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium webkit firefox
-      - run: python tools/test_cross_engine.py
+      - name: Check public routes across engines and viewport sizes
+        run: python tools/test_cross_engine.py
 
-  targeted-navigation:
-    needs: static-site-audit
+  verify-production-files:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [static-site-audit, browser-checks, cross-engine-responsive]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -89,57 +94,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium webkit
-      - run: python tools/test_docked_menu.py
-      - name: Keep menu review screenshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: docked-menu-review
-          path: /tmp/bambu-docked-menu
-          if-no-files-found: ignore
-          retention-days: 7
-
-  paired-menu-review:
-    needs: static-site-audit
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium webkit
-      - run: python tools/test_paired_menu.py
-      - name: Keep actual browser menu review captures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: paired-menu-rev04-review
-          path: /tmp/bambu-menu-rev04
-          if-no-files-found: ignore
-          retention-days: 7
-
-  homepage-opening-review:
-    needs: static-site-audit
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium webkit
-      - run: node --check bambu-home-opening-20261205.js
-      - run: python tools/test_homepage_opening.py
-      - name: Keep actual opening review captures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: homepage-opening-review
-          path: /tmp/bambu-home-opening
-          if-no-files-found: ignore
-          retention-days: 7
+      - name: Match deployed public files to the approved checkout
+        env:
+          BAMBU_TEST_URL: https://bambuinteriors.co.uk/
+        run: python tools/check_deployment.py

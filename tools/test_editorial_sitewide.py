@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Editorial 04: source-browser geometry and interaction acceptance."""
+"""Current approved website: responsive geometry and behavioural release checks."""
 import argparse,contextlib,json,subprocess,threading,traceback
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from urllib.parse import urlsplit,unquote
 from xml.etree import ElementTree as ET
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect,sync_playwright
 P=argparse.ArgumentParser()
 P.add_argument("--output",type=Path,required=True)
 P.add_argument("--engine",choices=["chromium","webkit"],required=True)
@@ -46,8 +46,126 @@ def swipe(cdp,p,x1,y1,x2,y2):
 # Natural website acceptance. The original document stays intact at every width.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
 routes.append("/privacy")
-sketch_routes=["/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/contact","/furniture-partnership","/journal"]
+sketch_routes=["/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/contact","/journal"]
 results=[];failures=[]
+def check_images(p):
+    # The study modal's empty image is deliberately initialised on opening and
+    # checked in check_study. Every image with a source must decode successfully.
+    broken=p.evaluate("""async()=>{
+      const images=[...document.images].filter(e=>e.getAttribute('src'));
+      const checks=await Promise.allSettled(images.map(e=>{e.loading='eager';return e.decode()}));
+      return checks.flatMap((result,i)=>result.status==='rejected'||!images[i].naturalWidth?[images[i].getAttribute('src')]:[]);
+    }""")
+    assert not broken,('Undecodable images',broken)
+    dimensions=p.evaluate("""()=>[...document.images].filter(e=>{
+      if(!/\\.(webp|png|jpe?g)(\\?|$)/i.test(e.getAttribute('src')||''))return false;
+      const w=Number(e.getAttribute('width')),h=Number(e.getAttribute('height'));
+      return !w||!h||Math.abs(w/h-e.naturalWidth/e.naturalHeight)>.005;
+    }).map(e=>e.getAttribute('src'))""")
+    assert not dimensions,('Incorrect or missing intrinsic dimensions',dimensions)
+
+def check_study(p,origin):
+    ready(p,origin)
+    launcher=p.locator('[data-study-open]');launcher.click()
+    modal=p.locator('#design-study-modal')
+    expect(modal).to_be_visible();expect(modal.locator('[data-study-close]')).to_be_focused()
+    assert modal.evaluate("e=>{const r=e.getBoundingClientRect();return e.open&&r.left>=-2&&r.right<=innerWidth+2}")
+    for stage in ('sketch','cad','cgi'):
+        button=modal.locator('[data-study-stage='+stage+']');button.click()
+        expect(modal).to_have_attribute('data-stage',stage)
+        expect(button).to_have_attribute('aria-pressed','true')
+        assert modal.locator('.study-art').evaluate('async e=>{await e.decode();return e.naturalWidth>0&&e.alt.length>20}')
+    modal.locator('[data-study-stage=cgi]').press('Home')
+    expect(modal).to_have_attribute('data-stage','sketch')
+    expect(modal.locator('[data-study-stage=sketch]')).to_be_focused()
+    modal.locator('[data-study-stage=sketch]').press('ArrowRight')
+    expect(modal).to_have_attribute('data-stage','cad')
+    modal.locator('[data-study-notes]').click()
+    expect(modal.locator('#study-note-details')).to_be_visible()
+    expect(modal.locator('[data-study-notes]')).to_have_attribute('aria-pressed','true')
+    p.keyboard.press('Escape')
+    expect(modal).to_be_hidden();expect(launcher).to_be_focused()
+    assert not p.locator('html').evaluate("e=>e.classList.contains('v7-study-open')")
+
+def check_team(p,origin):
+    ready(p,origin,'/team')
+    buttons=p.locator('.team-role-toggle');assert buttons.count()==4
+    for button in buttons.all():
+        description=p.locator('#'+button.get_attribute('aria-controls'))
+        expect(button).to_have_attribute('aria-expanded','false');expect(description).to_be_hidden()
+        button.focus()
+        expect(button).to_have_attribute('aria-expanded','true');expect(description).to_be_visible()
+        button.press('Escape')
+        expect(button).to_have_attribute('aria-expanded','false');expect(description).to_be_hidden()
+        button.click()
+        expect(button).to_have_attribute('aria-expanded','true');expect(description).to_be_visible()
+        button.click()
+        expect(button).to_have_attribute('aria-expanded','false');expect(description).to_be_hidden()
+    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+3')
+
+def check_cult(p,origin):
+    ready(p,origin,'/furniture-partnership')
+    assert p.locator('[data-setting-panel]').count()==5
+    assert p.locator('[data-product]').count()==21
+    p.locator('[data-filter=reception]').click()
+    expect(p.locator('[data-filter=reception]')).to_have_attribute('aria-pressed','true')
+    assert p.locator('[data-tags]:visible').count()==3
+    product=p.locator('[data-product]:visible').first;name=product.get_attribute('data-product')
+    product.click();expect(product).to_have_attribute('aria-pressed','true')
+    expect(p.locator('#shortlist-items')).to_contain_text(name)
+    p.locator('#setting-enquiry').click()
+    expect(p.locator('#space')).to_have_value('Reception')
+    assert p.locator('#project-details').evaluate('e=>e.open')
+    form=p.locator('#brief-form')
+    assert form.evaluate('e=>[...new FormData(e)].length===0'),'Local preview must not create a native form payload'
+    form.locator('button[type=submit]').click()
+    assert not form.evaluate('e=>e.checkValidity()')
+    form.locator('#name').fill('BAMBU test visitor')
+    form.locator('#email').fill('qa@example.invalid')
+    form.locator('#message').fill('Synthetic browser acceptance brief')
+    requests=[]
+    p.on('request',lambda request:requests.append((request.method,request.url)))
+    form.locator('button[type=submit]').click()
+    expect(p.locator('#form-status')).to_contain_text('YOUR ENQUIRY PREVIEW')
+    expect(p.locator('#form-status')).to_contain_text('This brief has not been sent or saved.')
+    expect(p.locator('#form-status')).to_contain_text(name)
+    assert all(method in ('GET','HEAD') and 'qa%40' not in url and 'qa@example' not in url and 'Synthetic' not in url for method,url in requests),requests
+    assert urlsplit(p.url).path=='/furniture-partnership'
+
+def check_forms(p,origin):
+    ready(p,origin,'/contact?type=Landlord%20refurbishment')
+    form=p.locator('#project-enquiry')
+    expect(form.locator('select[name=type]')).to_have_value('Landlord refurbishment')
+    p.locator('#copy-enquiry').click()
+    assert not form.evaluate('e=>e.checkValidity()')
+    form.locator('[name=name]').fill('BAMBU test visitor')
+    form.locator('[name=email]').fill('qa@example.invalid')
+    p.locator('#copy-enquiry').click()
+    if A.engine=='chromium':
+        expect(p.locator('#enquiry-help')).to_contain_text('copied')
+        copied=p.evaluate('navigator.clipboard.readText()')
+    else:
+        expect(p.locator('#enquiry-copy-fallback')).to_be_visible()
+        copied=p.locator('#enquiry-copy-text').input_value()
+    assert 'Subject: BAMBU project enquiry\n\n' in copied and 'Landlord refurbishment' in copied and 'qa@example.invalid' in copied
+    assert form.locator('.enquiry-submit').count()==0
+    optional=form.locator('.bambu-enquiry-more')
+    assert not optional.evaluate('e=>e.open');optional.locator('summary').click()
+    expect(optional.locator('[name=area]')).to_be_visible()
+    if A.engine=='chromium':
+        ready(p,origin,'/space-brief')
+        p.locator('[name=area]').fill('-1');p.locator('[data-copy]').click()
+        expect(p.locator('[name=area]')).to_be_focused()
+        p.locator('[name=area]').fill('2500');p.locator('[data-copy]').click()
+        expect(p.locator('.tool-status')).to_contain_text('copied')
+        assert '2500' in p.evaluate('navigator.clipboard.readText()')
+        with p.expect_download() as captured:p.locator('[data-download]').click()
+        assert '2500' in Path(captured.value.path()).read_text()
+    for route in ('/fitout-readiness','/landlord-readiness'):
+        ready(p,origin,route)
+        p.get_by_role('checkbox').first.check();expect(p.locator('[data-count]')).to_have_text('1')
+        p.locator('[data-reset]').click();expect(p.locator('[data-count]')).to_have_text('0')
+
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1
     assert p.locator("main#main").count()==1
@@ -84,6 +202,7 @@ with serve() as origin,sync_playwright() as pw:
             try:
                 ready(p,origin,route or "/")
                 check_natural(p)
+                if w==390:check_images(p)
                 if route in sketch_routes:
                     opening=p.locator(".bambu-paper-opening")
                     assert opening.count()==1,route
@@ -118,7 +237,18 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator(".bambu-company-principles .bambu-pager-controls,.bambu-company-principles .bambu-slider-cue").count()==0
                     assert p.locator("main a[href='/team']").count()==0
                     assert p.locator(".bambu-company-approach").count()==0
-                    assert p.locator(".bambu-about-capability-grid article").count()==4
+                    assert p.locator(".bambu-about-capability-grid article").count()==3
+                    assert p.locator(".bambu-about-delivery-copy > div").count()==2
+                    assert p.locator(".bambu-directors-intro > .kicker").evaluate("e=>getComputedStyle(e).color==='rgb(0, 0, 0)'")
+                if route=="/team":
+                    assert p.locator("main.team-page h1").count()==1
+                    assert p.locator(".team-role-toggle").count()==4
+                    assert p.locator(".team-role-toggle").evaluate_all("els=>els.every(e=>!e.hidden&&document.getElementById(e.getAttribute('aria-controls')))")
+                if route=="/furniture-partnership":
+                    assert p.locator("main.cult-partnership-page h1").count()==1
+                    assert p.locator("[data-setting-panel]").count()==5
+                    assert p.locator("[data-product]").count()==21
+                    assert p.locator("#brief-form button[type=submit]").is_enabled()
                 if route=="/services":
                     assert p.locator(".services-hero .bambu-pencil-scene").count()==0
                     assert p.locator(".bambu-capability-feature").count()==4
@@ -126,7 +256,7 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator(".bambu-capability-feature img").evaluate_all("els=>els.every(e=>getComputedStyle(e).objectFit==='cover')")
                     assert p.locator(".bambu-bronze-resources nav>a").count()>=4
                     assert p.locator(".bambu-capabilities-contact,.bambu-services-page .bambu-audit-panel").count()==0
-                    assert p.locator(".bambu-capability-feature").evaluate_all("els=>els.map(e=>getComputedStyle(e).getPropertyValue('--cap-band').trim())") == ["#AA4850","#E3B927","#43A960","#00B9EB"]
+                    assert p.locator(".bambu-capability-feature").evaluate_all("els=>els.map(e=>getComputedStyle(e).getPropertyValue('--cap-band').trim())") == ["#AA4850","#E3B927","#43A960","#29AAE1"]
                 if route=="/who-we-work-with":
                     assert p.locator(".bambu-audience-feature").count()==4
                     assert p.locator(".bambu-audience-feature img").count()==4
@@ -143,8 +273,10 @@ with serve() as origin,sync_playwright() as pw:
                         assert p.locator(".approach-service-grid img").count()==5
                         assert p.locator(".approach-service-grid a[href*='maintenance-aftercare']").count()==0
                         assert p.locator("main>section").first.locator("h1").inner_text().startswith("Five connected phases")
-                        assert p.locator(".bambu-phase-art img").get_attribute("src")=="/assets/process/workshop-story-v1.webp"
-                        assert p.locator(".approach-clarity-band img").get_attribute("src")=="assets/r3/occupier.webp"
+                        assert p.locator(".bambu-phase-art img").get_attribute("src")=="/assets/process/bambu/materials-workshop-ed-nose-outline.webp"
+                        assert p.locator(".bambu-phase-art img").evaluate("e=>getComputedStyle(e).objectFit==='contain'")
+                        assert p.locator(".approach-clarity-band.bambu-review03-openbook").count()==1
+                        assert p.locator(".approach-clarity-band img").count()==0
                         assert p.locator(".approach-resources").evaluate("e=>e.getBoundingClientRect().top<document.querySelector('.approach-clarity-band').getBoundingClientRect().top")
                 if route=="/case-studies":
                     assert p.locator(".bambu-cs-card").count()==3
@@ -163,6 +295,46 @@ with serve() as origin,sync_playwright() as pw:
             except Exception as e:failures.append({"route":route,"width":w,"error":str(e),"trace":traceback.format_exc()})
             finally:p.close()
         c.close()
+    # Retain useful interaction coverage from the earlier layout/menu suites,
+    # using the currently approved pages instead of obsolete layout selectors.
+    for w,h in [(390,844),(768,1024),(1440,900)]:
+        c=context(browser,origin,w,h,'reduce')
+        if A.engine=='chromium':c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
+        else:c.add_init_script("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Test unavailable clipboard'))}})")
+        for name,check in [('study_dialog',check_study),('team_disclosures',check_team),('cult_local_brief',check_cult),('local_forms',check_forms)]:
+            p=c.new_page();errors=[];p.on('pageerror',lambda error:errors.append(str(error)))
+            try:
+                check(p,origin)
+                assert not errors,errors
+                results.append({'interaction':name,'width':w,'status':'PASS'})
+            except Exception as e:failures.append({'interaction':name,'width':w,'error':str(e),'trace':traceback.format_exc()})
+            finally:p.close()
+        c.close()
+    # The real introduction must release focus and inert content on dismissal
+    # and normal completion. This runs separately with motion enabled.
+    for w,h in [(390,844),(1440,900)]:
+        c=context(browser,origin,w,h,'no-preference');p=c.new_page()
+        try:
+            p.goto(origin+'/?intro=1',wait_until='domcontentloaded')
+            opening=p.locator('.bambu-opening')
+            expect(opening).to_be_visible();assert opening.locator('.opening-letter').count()==5
+            p.keyboard.press('Escape');expect(opening).to_be_hidden();expect(p.locator('.skip')).to_be_focused()
+            assert not p.locator('main').evaluate('e=>e.inert')
+            p.goto(origin+'/?intro=1',wait_until='domcontentloaded')
+            expect(opening).to_be_visible();expect(opening).to_be_hidden(timeout=4000)
+            assert not p.locator('main').evaluate('e=>e.inert')
+            assert not p.locator('header .logo').evaluate('e=>e===document.activeElement')
+            word=p.locator('[data-cine-word]');initial=word.inner_text()
+            expect(word).not_to_have_text(initial,timeout=5000)
+            p.emulate_media(reduced_motion='reduce')
+            expect(word).to_have_text('character')
+            # Exercise the longest approved default in place; no review state
+            # or page source is edited by this geometry probe.
+            word.evaluate("e=>e.textContent='imagination'")
+            assert word.evaluate("e=>{const range=document.createRange();range.selectNodeContents(e);const r=range.getBoundingClientRect(),hero=e.closest('.paper-welcome').getBoundingClientRect();return r.left>=hero.left-2&&r.right<=hero.right+2&&document.documentElement.scrollWidth<=innerWidth+3}")
+            results.append({'intro_and_longest_word':w,'status':'PASS'})
+        except Exception as e:failures.append({'intro_and_longest_word':w,'error':str(e),'trace':traceback.format_exc()})
+        finally:p.close();c.close()
     # Real browser captures for the hero-only comparison. No screenshots in public source.
     for w,h in [(390,844),(1440,900)]:
         c=context(browser,origin,w,h,"reduce")
@@ -216,9 +388,18 @@ with serve() as origin,sync_playwright() as pw:
             assert menu.locator("nav a.bambu-cookie-settings").count()==0
             assert p.locator("footer a[href='/privacy#cookie-choices']").count()==1
             contact=menu.locator("nav > a[data-bambu-primary-nav='contact']")
-            assert contact.evaluate("e=>getComputedStyle(e).color==='rgb(0, 185, 235)'&&getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(e).backgroundImage==='none'"),contact.evaluate("e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor,getComputedStyle(e).backgroundImage]")
+            assert contact.evaluate("e=>getComputedStyle(e).color==='rgb(41, 170, 225)'&&getComputedStyle(e).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(e).backgroundImage==='none'"),contact.evaluate("e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor,getComputedStyle(e).backgroundImage]")
+            summary=menu.locator(':scope > summary');panel=menu.locator(':scope > nav')
+            assert summary.evaluate("e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=-2&&r.right<=innerWidth+2}")
+            assert panel.evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2&&r.top>=-2&&r.bottom<=innerHeight+2&&e.scrollWidth<=e.clientWidth+2}")
             if A.engine=="chromium":p.screenshot(path=str(OUT/f"menu-{w}.png"),animations="disabled")
-            menu.locator("summary").click()
+            saved_scroll=p.evaluate('scrollY')
+            p.keyboard.press('Escape');expect(panel).to_be_hidden();expect(summary).to_be_focused()
+            assert abs(p.evaluate('scrollY')-saved_scroll)<=3
+            summary.press('Enter');expect(panel).to_be_visible()
+            expect(menu.locator('nav a').first).to_be_focused()
+            menu.locator('nav a[href]').last.focus();p.keyboard.press('Tab');expect(summary).to_be_focused()
+            p.keyboard.press('Escape');expect(panel).to_be_hidden()
             p.evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
             p.wait_for_function("document.documentElement.classList.contains('bambu-footer-in-view')")
             assert p.locator("header .masthead>.logo").evaluate("e=>getComputedStyle(e).visibility==='hidden'")

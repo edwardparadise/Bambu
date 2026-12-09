@@ -2,6 +2,12 @@
 
 Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serves the site at https://bambuinteriors.co.uk/.
 
+## Current release checkpoint
+
+The founder authorised the reviewed website for production on 9 December 2026 and requested a separate final Preview Studio round. The release is being prepared; candidate CI and deployment are not yet verified at this checkpoint. See [release preparation and rollback references](docs/RELEASE-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything. The current Studio round preserves the previous review as a read-only export and must remain inactive on production.
+
+Dated design sections below retain historical context. The latest approved decisions in `docs/DECISIONS.md` and the review records supersede older presentation directions where explicitly recorded.
+
 ## Publish a Journal entry
 
 Add an entry to editorial/posts.json with a unique permanent slug, publication date (YYYY-MM-DD), category, title, summary and section pairs containing a heading and a paragraph. Set published to false for drafts; drafts remain out of the Journal index, RSS feed and sitemap. Optional lead, closing and image fields preserve the approved illustrated article layout. Use Business news for company announcements. Use the date on which the entry will be published.
@@ -12,19 +18,19 @@ Run `python3 editorial/publish.py` from the repository. Open journal.html and fo
 
 ## Quality gate before release
 
-Run `python3 editorial/publish.py --check` and `python3 tools/audit_site.py` from the repository root. The dependency-free check validates local page and asset links, fragment anchors, CSS image URLs, main landmarks, page headings, image alternative text and meta descriptions. Fix any reported errors before publishing.
+The current release workflow is `.github/workflows/site-quality.yml`. Run `python3 editorial/publish.py --check` and `python3 tools/audit_site.py` from the repository root, check browser JavaScript syntax and run `node --test tools/test_review_studio.cjs` with jsdom 26.1.0 available through `NODE_PATH`. Fix reported source errors before publishing. The 9 December preparation checkpoint passes the Journal/static gates and all 22 Studio tests; this does not imply the subsequent browser jobs have passed.
 
-Review the site at **390px, 768px and 1440px** widths, including the expanded mobile menu, the sketch-to-CGI control, project enquiry email preparation, long-form service guides and footer navigation. Confirm the public Cloudflare deployment includes the latest GitHub changes; a commit to `main` is not proof of deployment.
+The workflow runs `tools/test_editorial_sitewide.py` in Chromium and WebKit for the current approved site, including **390px, 768px and 1440px** layouts and focused smaller-width checks. `tools/test_cross_engine.py` adds public-route smoke checks across Chromium, WebKit and Firefox, mobile/tablet/desktop sizes and reduced-motion settings. Tests cover navigation, images, overflow, the design viewer and local enquiry preparation. Keep physical-device evidence separate from emulated viewports.
+
+The independent `.github/workflows/audience-hybrid.yml` pull-request workflow also remains active. It retains the Chromium/WebKit audience checks at five widths, aligned with the current approved imagery, copy, keyboard operation, destinations and no-JavaScript fallback.
+
+On production pushes, `tools/check_deployment.py` compares served public files with the exact checkout after the preceding gates pass. The current workflow stores browser review evidence for seven days, encrypting the screenshots. A commit to `main`, a passing test or a build response alone is not proof of the correct public deployment: verify the Worker version and actual served files.
 
 ## Editorial principles
 
-BAMBU is an independent London commercial interiors business. Maintain useful, specific guidance about feasibility, landlord approvals, design coordination, budgets, materials and delivery. Preserve the architectural visual language and deliberate whitespace, but do not remove substantive educational explanations just to shorten a page. Avoid invented client work, case studies, testimonials or claims of BAMBU-delivered projects from previous employment. Introduce the founder only in the homepage founder section. Use British English and accurate link labels.
+BAMBU is an independent London commercial interiors business. Maintain useful, specific guidance about feasibility, landlord approvals, design coordination, budgets, materials and delivery. Preserve the architectural visual language and deliberate whitespace, but do not remove substantive educational explanations just to shorten a page. Avoid invented client work, case studies, testimonials or claims of BAMBU-delivered projects from previous employment. Preserve the approved founder and team accounts on Home, About and Team, and the Directors' career-experience introduction above the Case Studies organisation logos. Follow the latest accepted review wording while retaining truthful image descriptions and repository provenance for work from previous roles. Use British English and accurate link labels.
 
-Run `python3 tools/test_navigation_review.py` for the responsive masthead, favicon, Team, locations and Journal checks across Chromium, Firefox and WebKit.
-
-The browser checks run on GitHub Actions at 390, 768 and 1440 pixels. They check for horizontal overflow, decode images, exercise navigation and the design viewer, and test form validation, clipboard output and checklist resets with sample data. On production pushes the workflow also compares the published files with GitHub, repeats the checks against the live site and saves full-page review images for seven days.
-
-To run the tests on a development machine, install Python Playwright, run `python -m playwright install chromium`, then `python tools/test_layouts.py`. To capture screenshots, set `BAMBU_SCREENSHOTS` to an output directory outside the checkout.
+Earlier scripts such as `tools/test_navigation_review.py` and `tools/test_layouts.py` retain checks for previous design revisions. Use the current workflow above as the release gate; retain historical tests for their documented scope rather than interpreting obsolete layout assertions as current approval criteria. Local execution of the current browser scripts requires the pinned Playwright/browser dependencies used by that workflow, with evidence output outside the checkout.
 
 ## Visual design sign-off
 

@@ -6,7 +6,9 @@
   if (!allowedHost || new URLSearchParams(location.search).get('review') !== '1' || window.BambuReviewStudio) return;
 
   const VERSION = 1;
-  const STORAGE_KEY = 'bambu-website-review-v1';
+  const REVIEW_ROUND = 'final-20261209';
+  const STORAGE_KEY = 'bambu-website-review-v1-' + REVIEW_ROUND;
+  const PREVIOUS_STORAGE_KEY = 'bambu-website-review-v1';
   const MAX_FILE = 1800000;
   const MAX_PACK = 9000000;
   const route = normalisePath(location.pathname);
@@ -37,6 +39,7 @@
   const textBlock = 'h1,h2,h3,h4,h5,h6,p,figcaption,blockquote,li,dt,dd,address';
   let recoveryRaw = null;
   let state = readState();
+  const previousReview = readPreviousReview();
   let selected = null;
   let picking = false;
   let originalView = false;
@@ -154,7 +157,7 @@
     if (!input || input.site !== 'bambu-website' || input.version !== VERSION || !input.items || typeof input.items !== 'object' || Array.isArray(input.items)) throw new Error('Choose a BAMBU review JSON file (version 1).');
     const pairs = Object.entries(input.items);
     if (pairs.length > 800) throw new Error('This review contains too many items.');
-    const clean = {version: VERSION, site: 'bambu-website', updatedAt: new Date().toISOString(), items: Object.create(null)};
+    const clean = {version: VERSION, site: 'bambu-website', round: REVIEW_ROUND, updatedAt: new Date().toISOString(), items: Object.create(null)};
     for (const [key, item] of pairs) {
       if (!item || ['__proto__', 'prototype', 'constructor'].includes(key) || !/^[a-z0-9_/:.%-]{1,900}$/i.test(key) || !['text', 'image', 'background', 'graphic', 'section', 'site', 'sequence'].includes(item.kind) || typeof item.route !== 'string' || !/^\/(?:[a-z0-9_-]+(?:\/[a-z0-9_-]+)*)?$/i.test(item.route) && item.route !== '*') throw new Error('A review item has an invalid page or type.');
       if (!/^[a-f0-9]{8}$/.test(item.fingerprint) || typeof item.label !== 'string' || item.label.length > 200 || typeof item.selector !== 'string' || item.selector.length > 1500) throw new Error('A review item has invalid metadata.');
@@ -181,7 +184,16 @@
         return parsed;
       }
     } catch { if (raw) recoveryRaw = raw; }
-    return {version: VERSION, site: 'bambu-website', updatedAt: new Date().toISOString(), items: {}};
+    return {version: VERSION, site: 'bambu-website', round: REVIEW_ROUND, updatedAt: new Date().toISOString(), items: {}};
+  }
+  function readPreviousReview() {
+    let raw = null;
+    try {
+      raw = localStorage.getItem(PREVIOUS_STORAGE_KEY);
+      if (!raw) return null;
+      if (new Blob([raw]).size > MAX_PACK) throw new Error('Previous review requires recovery.');
+      return {raw, pack: sanitisePack(JSON.parse(raw))};
+    } catch { return raw ? {raw, pack: null} : null; }
   }
   function persist(message = 'Saved on this device. Export your review to share it.') {
     state.updatedAt = new Date().toISOString();
@@ -416,8 +428,8 @@
     body.replaceChildren();
     if (recoveryRaw !== null) body.append(node('div', {class: 'studio-import-choice'}, [node('p', {text: 'An earlier saved draft could not be opened. Its original contents are still preserved on this device.'}), button('Download the earlier saved draft', () => downloadText(recoveryRaw, 'bambu-review-recovery.json')), button('Replace the unreadable saved draft', () => { recoveryRaw = null; persist('The current review has replaced the unreadable saved draft on this device.'); renderEditor(); })]));
     if (!selected) {
-      body.append(node('div', {class: 'studio-welcome'}, [node('span', {class: 'studio-eyebrow', text: 'Your website, in progress'}), node('h3', {text: 'See it. Try it. Choose it.'}), node('p', {text: 'Select wording, an image, a graphic or a section. Compare options in the actual page, make your own edits and keep the choices you like.'}), button('Select something on the page', () => { setPicking(true); }, 'studio-primary'), node('p', {class: 'studio-help', text: 'Or use the item list above. Your choices stay in this preview. Export them when you want to continue in our chat or on another device.'})]));
-      renderSavedItems(); return;
+      body.append(node('div', {class: 'studio-welcome'}, [node('span', {class: 'studio-eyebrow', text: 'Your final review'}), node('h3', {text: 'One final look.'}), node('p', {text: 'Review the latest website. Select wording, an image, a graphic or a section, compare options and save your final tweaks.'}), button('Select something on the page', () => { setPicking(true); }, 'studio-primary'), node('p', {class: 'studio-help', text: 'New choices are kept in this final review. Export them when you want to continue in our chat or on another device.'})]));
+      renderPreviousReview(); renderSavedItems(); return;
     }
     const entry = selected; const item = matchingItem(entry); const value = currentValue(entry);
     body.append(node('div', {class: 'studio-selection-heading'}, [node('span', {class: 'studio-eyebrow', text: ({text: 'Wording', image: 'Image', background: 'Background image', graphic: 'Graphic', section: 'Section design', site: 'Website-wide design', sequence: 'Rotating headline wording'}[entry.kind]) + (entry.shared ? ' · shared ' + entry.shared : '')}), node('h3', {text: entry.label}), node('span', {class: 'studio-decision', text: item?.decision === 'chosen' ? 'Chosen for the next version' : item ? 'Draft choice' : 'Current website'})]));
@@ -503,6 +515,22 @@
     }
     body.append(list);
   }
+  function renderPreviousReview() {
+    if (!previousReview) return;
+    const total = previousReview.pack ? Object.keys(previousReview.pack.items).length : null;
+    const details = node('details', {class: 'studio-details studio-previous-review'}, [
+      node('summary', {text: 'Previous review' + (total === null ? ' · recovery copy' : ' · ' + total + ' saved item' + (total === 1 ? '' : 's'))}),
+      node('p', {text: previousReview.pack ? 'Your earlier choices and requests are kept here. They do not change this final review.' : 'The earlier review could not be opened. Its original file is preserved and can still be exported.'}),
+      button('Export previous review', () => { downloadText(previousReview.raw, 'bambu-website-previous-review.json'); notice('Previous review exported with every saved item. Your final review is unchanged.'); })
+    ]);
+    details.addEventListener('toggle', () => {
+      if (!details.open || !previousReview.pack || details.querySelector('textarea')) return;
+      const preview = node('textarea', {rows: 8, readonly: '', 'aria-label': 'Previous review contents'});
+      preview.value = briefText(previousReview.pack, 'BAMBU previous website review');
+      details.append(field('Earlier choices and requests', preview));
+    });
+    body.append(details);
+  }
   function setOpen(value) {
     open = value; panel.hidden = !value;
     shadow.querySelector('.studio-launcher').hidden = value;
@@ -543,16 +571,16 @@
   function downloadReview() {
     const text = JSON.stringify(state, null, 2);
     if (new Blob([text]).size > MAX_PACK) { notice('The review exceeds the portable limit and could not be exported. Your saved draft is unchanged.'); return; }
-    downloadText(text, 'bambu-website-review-' + new Date().toISOString().slice(0, 10) + '.json');
+    downloadText(text, 'bambu-website-final-review-' + new Date().toISOString().slice(0, 10) + '.json');
     notice('Review exported. Add the JSON file to our chat to share choices, wording, images and requests.');
   }
   function downloadText(text, filename) {
     const url = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
     const a = node('a', {href: url, download: filename}); shadow.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
-  function briefText() {
-    const lines = ['BAMBU website review', 'Draft decisions only. Production deployment requires separate approval.', ''];
-    for (const item of Object.values(state.items)) {
+  function briefText(pack = state, title = 'BAMBU website final review') {
+    const lines = [title, 'Draft decisions only. Production deployment requires separate approval.', ''];
+    for (const item of Object.values(pack.items)) {
       lines.push((item.decision === 'chosen' ? 'CHOSEN' : 'DRAFT') + ' · ' + item.label, 'Page: ' + (item.route === '*' ? 'Shared website element' : item.route));
       if (item.kind === 'text') lines.push('Wording: ' + item.value.parts.join(' '));
       else if (item.kind === 'sequence') lines.push('Rotating words: ' + item.value.words.join(', '));
@@ -562,7 +590,7 @@
       if (item.options.length) lines.push('Saved alternatives: ' + item.options.map(x => x.label).join(', '));
       lines.push('');
     }
-    if (!Object.keys(state.items).length) lines.push('No choices saved yet.');
+    if (!Object.keys(pack.items).length) lines.push('No choices saved yet.');
     return lines.join('\n');
   }
   async function copyBrief() {
@@ -599,7 +627,7 @@
     highlight = node('div', {class: 'studio-highlight', hidden: '', 'aria-hidden': 'true'}); shadow.append(highlight);
     const launcher = button('Preview studio', () => { setOpen(true); shadow.querySelector('.studio-close').focus(); }, 'studio-launcher', {'aria-label': 'Open the BAMBU website preview studio'}); shadow.append(launcher);
     panel = node('aside', {class: 'studio-panel', 'aria-label': 'BAMBU website preview studio', hidden: ''});
-    const title = node('div', {class: 'studio-title'}, [node('span', {class: 'studio-eyebrow', text: 'BAMBU / IN PROGRESS'}), node('h2', {text: 'Preview studio'})]);
+    const title = node('div', {class: 'studio-title'}, [node('span', {class: 'studio-eyebrow', text: 'BAMBU / FINAL REVIEW'}), node('h2', {text: 'Preview studio'})]);
     panel.append(node('header', {class: 'studio-header'}, [title, button('×', () => setOpen(false), 'studio-close', {'aria-label': 'Close preview studio'})]));
     count = node('p', {class: 'studio-count'});
     panel.append(node('div', {class: 'studio-context'}, [node('p', {'data-storage': '', text: 'Saved on this device · export to share'}), count]));
@@ -657,6 +685,7 @@
   }
   window.BambuReviewStudio = Object.freeze({
     version: VERSION,
+    round: REVIEW_ROUND,
     open: () => host && setOpen(true),
     registerAssets: items => { if (!Array.isArray(items)) return; items.slice(0, 100).forEach(item => addAsset(item?.src, item?.label)); if (selected) renderEditor(); },
     getReview: () => clone(state),

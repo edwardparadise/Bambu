@@ -54,3 +54,11 @@ Use the official Cult storefront photo on About; group site leadership with the 
 ## 9 December 2026 — submitted review 04
 
 The 81-entry export repeats Review 03 exactly before adding four entries, mapped in `reviews/2026-12-09-founder-review-04.md`. Keep the explicit Directors' career-experience introduction above the organisation logos, with light grammar corrections. On About, align the heading's scale/weight/tracking with the Services opening while preserving Manrope, the two-part wording, terracotta accent and sketch; give the larger title sufficient desktop width. Make only the requested DESIGN & CONSTRUCTION kicker black. Nico's account now names in-house teams and specialist subcontractors and uses the founder's Bambu capitalisation. These decisions do not reopen prior selections, service withdrawal, provenance or production approval.
+
+## 9 December 2026 — production authorisation and final review
+
+Ed now expressly requests the reviewed website to be made live and a new Preview Studio round for final tweaks. This supersedes the earlier lack of production approval for this release's checked scope; quality gates still apply. Preserve Access/security settings, original assets and rollback references. Later Studio decisions remain drafts, not automatic production instructions. The duplicate `Pasted text(7).txt` is byte-identical to Review 04's 81-entry file (SHA-256 `27f88d4c285452037f6f930fbbb6cbdfdf854579b4e215ce28695543ebd4eb26`), so do not replay old choices.
+
+Use the stable final-round key `bambu-website-review-v1-final-20261209`. Keep the earlier `bambu-website-review-v1` data untouched and expose a read-only earlier brief and full original JSON export. Do not auto-apply archived choices. Retain explicit v1 imports, current-round persistence and the production-host guard, including `?review=1`.
+
+The requested A/U exterior relationship is already exact under 180-degree rotation and translation; keep the existing geometry and separate A crossbar. Preserve the homepage logo animation. Nico and the team will provide updated photographs later; do not fabricate replacements. Release preparation and verified/pending gates are recorded in `RELEASE-20261209.md`.

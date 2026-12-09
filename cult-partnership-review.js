@@ -165,8 +165,6 @@
     status.hidden = false;
   });
 
-  // The existing source image is assembled lazily; no product asset is replaced here.
-  (()=>{const img=document.querySelector('[data-large-lamp]');if(img){let started=false;const load=async()=>{if(started)return;started=true;try{const parts=await Promise.all(Array.from({length:8},(_,i)=>fetch('/assets/cult-partnership/lamp-'+(i+1)+'.bin').then(r=>{if(!r.ok)throw Error('Image part unavailable');return r.arrayBuffer()})));const url=URL.createObjectURL(new Blob(parts,{type:'image/png'}));img.addEventListener('load',()=>URL.revokeObjectURL(url),{once:true});img.src=url}catch(e){img.alt='houseof cordless table lamp — image unavailable; view product for details';}};if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:'200px'});o.observe(img)}else load()}})();
   // The local preview becomes available only after all handlers are installed.
   previewSubmit.disabled = false;
 })();

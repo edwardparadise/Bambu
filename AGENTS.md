@@ -8,7 +8,9 @@ GitHub is the permanent source of truth for website development. Company documen
 
 ## Authorisation and releases
 
-Routine reversible website development, isolated testing and the existing protected review preview are authorised. Production deployment, expenditure, security/access changes and destructive operations require explicit founder approval. Do not use generic `wrangler deploy`: the repository configuration names the production Worker. Use the existing branch preview configuration and an exact tested commit for an authorised preview build.
+Routine reversible website development, isolated testing and the existing protected review preview are authorised. Production deployment, expenditure, security/access changes and destructive operations require explicit founder approval. Ed's 9 December instruction expressly authorises the production release recorded in `docs/RELEASE-20261209.md`; do not request that same approval again for its checked scope. Later Studio tweaks remain drafts and need a new release decision. The approval does not include security/Access changes or waive release gates.
+
+Use the existing branch preview configuration and an exact tested commit for preview builds. For the authorised production release, verify the production target and use its existing release workflow after the gates pass. Do not run a generic `wrangler deploy` command against an unverified target; the repository configuration names the production Worker. Preserve the documented production source/version rollback references.
 
 Do not weaken Cloudflare Access to obtain a screenshot. A hostname gate or `noindex` directive is not authentication. Keep draft editing local to the reviewer's browser unless a separate authenticated persistence service is approved. Do not send messages, publish enquiries or contact external parties without authorisation.
 
@@ -17,6 +19,8 @@ Do not weaken Cloudflare Access to obtain a screenshot. A hostname gate or `noin
 Use professional British English. Current approved Signature Blue is `#29AAE1`; readable links on paper use `#28566A`. Warm paper is `#F4F3EE`, bronze `#B89B68`, terracotta `#AA4850`, slate `#34464A`. Preserve the original wordmark, the approved homepage logo movement and the restrained colour-edge discipline treatment.
 
 The founder has requested a preview/select/edit process for wording, imagery and design throughout the website. A draft choice is not a production approval. Keep original options available and make saving, export, comparison and undo understandable.
+
+The final Studio round is `final-20261209`. Keep its stable storage key so later tweaks persist. Earlier review data must remain untouched, read-only and fully exportable; do not auto-apply it to the final round. Studio must stay inactive on production, including `?review=1`.
 
 Illustration figures remain minimal: no eyes, eyebrows, mouth or expressions. The later 9 December founder review explicitly permits a subtle nose outline on each of the three materials-workshop figures, superseding the earlier no-nose instruction for that illustration only. Preserve the left figure's Ed-inspired hair, head and beard outline, original artwork and provenance.
 
@@ -32,4 +36,4 @@ The site is static HTML/CSS/JavaScript with a sizeable existing style cascade. P
 
 Update the development register, handover, decisions, roadmap and testing records after meaningful milestones. Record exact branches/commits, tests actually run, deployment evidence, known limitations and the next executable action. Source checks do not prove rendered acceptance.
 
-Run proportionate behavioural and security checks for interactive features. Existing static release checks are documented in README and `docs/TESTING.md`; compare failures with the verified baseline before attributing them to a new change. Production remains blocked by unresolved release gates. Use actual browser evidence for visual sign-off, and never claim a physical phone test from viewport emulation.
+Run proportionate behavioural and security checks for interactive features. Current release gates are documented in README, `.github/workflows/site-quality.yml` and `docs/TESTING.md`; distinguish historical failures from current results. The 9 December preparation audit has zero static errors and 22 passing Studio tests, while the exact candidate's browser CI and deployment checks remain pending. Production remains blocked by unresolved release gates even where approval is recorded. Use actual browser evidence for visual sign-off, and never claim a physical phone test from viewport emulation.
