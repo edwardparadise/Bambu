@@ -130,6 +130,11 @@ html.bambu-paper-home body main#main.bambu-home .paper-process-step .paper-stage
 /* Signature Blue on charcoal keeps the founder's experience highlight readable. */
 html.bambu-paper-home body main#main.bambu-home .why-drawing-reason .bambu-experience-years {
  --experience-blue:#29AAE1;
+ display:inline!important;
+ width:auto!important;
+ margin:0!important;
+ font:inherit!important;
+ letter-spacing:inherit!important;
  color:var(--experience-blue)!important;
  background:#202123!important;
  padding:.05em .28em;

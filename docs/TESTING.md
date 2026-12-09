@@ -113,3 +113,9 @@ The Journal source mismatch is resolved by reconciling the stale template with t
 Cult’s local enquiry now also fails closed if JavaScript does not initialise: submit is disabled until all handlers are ready, local controls have no submission names, and native validation is checked before rendering. Focused checks verified zero FormData fields, no enabled fallback submission, invalid-input rejection, safe text rendering and no enquiry network/storage operations.
 
 Whitespace checks cover implementation and documentation edits. The verbatim submitted-text file intentionally retains its original trailing spaces and is excluded from that formatting check; its bytes match the uploaded attachment.
+
+## Review 03 rendered check and small correction
+
+The first application build (`86c5a58`) passed focused actual-browser checks of Cult shell/Studio/filter/shortlist/local enquiry, Team mouse/keyboard controls, About grouping/photo, Approach compact cards/Open Book and hover contrast, all three retired-route destinations, Services images, case tabs, audience images and Journal wording. The initial Cult mouse activation coincided with scrolling; stable native Enter produced the complete local preview. No source defect or outgoing request was indicated.
+
+Rendered homepage inspection found that an older generic `strong` rule made the new “30 years” emphasis a full-width block at 31 px. A narrow override restores inline display and inherited font/spacing while retaining Signature Blue on charcoal. The homepage stylesheet query is advanced to `founder-review-20261209e`; this correction requires a new exact-commit protected build and final visual check.
