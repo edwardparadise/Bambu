@@ -752,3 +752,19 @@ let choice='multi';if(allowed){try{choice=sessionStorage.getItem('bambu-footer-r
 if(!['multi','plain','none'].includes(choice))choice='multi';root.dataset.footerReview=choice;
 if(allowed){const panel=document.createElement('details');panel.className='bambu-palette-review';panel.innerHTML='<summary>Footer review</summary><p style="font-size:.75rem;margin:0 0 .4rem">Signature Blue approved · #29AAE1</p><div class="bambu-footer-review-samples"></div>';const samples=panel.querySelector('.bambu-footer-review-samples');for(const [value,title] of [['multi','Multicolour'],['plain','Bronze only'],['none','No line']]){const b=document.createElement('button');b.type='button';b.dataset.footerOption=value;const span=document.createElement('span');span.setAttribute('aria-hidden','true');b.append(span,document.createTextNode(title));b.setAttribute('aria-pressed',String(value===choice));b.addEventListener('click',()=>{root.dataset.footerReview=value;for(const x of samples.children)x.setAttribute('aria-pressed',String(x.dataset.footerOption===value));try{sessionStorage.setItem('bambu-footer-review',value)}catch{}});samples.append(b)}document.body.append(panel)}
 })();
+
+
+/* Founder preview studio: draft controls are never loaded on production. */
+(() => {
+  const allowed = /^review-[a-z0-9-]+\.edwardparadise\.workers\.dev$/i.test(location.hostname) || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  if (!allowed || new URLSearchParams(location.search).get('review') !== '1') return;
+  const mountStudio = () => {
+    if (document.querySelector('script[data-bambu-review-studio]')) return;
+    const script = document.createElement('script');
+    script.src = '/bambu-review-studio.js?v=20261209a';
+    script.dataset.bambuReviewStudio = 'true';
+    document.head.append(script);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountStudio, { once: true });
+  else mountStudio();
+})();

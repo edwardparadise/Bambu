@@ -1,0 +1,23 @@
+# Website decisions
+
+## 9 December 2026 — interactive founder review
+
+Ed requested the preview-and-select interaction for all website wording, images, layouts and graphic designs, including the ability to request more options and edit content personally.
+
+Implement a preview-only studio across the existing static routes. It must support plain-text edits preserving markup, image choices and local uploads, scoped design choices, original comparison, undo, notes for further options, and portable export/import of drafts. Show clearly that drafts are saved on the current device. A request for alternatives creates a review brief; it must not pretend to call AI or send a message automatically. Committing accepted content and production publication remain distinct steps.
+
+Use the established protected Cloudflare preview. No authentication, access policy, production environment or paid service change is authorised by this request. The script's host/query gate is an additional activation boundary, not an access control.
+
+## 9 December 2026 — faceless Ed-inspired materials sketch
+
+Ed likes the coloured materials-meeting option and requested that the person on the left resemble him more, with no faces. The existing `ed-paradise.webp` portrait is explicitly paired with Ed Paradise in `team.html` and was used as an appearance reference. The image edit changes the left figure's swept-back hair, head silhouette and beard outline; all three faces remain featureless. The bronze ring pendant, olive chairs, materials and clear tabletop are retained.
+
+New candidate: `assets/process/bambu/materials-workshop-ed-faceless.webp` (1448 × 1086). The preceding coloured scene is preserved as `materials-workshop-colour-option.webp`. The original `materials-selection.webp` and historical `materials-selection-retouched.svg` are also retained. The earlier SVG overlay was only source-checked; it must not be described as visually accepted. The new candidate becomes the Approach preview opening, with earlier images available as alternatives.
+
+## Previously approved decisions
+
+Signature Blue `#29AAE1`, readable link blue `#28566A`, restrained discipline colour edges and existing typography/wordmark remain defaults. See `SIGNATURE-CULT-20261209.md`, `PALETTE-TEAM-IMPLEMENTATION-20261209.md` and the development register for provenance and earlier decisions. New review options do not silently supersede these approvals.
+
+## 9 December 2026 — animated homepage wording
+
+The rotating homepage words need a dedicated review list, because the animation replaces the displayed text node. The preview studio edits a validated list of 1–40 words and the visible static headline separately. The ticker pauses while the studio is open, resumes when closed, and synchronises the accessible sentence after review edits. Outside allowed preview mode it preserves the approved twenty words, five accent colours, 3500 ms hold, 165 ms fade, hidden-tab pause and reduced-motion behaviour.
