@@ -170,9 +170,13 @@ def check_approach_cards(p,width):
         for(const label of card.querySelectorAll(':scope > span,:scope > strong')){
           const style=getComputedStyle(label),range=document.createRange();range.selectNodeContents(label);
           const lines=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0);
-          detail.labels.push({text:label.textContent,clientWidth:label.clientWidth,scrollWidth:label.scrollWidth,lines:lines.map(rect)});
+          detail.labels.push({text:label.textContent,clientWidth:label.clientWidth,scrollWidth:label.scrollWidth,
+            clientHeight:label.clientHeight,scrollHeight:label.scrollHeight,overflowY:style.overflowY,lines:lines.map(rect)});
           if(!lines.length||style.display==='none'||style.visibility!=='visible'||Number(style.opacity)===0)issue('Service text is not visible',{text:label.textContent});
-          if(label.scrollWidth>label.clientWidth+tolerance||label.scrollHeight>label.clientHeight+tolerance)issue('Service text overflows its text box',{text:label.textContent});
+          // Font ink may extend beyond a tight line box without being clipped.
+          // Its complete rendered bounds still have to fit the card below.
+          const clipsVertically=['hidden','clip','auto','scroll'].includes(style.overflowY);
+          if(label.scrollWidth>label.clientWidth+tolerance||(clipsVertically&&label.scrollHeight>label.clientHeight+tolerance))issue('Service text overflows its text box',{text:label.textContent});
           for(const line of lines){
             if(!inside(line,box))issue('Rendered text is clipped by the card',{text:label.textContent,line:rect(line)});
             if(arrowBox&&overlaps(line,arrowBox))issue('Rendered text overlaps the link arrow',{text:label.textContent,line:rect(line)});
