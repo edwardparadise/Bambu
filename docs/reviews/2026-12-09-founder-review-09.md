@@ -6,7 +6,7 @@ On 9 December 2026, Ed requested final colour, footer-header and mobile-menu ref
 
 The verified repository starting checkpoint is `b8f52ad600944561cc185c69f75aac91dc388738`, “Record verified Review 08 audience release and deployment diagnostics [skip ci]”. The previously deployed application is Review 08, `234b7dc2da761398b363cea2dc85ae332d6fca05`, through PR #65, with application tree `218d6fcaff0d99a55fb8c13dd6ae7891e45a6afb`. Its release evidence is in `../RELEASE-REVIEW08-20261209.md`. The preceding audience-image, caption and interaction changes were already live when this request arrived.
 
-This receipt records Review 09's request, implementation decisions and current verification state. Local implementation and source/JavaScript checks are complete. Exact-candidate CI, actual hosted acceptance and production deployment of Review 09 are **pending** at this checkpoint. Previous release results do not establish acceptance of this change.
+This receipt preserves Review 09's request and implementation decisions. The initial prepared verification notes below are historical; Review 09 is now deployed and verified as application `3771bfda877b3fb2041a462e287d1bd4e159d63a` through PR #66. See the release outcome at the end and `../RELEASE-REVIEW09-20261209.md` for exact observed evidence.
 
 ## Exact submitted request
 
@@ -81,3 +81,11 @@ The main bare and www website stays public. The base Worker hostname, Worker pre
 2. Combine exact-candidate portrait and short-landscape browser checks with actual hosted inspection, including email visibility while scrolling, keyboard operation, the footer hamburger and both experience colours. Record emulation and physical-device limits accurately.
 3. Promote the verified candidate under the existing deployment authority, confirm the public main and www site serve it, and retain the previous release as the rollback reference.
 4. Append the observed release evidence and update the permanent handover, development register and testing records. Until those observations are recorded, Review 09's production status remains pending.
+
+## Observed release outcome
+
+The scoped addition is deployed through PR #66 as exact tested application `3771bfda877b3fb2041a462e287d1bd4e159d63a`, tree `359a55cbb19fa86e405ed4d0e7c4d2ab630a50ae`, identical to tested merge reference `aa18227fe726a3816e21b16773810a6a5f5c0cf8`. Quality run `48313593613` passes static/22 Studio, Chromium/WebKit 138 each and 405 cross-engine checks. Audience run `48313593539` passes 12 cases. The reported short-landscape email/navigation regression passes in both engines.
+
+Production build `1c363b49-11f3-4e8f-9fc0-18e2b6a3ca4a` succeeded at 20:41:22.604 Bangkok, 9 December 2026. Deployment `70352fef-75b3-4dd7-945a-e84d4d9c9f69` serves version `a7b31d1a-5c9b-4151-b5ce-88fbe2a61b39` at 100%. Actual preview/public checks confirm matching dark inline text, correct brand assets, removed footer header rule, retained menu control, visible single-line mailto email, intact links and Escape/focus restoration. All 47 changed public files match anonymously on each of bare main and www. Protected Preview Studio remains available and no saved choices were reset.
+
+The separate automatic post-main workflow passes all source/browser jobs; its strict HTML file comparison fails with added Cloudflare analytics markup in the three diagnostic samples. The release evidence records this inherited checker limitation separately from the independent changed-file match, without claiming the overall push run is green. Physical-device testing is not claimed. No more founder instruction was needed for these already authorised corrections.

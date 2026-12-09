@@ -1,0 +1,814 @@
+{
+  "review": "09",
+  "date": "2026-12-09",
+  "timezone": "Asia/Bangkok",
+  "status": "deployed_and_verified; independent_changed_files_match; post_main_strict_HTML_comparison_failed_provider_analytics",
+  "repository": "edwardparadise/Bambu",
+  "branch": "review/founder-completion-audit-20261209",
+  "source": {
+    "baseline": "b8f52ad600944561cc185c69f75aac91dc388738",
+    "application": "3771bfda877b3fb2041a462e287d1bd4e159d63a",
+    "tree": "359a55cbb19fa86e405ed4d0e7c4d2ab630a50ae",
+    "tested_merge_reference": "aa18227fe726a3816e21b16773810a6a5f5c0cf8",
+    "merge_tree_matches": true,
+    "pr": 66,
+    "pr_merged_utc": "2026-12-09T13:40:35Z"
+  },
+  "ci": {
+    "quality_run": 48313593613,
+    "audience_run": 48313593539,
+    "static": {
+      "job": 148336940067,
+      "conclusion": "success",
+      "html": 46,
+      "css": 74,
+      "studio_tests": 22
+    },
+    "chromium": {
+      "job": 148337344665,
+      "conclusion": "success",
+      "expected_checks": 138,
+      "checks": 138
+    },
+    "webkit": {
+      "job": 148337344589,
+      "conclusion": "success",
+      "expected_checks": 138,
+      "checks": 138
+    },
+    "cross_engine": {
+      "job": 148337344528,
+      "conclusion": "success",
+      "expected_checks": 405,
+      "checks": 405
+    },
+    "audience": {
+      "job": 148336938715,
+      "conclusion": "success",
+      "checks": 12
+    },
+    "quality_conclusion": "success",
+    "audience_conclusion": "success",
+    "all_checkout_logs_match_tested_reference": true,
+    "production_comparison_pr": "skipped_as_expected"
+  },
+  "preview": {
+    "url": "https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/",
+    "build": "7e5f66bb-75a9-4189-9382-2e135d528a8f",
+    "outcome": "success",
+    "completed_utc": "2026-12-09T13:33:59.154Z",
+    "deployment": "b78d5b47-f391-4f7c-9549-5397f230c201",
+    "deployment_number": 16,
+    "tag": "3771bfd",
+    "observations": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "inline_experience_rgb": [
+        31,
+        31,
+        33
+      ],
+      "sentence_rgb": [
+        31,
+        31,
+        33
+      ],
+      "canonical_logos_loaded": 2,
+      "cache_version": "review09-20261209",
+      "footer_header_after_display": "none",
+      "footer_header_after_content": "none",
+      "footer_hamburger_target": [
+        48,
+        48
+      ],
+      "horizontal_overflow": false,
+      "menu_email": {
+        "text": "hello@bambuinteriors.co.uk",
+        "href": "mailto:hello@bambuinteriors.co.uk",
+        "colour_rgb": [
+          41,
+          170,
+          225
+        ],
+        "position": "sticky",
+        "target_rect": {
+          "x": 920,
+          "y": 70,
+          "width": 214.953125,
+          "height": 44
+        },
+        "text_lines": 1,
+        "centre_unobscured": true
+      },
+      "primary_links": 9,
+      "escape_closes": true,
+      "focus_restored_to": "Open menu",
+      "retained_page_scroll_y": 4805,
+      "about_fourth_principle": {
+        "background_rgb": [
+          41,
+          170,
+          225
+        ],
+        "text_rgb": [
+          32,
+          33,
+          35
+        ],
+        "all_child_text_inherits": true,
+        "visually_checked": true
+      }
+    },
+    "studio": {
+      "url": "https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/?review=1",
+      "heading_visible": true,
+      "export_control_visible": true,
+      "drafts_modified": false
+    }
+  },
+  "production": {
+    "status": "deployed_and_verified",
+    "previous_application": "234b7dc2da761398b363cea2dc85ae332d6fca05",
+    "previous_deployment": "89819f69-42f2-4b42-9531-c9d67350b4cc",
+    "rollback_version": "b9eb557d-7481-40b8-8fcd-09bdfa4d38f6",
+    "application": "3771bfda877b3fb2041a462e287d1bd4e159d63a",
+    "tree": "359a55cbb19fa86e405ed4d0e7c4d2ab630a50ae",
+    "build": "1c363b49-11f3-4e8f-9fc0-18e2b6a3ca4a",
+    "build_outcome": "success",
+    "build_completed_utc": "2026-12-09T13:41:22.604Z",
+    "deployment": "70352fef-75b3-4dd7-945a-e84d4d9c9f69",
+    "deployment_created_utc": "2026-12-09T13:41:20.108266Z",
+    "version": "a7b31d1a-5c9b-4151-b5ce-88fbe2a61b39",
+    "version_number": 687,
+    "traffic_percent": 100,
+    "public_url": "https://bambuinteriors.co.uk/",
+    "observations": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "inline_experience_rgb": [
+        31,
+        31,
+        33
+      ],
+      "sentence_rgb": [
+        31,
+        31,
+        33
+      ],
+      "review09_styles_loaded": true,
+      "canonical_signature_logo_images_decoded": 2,
+      "footer_header_after_display": "none",
+      "footer_hamburger_target": [
+        48,
+        48
+      ],
+      "horizontal_overflow": false,
+      "studio_controls": 0,
+      "menu_email": {
+        "text": "hello@bambuinteriors.co.uk",
+        "href": "mailto:hello@bambuinteriors.co.uk",
+        "colour_rgb": [
+          41,
+          170,
+          225
+        ],
+        "position": "sticky",
+        "target_rect": {
+          "x": 920,
+          "y": 70,
+          "width": 214.953125,
+          "height": 44
+        },
+        "text_lines": 1,
+        "centre_unobscured": true
+      },
+      "primary_links": 9,
+      "escape_closes": true,
+      "focus_restored_to": "Open menu",
+      "retained_page_scroll_y": 4805
+    }
+  },
+  "limits": [
+    "CI viewport emulation is not a physical-device test.",
+    "No live email was sent.",
+    "Known inherited strict CI HTML comparison issue with provider-added analytics remains separately reported."
+  ],
+  "preserved": {
+    "main_public": true,
+    "preview_access_unchanged": true,
+    "space_access_unchanged": true,
+    "studio_storage_namespace": "final-20261209",
+    "drafts_reset": false,
+    "original_assets_preserved": true
+  },
+  "anonymous_changed_file_comparisons": [
+    {
+      "base": "https://bambuinteriors.co.uk/",
+      "application": "3771bfda877b3fb2041a462e287d1bd4e159d63a",
+      "baseline": "b8f52ad600944561cc185c69f75aac91dc388738",
+      "checked_utc": "2026-12-09T13:42:18.944240+00:00",
+      "authentication": "anonymous_no_cookies",
+      "comparison": "existing_exact_byte_checker_unchanged",
+      "count": 47,
+      "matched": 47,
+      "files": [
+        {
+          "path": "about.html",
+          "matched": true,
+          "source_sha256": "3022471553c7b7a7d08e42d58aee398a49acfdae0f550900531129752b1c7da1"
+        },
+        {
+          "path": "agents.html",
+          "matched": true,
+          "source_sha256": "28185b06e7f854c709f6c66c79b9f459b17eaa629dc252ea4669276b0d5d8ce6"
+        },
+        {
+          "path": "approach.html",
+          "matched": true,
+          "source_sha256": "74a10d16b5a7e37444e163ca81186d172aefecf15ce935005a5af7a8c824edd8"
+        },
+        {
+          "path": "assets/brand/bambu-b-signature-32.png",
+          "matched": true,
+          "source_sha256": "ed9b90096fe08e32960a002ae8e34e67508d5545e410c3c2755e5c10a2efe0ee"
+        },
+        {
+          "path": "av-technology.html",
+          "matched": true,
+          "source_sha256": "52a91468b9709a64fd1eeb9c5e716b56873ca97b47121ab9390e738a4e82d8e7"
+        },
+        {
+          "path": "bambu-connect.js",
+          "matched": true,
+          "source_sha256": "ba402275aa501d708860d1aba8d4ab2b3bf03c00234b0b600847624d9bd353e9"
+        },
+        {
+          "path": "bambu-home-review-20261204.js",
+          "matched": true,
+          "source_sha256": "df6ff22a31fd24d36edceec32cb7b501f43dd5ae8c7730cc0814fcd4acb530ec"
+        },
+        {
+          "path": "brand-review.html",
+          "matched": true,
+          "source_sha256": "e539cee430f3a182c05945a1bb9045c291f5406bbf1df5def492c71607503594"
+        },
+        {
+          "path": "case-studies.html",
+          "matched": true,
+          "source_sha256": "660bdd2322b2671055ad67dff6b056b9f15b435d278580b9b600ff1ee814d5b5"
+        },
+        {
+          "path": "commercial-fit-out.html",
+          "matched": true,
+          "source_sha256": "0a45bbdd52e0546f926d17be7846b9449a15fd20a6c0f76a0ca6487da70636df"
+        },
+        {
+          "path": "construction-management.html",
+          "matched": true,
+          "source_sha256": "0ae7a2408c31e00995af28bdeb99105539a3773d13ab549eda8163a588d29baf"
+        },
+        {
+          "path": "contact.html",
+          "matched": true,
+          "source_sha256": "6886824e2d6c229dc42aea091ba8f8808282c34e4b2cbb78830e536fc3ee1d3a"
+        },
+        {
+          "path": "feasibility.html",
+          "matched": true,
+          "source_sha256": "acc62fc974ead16cee09097b124ff2c019a09dc6b135cab97cf0a2bfa64110d0"
+        },
+        {
+          "path": "feature-home-chapters.css",
+          "matched": true,
+          "source_sha256": "3d09dd8a92e7529706f1665529761a2072f659cdab5650e632aabf6f96ad1c1b"
+        },
+        {
+          "path": "feature-why-bambu.css",
+          "matched": true,
+          "source_sha256": "9ef1b9fa053ce5a71908f74922af9c2cffcee408f9978ba827ea7b626a596770"
+        },
+        {
+          "path": "fit-out-guide.html",
+          "matched": true,
+          "source_sha256": "097baf4fce6b2b60165425673a2cf07ebfad2d86ad01fb4c10ffca7ff01ff1fb"
+        },
+        {
+          "path": "fitout-readiness.html",
+          "matched": true,
+          "source_sha256": "1396a9364a321d383acffa584c59d052abf751fef14ee7f6a893c75dd94677d1"
+        },
+        {
+          "path": "flexible-workspace.html",
+          "matched": true,
+          "source_sha256": "a3248df65fd4ce5155a55bea10bdebd0c77efc704bce5907fc1900fe95ac5f1f"
+        },
+        {
+          "path": "furniture-ff-e.html",
+          "matched": true,
+          "source_sha256": "67172f79b828b1a25d6c5501ae12541a788db48e2b6d82c65f124a1ae7015a03"
+        },
+        {
+          "path": "furniture-partnership.html",
+          "matched": true,
+          "source_sha256": "7f00324fc8af8aaf4601cf7c2bc642eba4d4e7b296c6fbc4efb07753998ee5fe"
+        },
+        {
+          "path": "index.html",
+          "matched": true,
+          "source_sha256": "56408c2d448928c446ed8fad3cd74ef115271566b2cdb352f0c5d28a34a4dcf9"
+        },
+        {
+          "path": "journal-higher-risk-buildings.html",
+          "matched": true,
+          "source_sha256": "ec5eafb95294629de0e9147795383444b3ece884a3f53329788a193f501b3949"
+        },
+        {
+          "path": "journal-introducing-bambu.html",
+          "matched": true,
+          "source_sha256": "d29e2326248b928000bda937d58afc967e88e2f519d54e599d03074750785b58"
+        },
+        {
+          "path": "journal-materials-in-use.html",
+          "matched": true,
+          "source_sha256": "1c88e177ab3bf98db03de1ee08166edd605f7c967b6fd12de8fd89ad2e14da65"
+        },
+        {
+          "path": "journal.html",
+          "matched": true,
+          "source_sha256": "f10910efaac2703cbe6b1c6859e7176d671752ce7e5ced13d330d265541022b3"
+        },
+        {
+          "path": "landlord-readiness.html",
+          "matched": true,
+          "source_sha256": "4798a7783529251ba2f6f7cd1a929da192d39f91b91359334651b1f8831dfb50"
+        },
+        {
+          "path": "landlord-refurbishment.html",
+          "matched": true,
+          "source_sha256": "138961eb7eee26be94d4374ecb0b41a497e884d0a28287f88fff36acb601df5d"
+        },
+        {
+          "path": "landlords.html",
+          "matched": true,
+          "source_sha256": "a1ed0da5a120db4af2918fe33756294fa2ef666f3643d601eff0075b00fd9462"
+        },
+        {
+          "path": "lease-decision.html",
+          "matched": true,
+          "source_sha256": "9b85f690e9c1be2acaafb75d1aca9864a20b661aae9bc83c88021125f59ce128"
+        },
+        {
+          "path": "licence-to-alter.html",
+          "matched": true,
+          "source_sha256": "31220ce765a317b06a21f36e94c4b31695cf876a0ca49a85d16b84d6d072401e"
+        },
+        {
+          "path": "material-innovation.html",
+          "matched": true,
+          "source_sha256": "e3a71f6e6536ad8606c708919f87a804066782eee2f858b765fa01a4028a072c"
+        },
+        {
+          "path": "materials-lab.html",
+          "matched": true,
+          "source_sha256": "93f35e62b11d6711edab3856b40bec956bd2e66014195c64b0ab081d0a691f52"
+        },
+        {
+          "path": "office-refurbishment.html",
+          "matched": true,
+          "source_sha256": "3f0556429e5b9053b7b6658b335af05d3398b8a12b9299ca4d57ec88c5c2b46b"
+        },
+        {
+          "path": "office-relocation.html",
+          "matched": true,
+          "source_sha256": "a3f17da395cff63253433bd256b3bc1550b57c3249b0615df422d2d7422ed545"
+        },
+        {
+          "path": "operators.html",
+          "matched": true,
+          "source_sha256": "f7f8d08211fb213570c924d82dcf740a57edcd34da047de492f884743bee4863"
+        },
+        {
+          "path": "privacy.html",
+          "matched": true,
+          "source_sha256": "b16a36b60bd94cbac7b43af5c9ff5c8eeb677a21714d691f9f8d7f73ddceff0e"
+        },
+        {
+          "path": "project-budgeting.html",
+          "matched": true,
+          "source_sha256": "4df2f5307f6549ceb6baa7d283d93f95a7b30226eff58927f3ab8fae2e25148b"
+        },
+        {
+          "path": "project-glossary.html",
+          "matched": true,
+          "source_sha256": "9bfe9765314267978d852d0d7f15839426c722523a40c17145b106ab66100df5"
+        },
+        {
+          "path": "project-programme.html",
+          "matched": true,
+          "source_sha256": "f6c73edd950ba0e2e3cfb45c226224e49944806f1a4a90d4492880dc77ad025b"
+        },
+        {
+          "path": "services.html",
+          "matched": true,
+          "source_sha256": "be84dab20f0509f1a0bc763aee4028515a61bf2dc58db3de3b3d0a78b13504c4"
+        },
+        {
+          "path": "space-brief.html",
+          "matched": true,
+          "source_sha256": "bc7f4ac189c3ba3e2ab35356ae423a4d5b5df82b22dd0436e74be700b84938cd"
+        },
+        {
+          "path": "style.css",
+          "matched": true,
+          "source_sha256": "b95437cf622e48c9eddd27885c9cefeb01c33a64904dff85d1bcf4cd4b8bef4e"
+        },
+        {
+          "path": "team.html",
+          "matched": true,
+          "source_sha256": "8b6a768f8d00a639827d1f0333b7414934df6d1b70c019ff3f16b72ec59386b6"
+        },
+        {
+          "path": "tenants.html",
+          "matched": true,
+          "source_sha256": "4badab8f2179539a90ab44917781c05b6e8c34c6411750c66966e39bdd1f1f11"
+        },
+        {
+          "path": "who-we-work-with.html",
+          "matched": true,
+          "source_sha256": "97bc1c9ec854144b6663883ebd2c2f6feba6ef389c8a1cc45355d5b37178984f"
+        },
+        {
+          "path": "working-with-bambu.html",
+          "matched": true,
+          "source_sha256": "77d7c8af2a23f4e817d8d2462340f684ba4f8b8300422b55fd3dee4d8d9461bb"
+        },
+        {
+          "path": "workplace-design.html",
+          "matched": true,
+          "source_sha256": "3893f3beeb0114f19765fe8cf18f8ee1f87a5e150ffa5a648eae53bc413fc7d9"
+        }
+      ]
+    },
+    {
+      "base": "https://www.bambuinteriors.co.uk/",
+      "application": "3771bfda877b3fb2041a462e287d1bd4e159d63a",
+      "baseline": "b8f52ad600944561cc185c69f75aac91dc388738",
+      "checked_utc": "2026-12-09T13:42:22.816529+00:00",
+      "authentication": "anonymous_no_cookies",
+      "comparison": "existing_exact_byte_checker_unchanged",
+      "count": 47,
+      "matched": 47,
+      "files": [
+        {
+          "path": "about.html",
+          "matched": true,
+          "source_sha256": "3022471553c7b7a7d08e42d58aee398a49acfdae0f550900531129752b1c7da1"
+        },
+        {
+          "path": "agents.html",
+          "matched": true,
+          "source_sha256": "28185b06e7f854c709f6c66c79b9f459b17eaa629dc252ea4669276b0d5d8ce6"
+        },
+        {
+          "path": "approach.html",
+          "matched": true,
+          "source_sha256": "74a10d16b5a7e37444e163ca81186d172aefecf15ce935005a5af7a8c824edd8"
+        },
+        {
+          "path": "assets/brand/bambu-b-signature-32.png",
+          "matched": true,
+          "source_sha256": "ed9b90096fe08e32960a002ae8e34e67508d5545e410c3c2755e5c10a2efe0ee"
+        },
+        {
+          "path": "av-technology.html",
+          "matched": true,
+          "source_sha256": "52a91468b9709a64fd1eeb9c5e716b56873ca97b47121ab9390e738a4e82d8e7"
+        },
+        {
+          "path": "bambu-connect.js",
+          "matched": true,
+          "source_sha256": "ba402275aa501d708860d1aba8d4ab2b3bf03c00234b0b600847624d9bd353e9"
+        },
+        {
+          "path": "bambu-home-review-20261204.js",
+          "matched": true,
+          "source_sha256": "df6ff22a31fd24d36edceec32cb7b501f43dd5ae8c7730cc0814fcd4acb530ec"
+        },
+        {
+          "path": "brand-review.html",
+          "matched": true,
+          "source_sha256": "e539cee430f3a182c05945a1bb9045c291f5406bbf1df5def492c71607503594"
+        },
+        {
+          "path": "case-studies.html",
+          "matched": true,
+          "source_sha256": "660bdd2322b2671055ad67dff6b056b9f15b435d278580b9b600ff1ee814d5b5"
+        },
+        {
+          "path": "commercial-fit-out.html",
+          "matched": true,
+          "source_sha256": "0a45bbdd52e0546f926d17be7846b9449a15fd20a6c0f76a0ca6487da70636df"
+        },
+        {
+          "path": "construction-management.html",
+          "matched": true,
+          "source_sha256": "0ae7a2408c31e00995af28bdeb99105539a3773d13ab549eda8163a588d29baf"
+        },
+        {
+          "path": "contact.html",
+          "matched": true,
+          "source_sha256": "6886824e2d6c229dc42aea091ba8f8808282c34e4b2cbb78830e536fc3ee1d3a"
+        },
+        {
+          "path": "feasibility.html",
+          "matched": true,
+          "source_sha256": "acc62fc974ead16cee09097b124ff2c019a09dc6b135cab97cf0a2bfa64110d0"
+        },
+        {
+          "path": "feature-home-chapters.css",
+          "matched": true,
+          "source_sha256": "3d09dd8a92e7529706f1665529761a2072f659cdab5650e632aabf6f96ad1c1b"
+        },
+        {
+          "path": "feature-why-bambu.css",
+          "matched": true,
+          "source_sha256": "9ef1b9fa053ce5a71908f74922af9c2cffcee408f9978ba827ea7b626a596770"
+        },
+        {
+          "path": "fit-out-guide.html",
+          "matched": true,
+          "source_sha256": "097baf4fce6b2b60165425673a2cf07ebfad2d86ad01fb4c10ffca7ff01ff1fb"
+        },
+        {
+          "path": "fitout-readiness.html",
+          "matched": true,
+          "source_sha256": "1396a9364a321d383acffa584c59d052abf751fef14ee7f6a893c75dd94677d1"
+        },
+        {
+          "path": "flexible-workspace.html",
+          "matched": true,
+          "source_sha256": "a3248df65fd4ce5155a55bea10bdebd0c77efc704bce5907fc1900fe95ac5f1f"
+        },
+        {
+          "path": "furniture-ff-e.html",
+          "matched": true,
+          "source_sha256": "67172f79b828b1a25d6c5501ae12541a788db48e2b6d82c65f124a1ae7015a03"
+        },
+        {
+          "path": "furniture-partnership.html",
+          "matched": true,
+          "source_sha256": "7f00324fc8af8aaf4601cf7c2bc642eba4d4e7b296c6fbc4efb07753998ee5fe"
+        },
+        {
+          "path": "index.html",
+          "matched": true,
+          "source_sha256": "56408c2d448928c446ed8fad3cd74ef115271566b2cdb352f0c5d28a34a4dcf9"
+        },
+        {
+          "path": "journal-higher-risk-buildings.html",
+          "matched": true,
+          "source_sha256": "ec5eafb95294629de0e9147795383444b3ece884a3f53329788a193f501b3949"
+        },
+        {
+          "path": "journal-introducing-bambu.html",
+          "matched": true,
+          "source_sha256": "d29e2326248b928000bda937d58afc967e88e2f519d54e599d03074750785b58"
+        },
+        {
+          "path": "journal-materials-in-use.html",
+          "matched": true,
+          "source_sha256": "1c88e177ab3bf98db03de1ee08166edd605f7c967b6fd12de8fd89ad2e14da65"
+        },
+        {
+          "path": "journal.html",
+          "matched": true,
+          "source_sha256": "f10910efaac2703cbe6b1c6859e7176d671752ce7e5ced13d330d265541022b3"
+        },
+        {
+          "path": "landlord-readiness.html",
+          "matched": true,
+          "source_sha256": "4798a7783529251ba2f6f7cd1a929da192d39f91b91359334651b1f8831dfb50"
+        },
+        {
+          "path": "landlord-refurbishment.html",
+          "matched": true,
+          "source_sha256": "138961eb7eee26be94d4374ecb0b41a497e884d0a28287f88fff36acb601df5d"
+        },
+        {
+          "path": "landlords.html",
+          "matched": true,
+          "source_sha256": "a1ed0da5a120db4af2918fe33756294fa2ef666f3643d601eff0075b00fd9462"
+        },
+        {
+          "path": "lease-decision.html",
+          "matched": true,
+          "source_sha256": "9b85f690e9c1be2acaafb75d1aca9864a20b661aae9bc83c88021125f59ce128"
+        },
+        {
+          "path": "licence-to-alter.html",
+          "matched": true,
+          "source_sha256": "31220ce765a317b06a21f36e94c4b31695cf876a0ca49a85d16b84d6d072401e"
+        },
+        {
+          "path": "material-innovation.html",
+          "matched": true,
+          "source_sha256": "e3a71f6e6536ad8606c708919f87a804066782eee2f858b765fa01a4028a072c"
+        },
+        {
+          "path": "materials-lab.html",
+          "matched": true,
+          "source_sha256": "93f35e62b11d6711edab3856b40bec956bd2e66014195c64b0ab081d0a691f52"
+        },
+        {
+          "path": "office-refurbishment.html",
+          "matched": true,
+          "source_sha256": "3f0556429e5b9053b7b6658b335af05d3398b8a12b9299ca4d57ec88c5c2b46b"
+        },
+        {
+          "path": "office-relocation.html",
+          "matched": true,
+          "source_sha256": "a3f17da395cff63253433bd256b3bc1550b57c3249b0615df422d2d7422ed545"
+        },
+        {
+          "path": "operators.html",
+          "matched": true,
+          "source_sha256": "f7f8d08211fb213570c924d82dcf740a57edcd34da047de492f884743bee4863"
+        },
+        {
+          "path": "privacy.html",
+          "matched": true,
+          "source_sha256": "b16a36b60bd94cbac7b43af5c9ff5c8eeb677a21714d691f9f8d7f73ddceff0e"
+        },
+        {
+          "path": "project-budgeting.html",
+          "matched": true,
+          "source_sha256": "4df2f5307f6549ceb6baa7d283d93f95a7b30226eff58927f3ab8fae2e25148b"
+        },
+        {
+          "path": "project-glossary.html",
+          "matched": true,
+          "source_sha256": "9bfe9765314267978d852d0d7f15839426c722523a40c17145b106ab66100df5"
+        },
+        {
+          "path": "project-programme.html",
+          "matched": true,
+          "source_sha256": "f6c73edd950ba0e2e3cfb45c226224e49944806f1a4a90d4492880dc77ad025b"
+        },
+        {
+          "path": "services.html",
+          "matched": true,
+          "source_sha256": "be84dab20f0509f1a0bc763aee4028515a61bf2dc58db3de3b3d0a78b13504c4"
+        },
+        {
+          "path": "space-brief.html",
+          "matched": true,
+          "source_sha256": "bc7f4ac189c3ba3e2ab35356ae423a4d5b5df82b22dd0436e74be700b84938cd"
+        },
+        {
+          "path": "style.css",
+          "matched": true,
+          "source_sha256": "b95437cf622e48c9eddd27885c9cefeb01c33a64904dff85d1bcf4cd4b8bef4e"
+        },
+        {
+          "path": "team.html",
+          "matched": true,
+          "source_sha256": "8b6a768f8d00a639827d1f0333b7414934df6d1b70c019ff3f16b72ec59386b6"
+        },
+        {
+          "path": "tenants.html",
+          "matched": true,
+          "source_sha256": "4badab8f2179539a90ab44917781c05b6e8c34c6411750c66966e39bdd1f1f11"
+        },
+        {
+          "path": "who-we-work-with.html",
+          "matched": true,
+          "source_sha256": "97bc1c9ec854144b6663883ebd2c2f6feba6ef389c8a1cc45355d5b37178984f"
+        },
+        {
+          "path": "working-with-bambu.html",
+          "matched": true,
+          "source_sha256": "77d7c8af2a23f4e817d8d2462340f684ba4f8b8300422b55fd3dee4d8d9461bb"
+        },
+        {
+          "path": "workplace-design.html",
+          "matched": true,
+          "source_sha256": "3893f3beeb0114f19765fe8cf18f8ee1f87a5e150ffa5a648eae53bc413fc7d9"
+        }
+      ]
+    }
+  ],
+  "post_main": {
+    "run": 48314935062,
+    "status": "completed",
+    "static_job": 148341695685,
+    "static_conclusion": "success",
+    "studio_checks": 22,
+    "browser_and_cross_engine": "success",
+    "strict_file_verifier": "failure",
+    "note": "All source/browser jobs passed. The three bounded HTTP 200 HTML diagnostics each contain 367 added bytes with the Cloudflare analytics marker absent from source. Other HTML failures were not individually classified. Independent all-47-changed-files comparison passed on both hostnames. No comparison, security, analytics or request identity was changed.",
+    "browser_checks": {
+      "chromium": 138,
+      "webkit": 138,
+      "cross_engine": 405
+    },
+    "all_checkout_logs_match_application": true,
+    "strict_file_job": 148344761412,
+    "conclusion": "failure",
+    "strict_file_completed_utc": "2026-12-09T13:48:05Z",
+    "public_file_count": 655,
+    "unmatched_html_count": 46,
+    "matched_other_files": 609,
+    "jobs": [
+      {
+        "id": 148341695685,
+        "name": "static-site-audit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148342139258,
+        "name": "cross-engine-responsive",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148342139473,
+        "name": "browser-checks (webkit)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148342139517,
+        "name": "browser-checks (chromium)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148344761412,
+        "name": "verify-production-files",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "diagnostics": [
+      {
+        "actual_bytes": 11257,
+        "actual_sha256": "f778a67a131cf63c0dc4a129cb0d848a6951d3868d012471be49b8f0111974f5",
+        "content_encoding": null,
+        "content_type": "text/html",
+        "expected_bytes": 10890,
+        "expected_markers": [],
+        "expected_sha256": "3022471553c7b7a7d08e42d58aee398a49acfdae0f550900531129752b1c7da1",
+        "file": "about.html",
+        "first_difference_byte": 10876,
+        "http_status": 200,
+        "reason": "content_mismatch",
+        "response_host": "bambuinteriors.co.uk",
+        "response_markers": [
+          "cloudflare_analytics_script"
+        ],
+        "response_path": "/about"
+      },
+      {
+        "actual_bytes": 7662,
+        "actual_sha256": "029eb52795b72c98fca2c226704ff3c16b3743cc5d561d9bd8dabd9f5aa6062a",
+        "content_encoding": null,
+        "content_type": "text/html",
+        "expected_bytes": 7295,
+        "expected_markers": [],
+        "expected_sha256": "28185b06e7f854c709f6c66c79b9f459b17eaa629dc252ea4669276b0d5d8ce6",
+        "file": "agents.html",
+        "first_difference_byte": 7280,
+        "http_status": 200,
+        "reason": "content_mismatch",
+        "response_host": "bambuinteriors.co.uk",
+        "response_markers": [
+          "cloudflare_analytics_script"
+        ],
+        "response_path": "/agents"
+      },
+      {
+        "actual_bytes": 22546,
+        "actual_sha256": "93c81b6e60ebc1138b531c0ac7a45879e6c61cdbc4b1b2759bdd09c7c405a04b",
+        "content_encoding": null,
+        "content_type": "text/html",
+        "expected_bytes": 22179,
+        "expected_markers": [],
+        "expected_sha256": "74a10d16b5a7e37444e163ca81186d172aefecf15ce935005a5af7a8c824edd8",
+        "file": "approach.html",
+        "first_difference_byte": 22164,
+        "http_status": 200,
+        "reason": "content_mismatch",
+        "response_host": "bambuinteriors.co.uk",
+        "response_markers": [
+          "cloudflare_analytics_script"
+        ],
+        "response_path": "/approach"
+      }
+    ]
+  }
+}

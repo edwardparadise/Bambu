@@ -1,12 +1,13 @@
 # Website roadmap
 
-## In verification: Review 09 colour and mobile navigation polish
+## Completed: Review 09 colour and mobile navigation polish
 
-- Prepared inherited inline experience text colour, Signature Blue plus/brand consistency, new canonical favicon PNG and refreshed asset URLs.
-- Prepared footer rule suppression while retaining its hamburger, plus a sticky direct email link in the shared menu.
-- Added meaningful viewport/text containment, hit-target and short-landscape navigation regression coverage. Local source checks and 22 Studio tests pass.
-- Next: exact-candidate Chromium/WebKit (expected 138 each), 405 cross-engine and 12 audience checks; actual hosted inspection; authorised main promotion; current deployment/source verification and permanent release evidence.
-- Production still serves Review 08 until that sequence succeeds. Preserve Access boundaries, stable Studio drafts and original assets. Keep the known provider-added-HTML comparison limitation distinct from source/browser results.
+- Deployed inherited inline experience text colour, Signature Blue plus/brand consistency, the canonical SVG-derived favicon PNG and refreshed asset URLs.
+- Removed only the footer's inherited header rule while retaining its hamburger and photograph accent; the shared menu now keeps a sticky direct email link above its nine primary links and offices.
+- Exact application `3771bfda877b3fb2041a462e287d1bd4e159d63a` is merged through PR #66 and deployed at 100%. Candidate acceptance passes 22 Studio, 138 checks per browser engine, 405 cross-engine and 12 audience checks, including actual text/target containment, occlusion and 844 × 390 landscape coverage.
+- Actual protected-preview and public desktop rendering are verified. All 47 changed public files match anonymously on both bare and www; no full-inventory comparison is claimed. Source/deployment/rollback evidence is in `RELEASE-REVIEW09-20261209.md`.
+- Post-main run `48314935062` passes all source/browser checks; strict file job `148344761412` fails on 46 HTML files, while 609 other files match. Three bounded samples contain an added 367-byte Cloudflare analytics block. This inherited checker limitation is documented, not waived; any future checker improvement must validate the known block without hiding other changes.
+- Main remains public; Access boundaries, stable `final-20261209` drafts and original assets are preserved. Nico/team photographs remain dependent on supply.
 
 ## Completed: Review 08 audience photographs
 

@@ -1,14 +1,12 @@
 # BAMBU Interiors
 
-## Current checkpoint — Review 09 prepared for verification
+## Current checkpoint — Review 09 deployed
 
-Ed's latest addition continues the authorised final-update deployment sequence. Review 09 restores inline “30 years” to the surrounding dark text, uses exact Signature Blue `#29AAE1` for the large plus, refreshes the already-correct canonical logos and replaces the older raster favicon fallback. The remaining active About principle panel now uses Signature Blue with dark text. Intentionally darker readable links remain `#28566A`.
+The latest authorised refinements are live at [bambuinteriors.co.uk](https://bambuinteriors.co.uk/). The inline “30 years” matches its sentence, the large plus uses Signature Blue, active logo/favicon references are refreshed, the floating footer menu keeps its hamburger without the long bronze line, and the menu email is a sticky, single-line link above the existing navigation and offices. The nine primary links and approved artwork remain.
 
-The footer hamburger remains, while its inherited full-width header pseudo-element is removed. The mobile menu has a sticky, single-line, tap-to-email address above its existing scrolling links and office details. All nine primary links and keyboard closing/focus behaviour remain. The new regression checks actual email text/target containment and occlusion at the top and bottom of menu scrolling, plus a short 844 × 390 landscape viewport.
+Application `3771bfda877b3fb2041a462e287d1bd4e159d63a` is merged through PR #66 and deployed at 100%. Exact-candidate gates pass 22 Studio, 138 Chromium, 138 WebKit, 405 cross-engine and 12 audience checks. Actual preview and public desktop rendering are verified; all **47 changed public files match anonymously on both bare and www**. This is a changed-file check, not a full 655-file comparison. Post-main run `48314935062` also passes all source/browser checks. Its separate strict file comparison fails on 46 HTML files, with added Cloudflare analytics markup in three diagnostic samples; the other 609 files match. This inherited automation limitation and the distinct successful changed-file check are recorded in the release evidence.
 
-Local Journal/static checks, JavaScript parsing, diff validation and all 22 Studio tests pass. Exact-candidate CI is pending: expected 138 checks in each browser engine, 405 cross-engine checks and the existing 12-case audience gate. Actual hosted acceptance and production promotion are still pending. Do not describe Review 09 as live until recorded. Continue from repository `b8f52ad600944561cc185c69f75aac91dc388738`, with Review 08 application `234b7dc2da761398b363cea2dc85ae332d6fca05` still serving production. See `docs/reviews/2026-12-09-founder-review-09.md` for request, asset provenance and scope.
-
-Main stays public; protected previews, Space, stable `final-20261209` Studio storage and saved choices are unchanged. The inherited strict CI byte-comparison limitation for provider-added HTML analytics is recorded in the Review 08 release evidence; retain exact acceptance and report it separately from browser results.
+See [Review 09 release evidence](docs/RELEASE-REVIEW09-20261209.md), [the request and asset provenance](docs/reviews/2026-12-09-founder-review-09.md) and [current handover](docs/HANDOVER.md). Main remains public while Preview Studio and Space remain protected. Saved final-review choices and original assets are preserved. Nico/team photographs are still to be supplied. The dated release sections below retain their historical test and deployment context.
 
 ## Previous release checkpoint — Review 08
 
