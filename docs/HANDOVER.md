@@ -13,17 +13,18 @@ Ed requested interactive preview/select/edit for all website content and design,
 - Cloudflare build: `60edadcd-24ff-48ee-a489-42e4fe8d1ff8`, **success**, exact source `2cae0086c5264f6a657e6e570045d67f25d62e78`.
 - Deployment: `aacd4b86-32ac-4e89-ade2-bbe9ec7444ac`, tag `2cae008`, deployed 9 December 2026 at **12:11:23 Bangkok** (05:11:23 UTC). Build completed at 12:11:26 Bangkok.
 - Deploy command was the existing `npx wrangler preview` configuration for this branch. No production, Access-policy or expenditure configuration changes.
-- Exact founder hostname was checked in the cloud browser before deployment and reached **BAMBU Interiors website - private review** email-code sign-in. No credentials were submitted. The existing protection is retained.
+- The canonical founder hostname was opened through its existing **BAMBU Interiors website - private review** email-code sign-in. The founder completed the secure authentication prompts; the protected Approach page and homepage then loaded successfully. No access policy was changed.
 
 ## Verification and limits
 
 Nineteen focused DOM integration tests pass, including the actual homepage script, with JavaScript syntax, asset existence and exact local/remote Git tree checks. The independent code audit found no remaining injection/permission blocker. Broad Journal/static release checks fail identically on the clean starting commit and the working source; evidence is in `TESTING.md`. Those remain production release blockers.
 
-**Authenticated rendered acceptance is pending.** The connected Browser plugin was unavailable, the cloud browser cannot reach the local executor server, and the hosted cloud-browser session is at the existing Access login. No desktop/mobile visual acceptance, real-browser image decoding or physical phone test is claimed. Do not disable Access, create a public workaround or use a version URL to bypass sign-in.
+**Authenticated desktop review passed for the new workflow.** Actual browser screenshots confirmed the Approach illustration and readable Studio panel, and the image decoded at 1448 × 1086. All three faces are blank; the left figure has the requested hair/head/beard treatment. Selecting and editing the split heading, previewing, comparing with the original, undoing, choosing an image, saving a request and marking a choice were exercised through the real UI. Navigation to the homepage retained `?review=1`; its dedicated editor displayed all twenty original words. Test choices and requests were undone, leaving zero saved items, chosen items and requests. The final review tab is on Approach with the Studio open.
+
+This is focused desktop acceptance, not a whole-site or physical-device sign-off. Mobile/touch, cross-engine rendering and broader founder-completion checks remain open. Uploaded-file decoding and browser download/import controls have DOM-test coverage only in this session. Do not disable Access, create a public workaround or use a version URL to bypass sign-in.
 
 ## Next executable actions
 
-1. Continue the secure preview sign-in through the retained browser tab when the founder supplies access, then inspect the deployed Approach page and Studio at desktop/mobile sizes.
-2. Exercise actual select/edit/compare/undo/image/request/export controls and the homepage sequence; retain actual browser evidence. Recheck any concrete rendered issue before changing source.
-3. Use the studio to collect Ed's choices page by page. Import exported drafts as untrusted data and turn accepted selections into reviewed source changes.
-4. Continue the separately recorded website follow-up tasks in `ROADMAP.md`. Production needs founder approval and resolution of the release gates.
+1. Use the verified Studio to collect Ed's choices page by page. Import exported drafts as untrusted data and turn accepted selections into reviewed source changes.
+2. Complete mobile/touch and cross-engine rendering, actual browser file upload/export/import and the broader founder-completion acceptance before any production release.
+3. Continue the separately recorded website follow-up tasks in `ROADMAP.md`. Production needs founder approval and resolution of the release gates.

@@ -2,6 +2,8 @@
 
 The studio is an editing and comparison layer on the private website preview. Open a page with `?review=1` and use **Preview studio**. It starts open on that page and carries review mode through internal navigation.
 
+[Open the current protected review on How we work](https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/approach?review=1). Use the existing private-review sign-in if prompted.
+
 ## Review an item
 
 1. Choose **Select on the page**. The panel becomes a small strip so the page remains accessible. Click the wording, image or graphic you want to review. Hold Shift to select its containing section, or choose a section from the item list.

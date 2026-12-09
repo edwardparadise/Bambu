@@ -19,7 +19,7 @@ Output SHA-256: Journal `48b2c0e55a4d81c2cc701c27de22bc682c0eb8b3787ac9e652a9844
 
 The generated Ed-inspired illustration was visually inspected in the image tool output: all faces blank; only the left figure's head/hair/beard treatment adjusted; materials, olive chairs and bronze pendant retained. Its original dimensions are preserved in the website WebP asset.
 
-The connected Browser plugin was unavailable in this session. The cloud review browser could not reach the executor's local HTTP server. This is not a rendered acceptance result. Hosted preview inspection and physical-device checks must be recorded honestly when completed.
+The connected Browser plugin was unavailable in this session, and the cloud review browser could not reach the executor's local HTTP server. Hosted inspection subsequently succeeded through the existing protected preview; its focused desktop results are recorded below. No physical-device result is claimed.
 
 ## Preview studio behavioural checks
 
@@ -29,10 +29,27 @@ Coverage includes production/query gating and duplicate mount, safe multipart wo
 
 The upload case simulates the decoder callback; these tests do not establish actual browser image decoding, visual layout, touch use or physical-device acceptance. JavaScript syntax checks and `git diff --check` also pass. All 12 explicit studio image choices exist locally.
 
-An actual cloud-browser visit to the canonical founder preview on 9 December reached the existing **BAMBU Interiors website - private review** Cloudflare Access sign-in page. The page exposes email-code sign-in. No credentials were submitted and no access policy was changed. Authenticated rendered review remains pending.
+The initial cloud-browser visit reached the existing **BAMBU Interiors website - private review** Cloudflare Access email-code sign-in. The founder subsequently completed the secure authentication prompts. No access policy was changed or authentication material written to the repository.
 
 ## Deployed checkpoint verification
 
 Application commit `2cae0086c5264f6a657e6e570045d67f25d62e78` has exact tree `2a87a41e9edc54c5ab3c842353ff560f62e4eb3e`, matching the staged local source used for the final passing 19-test run. Remote binary blob hashes also matched local image bytes.
 
 Cloudflare build `60edadcd-24ff-48ee-a489-42e4fe8d1ff8` completed successfully for that commit. The preview API reports deployment `aacd4b86-32ac-4e89-ade2-bbe9ec7444ac`, tag `2cae008`, deployed at 12:11:23 Bangkok on 9 December 2026. This verifies the build/source/deployment association; it does not replace authenticated rendered acceptance.
+
+## Authenticated desktop browser verification — 9 December 2026
+
+Verified the deployed application at `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/approach?review=1` and followed the real home link to `/?review=1`, then returned through the real How we work navigation. Actual browser screenshots were inspected in the session at approximately 1350 × 925 pixels.
+
+| Check | Observed result |
+| --- | --- |
+| Studio mount and layout | Opens once with the review flag; the panel is readable. Closing it exposes the complete Approach composition. |
+| Page selection and wording | Picker minimises correctly; selecting the Approach heading exposes separate text parts. A temporary second-line edit appeared on the actual page. |
+| Original comparison and undo | Original heading returned during comparison, draft returned afterwards, and Undo restored the source wording. |
+| Illustration | New Ed-inspired WebP decoded at 1448 × 1086. Screenshot confirms blank faces, swept-back hair and beard outline on the left figure, olive chairs, bronze ring and material samples. Existing image choices are available; the revised default was restored after the swap check. |
+| Requests and chosen states | Saving a temporary request produced the expected saved-request status. Choose this produced the chosen-for-next-version status. Both test actions were undone. |
+| Internal navigation | Home and How we work navigation retained `?review=1`; Studio opened on each route. |
+| Homepage sequence editor | Dedicated control displays all twenty original words in order. The automated suite covers actual timer behaviour, edits, pause/resume, comparison and restoration. |
+| Clean handover | Approach heading and revised default image restored; UI reports 0 saved items, 0 chosen and 0 requests. Studio left open for founder review. |
+
+Remaining limits: no mobile/touch or physical-phone check, no cross-engine rendered acceptance, and no full-site visual sign-off. Local uploaded-image decoding and browser export/download/import remain covered by DOM integration tests rather than an actual file-transfer interaction in this session. The earlier founder-completion items and existing broad release blockers remain separate outstanding work.
