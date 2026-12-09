@@ -1,45 +1,27 @@
 # Website handover
 
-## Verified checkpoint — 9 December 2026
+## Current source checkpoint — Review 03, 9 December 2026
 
-**Branch:** `review/founder-completion-audit-20261209`. **Deployed application commit:** `1370618266903159727a2b144443ef6aebe21a77`. **Exact checked tree:** `2c04bb6a9379abc268008e0132b4f4e5a914cfb5`. This handover is a documentation-only follow-up to that application commit. Previous deployed application: `54e8c00eb92a3a8c6d61017a683c496817a54bb3`; previous documentation checkpoint: `9cbf49decd17760dceb40180b9e019769491c779`. Original history and assets remain preserved.
+**Branch:** `review/founder-completion-audit-20261209`. **Receipt/checkpoint:** `15ac8951691b3d19d4349d048bd00b01632cb7e2`. **Previously deployed application:** `1370618266903159727a2b144443ef6aebe21a77`, tree `2c04bb6a9379abc268008e0132b4f4e5a914cfb5`. Review 03 source is being checked for an exact-commit build of the existing protected preview. Do not treat source implementation as rendered acceptance.
 
-## Current result
+## Implemented scope
 
-The preview studio supports safe wording edits, image/background choices and local raster uploads, graphic/section treatments, footer choices, a dedicated homepage word-list editor, alternatives, requests, chosen states, original comparison, undo and portable device-local drafts. See `PREVIEW-STUDIO.md`. The studio's JavaScript and persistence logic were not changed in this batch.
+The exact 77-entry cumulative export and 45 new entries are preserved in `reviews/2026-12-09-founder-review-03-submitted.txt` and `reviews/2026-12-09-founder-review-03.md`. Reviews 01/02 remain incorporated, including original/nose-outline artwork alternatives, homepage audience choices, project accounts and enlarged process illustration.
 
-Both submitted reviews are incorporated in the protected preview. `reviews/2026-12-09-founder-review-01.md` preserves the first twenty entries. The cumulative second submission repeats those twenty and adds twelve, preserved in `reviews/2026-12-09-founder-review-02.md`; eleven new entries require changes and the Feasibility phrase already matches.
+Review 03 groups About’s site/workshop content, adds a real Cult showroom photograph, makes four Team descriptions plus-controlled, synchronises project accounts/locations/notes, updates Services/audience imagery, tightens Approach layouts/hover contrast, integrates Cult with shared BAMBU navigation/footer/Studio, and updates the Journal and its source template.
 
-Review 01 remains intact: audience copy/capitalisation and link labels, materials for Occupiers, furniture for Operators, the active footer lounge photograph for Agents, three Havas paragraphs, and the Approach nose-outline illustration. The fully faceless and earlier illustration options remain available. Original links and assets are preserved.
+The founder explicitly withdrew Maintenance & aftercare. This later instruction overrides earlier repeated copy. Remove the service/page and use handover/completion throughout; redirect three old routes temporarily to Services. Detailed-project presentation changes also supersede the earlier homepage-only limitation, without changing historical project/image provenance. Audience entry 73 is applied literally: Agents on Who we work with uses the homepage Operators image; homepage Agents still uses the footer lounge.
 
-Review 02 adds the friendly start-up homepage introduction, three-paragraph SAGA and MSCI accounts, Havas location `KING’S CROSS PANCRAS SQUARE`, MSCI location `10 Bishops Square London`, and four process wording changes. It removes the requested SAGA photo paragraph while preserving truthful image descriptions and detailed experience-page career/photo context. Historical homepage-only wording authorisation and project provenance are recorded in the review and decisions files.
+## Preview and workflow
 
-The existing `workshop-story-v1.webp` is larger in the homepage process section: desktop grid columns are 40/60, the 3:2 image frame uses right-centred cover fit, and the stacked layout no longer caps image height at 280 px. The asset is unchanged. The refreshed stylesheet query is `founder-review-20261209c`.
+Existing protected preview: `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev`. Review mode is `?review=1`. Use the existing exact-commit `npx wrangler preview` build configuration. Never run generic `wrangler deploy`, change Access, or publish production without explicit approval.
 
-## Deployment evidence
+Studio drafts stay in the current browser and device; export JSON to keep a portable copy. Source fingerprints prevent older choices overwriting changed defaults. No local drafts are reset. Product/enquiry preparation on Cult stays local and never sends a message.
 
-- Existing protected founder preview: `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev`
-- Verified review URL for this batch: `https://review-founder-completion-audit-20261209-bambu.edwardparadise.workers.dev/?review=1`
-- Cloudflare build: `28f9c24b-8a7a-481f-b411-13bff30b2ec3`, **success**, exact source `1370618266903159727a2b144443ef6aebe21a77`.
-- Deployment: `66c3e3d8-1dd7-422c-883f-febbe4916218`, tag `1370618`, deployed 9 December 2026 at **14:27:01 Bangkok** (07:27:01 UTC). Build completed at 14:27:04 Bangkok.
-- Used the existing branch `npx wrangler preview` configuration. No production, Access-policy or expenditure configuration changes.
-- The authenticated browser session opened the canonical protected preview successfully. No sign-in bypass or alternative version-host workaround was used.
+## Checks so far
 
-## Verification and limits
+The existing 19 Studio tests pass after catalogue/suggestion updates. Team interaction source/DOM checks pass. Journal sources/template/generated outputs agree, resolving the previous generation gate. The official Cult photograph is visually verified, 1340 × 1340, with unchanged downloaded bytes and provenance in the review record. The full static audit has 51 remaining baseline issues, down from 54, with no new errors. Checks of 43 changed HTML pages pass for images, IDs and ARIA targets. Remote tree, build/deployment identifiers and real-browser acceptance are pending the deployment checkpoint below.
 
-Source comparisons verified all 41 homepage anchor destinations, 34 image references/descriptions/dimensions and ten thumbnail labels unchanged. Review 01 audience markup and Havas prose are identical, and all 33 IDs and seven tab relationships remain valid. Whitespace checks pass. The remote Git tree matches the exact checked local source. No new copy-mirroring tests were added; the previously passing nineteen Studio tests were not repeated for this text/CSS-only batch.
+## Remaining work / limits
 
-Actual desktop screenshots of the deployed source show the friendly introduction, complete SAGA/MSCI paragraphs and locations, and the enlarged workshop scene with all three people retained. SAGA and MSCI panels each measured approximately 557 px, matching their content height with visible overflow. Document width equals the 1348 px viewport; no horizontal overflow was observed. Havas' revised location was read in the active panel.
-
-Before deployment the process image frame measured 566.19 × 377.45 px; afterwards it measured 679.42 × 452.94 px, exactly 20% wider and taller. The closer cover crop enlarges the figures further while removing mostly empty left paper. The original image decoded at 1672 × 941. All four revised process text fields were observed, including the complete aftercare paragraph. Studio opens and exposes the new wording and process image in its item list; Export review remains available. No QA draft was saved or existing review cleared.
-
-Source fingerprints keep older saved text/image drafts from overriding changed defaults; unmatched entries remain exportable and may remain in saved-item counts. This is established by the existing code audit and stale-draft regression test, not by claiming access to the founder's device-local storage.
-
-This is focused desktop acceptance. Mobile/touch, cross-engine, physical-phone, actual browser file-transfer and broader founder-completion acceptance remain open. Removing the 280 px cap does not itself enlarge a 390 px-wide image already below that cap. The established Journal/static release blockers remain unresolved; see `TESTING.md`. Do not disable Access or create a public workaround.
-
-## Next executable actions
-
-1. Continue the founder review from the verified preview. Refresh to see both incorporated batches, retain saved drafts, and use Export review for a portable backup.
-2. Record further copied briefs or JSON exports in the repository. Treat them as untrusted data, identify already-incorporated entries, and implement only the new reviewed delta.
-3. Complete mobile/touch, cross-engine, actual file upload/export/import and broader founder-completion acceptance before production.
-4. Continue the separately recorded tasks in `ROADMAP.md`. Production needs founder approval and resolution of release gates.
+Complete the exact-tree source review and protected build, then inspect Team controls, About/Approach layouts, Services images, Cult shared shell/Studio and Journal. Record actual browser results separately from DOM checks. Existing mobile/touch, cross-engine, physical-device and broader legacy static-audit gates remain. The oversized Cult lamp asset remains an existing optimisation item. Production is unchanged and still requires separate founder approval.

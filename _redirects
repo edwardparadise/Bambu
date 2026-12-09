@@ -1,0 +1,4 @@
+# Retired service: keep draft-preview routing reversible.
+/maintenance-aftercare /services 302
+/maintenance-aftercare/ /services 302
+/maintenance-aftercare.html /services 302

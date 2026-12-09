@@ -1,0 +1,42 @@
+/* Founder review: requested profile descriptions open from their plus control. */
+#main.team-page .team-profile .team-card-title {
+  padding-right: 3.5rem;
+}
+
+#main.team-page .team-profile .team-role-toggle {
+  position: absolute;
+  top: clamp(.82rem, 2vw, 1.45rem);
+  right: .2rem;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #8e7961;
+  border-radius: 50%;
+  background: transparent;
+  color: #202123;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#main.team-page .team-profile .team-role-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: #34464A;
+  background: #34464A;
+  color: #F4F3EE;
+}
+
+#main.team-page .team-profile .team-role-toggle:focus-visible {
+  outline: 2px solid #28566A;
+  outline-offset: 3px;
+}
+
+#main.team-page .team-profile :is(.team-role-toggle, .team-role-description)[hidden] {
+  display: none !important;
+}

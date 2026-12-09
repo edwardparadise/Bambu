@@ -126,3 +126,14 @@ html.bambu-paper-home body main#main.bambu-home .paper-process-step .paper-stage
  html.bambu-paper-home body main#main.bambu-home .paper-welcome-copy .paper-actions{margin-top:5px!important}
 }
 @media(max-width:410px) and (max-height:680px){html.bambu-paper-home body main#main.bambu-home>section.paper-welcome{padding-block:19px!important;gap:13px!important}html.bambu-paper-home body main#main.bambu-home>section.paper-welcome #home-title{font-size:clamp(1.95rem,8vw,2.35rem)!important;margin-bottom:10px!important}}
+
+/* Signature Blue on charcoal keeps the founder's experience highlight readable. */
+html.bambu-paper-home body main#main.bambu-home .why-drawing-reason .bambu-experience-years {
+ --experience-blue:#29AAE1;
+ color:var(--experience-blue)!important;
+ background:#202123!important;
+ padding:.05em .28em;
+ border-radius:2px;
+ font-weight:750!important;
+ white-space:nowrap;
+}

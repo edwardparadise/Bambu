@@ -41,3 +41,12 @@ Use the supplied friendly start-up homepage introduction. The founder's 6 Decemb
 Expand SAGA and MSCI using only the founder's supplied scope/delivery accounts, with British spelling, punctuation and three paragraphs each. The exact `London` field belongs to MSCI; the exact `KING’S CROSS` field belongs to Havas. Apply their supplied location strings without changing the footer addresses. Apply the four process wording changes and retain the unchanged Feasibility phrase.
 
 Enlarge the existing homepage workshop illustration through the scoped grid and cover fit: desktop columns become `.8fr / 1.2fr`, the crop is right-centred to remove empty left paper, and the stacked layout loses its 280 px height cap. Preserve the asset and other illustrations. The additional mobile height becomes available only where the former cap constrained it; actual mobile acceptance remains open.
+
+
+## 9 December 2026 — submitted review 03
+
+The attached 77-entry export repeats the first 32 entries and adds 45. Exact submission and decisions are in `reviews/2026-12-09-founder-review-03.md` and its submitted-text companion. Apply the new delta to the existing protected preview; preserve original assets and local drafts.
+
+The explicit service withdrawal supersedes earlier aftercare wording. Remove Maintenance & aftercare, redirect the old routes to Services, and use completion/handover wording across active pages. The detailed-project introduction and requested note removal supersede the previous homepage-only presentation limit; historical provenance and truthful image descriptions remain documented and unchanged.
+
+Use the official Cult storefront photo on About; group site leadership with the workshops. Make four team descriptions controlled by their plus buttons. Synchronise project accounts/locations, revise Approach cards/resources/Open Book, integrate Cult into the shared BAMBU shell/Studio, and synchronise the Journal sources. Audience entry 73 explicitly asks for Operators imagery on the Agents card: follow that literal instruction while retaining the separate homepage Agents lounge image. No production release or external enquiry is authorised.

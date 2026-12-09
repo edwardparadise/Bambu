@@ -46,7 +46,7 @@ def swipe(cdp,p,x1,y1,x2,y2):
 # Natural website acceptance. The original document stays intact at every width.
 routes=[urlsplit(e.text).path for e in ET.parse(ROOT/"sitemap.xml").iter() if e.tag.endswith("}loc") and e.text]
 routes.append("/privacy")
-sketch_routes=["/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/maintenance-aftercare","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/contact","/furniture-partnership","/journal"]
+sketch_routes=["/tenants","/landlords","/agents","/operators","/workplace-design","/feasibility","/licence-to-alter","/fit-out-guide","/office-refurbishment","/office-relocation","/construction-management","/landlord-refurbishment","/flexible-workspace","/project-budgeting","/project-programme","/space-brief","/lease-decision","/landlord-readiness","/fitout-readiness","/project-glossary","/working-with-bambu","/material-innovation","/about","/team","/contact","/furniture-partnership","/journal"]
 results=[];failures=[]
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1
@@ -135,11 +135,13 @@ with serve() as origin,sync_playwright() as pw:
                 if route in ("/approach","/tenants"):
                     assert p.locator(".bambu-practical-stage").count()==5
                     assert p.locator(".bambu-practical-stage details").count()==5
+                    assert "aftercare" not in p.locator("#phase-continue").inner_text().lower()
                     assert p.locator(".bambu-practical-image img").count()==(0 if route=="/approach" else 2)
                     assert p.locator(".bambu-practical-stage").evaluate_all("els=>els.every((e,i)=>i===0||e.getBoundingClientRect().top>=els[i-1].getBoundingClientRect().bottom-2)")
                     if route=="/approach":
                         assert p.locator(".bambu-interchange-inputs li").count()==4
-                        assert p.locator(".approach-service-grid img").count()==6
+                        assert p.locator(".approach-service-grid img").count()==5
+                        assert p.locator(".approach-service-grid a[href*='maintenance-aftercare']").count()==0
                         assert p.locator("main>section").first.locator("h1").inner_text().startswith("Five connected phases")
                         assert p.locator(".bambu-phase-art img").get_attribute("src")=="/assets/process/workshop-story-v1.webp"
                         assert p.locator(".approach-clarity-band img").get_attribute("src")=="assets/r3/occupier.webp"

@@ -11,9 +11,11 @@
 - Completed: first submitted review recorded in `reviews/2026-12-09-founder-review-01.md`; audience wording/images, Havas detail and nose outlines deployed as `54e8c00` and verified in the actual desktop preview. Existing local drafts retained.
 - Completed: expanded cumulative review recorded in `reviews/2026-12-09-founder-review-02.md`; homepage introduction, SAGA/MSCI descriptions, two location labels, four process wording changes and larger workshop illustration deployed as `1370618`. Source regression and actual desktop copy/artwork/overflow checks pass. One new entry already matched. Existing drafts retained; mobile and wider acceptance remain open.
 
+- Source implemented: cumulative Review 03 adds 45 entries after the earlier 32; includes service retirement, Team controls, About/Approach layouts, project consistency, integrated Cult page and Journal edits. Protected-preview/rendered checkpoint follows in the handover.
+
 ## Existing follow-up work
 
-- Resolve the release audit's pre-existing Journal-generation and legacy-page assertions before production.
+- Journal-generation mismatch resolved in Review 03. Resolve the remaining legacy-page release-audit assertions before production.
 - Complete rendered acceptance of the earlier founder completion changes: Team, 20 rotating words, menu interactions, logo movement, Cult content and relevant responsive behaviour.
 - Finish the separately recorded site-walk selective colour request.
 - Optimise the oversized Cult lamp asset before production.

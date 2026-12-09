@@ -1,0 +1,349 @@
+BAMBU website review
+Draft decisions only. Production deployment requires separate approval.
+
+DRAFT · materials-workshop-ed-faceless.webp
+Page: /approach
+Image: /assets/process/bambu/materials-workshop-ed-faceless.webp
+Fit: original; position: original
+REQUEST: id like to just had the outline of a nose added to them people
+
+DRAFT · One team,built around your brief.
+Page: /approach
+Design: tone: original; spacing: original; alignment: original; layout: original
+
+DRAFT · occupier-office.webp
+Page: /
+Image: /assets/r3/materials.webp
+Fit: original; position: original
+
+DRAFT · Together, we create spaces that are purposeful.We design and build workplaces with character.We
+Page: /
+Design: tone: original; spacing: original; alignment: original; layout: original
+
+DRAFT · We compare staying, moving and refurbishing so you can weigh up space, cost and disruption befo
+Page: /
+Wording: We compare staying, moving and refurbishing so you can weigh up space, cost and consider all available options before committing.
+
+DRAFT · Occupiers
+Page: /
+Wording: Occupiers
+
+DRAFT · Our landlord work separates essential repairs from upgrades that could make the space more attr
+Page: /
+Wording: We carry out collaborative planning for refurbishments, strip-outs, new Cat A or Cat A+ tenant ready requirements.
+
+DRAFT · Workspace operators
+Page: /
+Wording: Workspace Operators
+
+DRAFT · Agents get a clear picture from us of how a prospect could use the floor and what the landlord 
+Page: /
+Wording: We can provide a clear picture of how a prospect could use the space and collaborate on marketing for disposal.
+
+DRAFT · Start an agent brief
+Page: /
+Wording: Start an Agent brief
+
+DRAFT · How we help agents
+Page: /
+Wording: How we help Agents
+
+DRAFT · Start an operator brief
+Page: /
+Wording: Start an Operator brief
+
+DRAFT · How we help operators
+Page: /
+Wording: How we help Operators
+
+DRAFT · Start a landlord brief
+Page: /
+Wording: Start a Landlord brief
+
+DRAFT · How we help landlords
+Page: /
+Wording: How we help Landlords
+
+DRAFT · Start an occupier brief
+Page: /
+Wording: Start an Occupier brief
+
+DRAFT · How we help occupiers
+Page: /
+Wording: How we help Occupiers
+
+DRAFT · operator-cafe.webp
+Page: /
+Image: /assets/r3/furniture.webp
+Fit: original; position: original
+
+DRAFT · agent-meeting.webp
+Page: /
+Image: /assets/r3/cata.webp
+Fit: original; position: original
+REQUEST: I WANT TO IMAGE THATS IN THE FOTTER TO REPLACE THIS IMAGE PLEASE
+
+DRAFT · New meeting spaces, integrated AV and alterations to sprinklers, fire alarms and access control
+Page: /
+Wording: We helped Havas to adapt their space in Kings Cross. We carefully considered new layouts across a number of floors in order to introduce new meeting spaces. The works required alterations and additions to their existing HVAC, sprinklers, fire alarms and access control whilst office operations remained uninterupted. The new meeting rooms have Optima partitions, meeting room booking systems, integrated AV, acoustic wall finishes, floor finishes, feature suspended ceilings and lighting. The works were carefully planned to be carried out during normal working hours with noisy works at weekends.
+
+DRAFT · Selected experience from the BAMBU team’s previous roles.
+Page: /
+Wording: As a start up we don't have many projects to showcase, so for now there's just a few and we look forward to featuring your next project here!
+
+DRAFT · Bespoke upholstered seating for larger meetings, acoustic fabric wall finishes, integrated AV, 
+Page: /
+Wording: We provided space planning services to reconfigure the open plan layout and introduce a new meeting room. We assisted with the license to alter application to submit to the superior landlord and their consultants. The works included alterations to the existing HVAC and suspended lighting system. With bespoke upholstered seating, acoustic fabric wall finishes, integrated AV, and alterations to fire alarms and access control systems. The works were carried out over weekends and completed in 2 weeks.
+
+DRAFT · Photos show the Pancras Square building and its shared spaces.
+Page: /
+Wording: 
+
+DRAFT · Carpet replacement, raised-floor adjustments, underfloor power and data relocations, and coordi
+Page: /
+Wording: We carefully planned works for MSCI to replace their carpet throughout 24,000 sqft. The works included removal and replacement of their existing furniture and required careful planning with the building management team for removals and for new furniture deliveries. During the works we carried out raised-floor adjustments, underfloor power and data relocations. The manufacturer of the carpet tiles provided a design based upon the layout of the furniture, the installations required careful installation with each tile matching the design layout provided. Works were carried out of the Christmas period to minimise disruption to the workplace.
+
+DRAFT · London
+Page: /
+Wording: 10 Bishops Square London
+
+DRAFT · KING’S CROSS
+Page: /
+Wording: KING’S CROSS PANCRAS SQUARE
+
+DRAFT · workshop-story-v1.webp
+Page: /
+Image: /assets/process/workshop-story-v1.webp
+Fit: cover; position: original
+REQUEST: can we make the image larger please
+
+DRAFT · From the first conversation to life in your new space.
+Page: /
+Wording: From our first conversation to life in your new space!
+
+DRAFT · Get the brief right.
+Page: /
+Wording: Let's get the brief right together.
+
+DRAFT · See what works for your space.
+Page: /
+Wording: See what works for your space.
+
+DRAFT · We bring design, finishes and programme together. We help with landlord meetings and Licence to
+Page: /
+Wording: We bring design, finishes and programme together. We help with landlord meetings, Licence to Alter applications and ensure your fit-out will meet building control regulations.
+
+DRAFT · We stay on hand to resolve snagging, answer questions and help you adapt the workplace as your 
+Page: /
+Wording: We stay on hand to answer questions about how to maintain your space and can help you adapt the workplace as your business changes.
+
+DRAFT · Why BAMBU
+Page: /
+Wording: WHY BAMBU
+
+DRAFT · Our founders bring more than 30 years of design and build experience between them.
+Page: /
+Wording: Our founders bring more than 30 years of design and build experience between them.
+REQUEST: PERHAPS THE WORDS '30 YEARS' CAN BE COLOUR IN BAMBU BLUE?
+
+DRAFT · Experienced site leadership.
+Page: /about
+Wording: Experienced site leadership.
+REQUEST: I THINK THIS HEADER AND ITS PARAGRAPH BELOW SHOULD SIT WITH THE OTHER HEADER AND PARAGRAPH ABOUT HAVING TWO DEDICATED WORKSHOPS
+
+DRAFT · Illustrative workplace, furniture and construction imagery.
+Page: /about
+Wording: 
+
+DRAFT · Illustrative furniture and workplace setting
+Page: /about
+Image: /assets/visuals/cult-audience/occupier-office.webp
+Fit: original; position: original
+REQUEST: WE MUST BE ABLE TO GET A BETTE RIMAGE THAN THIS OFF THE CULT FURNITURE WEBSITE?
+
+DRAFT · Meet the people behind BAMBU. Our directors, construction specialists and furniture partners br
+Page: /team
+Wording: Meet the people who will shape and deliver your project. Our directors, construction specialists and furniture partners bring together design expertise, commercial discipline and practical experience from the first conversation to handover.
+
+DRAFT · ed-paradise.webp
+Page: /team
+Image: /ed-paradise.webp
+Fit: original; position: original
+
+DRAFT · Leads client briefs, design development and commercial decisions, staying involved through cons
+Page: /team
+Wording: Leads client briefs, design development and commercial decisions, staying involved through construction and handover.
+REQUEST: please can these only appear if the pplus sign is hover over or clicked.
+
+DRAFT · Leads construction and workshop operations, bringing trade sequencing, buildability and manufac
+Page: /team
+Wording: Leads construction and workshop operations, bringing trade sequencing, buildability and manufacturing into early design decisions.
+REQUEST: please can these only appear if the pplus sign is hover over or clicked.
+
+DRAFT · Headed by Tequila Wilson, the Cult Trade team supports your project with product selection, fin
+Page: /team
+Wording: Headed by Tequila Wilson, the Cult Trade team supports your project with product selection, finish options, quotations, availability and order coordination, working with BAMBU to bring the furniture brief together.
+REQUEST: please can these only appear if the pplus sign is hover over or clicked.
+
+DRAFT · Led by Anna Kosa, the Cult Interior Design Team is based at Cult Furniture’s London showroom. T
+Page: /team
+Wording: Led by Anna Kosa, the Cult Interior Design Team is based at Cult Furniture’s London showroom. The team helps develop your ideas from an initial consultation into space planning and full specification design, with the scope agreed around your project.
+REQUEST: please can these only appear if the pplus sign is hover over or clicked.
+
+DRAFT · Lead Interior Designer and Showroom Manager · Cult Furniture
+Page: /team
+Wording: Lead Interior Designer and Showroom Manager · Cult Furniture
+
+DRAFT · New meeting spaces, integrated AV and alterations to sprinklers, fire alarms and access control
+Page: /case-studies
+Wording: New meeting spaces, integrated AV and alterations to sprinklers, fire alarms and access control.
+REQUEST: please copy the wording from the homepage from this project and update the other sections too if different.
+
+DRAFT · Bespoke upholstered seating for larger meetings, acoustic fabric wall finishes, integrated AV, 
+Page: /case-studies
+Wording: Bespoke upholstered seating for larger meetings, acoustic fabric wall finishes, integrated AV, and alterations to fire alarms and access control.
+REQUEST: please copy the wording from the homepage from this project and update the other sections too if different.
+
+DRAFT · Photos show the Pancras Square building and its shared spaces.
+Page: /case-studies
+Wording: 
+
+DRAFT · Selected projects from the careers of the BAMBU team.
+Page: /case-studies
+Wording: Selected projects showcasing our capabilities working in some of Londons prime real estate.
+
+DRAFT · MSCI
+Page: /case-studies
+Wording: MSCI
+REQUEST: please copy the wording from the homepage from this project and update the other sections too if different.
+
+DRAFT · bambu-reception-concept.webp
+Page: /services
+Image: /assets/visuals/bambu-reception-concept.webp
+Fit: original; position: original
+REQUEST: This should the walkway image from Havas works that we did.
+
+DRAFT · bambu-workplace-concept.webp
+Page: /services
+Image: /assets/r3/materials.webp
+Fit: original; position: original
+
+DRAFT · Two-week works programme. Carpet replacement, raised access floor and power/data adjustments, p
+Page: /construction-management
+Wording: Carpet replacement, raised access floor and power/data adjustments, plus coordination of furniture installation.
+
+DRAFT · Prior-role experience: specialist subcontract package, not a BAMBU contract.
+Page: /construction-management
+Wording: 
+
+DRAFT · Cult Furniture / contract lounge reference (not a BAMBU project)
+Page: /furniture-ff-e
+Wording: 
+
+DRAFT · Prior-role experience; programme not confirmed.
+Page: /furniture-ff-e
+Wording: 
+
+DRAFT · Bespoke upholstered meeting-room seating, acoustic fabric finishes, integrated AV and fire alar
+Page: /furniture-ff-e
+Wording: Bespoke upholstered meeting-room seating, acoustic fabric finishes, integrated AV and fire alarm/access control alterations. Support with license to alter application.
+
+DRAFT · Prior-role experience: specialist subcontract package, not a BAMBU contract.
+Page: /office-refurbishment
+Wording: 
+
+DRAFT · Two-week works programme. Carpet replacement, raised access floor and power/data adjustments, p
+Page: /office-refurbishment
+Wording: Carpet replacement, raised access floor and power/data adjustments, plus coordination of furniture installation.
+
+DRAFT · Prior-role experience; programme not confirmed.
+Page: /av-technology
+Wording: 
+
+DRAFT · Illustrative technology reference (not a BAMBU project)
+Page: /av-technology
+Wording: 
+
+DRAFT · Maintenance & aftercare
+Page: /services
+Wording: Maintenance & aftercare 
+REQUEST: can we just delete this page entirely, we dont provide maintenance and aftercare.
+
+DRAFT · Construction management, technology and aftercare are integrated into the agreed delivery scope
+Page: /services
+Wording: Construction management, technology and all the little details that matter are integrated into the agreed delivery scope.
+
+DRAFT · Cult Furniture
+Page: Shared website element
+Wording: Cult Furniture 
+REQUEST: The Cult Furniture page itself need rebranding so it intergates into our website without any contricting infomation. pleasae apply our header and footer and privide me with the ability to have preview studio on the page
+
+DRAFT · bambu-workplace-concept.webp
+Page: /approach
+Image: /assets/visuals/bambu-workplace-concept.webp
+Fit: original; position: original
+
+DRAFT · Prior-role experience; programme not confirmed.
+Page: /workplace-design
+Wording: 
+
+DRAFT · Unfurnished white-box interior with white walls and tall windows
+Page: /approach
+Image: /assets/visuals/white-box-reference.webp
+Fit: original; position: original
+REQUEST: the adjacent box doesnt have an image so lets delete this one and thats why the adjacent box has a big space at the bottom so once the picture is deleted please desing a new layout for these two decisions worth making early.
+
+DRAFT · 01 Feasibility & test fits
+Page: /approach
+Wording: 01 Feasibility & test fits 
+REQUEST: you cant see the text for the when you hover over so the text needs to contract better when in hover mode in a different colour perhaps a white or black?
+
+DRAFT · Illustrative project discussion
+Page: /approach
+Wording: 
+REQUEST: i have deleted the etxt so the background box can be deleted.
+
+DRAFT · 03 / OPEN BOOK THINKING
+Page: /approach
+Wording: 03 / OPEN BOOK THINKING
+REQUEST: this entire section needa a redesign, i dont like the colour of the background, well i might do if it wasnt takign up too much space on the page. this needs to be more compact.
+
+DRAFT · Havas Media glazed office meeting room
+Page: /who-we-work-with
+Image: /assets/projects/havas-meeting-room-10-02.jpg
+Fit: original; position: original
+REQUEST: match the image for occupiers on the homepage
+
+DRAFT · Illustrative landlords workplace setting
+Page: /who-we-work-with
+Image: /assets/visuals/cult-audience/landlord-lounge.webp
+Fit: original; position: original
+REQUEST: match the image for landlords on the homepage
+
+DRAFT · Illustrative workspace operators workplace setting
+Page: /who-we-work-with
+Image: /assets/visuals/cult-audience/operator-cafe.webp
+Fit: original; position: original
+REQUEST: match the image for workspace operators on the homepage
+
+DRAFT · MSCI London office collaboration lounge with city views
+Page: /who-we-work-with
+Image: /assets/projects/msci-collaboration-carpet.jpg
+Fit: original; position: original
+REQUEST: match the image for workspace operators on the homepage
+
+DRAFT · Our own delivery teams undertake painting and decorating, flooring, tiling and carpentry. We br
+Page: /journal-introducing-bambu
+Wording: A joinery workshop and acoustic panel manufacturing facility in Ashford and furniture consultant sand designer ssupporting our projects with layouts, specifications and product choices.
+
+DRAFT · The new identity reflects how we want clients to experience the work: clear about cost, practic
+Page: /journal-introducing-bambu
+Wording: The new identity reflects how we want clients to experience the work: clear about cost, practical about delivery and considered in the details.   
+
+DRAFT · We’re launching BAMBU Interiors with a new brand identity and a delivery model built around the
+Page: /journal-introducing-bambu
+Wording: We’re launching Bambu Interiors with a new brand identity and a delivery model built around the way we work. Design, construction, joinery and furniture are brought together, giving clients one team to carry decisions from the first brief through to the finished workplace.
+
+DRAFT · Introducing the new BAMBU Interiors
+Page: /journal-introducing-bambu
+Wording: Introducing the new Bambu Interiors

@@ -1,0 +1,137 @@
+/* Founder review 03: focused Approach layout and resource-link corrections. */
+html body main#main.approach-redesign .approach-resource-links>a{
+  padding:14px 16px!important;
+  color:#202123!important;
+  background:transparent!important;
+  border-radius:0!important;
+  transition:background-color .18s ease,color .18s ease!important;
+}
+html body main#main.approach-redesign .approach-resource-links>a:is(:hover,:focus-visible,:active){
+  color:#FFFFFF!important;
+  background:#34464A!important;
+  border-color:#34464A!important;
+  border-radius:0!important;
+}
+html body main#main.approach-redesign .approach-resource-links>a:is(:hover,:focus-visible,:active) :is(span,b,svg){
+  color:inherit!important;
+}
+html body main#main.approach-redesign .approach-resource-links>a:focus-visible{
+  outline:2px solid #28566A!important;
+  outline-offset:3px!important;
+}
+
+/* Both early decisions now share one text-led composition. */
+html body main#main.approach-redesign>section.approach-decisions.bambu-review03-decisions{
+  padding:clamp(32px,4.5vw,64px) clamp(22px,5.5vw,96px)!important;
+  background:#F4F3EE!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-process-intro{
+  margin-bottom:clamp(20px,3vw,34px)!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:clamp(18px,3vw,38px)!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid>article{
+  display:flex!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-top:2px solid #B89B68!important;
+  border-radius:0!important;
+  background:#EDE7DC!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid>article:nth-child(2){
+  border-top-color:#34464A!important;
+  background:#EDE7DC!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid>article>div{
+  display:flex!important;
+  flex:1!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  padding:clamp(22px,2.5vw,34px)!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid>article>div>span{
+  color:#6E5739!important;
+  font-size:.72rem!important;
+  font-weight:700!important;
+  letter-spacing:.1em!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions h3{
+  color:#202123!important;
+  font-size:clamp(1.65rem,2.7vw,2.65rem)!important;
+  line-height:1.15!important;
+  margin:12px 0 14px!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid p{
+  margin:0 0 18px!important;
+  color:#34464A!important;
+  line-height:1.6!important;
+}
+html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid a{
+  margin-top:auto!important;
+  color:#28566A!important;
+  text-underline-offset:5px!important;
+}
+
+/* Short commercial note, replacing the oversized image/colour band. */
+html body main#main.approach-redesign>section.approach-clarity-band.bambu-review03-openbook{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:clamp(24px,5vw,72px)!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:clamp(28px,3.6vw,48px) clamp(22px,5.5vw,96px)!important;
+  border:0!important;
+  border-block:1px solid #B89B6870!important;
+  background:#F4F3EE!important;
+  background-image:none!important;
+  color:#202123!important;
+}
+html body main#main.approach-redesign>section.bambu-review03-openbook>div{
+  display:block!important;
+  min-width:0!important;
+  padding:0!important;
+}
+html body main#main.approach-redesign>section.bambu-review03-openbook .kicker{
+  color:#6E5739!important;
+  margin:0 0 12px!important;
+}
+html body main#main.approach-redesign>section.bambu-review03-openbook h2{
+  color:#202123!important;
+  font-size:clamp(1.9rem,3.2vw,3.2rem)!important;
+  line-height:1.12!important;
+  font-weight:650!important;
+  margin:0!important;
+}
+html body main#main.approach-redesign>section.bambu-review03-openbook h2 em{
+  color:#AA4850!important;
+  font-style:normal!important;
+}
+html body main#main.approach-redesign>section.bambu-review03-openbook .bambu-openbook-copy>p{
+  color:#34464A!important;
+  font-size:clamp(1rem,1.25vw,1.12rem)!important;
+  line-height:1.6!important;
+  max-width:56ch!important;
+  margin:0!important;
+}
+@media(max-width:750px){
+  html body main#main.approach-redesign .bambu-review03-decisions .approach-decision-grid,
+  html body main#main.approach-redesign>section.approach-clarity-band.bambu-review03-openbook{
+    grid-template-columns:1fr!important;
+  }
+  html body main#main.approach-redesign>section.approach-clarity-band.bambu-review03-openbook{
+    gap:20px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html body main#main.approach-redesign .approach-resource-links>a{transition:none!important}
+}

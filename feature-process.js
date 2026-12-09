@@ -6,7 +6,7 @@
     {name:'Plan',id:'phase-evaluate',resource:'feasibility',action:'Explore feasibility and test fits',output:'An appraisal of the options, with outline costs, timing and risks for each.'},
     {name:'Design',id:'phase-develop',resource:'workplace-design',action:'Explore workplace design',output:'An agreed design package and specification, with the most time-sensitive orders identified.'},
     {name:'Deliver',id:'phase-realise',resource:'fitout-readiness',action:'Check readiness for site',output:'Progress and cost reports, inspection records and a plan for handover.'},
-    {name:'Support',id:'phase-continue',resource:'maintenance-aftercare',action:'Explore handover and aftercare',output:'The handover records, an agreed aftercare contact and priorities for future changes.'}
+    {name:'Handover',id:'phase-continue',resource:'fitout-readiness',action:'Review project readiness',output:'Completion records, handover information and agreed snagging responsibilities.'}
   ];
   function pathTo(slug) {
     // Follow the preview's own link convention, including local .html and directory bundles.

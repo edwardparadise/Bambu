@@ -602,7 +602,7 @@ def check_pages(page, width, base, output):
         editorial_openings = {
             'index','about','approach','tenants','landlords','operators','contact',
             'delivery-network','material-innovation','workplace-design','commercial-fit-out',
-            'construction-management','av-technology','furniture-ff-e','maintenance-aftercare',
+            'construction-management','av-technology','furniture-ff-e',
             'feasibility','licence-to-alter','project-budgeting','project-programme',
             'office-relocation','office-refurbishment','flexible-workspace','landlord-refurbishment',
             'fit-out-guide','fitout-readiness','lease-decision','landlord-readiness',
@@ -816,8 +816,15 @@ def test_expertise_destinations(page, base):
     expect(page.locator('.services-grid .service-tile')).to_have_count(4)
     expect(page.locator('.bambu-specialist-support nav a')).to_have_count(4)
     expect(page.locator('.services-hero')).to_contain_text('Cat A+')
-    for route in ['construction-management','office-refurbishment','av-technology','maintenance-aftercare']:
+    for route in ['construction-management','office-refurbishment','av-technology']:
         expect(page.locator('.bambu-specialist-support a[href="' + route + '"]')).to_have_count(1)
+    expect(page.locator('main a[href*="maintenance-aftercare"]')).to_have_count(0)
+    page.goto(base + 'working-with-bambu.html')
+    handover = page.locator('.bambu-route-step[href="/approach#phase-continue"]')
+    expect(handover).to_have_count(1)
+    handover.click()
+    expect(page.locator('#phase-continue')).to_be_visible()
+    expect(page.locator('#phase-continue h3')).to_contain_text('Handover')
     page.goto(base + 'index.html')
     expect(page.locator('.bambu-four-capabilities > a')).to_have_count(0)
     expect(page.locator('#audience-hybrid [data-audience-panel]')).to_have_count(4)

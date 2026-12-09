@@ -1,4 +1,4 @@
-/* Private mirror: compare occupied phases and review aftercare records locally. */
+/* Private mirror: compare occupied phases and review handover records locally. */
 (() => {
   'use strict';
   const sequence = document.querySelector('[data-delivery-sequence]');

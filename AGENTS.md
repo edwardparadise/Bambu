@@ -22,7 +22,9 @@ Illustration figures remain minimal: no eyes, eyebrows, mouth or expressions. Th
 
 Never invent BAMBU projects, testimonials, commercial claims or manufacturer work. Distinguish the founder's previous professional experience from BAMBU's own contracts. Never access or reuse former-employer confidential information. Keep internal costs, margin, profit and confidential supplier information out of client-facing pages, APIs and exports. Cult's private systems are not authorised by the existence of a partnership discussion. Preserve the Zero Workspace outreach hold until at least 23 March 2027, with no automatic release.
 
-Follow the founder's recorded homepage-only introduction and SAGA-caption choices in `docs/reviews/2026-12-09-founder-review-02.md`; the earlier 6 December homepage decision is corroborated in the development register. Preserve factual career/project context on the detailed experience page and truthful building-reference image descriptions. A wording edit does not change project or image provenance.
+Follow the latest presentation decisions in `docs/reviews/2026-12-09-founder-review-03.md`. The explicit detailed-project introduction and removal of visible previous-role notes supersede Review 02's homepage-only presentation limit. Preserve historical career/project provenance in repository records and truthful building-reference image descriptions; a wording edit does not establish that an earlier contract originated with BAMBU.
+
+BAMBU does not provide a Maintenance & aftercare service. The founder's later explicit service withdrawal supersedes earlier repeated maintenance wording. Keep ordinary project handover, commissioning, warranties and agreed completion/snagging responsibilities, without promising ongoing maintenance.
 
 ## Implementation and continuity
 

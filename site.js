@@ -270,7 +270,7 @@ document.querySelectorAll('header nav a[href]').forEach(link => {
 // Highlight the relevant navigation family, without making the parent a false link.
 const routeGroups={
   clients:['who-we-work-with','tenants','landlords','agents','operators','flexible-workspace','office-relocation'],
-  services:['services','furniture-partnership','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology','maintenance-aftercare'],
+  services:['services','furniture-partnership','workplace-design','commercial-fit-out','landlord-refurbishment','office-refurbishment','construction-management','furniture-ff-e','av-technology'],
   approach:['approach','material-innovation','feasibility','licence-to-alter','project-budgeting','project-programme','space-brief','fit-out-guide'],
   about:['about','team']
 };
@@ -674,7 +674,7 @@ document.querySelectorAll('a[href^="mailto:"]:not([data-direct-enquiry])').forEa
      tenants:['how you work.','slate'],landlords:['next occupier.','bronze'],agents:['how the space could work.','slate'],operators:['work commercially.','sage'],
      'workplace-design':['planning?','red'],feasibility:['the space will take.','bronze'],'licence-to-alter':['part of the plan.','red'],
      'fit-out-guide':['a better build.','red'],'office-refurbishment':['existing workplace.','red'],'office-relocation':['your move.','slate'],
-     'construction-management':['Many moving parts.','slate'],'maintenance-aftercare':['opening day.','sage'],
+     'construction-management':['Many moving parts.','slate'],
      'landlord-refurbishment':['next occupier will notice.','bronze'],'flexible-workspace':['not a business plan.','sage'],
      'project-budgeting':['behind the number.','bronze'],'project-programme':['site team arrives.','slate'],
      'space-brief':['a project brief.','red'],'lease-decision':['the right move?','slate'],'landlord-readiness':['for the market.','bronze'],
@@ -761,7 +761,7 @@ if(allowed){const panel=document.createElement('details');panel.className='bambu
   const mountStudio = () => {
     if (document.querySelector('script[data-bambu-review-studio]')) return;
     const script = document.createElement('script');
-  script.src = '/bambu-review-studio.js?v=20261209b';
+  script.src = '/bambu-review-studio.js?v=20261209d';
     script.dataset.bambuReviewStudio = 'true';
     document.head.append(script);
   };

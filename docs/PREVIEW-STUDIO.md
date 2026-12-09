@@ -16,7 +16,7 @@ The searchable item list provides a keyboard alternative to clicking. On small s
 
 Text with links or emphasis appears in separate fields so the original structure survives. Public form labels and button wording can be edited; entered form values are not website content. The homepage has a dedicated **Homepage rotating words** item, with one word per line. Rotation pauses while the studio is open and resumes when it is closed. Reduced-motion preferences remain respected.
 
-Images can be swapped for existing site choices, or a PNG, JPEG, WebP, GIF or AVIF under 1.8 MB can be tried locally. Image fit, position and accessible description are available. Decorative illustrations may keep an empty description. The Approach illustration includes the latest subtle-nose-outline option, the earlier fully faceless Ed-inspired option and preserved previous alternatives. The current footer lounge photograph is also a named image option.
+Images can be swapped for existing site choices, or a PNG, JPEG, WebP, GIF or AVIF under 1.8 MB can be tried locally. Image fit, position and accessible description are available. Decorative illustrations may keep an empty description. The Approach illustration includes the latest subtle-nose-outline option, the earlier fully faceless Ed-inspired option and preserved previous alternatives. The current footer lounge photograph, Havas glazed walkway and official Cult showroom photograph are also named image options.
 
 Sections offer restrained background, spacing and alignment choices, with column options where the existing structure supports them. Existing SVG graphics have colour/strength treatments. The footer accent line has the same Multicolour, Bronze and No line options as before. Use the request box for a new composition, animation, font treatment or more substantial redesign.
 
@@ -35,3 +35,7 @@ The studio does not provide automatic cross-device synchronisation or live colla
 After a submitted review is incorporated into a new preview version, refresh the page to load it. Earlier saved entries remain in your review and export. Entries based on wording or images that have since changed are marked as unmatched and cannot overwrite the new source automatically; their saved counts may therefore remain. You do not need to reset the review to see incorporated changes.
 
 No message, enquiry or production deployment is sent by these controls.
+
+## Review 03 page coverage
+
+The Cult Furniture partnership page now uses the shared BAMBU shell and Preview Studio. Its product filters, shortlist and local enquiry preparation remain separate from Studio decisions. Generated enquiry text containing entered details is excluded from public-content editing; preparing that brief does not send it. Existing browser-local drafts remain exportable across updated pages.

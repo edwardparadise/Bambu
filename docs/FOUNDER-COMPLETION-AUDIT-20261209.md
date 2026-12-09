@@ -30,3 +30,8 @@ The founder's copied twenty-entry review is recorded in `reviews/2026-12-09-foun
 ## 9 December 2026 — expanded Studio review 02
 
 The cumulative 32-entry review adds twelve entries to Review 01; eleven change content or presentation. Mapping and original added text are preserved in `reviews/2026-12-09-founder-review-02.md`. Homepage introduction, SAGA/MSCI descriptions, Havas/MSCI locations, process wording and a larger existing process illustration are deployed as `1370618`. Prior choices, links, images and local review history remain intact. Source regression and actual desktop text/artwork/overflow checks pass; the illustration frame is 20% larger, and both longer project panels display fully. See `HANDOVER.md` for exact successful build/deployment evidence and remaining device/production gates.
+
+
+## 9 December 2026 — submitted review 03
+
+The cumulative 77-entry submission is preserved with a 45-entry delta map in `reviews/2026-12-09-founder-review-03.md`. It explicitly withdraws Maintenance & aftercare and extends the requested project presentation changes to detailed pages, superseding the earlier limits only in those areas. Team descriptions, About grouping/photo, service imagery, project consistency, compact Approach layout, Cult shell/Studio and Journal source updates are implemented for the protected preview. Journal generation is now consistent; Studio tests pass. Exact deployment and rendered acceptance are recorded in the latest handover/checkpoint, with remaining production gates retained.

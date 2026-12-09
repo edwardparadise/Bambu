@@ -69,8 +69,10 @@ after the planned name change, never guessed.
 The first-level Services menu and homepage present four **client-readable**
 capabilities: Workplace Design; Office Fit-Out & Refurbishment; Landlord &
 Cat A+ Works; and Furniture & Technology. These lead to actual service pages.
-Construction management, occupied refurbishment, AV and aftercare remain
-accessible on the Services page and through contextual links. Do not hide
+Construction management, occupied refurbishment and AV remain accessible
+on the Services page and through contextual links. The founder withdrew the
+Maintenance & aftercare service on 9 December 2026; ordinary handover and
+agreed completion responsibilities remain. Do not hide
 technical content or replace the existing sketches and interactive processes.
 
 Audience pages address occupiers, landlords and flexible operators directly.

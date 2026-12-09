@@ -26,9 +26,11 @@
     ['/assets/process/outline-cad-hd.webp', 'Design studio · pencil illustration'],
     ['/assets/r3/furniture.webp', 'Furniture · existing site image'],
     ['/assets/r3/materials.webp', 'Materials · existing site image'],
+    ['/assets/projects/havas-glazed-corridor.jpg', 'Havas · glazed meeting-room walkway'],
+    ['/assets/visuals/cult-showroom-reference.jpg', 'Cult Furniture · official showroom photograph'],
     ['/assets/visuals/cult-audience/landlord-lounge.webp', 'Footer lounge photograph · Agents'],
     ['/assets/r3/construction.webp', 'Construction · existing site image'],
-    ['/assets/r3/aftercare.webp', 'Aftercare · existing site image']
+    ['/assets/r3/aftercare.webp', 'Handover · existing site image']
   ].map(([src, label]) => ({src, label}));
   const excluded = 'script,style,noscript,template,input,textarea,select,option,[contenteditable],#bambu-review-studio,.bambu-palette-review,[data-private-brief],[data-brief-interface]';
   const textSelector = 'h1,h2,h3,h4,h5,h6,p,figcaption,blockquote,a,button,summary,label,legend,li,dt,dd,address,strong,b,em,span';
@@ -353,8 +355,8 @@
       add('Clear & practical', ['A clear route from brief.', 'To a workplace that works.']);
       add('Short & confident', ['Five connected phases.', 'One team alongside you.']);
     } else if (/^The practical decisions, responsibilities and deliverables/.test(wording)) {
-      add('Plain English', ['The decisions, people and practical steps that take your project from the first conversation through to handover and aftercare.']);
-      add('More concise', ['A clear plan for every stage, from understanding your brief to supporting the finished workplace.']);
+      add('Plain English', ['The decisions, people and practical steps that take your project from the first conversation through to handover and completion.']);
+      add('More concise', ['A clear plan for every stage, from understanding your brief to completing the finished workplace.']);
     } else if (/^Meet the people behind BAMBU\./.test(wording)) {
       add('Warm & direct', ['Meet the people who will shape and deliver your project. Our directors, construction specialists and furniture partners bring practical experience and a shared understanding of your brief.']);
       add('Concise', ['Design expertise, commercial understanding and hands-on delivery. Meet the directors, construction specialists and furniture partners behind BAMBU.']);

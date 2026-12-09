@@ -13,3 +13,9 @@ The editor is a browser-side draft layer. It does not write the source repositor
 Cloudflare Access is the actual protection around hosted previews. The existing palette preview was observed redirecting unauthenticated traffic to its Access sign-in page on 9 December. Check the exact target preview before each deployment; never infer privacy from the hostname.
 
 Image source files stay in the repository. The new workshop asset is a WebP encoding of the built-in image-editing result at its original 1448 × 1086 dimensions, with the reference and prior variants preserved separately. It is an illustration, not photography of a BAMBU project.
+
+## Review 03 page integration and routing
+
+The Cult partnership route now uses the shared BAMBU header/footer and Studio loader. `cult-partnership-review.css` scopes legacy content rules to its main element; `cult-partnership-review.js` owns filters, shortlist and local brief preparation. Prepared personal/project details are inserted as text under `data-private-brief` and excluded from Studio editing. No enquiry is transmitted or persisted. The existing large lamp asset loader remains a separate optimisation item.
+
+`_redirects` uses Workers Static Assets routing for the three retired Maintenance & aftercare URL variants, each pointing temporarily to `/services` with 302. The retired HTML is removed; Git history preserves it. This is website routing, not a Cloudflare Access or security-policy change.

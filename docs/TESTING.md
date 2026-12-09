@@ -91,3 +91,25 @@ The authenticated browser reloaded the canonical `/?review=1` URL and observed t
 The original process image was measured before and after deployment in the same desktop viewport: 566.19 × 377.45 px became 679.42 × 452.94 px (20% wider and taller). The revised screenshot retains all three figures and their heads, the table and material samples. Cover/right-centre fit was observed, and the source decoded at 1672 × 941. The process lead, collaborative brief phrase, building-control paragraph and full aftercare paragraph were observed in the actual page. Studio opens, lists the newly supplied wording and workshop image, and offers Export review. No saved draft was introduced, cleared or migrated.
 
 This completes the focused desktop checks pending in the preceding source checkpoint. No mobile/touch, cross-engine, physical-phone, actual file-transfer or whole-site sign-off is claimed. The existing broad release failures remain open.
+
+
+## 9 December 2026 — submitted review 03
+
+The 19 Studio tests pass after the image catalogue and wording-suggestion changes using `NODE_PATH=/workspace/scratch/459037f92f77/qa-runtime/node_modules node --test tools/test_review_studio.cjs`. Test duration was approximately 17 seconds. Storage/host gates, safe plain text, import/export, stale fingerprints, image restoration and homepage word handling remain covered.
+
+Team interaction source/DOM checks pass for the four requested descriptions, plus-only hover, movement into the readable panel, focus, pin/unpin, touch-event handling, Escape and ARIA visibility. Actual browser interactions are still required for the deployment checkpoint. The About photo was visually inspected at its official source; downloaded JPEG bytes/dimensions/hash are recorded in the review file.
+
+The Journal source mismatch is resolved by reconciling the stale template with the current approved shell and generating only the requested outputs. Existing historical baseline results above remain evidence of the earlier state, not the current Journal gate. Final static-audit comparison, exact tree/build and rendered results follow when checked. Mobile/touch, cross-engine and physical-device acceptance are not inferred from DOM tests.
+
+### Final source and baseline comparison
+
+- All 43 changed HTML pages checked: 284 image nodes resolve, 306 IDs are unique within their pages, and all ARIA control/label targets exist. New/scoped stylesheets parse without errors. JavaScript syntax and whitespace checks pass.
+- Isolated baseline at `15ac8951691b3d19d4349d048bd00b01632cb7e2`: 54 static-audit errors. Review 03: 51 errors, all present in that baseline; **zero new errors**. Resolved: Journal generation mismatch, missing Cult organic stylesheet, and missing Cult organic visual script.
+- Audit output SHA-256: baseline `94755c807748e3e51bdb1bc194650034c23140443d7c73bb0c6532d5cc73ed32`; working `b5003dcab6c81f0edcd152e524c3204425b82b7216a1422495128283b7ab18ed`.
+- Legacy acceptance lists were updated only for the explicit service retirement and completion link. Python syntax passes; the existing invalid-escape SyntaxWarning remains. Full legacy browser suites were not run, and unrelated outdated assertions remain open.
+- The extra MSCI duration heading on Office Refurbishment was corrected to “A carefully coordinated carpet replacement.” The main project accounts and locations agree across homepage/case studies; relevant short summaries also agree.
+- Cult behaviour checks cover 21 products, five settings, shortlist add/remove across settings, form prefilling, safe local preview and 172 initially discoverable Studio items. Personal enquiry output is excluded; no enquiry transmission occurs. Browser-rendered acceptance is separate.
+
+Cult’s local enquiry now also fails closed if JavaScript does not initialise: submit is disabled until all handlers are ready, local controls have no submission names, and native validation is checked before rendering. Focused checks verified zero FormData fields, no enabled fallback submission, invalid-input rejection, safe text rendering and no enquiry network/storage operations.
+
+Whitespace checks cover implementation and documentation edits. The verbatim submitted-text file intentionally retains its original trailing spaces and is excluded from that formatting check; its bytes match the uploaded attachment.
