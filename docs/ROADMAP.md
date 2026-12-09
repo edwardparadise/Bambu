@@ -3,7 +3,7 @@
 ## Active: Review 05 protected preview
 
 - Implemented: 21 new exported choices plus Ed’s wide office-background portrait correction. Preserve the earlier 81 choices and original files.
-- Local source, Studio and PDF checks pass; save the exact candidate, run the existing browser gates and verify the protected preview.
+- Completed: exact application `4f3532b` is deployed in the protected preview and actual browser checks pass. All current CI gates pass: 22 Studio tests, Chromium/WebKit 134 each, 405 route/profile checks and 12 audience cases. Draft PR #62 remains unmerged.
 - Keep the same Studio storage round and do not reset new choices.
 - Main/production and Access remain unchanged. Review 05 publication and the pending public-opening decision are separate approvals.
 - See `reviews/2026-12-09-founder-review-05.md` for implementation and acceptance.

@@ -25,4 +25,4 @@ The output is a review draft for Ed to assess for likeness as well as compositio
 
 ## Acceptance
 
-Source and generated-image inspection are complete. Hosted rendering, mobile/desktop frame coverage, preserved disclosure interaction and exact deployed asset verification must be recorded in Review 05 before claiming completion. Production and Access settings are outside this draft correction.
+Source, generated-image inspection and actual hosted rendering are complete. The served wide image decodes at 1536 × 1024 and fills the observed 368 × 246 frame with cover fit; the actual screenshot has no dark side strips. Existing Team disclosure and new frame-coverage checks pass in Chromium and WebKit at 390, 768 and 1440 px. Both portrait alternatives appear in the hosted Studio. Full build/deployment and CI evidence is in Review 05. Likeness remains for Ed’s final review. Production and Access are unchanged.

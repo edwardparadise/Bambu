@@ -1,12 +1,14 @@
 # Website handover
 
-## Current work — Review 05 additions and portrait correction
+## Current checkpoint — Review 05 deployed and verified in protected preview
 
 The new `Pasted text(8).txt` contains 102 entries: the earlier 81 are unchanged and 21 are additional. Ed also explicitly requests a CGI-extended Team portrait that fills its frame. This is new protected-preview work, not a duplicate submission. See `reviews/2026-12-09-founder-review-05.md` for the full mapping and `ARTWORK-ED-PORTRAIT-20261209.md` for the image provenance and exact prompt.
 
 Implemented: the wider 1536 × 1024 portrait and full-frame fit with both Studio alternatives; blue-only “30 years” and bronze WHY BAMBU; the correct vector logo throughout the six-page workbook; and the 18 Cult page requests, including shared-site typography, larger hero, varied benefit cards, bronze setting controls and complete removal of the secondary enquiry/shortlist. Original portrait, workbook and all review exports remain. The Studio round stays `final-20261209` and no saved choices are reset.
 
-Local Journal/static checks pass (46 HTML, 74 CSS), all 22 Studio integration tests pass, and syntax/diff checks pass. All six PDF pages were visually inspected; normalised wording is identical and pixels outside logo/intro-wrap regions are unchanged. Existing browser acceptance is updated to verify the intentionally removed Cult form and the retained filters/product links, plus the new full-frame portrait. Exact candidate CI and hosted rendering are pending before claiming preview completion.
+Local Journal/static checks pass (46 HTML, 74 CSS), all 22 Studio integration tests pass, and syntax/diff checks pass. All six PDF pages were visually inspected; normalised wording is identical and pixels outside logo/intro-wrap regions are unchanged. Existing browser acceptance is updated to verify the intentionally removed Cult form and the retained filters/product links, plus the new full-frame portrait. Exact candidate CI and actual hosted rendering now pass. Application `4f3532bd105eeeb0eb992bac66910be882539e80`, tree `580a64bce328abd129b0f01b320e5a4dde287e5f`, matches tested merge-reference `9a937a653d82c8d2fda1e0f8863803d732cb1047`. Quality run `48287270615` succeeds: Chromium/WebKit 134/134 each, 405 route/profile checks, static and 22 Studio tests. Audience run `48287270441` passes all 12 cases. Preview build `2b8844bc-c676-4c44-86d6-a57384564187` succeeded; deployment `1625e8b0-42a5-484a-97ab-ec84529a9aea`, tag `4f3532b`, was created at 18:02:48.932456 Bangkok.
+
+Actual hosted checks confirm the full-frame portrait, both Studio image alternatives, new Cult design and functioning filters, no duplicate form/brief controls, homepage colours and successful workbook download. The tab is left at `/team?review=1` with Ed’s image editor selected and no QA drafts saved. Draft PR #62 remains unmerged. Continue from this review checkpoint; do not replay earlier choices. Full evidence and limits are in Review 05.
 
 Production remains at application `b79d4648211c60bfc494bb0680c14915fc2ccf92` with its existing Access protection. Main source checkpoint is `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7`; it is not changed by this draft. Public-opening approval remains unanswered. Do not deploy Review 05 to production or change Access without the relevant approval.
 

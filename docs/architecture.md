@@ -19,3 +19,9 @@ Image source files stay in the repository. The new workshop asset is a WebP enco
 The Cult partnership route now uses the shared BAMBU header/footer and Studio loader. `cult-partnership-review.css` scopes legacy content rules to its main element; `cult-partnership-review.js` owns filters, shortlist and local brief preparation. Prepared personal/project details are inserted as text under `data-private-brief` and excluded from Studio editing. No enquiry is transmitted or persisted. The existing large lamp asset loader remains a separate optimisation item.
 
 `_redirects` uses Workers Static Assets routing for the three retired Maintenance & aftercare URL variants, each pointing temporarily to `/services` with 302. The retired HTML is removed; Git history preserves it. This is website routing, not a Cloudflare Access or security-policy change.
+
+## Current Review 05 integration
+
+`cult-partnership-review.js` now owns setting filters and View products navigation only. The founder removed the secondary enquiry form, shortlist and all Add to brief controls, along with their event/storage handlers and fragment destinations. The 21-product gallery and supplier destinations remain. This supersedes the historical Review 03 form behaviour above. The lamp’s earlier delivery optimisation was completed in the production release; its source chunks remain preserved.
+
+The Team page uses `assets/people/ed-paradise-office-wide-v1.webp`, a 1536 × 1024 CGI-extended office portrait. `bambu-story-team.css` fills its existing 3:2 frame with cover fit. Original photograph and both Studio options remain. No image-generation service runs from the website. `tools/refresh_workbook_logo.py` reproducibly replaces the retired workbook logo with the approved vector wordmark, using the retained original six-page PDF.

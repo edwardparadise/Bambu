@@ -8,7 +8,7 @@ GitHub is the permanent source of truth for website development. Company documen
 
 ## Authorisation and releases
 
-Review 05 (102 cumulative entries, 21 new, plus the chat-requested wide Team portrait) is the current protected-preview work. Preserve the stable final-review storage and original assets. Its new choices are drafts, not covered by the prior Reviews 01–04 production release approval. See `docs/reviews/2026-12-09-founder-review-05.md`.
+Review 05 (102 cumulative entries, 21 new, plus the chat-requested wide Team portrait) is deployed and verified in the protected preview from application `4f3532bd105eeeb0eb992bac66910be882539e80`, draft PR #62. All current CI and hosted checks pass. Preserve the stable final-review storage and original assets. Its new choices are drafts, not covered by the prior Reviews 01–04 production release approval. See `docs/reviews/2026-12-09-founder-review-05.md`.
 
 Routine reversible website development, isolated testing and the existing protected review preview are authorised. Production deployment, expenditure, security/access changes and destructive operations require explicit founder approval. Ed's 9 December instruction expressly authorises the production release recorded in `docs/RELEASE-20261209.md`; do not request that same approval again for its checked scope. Later Studio tweaks remain drafts and need a new release decision. The approval does not include security/Access changes or waive release gates.
 

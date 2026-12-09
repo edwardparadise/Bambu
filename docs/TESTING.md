@@ -1,10 +1,10 @@
 # Website testing
 
-## Review 05 preparation — 9 December 2026
+## Review 05 verified — 9 December 2026
 
 Journal generation and the 46-HTML/74-CSS static audit pass. All 22 Studio DOM tests pass, including final-round persistence/archive and production isolation. Changed JavaScript/Python syntax and diff checks pass. The new portrait is 1536 × 1024 and lossless WebP encoding matches the generated PNG exactly; source/photo likeness is a visual review, not a pixel-equality claim. Workbook inspection covers all six pages: exact primary SVG vectors replace all old logos, complete normalised wording matches the original, and pixel differences are confined to logos and corrected intro wraps. The download label now correctly says six pages.
 
-`tools/test_editorial_sitewide.py` replaces the withdrawn Cult form/shortlist acceptance with five-setting filters, unique selected state, keyboard View products, supplier links, absent dead brief controls and real shared navigation. Team acceptance now also checks the new image, 3:2 ratio and full frame coverage. Every-image decoding and all route/profile checks remain. Candidate CI and hosted checks are pending at this preparation checkpoint; do not cite the previous release’s passes as new acceptance.
+`tools/test_editorial_sitewide.py` replaces the withdrawn Cult form/shortlist acceptance with five-setting filters, unique selected state, keyboard View products, supplier links, absent dead brief controls and real shared navigation. Team acceptance now also checks the new image, 3:2 ratio and full frame coverage. Every-image decoding and all route/profile checks remain. Candidate CI and actual hosted checks pass. Quality run `48287270615` completed successfully with Chromium/WebKit 134/134 each, 405 route/profile checks, static and 22 Studio tests. Audience run `48287270441` passes all 12 cases. Tested merge-reference `9a937a653d82c8d2fda1e0f8863803d732cb1047` has exactly the deployed application `4f3532bd105eeeb0eb992bac66910be882539e80` tree. Full browser measurements, successful workbook download, build/deployment IDs and limits are recorded in `reviews/2026-12-09-founder-review-05.md`. Production and Access are unchanged.
 
 ## Current release verification — 9 December 2026
 

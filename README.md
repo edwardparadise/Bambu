@@ -4,7 +4,7 @@ Static HTML, CSS and JavaScript. The production branch is main. Cloudflare serve
 
 ## Current release checkpoint
 
-Review 05 is being prepared in the protected preview: 21 new choices and Ed’s wide office-background portrait. See [Review 05](docs/reviews/2026-12-09-founder-review-05.md). Its later draft choices do not alter the production release described below.
+Review 05 is deployed and verified in the protected preview from `4f3532b` (draft PR #62): 21 new choices and Ed’s wide office-background portrait. See [Review 05](docs/reviews/2026-12-09-founder-review-05.md). Its later draft choices do not alter the production release described below.
 
 The reviewed website is deployed to production from `b79d4648211c60bfc494bb0680c14915fc2ccf92`, following successful pre-release CI and PR #61. Signed-in browser checks verify the new production content and the absence of Studio controls, including with `?review=1`. **Existing Cloudflare Access still protects the website: public opening awaits a specific approval.** The separate protected preview has the final Studio round and preserves the previous review as a read-only export. See [release and rollback references](docs/RELEASE-20261209.md) and [current handover](docs/HANDOVER.md) before changing or deploying anything.
 
