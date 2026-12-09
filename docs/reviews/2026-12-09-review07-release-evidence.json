@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Bangkok",
+  "application": "055ee53665fa1fbdf19a69ad3d57ebe293605728",
+  "tree": "a50d11d8844fca648368bc6c3fa75d6e0aeab1c5",
+  "tested_merge_reference": "289159128d98127341073c2bfaff360e5191d035",
+  "pull_request": 64,
+  "quality_run": 48298084357,
+  "jobs": {
+    "static": 148282698107,
+    "chromium": 148283099627,
+    "webkit": 148283099593,
+    "cross_engine": 148283099538
+  },
+  "pre_release_status": "passed",
+  "production_status": "deployed and visually verified",
+  "changed_public_files": {
+    "approach.html": "63bce54e15c1c675d0681a0c9223a57d021bf51c581857437550c13d4bf0e1a6",
+    "approach-review-20261209.css": "0dae6c5a68d23da85280444df498f58b285903c230f8125701e2ac66212c3d21",
+    "bambu-rhythm.js": "dbd94788c3f1eedb4d59613df8d71bd0abe62756c543f79129ce74571e02d428"
+  },
+  "preview_visual_source": "75c2ac4cbf1e102227e982fde7204cc78f6f1d6e",
+  "preview_visual_equivalence": "All public files are byte-identical to final candidate055ee536; only test and documentation changed.",
+  "preview": {
+    "build": "240a0c16-d84a-4225-9869-e64c837fa5d8",
+    "success_utc": "2026-12-09T12:06:40.509Z",
+    "deployment": "31003392-7338-4487-8c12-b50245e4bc7a",
+    "created_utc": "2026-12-09T12:06:38.006711Z",
+    "tag": "055ee53"
+  },
+  "browser_results": {
+    "chromium": {
+      "passed": 137,
+      "failed": 0
+    },
+    "webkit": {
+      "passed": 137,
+      "failed": 0
+    },
+    "cross_engine_route_profiles": 405,
+    "studio": 22
+  },
+  "production_build": "2ba0496c-052c-4d44-838c-082dbbb0ea71",
+  "post_main_quality_run": 48298959288,
+  "pr_merged_utc": "2026-12-09T12:11:06Z",
+  "production": {
+    "build": "2ba0496c-052c-4d44-838c-082dbbb0ea71",
+    "success_utc": "2026-12-09T12:12:02.100Z",
+    "deployment": "37c14951-3f96-466f-932f-fa86e9e13c0d",
+    "created_utc": "2026-12-09T12:11:57.231234Z",
+    "version": "ca252eaf-e33e-491f-b2a1-fc2431ffb0cb",
+    "version_number": 685,
+    "version_created_utc": "2026-12-09T12:11:56.247023Z",
+    "percentage": 100
+  },
+  "anonymous_changed_file_check": {
+    "method": "Existing tools/check_deployment.py preflight and matches functions, limited to all three changed public files on both production domains",
+    "authentication": "No cookies, credentials or service tokens supplied",
+    "revision": "055ee53665fa1fbdf19a69ad3d57ebe293605728",
+    "files": [
+      {
+        "url": "https://bambuinteriors.co.uk/approach.html",
+        "matches": true,
+        "sha256": "63bce54e15c1c675d0681a0c9223a57d021bf51c581857437550c13d4bf0e1a6"
+      },
+      {
+        "url": "https://bambuinteriors.co.uk/approach-review-20261209.css",
+        "matches": true,
+        "sha256": "0dae6c5a68d23da85280444df498f58b285903c230f8125701e2ac66212c3d21"
+      },
+      {
+        "url": "https://bambuinteriors.co.uk/bambu-rhythm.js",
+        "matches": true,
+        "sha256": "dbd94788c3f1eedb4d59613df8d71bd0abe62756c543f79129ce74571e02d428"
+      },
+      {
+        "url": "https://www.bambuinteriors.co.uk/approach.html",
+        "matches": true,
+        "sha256": "63bce54e15c1c675d0681a0c9223a57d021bf51c581857437550c13d4bf0e1a6"
+      },
+      {
+        "url": "https://www.bambuinteriors.co.uk/approach-review-20261209.css",
+        "matches": true,
+        "sha256": "0dae6c5a68d23da85280444df498f58b285903c230f8125701e2ac66212c3d21"
+      },
+      {
+        "url": "https://www.bambuinteriors.co.uk/bambu-rhythm.js",
+        "matches": true,
+        "sha256": "dbd94788c3f1eedb4d59613df8d71bd0abe62756c543f79129ce74571e02d428"
+      }
+    ],
+    "passed": true
+  },
+  "post_main_status": {
+    "static": "success",
+    "chromium": "success",
+    "webkit": "success",
+    "cross_engine": "success",
+    "production_files": {
+      "job": 148288631418,
+      "status": "in_progress"
+    }
+  }
+}

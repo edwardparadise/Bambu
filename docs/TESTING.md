@@ -1,12 +1,16 @@
 # Website testing
 
-## Review 07 service-card regression — candidate prepared
+## Current release verification — Review 07 service cards
 
-The production defect reproduced at 1363 px: five approximately 224 px cards left only 116 px for each heading, while text scroll widths reached 183–224 px. Whole-page overflow stayed clear because the cards clipped their own text. `check_approach_cards` now measures rendered text ranges, label overflow and arrow separation inside each card, complete wording/destinations, image coverage and responsive row counts. It runs at the existing 390/768/1440 px profiles plus focused 320/1024/1920 px checks, increasing the expected per-engine result count from 134 to 137. The focused cases also check keyboard focus on every service link.
+Exact application `055ee53665fa1fbdf19a69ad3d57ebe293605728` and tested merge-reference `289159128d98127341073c2bfaff360e5191d035` share tree `a50d11d8844fca648368bc6c3fa75d6e0aeab1c5`. Quality run `48298084357` completes successfully: static/22 Studio, Chromium and WebKit **137/137 each with zero failures**, and **405** route/profile checks. Both browser reports and the cross-engine checkout identify the tested reference.
 
-Journal generation, the 46-HTML/74-CSS static audit, all 22 Studio tests, changed JavaScript/Python syntax and diff checks pass locally. Exact candidate Chromium/WebKit, cross-engine CI and hosted visual acceptance are pending. No local browser acceptance is inferred from source checks; this workspace has no installed Playwright browser binaries. Review 06 is still the verified production application at this candidate checkpoint.
+The new regression addresses the observed gap: page-level overflow did not catch headings clipped by individual cards. At the old 1363 px viewport, 224 px cards left 116 px title widths while text scroll widths reached 183–224 px. The new check measures every rendered text range inside its card, horizontal label overflow, actual vertical clipping, arrow separation, complete text/links, image coverage and responsive row counts. It covers 320, 390, 768, 1024, 1440 and 1920 px in both engines and checks keyboard focus. Visible glyph extents outside a tight line box are permitted only when vertical overflow is visible; actual card bounds and clipping remain enforced. Candidate 2's resulting false positive was corrected in the test before the successful final run.
 
-## Current release verification — Review 06 and public opening
+Actual hosted preview and production inspection verifies complete headings in 3+2 desktop rows, all vector arrows, proportional images, a full-height gradient and visible keyboard focus. All three changed public files match the source byte-for-byte on both production domains through the existing anonymous deployment-check functions. No credentials/cookies, Access change or draft reset was used. Full evidence and hashes are in `RELEASE-REVIEW07-20261209.md` and `reviews/2026-12-09-review07-release-evidence.json`.
+
+The automatic post-main run `48298959288` also passes static/Studio, Chromium, WebKit and cross-engine checks. Full-file comparison job `148288631418` remains in progress at this checkpoint; a fresh 654-file match is not yet claimed. The separate audience workflow is unchanged and not triggered by these paths. Physical-device testing is not inferred from viewport emulation.
+
+## Previous release verification — Review 06 and public opening
 
 Exact application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb` and tested merge-reference `5ff40d50ca2769a43e1ed64a9fd3c53c538d5251` share tree `3687c319ca462c78bbde2230802d1b4b00195269`. Quality run `48292758601` completed successfully: static/22 Studio tests, Chromium/WebKit 134/134 each and 405 route/profile checks. Both browser reports identify the tested merge-reference and no physical devices. The independent audience workflow is not triggered by these changed paths.
 

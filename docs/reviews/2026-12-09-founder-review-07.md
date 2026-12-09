@@ -66,3 +66,12 @@ Candidate `75c2ac4cbf1e102227e982fde7204cc78f6f1d6e`, tree `e8ffb1ec2e1075a40d7d
 Quality run `48296948852` passes static/22 Studio and WebKit job `148279470650` (137/137). Chromium job `148279470431` reports 132 passes and five failures from the new vertical text-box assertion. Investigation of the actual hosted page confirms the headings have `overflow-y: visible`: a 72 px line box has 76 px of glyph overflow and a 36 px line box has 40 px, while every rendered text range remains fully inside its card and clear of the arrow. These are visible font extents, not clipped content.
 
 The test-only follow-up treats vertical overflow as clipping only when the label actually uses hidden, clip, auto or scroll overflow. It retains unconditional horizontal overflow checks, full text-range/card containment, arrow separation and every responsive row/link/image assertion. Failure details include the measured heights and overflow mode. JavaScript/CSS/HTML are unchanged from the visually accepted Candidate 2. Python compilation and diff checks pass. The final updated test suite must pass before promotion; no failed result is waived.
+
+
+## Completed release — Candidate 3
+
+The test-corrected final source is `055ee53665fa1fbdf19a69ad3d57ebe293605728`, tree `a50d11d8844fca648368bc6c3fa75d6e0aeab1c5`, exactly equal to tested merge-reference `289159128d98127341073c2bfaff360e5191d035`. Every public file is identical to the visually verified Candidate 2; only the regression and documentation changed. Quality run `48298084357` passes static/22 Studio, Chromium/WebKit 137/137 each and 405 cross-engine checks. Both browser reports verify all six card widths. PR #64 is observed merged.
+
+Production build `2ba0496c-052c-4d44-838c-082dbbb0ea71` succeeded at 19:12:02.100 Bangkok; deployment `37c14951-3f96-466f-932f-fa86e9e13c0d` serves version `ca252eaf-e33e-491f-b2a1-fc2431ffb0cb` at 100%. Actual public inspection verifies both rows, every complete heading, the five vector arrows and proportional image fill. All three changed public files match anonymous responses on both main domains. Protected preview source `055ee536` is also deployed, with all drafts untouched.
+
+The authorised correction is complete. `../RELEASE-REVIEW07-20261209.md` records exact jobs, preview/production evidence, the routine post-main full-file comparison still in progress and the preceding Worker version for rollback. Main public access and private preview/Space protection are unchanged.

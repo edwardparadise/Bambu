@@ -1,12 +1,16 @@
 # Website handover
 
-## Active correction — Review 07 service-card clipping
+## Current checkpoint — Review 07 service cards deployed
 
-Ed supplied an Approach screenshot showing clipped service headings and explicitly authorised the correction and production deployment. Start from verified main/review `9ab63fd60797a9d58f6388867bfdadf6c04835db`; Review 06 remains the deployed application until the candidate passes its exact gates. The candidate removes Approach's obsolete rail enhancement, uses three-plus-two desktop cards, two columns at 640–1099 px and one below 640 px, resets inherited text padding and repairs the image contrast overlay. All five titles, images and destinations remain.
+Ed's authorised correction is complete. Approach now has three cards above two wider cards on desktop, two columns at 640–1099 px and one below 640 px. Titles remain in normal flow, the gradient covers each image and vector arrows render consistently. Five original titles, images and service destinations remain.
 
-Local Journal/static checks, all 22 Studio tests, JavaScript/Python syntax and diff checks pass. A new rendered-text regression covers internal card clipping at 320, 390, 768, 1024, 1440 and 1920 px. Exact-candidate browser CI, hosted preview inspection and production release are next; do not claim those pending checks passed. See `reviews/2026-12-09-founder-review-07.md`. Keep main public, preview/Space private and the existing Studio storage untouched. No further deployment approval is needed for this correction.
+Main and the protected preview serve application `055ee53665fa1fbdf19a69ad3d57ebe293605728`, tree `a50d11d8844fca648368bc6c3fa75d6e0aeab1c5`, equal to tested PR merge-reference `289159128d98127341073c2bfaff360e5191d035`. PR #64 is observed merged. Pre-release quality run `48298084357` passes static/22 Studio, Chromium and WebKit 137/137 each, and 405 cross-engine checks. The new regression checks actual text inside cards at six widths from 320 to 1920 px. A test-only font-metric false positive was corrected before release; no failed gate was waived.
 
-## Current checkpoint — Review 06 live and public
+Production build `2ba0496c-052c-4d44-838c-082dbbb0ea71` succeeded at 19:12:02.100 Bangkok on 9 December 2026. Deployment `37c14951-3f96-466f-932f-fa86e9e13c0d` routes 100% to version `ca252eaf-e33e-491f-b2a1-fc2431ffb0cb`. Actual public rendering verifies every heading, both rows, image fill and arrows. Every changed public file matches anonymous responses from both bare/www domains (six comparisons). Main remains public; Access settings, private preview/Space and saved Studio choices are unchanged.
+
+See `RELEASE-REVIEW07-20261209.md` and `reviews/2026-12-09-review07-release-evidence.json` for exact evidence and rollback. The automatic post-main repeat `48298959288` passes all source/browser jobs; full-file job `148288631418` is still running at this checkpoint and should be observed next. Review 07 deployment approval has been fulfilled; do not request it again or replay earlier choices. Further unsupplied content remains draft.
+
+## Previous checkpoint — Review 06 live and public
 
 Ed explicitly authorised the three final Journal/Contact refinements, deployment and removal of the main sign-in for sharing with friends. All are complete. Main application `5f247cf33c21f7f3d2075ab9f60065c0e4afaccb`, tree `3687c319ca462c78bbde2230802d1b4b00195269`, matches tested PR merge-reference `5ff40d50ca2769a43e1ed64a9fd3c53c538d5251`. PR #63 is observed merged. Quality run `48292758601` passes static/22 Studio, Chromium/WebKit 134 each and 405 cross-engine route/profile checks.
 

@@ -1,5 +1,13 @@
 # Website roadmap
 
+## Completed: Review 07 Approach service cards
+
+- Corrected clipped headings with three-plus-two desktop rows, two tablet columns and one phone column. All five service titles, links and images remain, with proportional image fill, separate arrow space and visible keyboard focus.
+- Removed the obsolete Approach rail behaviour and swipe controls. Added per-card text containment and overlap checks at 320, 390, 768, 1024, 1440 and 1920 px.
+- Exact candidate run `48298084357` passes: 22 Studio tests, Chromium/WebKit 137 each and 405 cross-engine checks. Application `055ee53665fa1fbdf19a69ad3d57ebe293605728` is merged through PR #64 and deployed at 100% after Ed's explicit approval.
+- Actual production desktop inspection verifies all five titles fit and the three-plus-two layout is visible. Public main access, private Preview Studio/Space and saved drafts are unchanged.
+- The post-main repeat and anonymous file comparison are tracked separately in `RELEASE-REVIEW07-20261209.md`, together with deployment and rollback evidence. Review 06's historical 654-file match is not evidence for this later tree.
+
 ## Completed: Review 06 and public sharing
 
 - Journal: notes/pencil sketch, removed visual illustrative badge and proportional reception-image fill.
@@ -54,4 +62,4 @@ The dated milestones below retain their original release context; Review 06 reso
 
 ## Approval-dependent future work
 
-Cross-device shared editing, live collaborative approvals or automatic image/text generation would require an authenticated service design and any relevant access/expenditure approvals. They are not part of the browser-local version. The authorised Review 06 production deployment and main-site public opening are complete. Later Studio tweaks require a new release decision. Preview/Space Access and other security restrictions remain unchanged.
+Cross-device shared editing, live collaborative approvals or automatic image/text generation would require an authenticated service design and any relevant access/expenditure approvals. They are not part of the browser-local version. Review 06's authorised public opening and Review 07's authorised card-layout deployment are complete. Later Studio tweaks or other production work require the relevant new release approval. Preview/Space Access and other security restrictions remain unchanged.
