@@ -2,9 +2,9 @@
 
 ## Current release-preparation status — 9 December 2026
 
-The founder has authorised production release, with exact candidate CI/deployment still pending. Current local results are: Journal generation passes; static audit passes over 46 HTML pages and 74 CSS files with zero errors; all 166 source image ratios checked pass after 54 intrinsic-metadata corrections; 22 Studio DOM tests pass. Historical failures below are retained as dated evidence and do not describe the present static result. See `RELEASE-20261209.md` for scope, rollback references and remaining gates.
+The founder has authorised production release. Candidate 1 is saved and deployed to the protected preview; CI identified specific image-check and preview-control issues, with corrections and replacement CI pending. Production remains unchanged. Local results are: Journal generation passes; static audit passes over 46 HTML pages and 74 CSS files with zero errors; all 166 source image ratios checked pass after the initial 54 intrinsic-metadata corrections; 22 Studio DOM tests pass. Two further external-image tag corrections are in preparation. Historical failures below are retained as dated evidence and do not describe the present static result. See `RELEASE-20261209.md` for scope, rollback references and remaining gates.
 
-The updated `site-quality.yml` runs current approved-site tests in Chromium/WebKit and public-route profiles across Chromium/WebKit/Firefox. The independent `audience-hybrid.yml` pull-request gate remains active, with current audience, keyboard, link and no-JavaScript behaviour tested in Chromium/WebKit at five widths. These current browser jobs have not yet passed for a committed release candidate at this preparation checkpoint. Physical-device/touch and actual browser file-transfer acceptance are not inferred from these source or DOM checks.
+The updated `site-quality.yml` runs current approved-site tests in Chromium/WebKit and public-route profiles across Chromium/WebKit/Firefox. The independent `audience-hybrid.yml` pull-request gate remains active, with current audience, keyboard, link and no-JavaScript behaviour tested in Chromium/WebKit at five widths. Candidate 1 passes the static job and all nine cross-engine profiles; detailed current-site/audience results appear in the latest checkpoint below. Actual browser export succeeded; browser import met an upload-permission denial and was not retried. Physical-device/touch or import acceptance is not inferred from source or DOM checks.
 
 ## Baseline established on 9 December 2026
 
@@ -179,3 +179,23 @@ The latest attached review is byte-identical to the saved 81-entry Review 04 fil
 The independent vector audit confirms the A exterior and U use exactly corresponding paths under a 180-degree rotation and translation. No logo edit is necessary. Cult's replacement delivery asset is a native 960 × 960 lossless WebP, 966,976 bytes compared with the 16,947,037-byte decoded source, with original chunks preserved. Source intrinsic metadata was corrected on 54 image tags; all 166 source ratios checked pass.
 
 The current static result is **46 HTML pages, 74 CSS files, zero errors** and the Journal publishing check passes. Browser gates have been aligned with the approved design and remain pending CI execution against the exact candidate. No production deployment, current browser pass, physical-device pass or served-file match is claimed by this preparation record.
+
+## Candidate 1 CI and protected-preview evidence — 9 December 2026
+
+Candidate `a3d4e809b47ae17936b6a2b4b4ceb04f10f9381d` is saved in PR #61 with tree `bb019f92baa21e8aa76174104e3fb0cd904c31b3`. PR merge-reference commit `b0dec323135d68e06d0198fdcf898e365d50376e` has the same verified tree.
+
+| Gate | Observed Candidate 1 result |
+| --- | --- |
+| Quality run `48277084611`, static job | Pass |
+| Quality run `48277084611`, cross-engine profiles | All nine profiles pass |
+| Current-site Chromium | 131/134; all interaction/layout checks pass |
+| Current-site WebKit | 132/134; all interaction/layout checks pass |
+| Audience run `48277083870` | Four failures: Back to top obstructed by the legacy Footer review panel at 390/430 px in Chromium and WebKit; other widths and no-JavaScript checks pass |
+
+The current-site failures are confined to image checks involving two existing approved external images intentionally blocked by the test network policy in both engines, plus two large product JPEG decode failures during Chromium's concurrent decode burst. The prepared test correction will check every image sequentially and permit only the existing approved external image GETs. The audience failure requires the legacy Footer review panel to activate only with `?review=1`, consistent with Studio. These fixes and replacement CI remain pending; Candidate 1 is not recorded as a full release-gate pass.
+
+Both approved external images load in the actual browser. Their verified dimensions expose two metadata corrections for Candidate 2: Unsplash 1800 × 1011, previously 1800 × 1200; Cult sofa 1008 × 800, previously 1600 × 1100. The sofa's responsive candidates are corrected to 800w/1008w to match the actual capped sizes. These two tags bring the release's intrinsic-metadata correction total to 56, without image replacement. Corrected-candidate CI has not yet run.
+
+The protected preview deployed Candidate 1 through build `ccb39a4d-ca2b-4872-ab06-2dffc1fa2ef6`, finished at 17:04:03.365 Bangkok. Deployment `1196ecfe-ef45-40d2-ba9a-8e8e23733338`, tag `a3d4e80`, was created at 17:04:00.545499 Bangkok. Actual browser checks show Final Review with zero new choices and Previous review visible; export download succeeded. Optional browser import was blocked by an upload-permission denial and was not retried. Actual browser import remains unverified, distinct from the passing DOM import tests.
+
+Production remains at `c3da6abf3dbef642cdfa9553bc38f51589ff85b6`. No production deployment, corrected-candidate CI pass, physical-device pass or production served-file match is claimed at this checkpoint. Access is unchanged.

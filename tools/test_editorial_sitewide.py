@@ -23,9 +23,21 @@ def serve():
     threading.Thread(target=s.serve_forever,daemon=True).start()
     try:yield "http://127.0.0.1:"+str(s.server_port)
     finally:s.shutdown();s.server_close()
+# These two approved source images are served externally. Cult's existing
+# srcset selects one of two sizes; no other remote URL or resource type is
+# permitted by this gate. Analytics retains its separate intercepted test.
+APPROVED_EXTERNAL_IMAGES=frozenset([
+    'https://images.unsplash.com/photo-1774953037913-af0cf688491a?auto=format&fit=crop&w=1800&q=85',
+    *('https://www.cultfurniture.com/cdn/shop/files/CONTRACT-SOFAS-SUB-CAT-SML.webp?v=1740417624&width='+str(width) for width in (800,1600)),
+])
+def allowed_request(request,origin):
+    if request.method not in ('GET','HEAD'):return False
+    if request.url.startswith((origin+'/', 'data:', 'blob:')):return True
+    return request.resource_type=='image' and request.url in APPROVED_EXTERNAL_IMAGES
+
 def context(browser,origin,w,h,motion="reduce"):
     c=browser.new_context(viewport={"width":w,"height":h},is_mobile=w<=700,has_touch=w<=700,device_scale_factor=1,reduced_motion=motion)
-    c.route("**/*",lambda r:r.continue_() if r.request.method in ("GET","HEAD") and r.request.url.startswith((origin+"/","data:","blob:")) else r.abort())
+    c.route("**/*",lambda r:r.continue_() if allowed_request(r.request,origin) else r.abort())
     return c
 def ready(p,origin,path="/"):
     res=p.goto(origin+path,wait_until="load",timeout=25000);assert res and res.ok
@@ -53,15 +65,23 @@ def check_images(p):
     # checked in check_study. Every image with a source must decode successfully.
     broken=p.evaluate("""async()=>{
       const images=[...document.images].filter(e=>e.getAttribute('src'));
-      const checks=await Promise.allSettled(images.map(e=>{e.loading='eager';return e.decode()}));
-      return checks.flatMap((result,i)=>result.status==='rejected'||!images[i].naturalWidth?[images[i].getAttribute('src')]:[]);
+      const broken=[];
+      // Decode every source sequentially. Hidden product galleries should not
+      // need all full-resolution images in the decoder simultaneously.
+      for(const image of images){
+        image.loading='eager';
+        try{await image.decode();if(!image.naturalWidth)throw new Error('Zero intrinsic width')}
+        catch(error){broken.push({src:image.getAttribute('src'),currentSrc:image.currentSrc,error:String(error)})}
+      }
+      return broken;
     }""")
     assert not broken,('Undecodable images',broken)
-    dimensions=p.evaluate("""()=>[...document.images].filter(e=>{
-      if(!/\\.(webp|png|jpe?g)(\\?|$)/i.test(e.getAttribute('src')||''))return false;
+    dimensions=p.evaluate("""approvedExternal=>[...document.images].filter(e=>{
+      const src=e.getAttribute('src')||'';
+      if(!/\\.(webp|png|jpe?g)(\\?|$)/i.test(src)&&!approvedExternal.includes(src))return false;
       const w=Number(e.getAttribute('width')),h=Number(e.getAttribute('height'));
       return !w||!h||Math.abs(w/h-e.naturalWidth/e.naturalHeight)>.005;
-    }).map(e=>e.getAttribute('src'))""")
+    }).map(e=>e.getAttribute('src'))""",list(APPROVED_EXTERNAL_IMAGES))
     assert not dimensions,('Incorrect or missing intrinsic dimensions',dimensions)
 
 def check_study(p,origin):
@@ -357,7 +377,7 @@ with serve() as origin,sync_playwright() as pw:
         finally:p.close();c.close()
     for w,h in [(320,568),(390,844),(768,1024)]:
         c=browser.new_context(viewport={"width":w,"height":h},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="no-preference")
-        c.route("**/*",lambda r:r.continue_() if r.request.method in ("GET","HEAD") and r.request.url.startswith((origin+"/","data:","blob:")) else r.abort())
+        c.route("**/*",lambda r:r.continue_() if allowed_request(r.request,origin) else r.abort())
         p=c.new_page()
         try:
             for route in ["/","/services","/approach","/tenants"]:
