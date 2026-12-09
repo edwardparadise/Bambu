@@ -15,6 +15,7 @@
   const styleOriginals = new Map();
   const undoStack = [];
   const assets = [
+    ['/assets/process/bambu/materials-workshop-ed-nose-outline.webp', 'Materials workshop · Ed-inspired, subtle nose outlines'],
     ['/assets/process/bambu/materials-workshop-ed-faceless.webp', 'Materials workshop · Ed-inspired, faceless'],
     ['/assets/process/bambu/materials-workshop-colour-option.webp', 'Materials workshop · earlier colour option'],
     ['/assets/process/bambu/materials-selection.webp', 'Materials selection · original pencil'],
@@ -25,6 +26,7 @@
     ['/assets/process/outline-cad-hd.webp', 'Design studio · pencil illustration'],
     ['/assets/r3/furniture.webp', 'Furniture · existing site image'],
     ['/assets/r3/materials.webp', 'Materials · existing site image'],
+    ['/assets/visuals/cult-audience/landlord-lounge.webp', 'Footer lounge photograph · Agents'],
     ['/assets/r3/construction.webp', 'Construction · existing site image'],
     ['/assets/r3/aftercare.webp', 'Aftercare · existing site image']
   ].map(([src, label]) => ({src, label}));

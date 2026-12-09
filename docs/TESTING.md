@@ -53,3 +53,9 @@ Verified the deployed application at `https://review-founder-completion-audit-20
 | Clean handover | Approach heading and revised default image restored; UI reports 0 saved items, 0 chosen and 0 requests. Studio left open for founder review. |
 
 Remaining limits: no mobile/touch or physical-phone check, no cross-engine rendered acceptance, and no full-site visual sign-off. Local uploaded-image decoding and browser export/download/import remain covered by DOM integration tests rather than an actual file-transfer interaction in this session. The earlier founder-completion items and existing broad release blockers remain separate outstanding work.
+
+## Review 01 source verification — 9 December 2026
+
+After the first submitted review was applied, the existing 19-test Studio suite passed again (19 pass, 0 fail). `node --check site.js`, `node --check bambu-review-studio.js` and `git diff --check` pass. All fourteen explicit image-catalogue paths exist. Every homepage link destination was compared with the prior checkpoint and remains identical. The new nose-outline WebP is 1448 × 1086 and 314,398 bytes; original assets remain unchanged.
+
+A read-only audit confirmed that changed text and image source fingerprints prevent stale local drafts from overriding the newly implemented defaults. Old saved entries and notes remain exportable. No migration or storage-clearing change was needed. The three longer Havas paragraphs use existing description styling; source CSS permits automatic height and visible overflow, so no speculative global CSS change was made. Actual rendered verification of this batch is recorded after the next protected deployment.

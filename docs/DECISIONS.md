@@ -21,3 +21,13 @@ Signature Blue `#29AAE1`, readable link blue `#28566A`, restrained discipline co
 ## 9 December 2026 — animated homepage wording
 
 The rotating homepage words need a dedicated review list, because the animation replaces the displayed text node. The preview studio edits a validated list of 1–40 words and the visible static headline separately. The ticker pauses while the studio is open, resumes when closed, and synchronises the accessible sentence after review edits. Outside allowed preview mode it preserves the approved twenty words, five accent colours, 3500 ms hold, 165 ms fade, hidden-tab pause and reduced-motion behaviour.
+
+## 9 December 2026 — first submitted Studio review
+
+The founder pasted twenty Studio draft entries into the development conversation. Preserve the submitted wording and requests in `reviews/2026-12-09-founder-review-01.md`. Apply the actionable selections to the existing protected preview; production approval remains separate. The two section entries whose controls are all `original`, and the unchanged Occupiers heading, require no design change.
+
+- Materials illustration: add only a restrained nose outline to each of the three otherwise blank faces. This is an explicit revision of the earlier no-nose preference. Preserve Ed's hair/head/beard cues, all poses, palette and scene, and retain the fully blank-face version as an alternative.
+- Homepage images: Occupiers uses `assets/r3/materials.webp`; Operators uses `assets/r3/furniture.webp`; Agents uses the exact active footer photo, `assets/visuals/cult-audience/landlord-lounge.webp`. The Agents request for the footer image supersedes its exported interim `cata.webp` value. Landlords' existing image stays as supplied by the current source.
+- Apply the Occupiers, Landlords and Agents paragraphs, Workspace Operators heading, and audience-name capitalisation in the eight brief/detail links. Preserve link targets. Correct only minor punctuation and `tenant-ready` in the supplied wording.
+- Expand the Havas description from the founder's supplied account, retaining all stated scope and working-hours details. Correct King’s Cross and uninterrupted, and divide into readable paragraphs. Do not invent additional project claims or change existing experience attribution.
+- Do not clear, migrate or overwrite the browser-local review. Existing source fingerprints prevent old drafts applying over changed text/image defaults. Unmatched saved entries remain exportable; their presence in the saved-item count is intentional.

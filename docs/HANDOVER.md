@@ -28,3 +28,11 @@ This is focused desktop acceptance, not a whole-site or physical-device sign-off
 1. Use the verified Studio to collect Ed's choices page by page. Import exported drafts as untrusted data and turn accepted selections into reviewed source changes.
 2. Complete mobile/touch and cross-engine rendering, actual browser file upload/export/import and the broader founder-completion acceptance before any production release.
 3. Continue the separately recorded website follow-up tasks in `ROADMAP.md`. Production needs founder approval and resolution of the release gates.
+
+## Review 01 implementation checkpoint
+
+The founder subsequently submitted twenty Studio draft entries. The complete brief and item mapping are in `reviews/2026-12-09-founder-review-01.md`. Applied the three audience image choices (Agents explicitly uses the current footer photo), three audience paragraphs, Workspace Operators capitalisation, eight audience link labels and the expanded Havas account. The all-original section entries and unchanged Occupiers label require no design change. Link targets and existing experience attribution remain intact.
+
+The materials illustration now has a new sibling asset with only subtle nose outlines added, as explicitly requested; prior blank-face choices remain available. `AGENTS.md` and `DECISIONS.md` record this narrow revision. The Studio image catalogue includes the new scene and exact footer photograph. No draft-clearing or migration logic has been introduced: old entries remain safely exportable and cannot override changed source fingerprints.
+
+Next for this batch: persist the checked source, build the existing protected founder preview from that exact commit, verify deployed source association and inspect the new artwork/audience/Havas result in the real browser. The deployed application evidence above remains the prior verified checkpoint until that is recorded.

@@ -16,7 +16,7 @@ The searchable item list provides a keyboard alternative to clicking. On small s
 
 Text with links or emphasis appears in separate fields so the original structure survives. Public form labels and button wording can be edited; entered form values are not website content. The homepage has a dedicated **Homepage rotating words** item, with one word per line. Rotation pauses while the studio is open and resumes when it is closed. Reduced-motion preferences remain respected.
 
-Images can be swapped for existing site choices, or a PNG, JPEG, WebP, GIF or AVIF under 1.8 MB can be tried locally. Image fit, position and accessible description are available. Decorative illustrations may keep an empty description. The Approach illustration includes the new faceless Ed-inspired option and preserved previous alternatives.
+Images can be swapped for existing site choices, or a PNG, JPEG, WebP, GIF or AVIF under 1.8 MB can be tried locally. Image fit, position and accessible description are available. Decorative illustrations may keep an empty description. The Approach illustration includes the latest subtle-nose-outline option, the earlier fully faceless Ed-inspired option and preserved previous alternatives. The current footer lounge photograph is also a named image option.
 
 Sections offer restrained background, spacing and alignment choices, with column options where the existing structure supports them. Existing SVG graphics have colour/strength treatments. The footer accent line has the same Multicolour, Bronze and No line options as before. Use the request box for a new composition, animation, font treatment or more substantial redesign.
 
@@ -31,5 +31,7 @@ You can also save your own wording or image as another named option, then compar
 Drafts save in this browser on this device. **Export review** creates a portable JSON file containing the saved choices, requests and uploaded image bytes. Add that file to the development chat or import it on another device to continue. Importing a conflicting choice offers an explicit choice of which version to retain.
 
 The studio does not provide automatic cross-device synchronisation or live collaboration. If browser storage is full, the status explains that the draft could not be saved; export it to retain the work. An unreadable earlier draft is preserved with recovery controls. Up to 800 items and 9 MB of exported review data are supported; each item can keep up to 12 alternatives.
+
+After a submitted review is incorporated into a new preview version, refresh the page to load it. Earlier saved entries remain in your review and export. Entries based on wording or images that have since changed are marked as unmatched and cannot overwrite the new source automatically; their saved counts may therefore remain. You do not need to reset the review to see incorporated changes.
 
 No message, enquiry or production deployment is sent by these controls.
