@@ -292,3 +292,7 @@ See [SIGNATURE-CULT-20261209.md](SIGNATURE-CULT-20261209.md). Preview only; sour
 
 ## 9 December 2026 — Founder completion audit
 Isolated branch `review/founder-completion-audit-20261209` from `ac08100f5941777e7fab458f5ef0ccbcb5a0be91`: compact directors-first Team page, original Cult portraits/descriptions, 20-word continuous homepage rotation and stable bronze menu hover. Source checks passed; artwork target mismatch and browser/preview acceptance remain open. See [completion audit and handover](FOUNDER-COMPLETION-AUDIT-20261209.md). No production deployment or access changes. Reconcile with active website review work before merging.
+
+
+## 9 December 2026 — How we work artwork source retouch
+Matching original recovered at `assets/process/bambu/materials-selection.webp`. Reversible original-preserving composite `materials-selection-retouched.svg` implements sage chairs, bronze pendant and tabletop plan removal; Approach opening uses it. Source checks passed, rendered QA and preview integration outstanding; original artwork and other routes preserved. Commits `769eab27b1bc03e9d9b563bb69aa8467d6c9b0e6`, `2d24f7d1aaa9ae3e549662d8dd85bf3fca01a13d`. See founder completion audit. No deployment or access changes.
