@@ -4,7 +4,7 @@
  if(!hero||!r.classList.contains('bambu-cinematic-trial'))return;
  const word=hero.querySelector('[data-cine-word]'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
  // One short, optional visual sequence; never alter the accessible heading.
- const variants=[['character','#BFE8F3'],['clarity','#E5B0AC'],['ambition','#E3C483'],['character','#BFE8F3']];
+ const variants=[['character','var(--palette-word-blue,#BFE8F3)'],['clarity','#E5B0AC'],['ambition','#E3C483'],['character','var(--palette-word-blue,#BFE8F3)']];
  let i=0,timer,fade,stopped=false;
  function stop(){stopped=true;clearTimeout(timer);clearTimeout(fade);if(word){word.classList.remove('cine-fading');word.textContent=variants[0][0];word.style.setProperty('--cine-word-colour',variants[0][1]);}}
  function next(){if(stopped||reduced.matches||document.hidden||!word||i===variants.length-1)return;word.classList.add('cine-fading');fade=setTimeout(()=>{if(stopped)return;i++;word.textContent=variants[i][0];word.style.setProperty('--cine-word-colour',variants[i][1]);word.classList.remove('cine-fading');if(i<variants.length-1)timer=setTimeout(next,3200)},165)}

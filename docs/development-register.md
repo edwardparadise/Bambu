@@ -269,3 +269,8 @@ Founder asked for isolated cinematic hero trial, coloured word and arrival logo,
 ## 9 December 2026 — cinematic logo flight restoration
 
 Isolated source candidate on `fix/editorial-logo-flight-20261209` from `b2065ae602befddf8b59db123e32d67014d13b77`. See [logo flight restoration](CINEMATIC-LOGO-FLIGHT-20261209.md). Browser/device acceptance and preview integration pending; production untouched.
+
+
+## 9 December 2026 — Palette and Team source candidate
+
+Five private review palettes, menu hover/focus and compact Team opening in `review/palette-team-implementation-20261209`, based on original cinematic logo-flight candidate `07f5479658a6e6236da5b707a5090af704668712`. See [implementation and QA](PALETTE-TEAM-IMPLEMENTATION-20261209.md). Original How we work raster sketch remains unchanged pending retouch. Browser and hosted preview checks pending; no deployment.
