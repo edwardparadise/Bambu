@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!arrow||document.querySelector('.bambu-review-sticky-contact'))return;
   const btn=document.createElement('a');
   btn.className='bambu-review-sticky-contact';btn.href='/contact#project-enquiry';btn.hidden=true;
-  btn.innerHTML='<img src="/assets/brand/bambu-b-blue.svg?v=20261202identity" alt="" width="22" height="22"><span>Get in touch</span>';
+  btn.innerHTML='<img src="/assets/brand/bambu-b-blue.svg?v=signature-20261209" alt="" width="22" height="22"><span>Get in touch</span>';
   document.body.append(btn);
   const footer=document.querySelector('footer.site-footer');
   let frame=0;

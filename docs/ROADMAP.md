@@ -1,5 +1,13 @@
 # Website roadmap
 
+## In verification: Review 09 colour and mobile navigation polish
+
+- Prepared inherited inline experience text colour, Signature Blue plus/brand consistency, new canonical favicon PNG and refreshed asset URLs.
+- Prepared footer rule suppression while retaining its hamburger, plus a sticky direct email link in the shared menu.
+- Added meaningful viewport/text containment, hit-target and short-landscape navigation regression coverage. Local source checks and 22 Studio tests pass.
+- Next: exact-candidate Chromium/WebKit (expected 138 each), 405 cross-engine and 12 audience checks; actual hosted inspection; authorised main promotion; current deployment/source verification and permanent release evidence.
+- Production still serves Review 08 until that sequence succeeds. Preserve Access boundaries, stable Studio drafts and original assets. Keep the known provider-added-HTML comparison limitation distinct from source/browser results.
+
 ## Completed: Review 08 audience photographs
 
 - Occupiers uses the exact footer lounge; Agents has the existing marble lift lobby. Landlords and Operators retain their distinct photographs.

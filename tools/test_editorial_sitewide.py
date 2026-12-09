@@ -293,6 +293,38 @@ def check_forms(p,origin):
         p.get_by_role('checkbox').first.check();expect(p.locator('[data-count]')).to_have_text('1')
         p.locator('[data-reset]').click();expect(p.locator('[data-count]')).to_have_text('0')
 
+def menu_target_geometry(target):
+    """Check the actual target and glyphs, not just the drawer's outer box."""
+    return target.evaluate("""e=>{
+      const r=e.getBoundingClientRect(),panel=e.closest('nav').getBoundingClientRect();
+      const v=window.visualViewport,top=v?v.offsetTop:0,left=v?v.offsetLeft:0;
+      const clip={left:Math.max(panel.left,left),right:Math.min(panel.right,left+(v?v.width:innerWidth)),
+        top:Math.max(panel.top,top),bottom:Math.min(panel.bottom,top+(v?v.height:innerHeight))};
+      const inside=box=>box.width>0&&box.height>0&&box.left>=clip.left-2&&box.right<=clip.right+2&&box.top>=clip.top-2&&box.bottom<=clip.bottom+2;
+      const range=document.createRange();range.selectNodeContents(e);
+      const text=[...range.getClientRects()].filter(box=>box.width>0&&box.height>0);
+      const hit=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2);
+      return {targetInside:inside(r),textInside:text.length>0&&text.every(inside),
+        oneLine:text.length>0&&Math.max(...text.map(box=>box.top))-Math.min(...text.map(box=>box.top))<=2,
+        unobscured:!!hit&&(hit===e||e.contains(hit)),rect:r.toJSON(),clip,
+        textRects:text.map(box=>box.toJSON())};
+    }""")
+
+def check_mobile_menu_email(p,menu):
+    panel=menu.locator(':scope > nav')
+    contact=panel.locator(':scope > p.paired-menu-email')
+    email=contact.locator('a[href="mailto:hello@bambuinteriors.co.uk"]')
+    expect(email).to_have_count(1)
+    expect(email).to_have_text('hello@bambuinteriors.co.uk')
+    assert all(line.strip().lower()!='at' for line in contact.inner_text().splitlines()),'Orphan contact wording'
+    try:
+        for edge in ('top','bottom'):
+            panel.evaluate("(e,edge)=>e.scrollTo({top:edge==='top'?0:e.scrollHeight,behavior:'instant'})",edge)
+            metrics=menu_target_geometry(email)
+            assert metrics['targetInside'] and metrics['textInside'] and metrics['oneLine'] and metrics['unobscured'],('Menu email clipped, wrapped or covered',edge,metrics)
+    finally:
+        panel.evaluate("e=>e.scrollTo({top:0,behavior:'instant'})")
+
 def check_natural(p):
     assert p.locator("html.bambu-natural-editorial").count()==1
     assert p.locator("main#main").count()==1
@@ -532,6 +564,7 @@ with serve() as origin,sync_playwright() as pw:
             summary=menu.locator(':scope > summary');panel=menu.locator(':scope > nav')
             assert summary.evaluate("e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=-2&&r.right<=innerWidth+2}")
             assert panel.evaluate("e=>{const r=e.getBoundingClientRect();return r.left>=-2&&r.right<=innerWidth+2&&r.top>=-2&&r.bottom<=innerHeight+2&&e.scrollWidth<=e.clientWidth+2}")
+            check_mobile_menu_email(p,menu)
             if A.engine=="chromium":p.screenshot(path=str(OUT/f"menu-{w}.png"),animations="disabled")
             saved_scroll=p.evaluate('scrollY')
             p.keyboard.press('Escape');expect(panel).to_be_hidden();expect(summary).to_be_focused()
@@ -544,6 +577,7 @@ with serve() as origin,sync_playwright() as pw:
             p.wait_for_function("document.documentElement.classList.contains('bambu-footer-in-view')")
             assert p.locator("header .masthead>.logo").evaluate("e=>getComputedStyle(e).visibility==='hidden'")
             assert menu.locator("summary").is_visible()
+            assert p.locator('body>header').evaluate("e=>{const s=getComputedStyle(e,'::after');return s.content==='none'||s.display==='none'}"),'Header rule remains across the footer'
             if A.engine=="chromium":p.screenshot(path=str(OUT/f"footer-{w}.png"),animations="disabled")
             menu.locator("summary").click()
             assert menu.locator("nav a[href='/team']").is_visible()
@@ -563,6 +597,30 @@ with serve() as origin,sync_playwright() as pw:
             results.append({"phone_width":w,"natural_scroll":True,"reveal":True,"menu":True,"status":"PASS"})
         except Exception as e:failures.append({"phone_width":w,"error":str(e),"trace":traceback.format_exc()})
         finally:c.close()
+    # The reported email clipping needs a short viewport as well as portrait
+    # phones. Keep this focused on the shared drawer rather than repeating routes.
+    c=browser.new_context(viewport={"width":844,"height":390},is_mobile=True,has_touch=True,device_scale_factor=1,reduced_motion="no-preference")
+    c.route("**/*",lambda r:r.continue_() if allowed_request(r.request,origin) else r.abort())
+    p=c.new_page()
+    try:
+        ready(p,origin,'/services')
+        menu=p.locator('header details.mobile-nav');summary=menu.locator(':scope > summary');panel=menu.locator(':scope > nav')
+        saved_scroll=p.evaluate('scrollY')
+        summary.click();expect(panel).to_be_visible()
+        check_mobile_menu_email(p,menu)
+        links=menu.locator('nav > a[data-bambu-primary-nav]')
+        expect(links).to_have_count(9)
+        for link in links.all():
+            link.scroll_into_view_if_needed()
+            metrics=menu_target_geometry(link)
+            assert metrics['targetInside'] and metrics['textInside'] and metrics['unobscured'],('Landscape menu link unreachable',link.inner_text(),metrics)
+        email=panel.locator(':scope > p.paired-menu-email a[href="mailto:hello@bambuinteriors.co.uk"]')
+        email.focus();expect(email).to_be_focused()
+        p.keyboard.press('Escape');expect(panel).to_be_hidden();expect(summary).to_be_focused()
+        assert abs(p.evaluate('scrollY')-saved_scroll)<=3
+        results.append({'mobile_menu_landscape':'844x390','email_visible':True,'links_reachable':True,'status':'PASS'})
+    except Exception as e:failures.append({'mobile_menu_landscape':'844x390','error':str(e),'trace':traceback.format_exc()})
+    finally:c.close()
     # Consent acceptance uses an intercepted, non-tracking Google script.
     # Observe attempted external requests, not just completed connections.
     c=browser.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True,reduced_motion="reduce")

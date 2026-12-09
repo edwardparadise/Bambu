@@ -1,5 +1,13 @@
 # Website decisions
 
+## 9 December 2026 — Review 09 final colour and mobile navigation polish
+
+Ed's latest request continues the explicitly authorised update/deploy sequence. Return only the inline “30 years” phrase to inherited text colour. Keep the approved canonical wordmark geometry and Signature Blue `#29AAE1`; correct the mobile plus, older raster favicon fallback and active About principle background. Preserve deliberately darker `#28566A` readable links on light paper, original assets and other discipline colours.
+
+Remove only the inherited full-width header `::after` when the footer is in view. Preserve the floating hamburger and the photograph footer's separate multicolour line. Replace the menu's long introductory email wording and bottom placement with one sticky, single-line `mailto:hello@bambuinteriors.co.uk` link at the top. Keep all nine primary links, both offices, scrolling, Escape and focus restoration. Minimum 44-pixel email target and safe-area padding remain part of acceptance.
+
+This scoped addition is authorised for production after verification; no further approval or Access change is needed. No Studio draft reset, email send, tracking change or new resource is authorised by this refinement. The complete request, screenshot hashes, deterministic SVG-to-PNG provenance and pending release status are in `reviews/2026-12-09-founder-review-09.md`.
+
 ## 9 December 2026 — Review 08 audience imagery and motion
 
 Ed requests that Occupiers use the existing footer image, that the four tiny legacy image descriptions be deleted and that the photographs respond gently on hover. Use `/assets/visuals/cult-audience/landlord-lounge.webp` for Occupiers at the footer's 50% 59% crop. Keep `/assets/r3/cata.webp` for Landlords and `/assets/r3/furniture.webp` for Operators. To resolve the duplication identified in the screenshot, use the existing `/assets/r3/landlord.webp` marble lift-lobby photograph for Agents. These selections supersede Review 03 entry 73 on `/who-we-work-with`; the homepage is unchanged.

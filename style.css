@@ -2114,7 +2114,7 @@ html.bambu-review-four body main#main.bambu-company-page .bambu-static-principle
 }
 html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(2){background:#D8B570!important;color:#202123!important}
 html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(3){background:#34464A!important;color:#F4F3EE!important}
-html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(4){background:#007D9D!important;color:#fff!important}
+html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article:nth-child(4){background:#29AAE1!important;color:#202123!important}
 html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article :is(span,h3,p){color:inherit!important}
 html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles h3{font-size:clamp(1.2rem,2.8vw,2rem)!important;line-height:1.12!important;letter-spacing:-.034em!important;margin:10px 0 12px!important}
 html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles p{font-size:clamp(.83rem,1.3vw,1rem)!important;line-height:1.46!important}
@@ -2135,3 +2135,30 @@ html.bambu-review-four body main#main .bambu-practical-stage:nth-of-type(5) .bam
 html.bambu-review-four body main#main .bambu-practical-output{background:#EDE7DC!important;padding:12px 15px!important;border:0!important;border-left:3px solid #B89B68!important}
 @media(max-width:700px){.bambu-director-pair,.bambu-about-capability-grid{grid-template-columns:1fr;gap:22px}.bambu-about-capability-grid article img{height:clamp(200px,60vw,340px)}html.bambu-review-four body main#main.bambu-company-page .bambu-company-principles__grid.bambu-static-principles{gap:9px!important}html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles>article{padding:15px 12px!important}}
 @media(max-width:350px){html.bambu-review-four body main#main.bambu-company-page .bambu-static-principles p{font-size:.8rem!important}}
+
+
+/* Review 09: retain the footer menu control without the old masthead rule. */
+html.bambu-review-four.bambu-footer-in-view body>header::after{content:none!important;display:none!important}
+/* The direct email stays in view above the independently scrolling links and offices. */
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav{
+ box-sizing:border-box!important;min-height:0!important;padding-top:0!important;
+ padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
+ scroll-padding-top:60px!important;scroll-padding-bottom:max(24px,env(safe-area-inset-bottom))!important;
+ overscroll-behavior-y:contain!important
+}
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email{
+ display:block!important;position:sticky!important;top:0!important;z-index:4!important;flex:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;min-height:52px!important;
+ margin:0!important;padding:0 0 8px!important;border:0!important;border-radius:0!important;
+ background:#202123!important;box-shadow:none!important;overflow:visible!important;transform:none!important
+}
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email>a{
+ display:flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;
+ min-height:44px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ color:var(--bambu-signature-blue)!important;background:transparent!important;box-shadow:none!important;
+ font-size:clamp(.86rem,3.8vw,1rem)!important;font-weight:600!important;letter-spacing:0!important;line-height:1.4!important;
+ white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-transform:none!important;
+ text-decoration:underline!important;text-underline-offset:4px!important;transform:none!important
+}
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-email>a:focus-visible{outline:2px solid #B89B68!important;outline-offset:2px!important}
+html.bambu-review-four.bambu-natural-editorial.bambu-navigation-ready body>header .masthead details.bambu-cross-current[open]>nav>.paired-menu-offices{flex:none!important}

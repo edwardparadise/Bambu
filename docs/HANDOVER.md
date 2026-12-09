@@ -1,6 +1,16 @@
 # Website handover
 
-## Current checkpoint — Review 08 audience refinements deployed
+## Current checkpoint — Review 09 prepared for verification
+
+Ed's latest addition continues the authorised final-update deployment sequence. Review 09 restores inline “30 years” to the surrounding dark text, uses exact Signature Blue `#29AAE1` for the large plus, refreshes the already-correct canonical logos and replaces the older raster favicon fallback. The remaining active About principle panel now uses Signature Blue with dark text. Intentionally darker readable links remain `#28566A`.
+
+The footer hamburger remains, while its inherited full-width header pseudo-element is removed. The mobile menu has a sticky, single-line, tap-to-email address above its existing scrolling links and office details. All nine primary links and keyboard closing/focus behaviour remain. The new regression checks actual email text/target containment and occlusion at the top and bottom of menu scrolling, plus a short 844 × 390 landscape viewport.
+
+Local Journal/static checks, JavaScript parsing, diff validation and all 22 Studio tests pass. Exact-candidate CI is pending: expected 138 checks in each browser engine, 405 cross-engine checks and the existing 12-case audience gate. Actual hosted acceptance and production promotion are still pending. Do not describe Review 09 as live until recorded. Continue from repository `b8f52ad600944561cc185c69f75aac91dc388738`, with Review 08 application `234b7dc2da761398b363cea2dc85ae332d6fca05` still serving production. See `docs/reviews/2026-12-09-founder-review-09.md` for request, asset provenance and scope.
+
+Main stays public; protected previews, Space, stable `final-20261209` Studio storage and saved choices are unchanged. The inherited strict CI byte-comparison limitation for provider-added HTML analytics is recorded in the Review 08 release evidence; retain exact acceptance and report it separately from browser results.
+
+## Previous checkpoint — Review 08 audience refinements deployed
 
 Ed's latest requested addition is complete. Who we work with has the exact footer lounge on Occupiers, a distinct existing marble lift lobby on Agents, retained Landlords/Operators images, no legacy captions and gentle hover/focus feedback. Reduced-motion visitors retain still images. All substantive copy and links remain. Latest selections supersede Review 03 entry 73 on this route; homepage choices, public/private Access boundaries and stable Studio drafts are unchanged.
 

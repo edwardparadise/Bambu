@@ -1,5 +1,13 @@
 # Website testing
 
+## Pending exact-candidate verification — Review 09
+
+Local `python editorial/publish.py --check`, `python tools/audit_site.py` (46 HTML/74 CSS), changed JavaScript parsing, Python compile and `git diff --check` pass. All 22 existing Studio integration tests pass. Canonical SVG colours, favicon dimensions/pixels and deterministic export hashes are recorded in `reviews/2026-12-09-founder-review-09.md`.
+
+The existing sitewide suite now measures the email anchor and its glyph rectangles against both the menu bounds and visual viewport. It checks one line, complete visible text, an unobscured target and the correct mailto link at both ends of menu scrolling. Existing portrait widths remain 320, 390 and 768 px. A focused 844 × 390 landscape case checks all nine primary links remain reachable, keyboard focus, Escape closing and preserved page scroll. Footer checks now reject the unwanted header pseudo-element without removing the hamburger or footer photograph accent.
+
+Expected total: 138 per engine. Exact candidate CI and actual hosted inspection have not yet run, so this is not a pass claim. Required unchanged gates include 405 cross-engine route/profile checks and the 12-case audience workflow triggered by the homepage asset-cache updates. Viewport emulation does not establish a physical-device result. The known strict post-main HTML/analytics comparison limitation remains separate and must be reported accurately.
+
 ## Current release verification — Review 08 audience images
 
 Application `234b7dc2da761398b363cea2dc85ae332d6fca05` and tested merge-reference `efb5e5d64ba4de3a7564424763b82f5c89f2ba44` share tree `218d6fcaff0d99a55fb8c13dd6ae7891e45a6afb`. Run `48302353883` passes static/22 Studio (`148297692723`), Chromium 137/137 (`148298071860`), WebKit 137/137 (`148298071972`) and 405 cross-engine checks (`148298071876`). All checkout logs and both browser reports identify the tested reference. The PR file-comparison job skips as designed. Existing audience acceptance covers four images/cards, four destinations, decoding, intrinsic dimensions and responsive layout. No duplicative cosmetic tests were added.

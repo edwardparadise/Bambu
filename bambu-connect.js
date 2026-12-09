@@ -87,11 +87,19 @@
         ? source.cloneNode(true) : document.createElement('address');
       if (!address.childElementCount) address.innerHTML = '<div><strong>London</strong>Unit 2G Union Court<br>20-22 Union Road<br>London SW4 6JP</div><div><strong>Ashford</strong>Unit 8 Tavis House Business Centre<br>Hall Avenue, Orbital Park<br>Ashford, Kent TN24 0YY</div>';
       address.className = 'paired-menu-addresses';
+      offices.append(address);
+      panel.append(offices);
+    }
+    // Keep the direct email reachable while the existing navigation scrolls.
+    // Primary links remain direct children so their ordering and focus logic stay intact.
+    if (panel && !panel.querySelector(':scope > .paired-menu-email')) {
       const email = document.createElement('p');
       email.className = 'paired-menu-email';
-      email.innerHTML = '<span>Please get in touch with us at</span><strong>hello@bambuinteriors.co.uk</strong>';
-      offices.append(address,email);
-      panel.append(offices);
+      const link = document.createElement('a');
+      link.href = 'mailto:hello@bambuinteriors.co.uk';
+      link.textContent = 'hello@bambuinteriors.co.uk';
+      email.append(link);
+      panel.prepend(email);
     }
     const ns = 'http://www.w3.org/2000/svg';
     const light = document.createElementNS(ns,'svg');
@@ -321,7 +329,7 @@ html.bambu-menu-docked.bambu-navigation-ready body > header .masthead details.ba
   position:fixed!important;inset:0 0 auto 0!important;box-sizing:border-box!important;
   width:100%!important;max-width:none!important;height:var(--bambu-open-band)!important;
   min-height:var(--bambu-open-band)!important;margin:0!important;padding:0!important;
-  background:#191D1F url("/assets/brand/bambu-a1-primary.svg") no-repeat!important;
+  background:#191D1F url("/assets/brand/bambu-a1-primary.svg?v=signature-20261209") no-repeat!important;
   background-size:clamp(135px,39vw,180px) auto!important;
   background-position:left max(16px,env(safe-area-inset-left,0px)) bottom 14px!important;
   border-bottom:1px solid #ffffff24!important;pointer-events:none!important;z-index:15!important;
