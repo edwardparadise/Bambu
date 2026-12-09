@@ -1,5 +1,11 @@
 # Website testing
 
+## Review 05 preparation — 9 December 2026
+
+Journal generation and the 46-HTML/74-CSS static audit pass. All 22 Studio DOM tests pass, including final-round persistence/archive and production isolation. Changed JavaScript/Python syntax and diff checks pass. The new portrait is 1536 × 1024 and lossless WebP encoding matches the generated PNG exactly; source/photo likeness is a visual review, not a pixel-equality claim. Workbook inspection covers all six pages: exact primary SVG vectors replace all old logos, complete normalised wording matches the original, and pixel differences are confined to logos and corrected intro wraps. The download label now correctly says six pages.
+
+`tools/test_editorial_sitewide.py` replaces the withdrawn Cult form/shortlist acceptance with five-setting filters, unique selected state, keyboard View products, supplier links, absent dead brief controls and real shared navigation. Team acceptance now also checks the new image, 3:2 ratio and full frame coverage. Every-image decoding and all route/profile checks remain. Candidate CI and hosted checks are pending at this preparation checkpoint; do not cite the previous release’s passes as new acceptance.
+
 ## Current release verification — 9 December 2026
 
 Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` passed all pre-release gates and is deployed to production and the protected preview. Quality run `48282040403` passes 22 Studio tests, the 46-HTML/74-CSS audit, Chromium/WebKit 134/134 each and 405 route checks (45 routes × nine profiles). Audience run `48282040221` passes all 12 cases. All post-main source/browser jobs in run `48283046964` also pass. Authenticated production checks are complete; unauthenticated served-file verification remains blocked by existing Cloudflare Access, whose removal is not authorised at this checkpoint. Historical Candidate 1/2 failures below are resolved for the released tree.

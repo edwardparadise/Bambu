@@ -17,6 +17,8 @@
   const styleOriginals = new Map();
   const undoStack = [];
   const assets = [
+    ['/assets/people/ed-paradise-office-wide-v1.webp', 'Ed Paradise · extended office background'],
+    ['/ed-paradise.webp', 'Ed Paradise · original square portrait'],
     ['/assets/process/bambu/materials-workshop-ed-nose-outline.webp', 'Materials workshop · Ed-inspired, subtle nose outlines'],
     ['/assets/process/bambu/materials-workshop-ed-faceless.webp', 'Materials workshop · Ed-inspired, faceless'],
     ['/assets/process/bambu/materials-workshop-colour-option.webp', 'Materials workshop · earlier colour option'],

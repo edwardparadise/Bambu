@@ -1,8 +1,16 @@
 # Website handover
 
-## Current checkpoint — production deployed, public opening awaiting approval
+## Current work — Review 05 additions and portrait correction
 
-Four full-frame 960-square product WebP derivatives are now prepared to reduce the Cult gallery decoding cost, preserving all original files and the unchanged image test. See the final preparation section in `RELEASE-20261209.md`; replacement candidate CI remains required.
+The new `Pasted text(8).txt` contains 102 entries: the earlier 81 are unchanged and 21 are additional. Ed also explicitly requests a CGI-extended Team portrait that fills its frame. This is new protected-preview work, not a duplicate submission. See `reviews/2026-12-09-founder-review-05.md` for the full mapping and `ARTWORK-ED-PORTRAIT-20261209.md` for the image provenance and exact prompt.
+
+Implemented: the wider 1536 × 1024 portrait and full-frame fit with both Studio alternatives; blue-only “30 years” and bronze WHY BAMBU; the correct vector logo throughout the six-page workbook; and the 18 Cult page requests, including shared-site typography, larger hero, varied benefit cards, bronze setting controls and complete removal of the secondary enquiry/shortlist. Original portrait, workbook and all review exports remain. The Studio round stays `final-20261209` and no saved choices are reset.
+
+Local Journal/static checks pass (46 HTML, 74 CSS), all 22 Studio integration tests pass, and syntax/diff checks pass. All six PDF pages were visually inspected; normalised wording is identical and pixels outside logo/intro-wrap regions are unchanged. Existing browser acceptance is updated to verify the intentionally removed Cult form and the retained filters/product links, plus the new full-frame portrait. Exact candidate CI and hosted rendering are pending before claiming preview completion.
+
+Production remains at application `b79d4648211c60bfc494bb0680c14915fc2ccf92` with its existing Access protection. Main source checkpoint is `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7`; it is not changed by this draft. Public-opening approval remains unanswered. Do not deploy Review 05 to production or change Access without the relevant approval.
+
+## Previous release checkpoint — production deployed, public opening awaiting approval
 
 The founder authorised the reviewed website to go live and requested a fresh final-review Studio round. The new attachment exactly duplicates the 81-entry Review 04 submission; no entries need reapplying. **Candidate 3 passed all pre-release gates and is deployed to production and the protected preview. Signed-in production verification is complete. Existing Cloudflare Access remains active, so public opening awaits specific approval.** See `RELEASE-20261209.md` for exact evidence and rollback references.
 

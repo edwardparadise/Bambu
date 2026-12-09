@@ -432,3 +432,9 @@ Access application `284579a2-af40-4ad4-b215-a86ab4d89cba`, BAMBU Interiors websi
 ### Release checkpoint — authentication-aware deployment verification
 
 The published application remains `b79d4648211c60bfc494bb0680c14915fc2ccf92`. Documentation and the excluded deployment-check tool now distinguish authenticated content deployment from public availability. The checker detects the existing Access redirect with one non-following HEAD and a non-zero, token-free BLOCKED message; byte comparison remains required once authorised access permits it. Source/browser CI passes, and public-opening approval is still pending. This checkpoint changes no deployed assets.
+
+### 9 December 2026 — Review 05 implementation and portrait gap confirmed
+
+Starting source `cc0dcb163bd29a45b2345e6f3a65e6e4d721b2b7`. The new attachment has 102 entries (21 additions); full submission/hash and mapping are in `docs/reviews/2026-12-09-founder-review-05.md`. Signed-in Team inspection found the released 900-square original, contain fit and charcoal side strips in a 368 × 246 card, confirming a missing image edit rather than an obsolete release. Built-in image editing produced the 1536 × 1024 office extension; original preserved, lossless delivery derivative and both Studio alternatives added.
+
+Homepage emphasis/bronze kicker, six-page workbook vector-logo correction and all 18 Cult additions are implemented. Removed the duplicate Cult form/shortlist and dead actions while retaining five settings, six filters, 21 products and supplier links. Source ownership was split across Team/integration, Cult, homepage/workbook and existing browser acceptance, without overlapping edits. Source/static/22 Studio tests and six-page PDF inspection pass; candidate CI and exact protected-preview deployment remain next. Production and Access unchanged, no messages sent and no saved Studio review cleared.

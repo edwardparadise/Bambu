@@ -109,6 +109,16 @@ def check_study(p,origin):
 
 def check_team(p,origin):
     ready(p,origin,'/team')
+    portrait=p.locator('.team-card--ed .team-card-media--portrait img')
+    expect(portrait).to_have_attribute('src','/assets/people/ed-paradise-office-wide-v1.webp')
+    assert portrait.evaluate("""async image=>{
+      await image.decode();
+      const style=getComputedStyle(image),frame=image.parentElement.getBoundingClientRect(),photo=image.getBoundingClientRect();
+      return image.naturalWidth===1536&&image.naturalHeight===1024&&style.objectFit==='cover'
+        &&Math.abs(frame.width/frame.height-1.5)<.01
+        &&photo.left<=frame.left+1&&photo.right>=frame.right-1
+        &&photo.top<=frame.top+1&&photo.bottom>=frame.bottom-1;
+    }"""),'The extended portrait must fill the complete 3:2 frame without side strips'
     buttons=p.locator('.team-role-toggle');assert buttons.count()==4
     for button in buttons.all():
         description=p.locator('#'+button.get_attribute('aria-controls'))
@@ -123,34 +133,68 @@ def check_team(p,origin):
         expect(button).to_have_attribute('aria-expanded','false');expect(description).to_be_hidden()
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+3')
 
+def check_cult_structure(p):
+    assert p.locator('main.cult-partnership-page h1').count()==1
+    assert p.locator('[data-setting-panel]').count()==5
+    assert p.locator('[data-tags]').count()==21
+    assert p.locator('[data-filter]').count()==6
+    assert p.locator('[data-view-setting]').count()==5
+    assert p.locator('.cult-partner-intro').count()==0,'The extra partner header must be removed'
+    assert p.locator('main form,#brief,#brief-form,#shortlist,#shortlist-items,[data-product],[data-setting],[data-appointment],[data-design-brief]').count()==0,'The duplicate enquiry and Add to brief controls must be removed'
+    assert p.locator('a[href$="#brief"]').count()==0,'Removed enquiry must leave no dead fragment links'
+    assert p.locator('[data-tags]').evaluate_all("""cards=>cards.every(card=>{
+      const links=[...card.querySelectorAll('a')];
+      return links.length>=1&&links.every(link=>{
+        const url=new URL(link.href);
+        return url.hostname==='www.cultfurniture.com'&&url.pathname.startsWith('/products/')&&link.target==='_blank'&&link.relList.contains('noopener');
+      });
+    })"""),'Each product must retain its supplier product destination links'
+
 def check_cult(p,origin):
     ready(p,origin,'/furniture-partnership')
-    assert p.locator('[data-setting-panel]').count()==5
-    assert p.locator('[data-product]').count()==21
-    p.locator('[data-filter=reception]').click()
-    expect(p.locator('[data-filter=reception]')).to_have_attribute('aria-pressed','true')
-    assert p.locator('[data-tags]:visible').count()==3
-    product=p.locator('[data-product]:visible').first;name=product.get_attribute('data-product')
-    product.click();expect(product).to_have_attribute('aria-pressed','true')
-    expect(p.locator('#shortlist-items')).to_contain_text(name)
-    p.locator('#setting-enquiry').click()
-    expect(p.locator('#space')).to_have_value('Reception')
-    assert p.locator('#project-details').evaluate('e=>e.open')
-    form=p.locator('#brief-form')
-    assert form.evaluate('e=>[...new FormData(e)].length===0'),'Local preview must not create a native form payload'
-    form.locator('button[type=submit]').click()
-    assert not form.evaluate('e=>e.checkValidity()')
-    form.locator('#name').fill('BAMBU test visitor')
-    form.locator('#email').fill('qa@example.invalid')
-    form.locator('#message').fill('Synthetic browser acceptance brief')
-    requests=[]
-    p.on('request',lambda request:requests.append((request.method,request.url)))
-    form.locator('button[type=submit]').click()
-    expect(p.locator('#form-status')).to_contain_text('YOUR ENQUIRY PREVIEW')
-    expect(p.locator('#form-status')).to_contain_text('This brief has not been sent or saved.')
-    expect(p.locator('#form-status')).to_contain_text(name)
-    assert all(method in ('GET','HEAD') and 'qa%40' not in url and 'qa@example' not in url and 'Synthetic' not in url for method,url in requests),requests
-    assert urlsplit(p.url).path=='/furniture-partnership'
+    check_natural(p)  # The shared BAMBU navigation and footer remain in place.
+    check_cult_structure(p)
+    expected={'reception':3,'lounge':3,'meeting':3,'breakout':9,'work':3}
+
+    def assert_filter(key):
+        active=p.locator('[data-filter][aria-pressed=true]')
+        assert active.count()==1
+        expect(active).to_have_attribute('data-filter',key)
+        assert p.locator('[data-filter].cult-active').count()==1
+        expect(p.locator('[data-filter].cult-active')).to_have_attribute('data-filter',key)
+        if key=='all':
+            assert p.locator('[data-setting-panel]:visible').count()==5
+            assert p.locator('[data-tags]:visible').count()==0
+            expect(p.locator('.cult-setting-context')).to_be_hidden()
+            expect(p.locator('#filter-status')).to_contain_text('five setting previews')
+        else:
+            panel=p.locator('[data-setting-panel]:visible')
+            assert panel.count()==1
+            expect(panel).to_have_attribute('data-setting-panel',key)
+            assert p.locator('[data-tags]:visible').count()==expected[key]
+            assert p.locator('[data-tags]:visible').evaluate_all("(cards,key)=>cards.every(card=>card.dataset.tags.split(' ').includes(key))",key)
+            expect(p.locator('.cult-setting-context')).to_be_visible()
+            expect(p.locator('#filter-status')).to_have_text('Showing '+str(expected[key])+' pieces.')
+
+    assert_filter('all')
+    for key in expected:
+        p.locator('[data-filter='+key+']').click()
+        assert_filter(key)
+    # Keyboard activation and every overview action must select actual products,
+    # not navigate to the removed enquiry or leave All settings selected.
+    for key in expected:
+        all_settings=p.locator('[data-filter=all]')
+        all_settings.focus();all_settings.press('Space')
+        assert_filter('all')
+        button=p.locator('[data-view-setting='+key+']')
+        button.focus();button.press('Enter')
+        assert_filter(key)
+        expect(p.locator('[data-setting-panel='+key+'] h3').first).to_be_focused()
+        assert urlsplit(p.url).path=='/furniture-partnership' and urlsplit(p.url).fragment!='brief'
+    # Exercise a real shared navigation destination after the page interaction.
+    p.locator("footer a[href='/team']").click()
+    expect(p).to_have_url(origin+'/team')
+    expect(p.locator('main.team-page h1')).to_be_visible()
 
 def check_forms(p,origin):
     ready(p,origin,'/contact?type=Landlord%20refurbishment')
@@ -265,10 +309,7 @@ with serve() as origin,sync_playwright() as pw:
                     assert p.locator(".team-role-toggle").count()==4
                     assert p.locator(".team-role-toggle").evaluate_all("els=>els.every(e=>!e.hidden&&document.getElementById(e.getAttribute('aria-controls')))")
                 if route=="/furniture-partnership":
-                    assert p.locator("main.cult-partnership-page h1").count()==1
-                    assert p.locator("[data-setting-panel]").count()==5
-                    assert p.locator("[data-product]").count()==21
-                    assert p.locator("#brief-form button[type=submit]").is_enabled()
+                    check_cult_structure(p)
                 if route=="/services":
                     assert p.locator(".services-hero .bambu-pencil-scene").count()==0
                     assert p.locator(".bambu-capability-feature").count()==4
@@ -321,7 +362,7 @@ with serve() as origin,sync_playwright() as pw:
         c=context(browser,origin,w,h,'reduce')
         if A.engine=='chromium':c.grant_permissions(['clipboard-read','clipboard-write'],origin=origin)
         else:c.add_init_script("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('Test unavailable clipboard'))}})")
-        for name,check in [('study_dialog',check_study),('team_disclosures',check_team),('cult_local_brief',check_cult),('local_forms',check_forms)]:
+        for name,check in [('study_dialog',check_study),('team_disclosures',check_team),('cult_setting_filters',check_cult),('local_forms',check_forms)]:
             p=c.new_page();errors=[];p.on('pageerror',lambda error:errors.append(str(error)))
             try:
                 check(p,origin)

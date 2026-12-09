@@ -187,7 +187,7 @@
 /* Match Glen's outer silhouette while keeping the portrait free of illustration lines. */
 .team-card--ed { --card-radius: 25% 15% 12% 22% / 35% 19% 22% 24%; }
 
-/* Use a single original portrait at its natural proportions; no stretched sides. */
+/* The CGI-extended office photograph matches the 3:2 frame without side strips. */
 .team-card--ed .team-card-media--portrait {
   background: #292a28;
 }
@@ -196,7 +196,7 @@
   height: 100%;
   padding: 0;
   border-image: none;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
 }
 

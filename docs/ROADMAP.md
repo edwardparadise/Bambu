@@ -1,8 +1,16 @@
 # Website roadmap
 
+## Active: Review 05 protected preview
+
+- Implemented: 21 new exported choices plus Ed’s wide office-background portrait correction. Preserve the earlier 81 choices and original files.
+- Local source, Studio and PDF checks pass; save the exact candidate, run the existing browser gates and verify the protected preview.
+- Keep the same Studio storage round and do not reset new choices.
+- Main/production and Access remain unchanged. Review 05 publication and the pending public-opening decision are separate approvals.
+- See `reviews/2026-12-09-founder-review-05.md` for implementation and acceptance.
+
 ## Active: public opening after the 9 December production deployment
 
-- Founder approval received to publish the reviewed website and prepare a final Studio round. Latest attachment exactly duplicates the existing 81-entry Review 04 file; no additional review changes.
+- Founder approval received to publish the reviewed website and prepare a final Studio round. The earlier Pasted text(7) attachment duplicated the existing 81-entry Review 04 file; Pasted text(8) is the new Review 05 below.
 - Completed: Candidate 3 `b79d4648211c60bfc494bb0680c14915fc2ccf92` is merged through PR #61 and deployed to production and the protected preview. Signed-in production content and absence of Studio/review controls are verified.
 - Completed: stable `final-20261209` Studio round, preserved previous-review data with read-only brief/export and verified production isolation. Actual browser export succeeds; optional import was denied permission and not retried.
 - Completed: Journal/static gates (46 HTML pages, 74 CSS files, zero errors), 22 Studio tests, Chromium/WebKit 134/134 each, 405 cross-engine route checks and 12 audience cases. Lamp and four product delivery copies are 960-square WebPs; original images are preserved. The 56 intrinsic-metadata corrections and external-image dimensions are verified.

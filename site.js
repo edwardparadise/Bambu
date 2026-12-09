@@ -761,7 +761,7 @@ if(allowed){const panel=document.createElement('details');panel.className='bambu
   const mountStudio = () => {
     if (document.querySelector('script[data-bambu-review-studio]')) return;
     const script = document.createElement('script');
-  script.src = '/bambu-review-studio.js?v=final-20261209';
+  script.src = '/bambu-review-studio.js?v=final-20261209-review05';
     script.dataset.bambuReviewStudio = 'true';
     document.head.append(script);
   };
