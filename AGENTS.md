@@ -1,5 +1,9 @@
 # BAMBU website development
 
+## Isolated preview trial — 18 December 2026
+
+This branch contains only Preview 2: Soft Sand `#F0E5DB` on the homepage Why BAMBU section. Baseline is approved main `2b40cfaf69715f8d0bc88001e9ee364324d25e8b`; production application remains `8f16d94c3b8f86bbe94a5ad5d78e274055000b5a`. Do not merge, promote to main or deploy production. The founder explicitly requests two separate trials and a stop for review. Preview 1 lives on `preview/mobile-card-peek-20261218`, independently from this same baseline. See `docs/trials/2026-12-18-soft-sand.md`. Preserve existing Access and saved Studio choices.
+
 ## Current checkpoint — Review 10 deployed
 
 Continue from deployed application `8f16d94c3b8f86bbe94a5ad5d78e274055000b5a`, promoted to main through merged PR #67. The menu contact is now the final navigation child after the offices, in normal flow: white “Get in touch at” on one line above the complete white email on its own line. This supersedes only Review 09's sticky blue email treatment. Preserve the 44-pixel mailto target, keyboard/scroll access, all nine links and the other approved colour/footer changes.
